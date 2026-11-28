@@ -2454,28 +2454,31 @@
   },
   "2026-11-28": {
    "bull": [
+    "ANT",
     "SPCX",
     "TSLA",
-    "COHR",
     "IREN",
     "SKHY",
-    "RKLB",
-    "SNDK",
-    "LITE",
-    "PLTR",
     "NBIS",
+    "COHR",
+    "PLTR",
+    "LITE",
+    "APP",
+    "WULF",
     "GOOGL",
+    "RKLB",
     "FXI",
     "PANW",
     "U",
-    "APP",
+    "BE",
     "CIFR",
     "CORZ",
     "NTSK",
-    "KWEB",
     "SOFI",
-    "VRT",
-    "WULF"
+    "KWEB",
+    "MELI",
+    "NU",
+    "VRT"
    ],
    "bear": [
     "VIX",
@@ -2484,38 +2487,44 @@
    "split": [
     "NVDA",
     "SPY",
-    "ANT",
-    "QQQ",
     "MU",
+    "QQQ",
+    "SNDK",
     "AAPL",
     "BABA",
     "AMZN",
     "ASTS",
+    "AMD",
     "HIMS",
+    "CRWV",
+    "UBER",
     "AAOI",
     "COST",
+    "ARM",
+    "ASML",
+    "AVGO",
     "NFLX"
    ],
    "window": [
-    "2026-11-27T03:30",
-    "2026-11-28T11:15"
+    "2026-11-27T11:30",
+    "2026-11-28T19:06"
    ],
    "top": [
     "NVDA",
     "SPY",
-    "SPCX",
-    "QQQ",
     "ANT",
+    "QQQ",
+    "SPCX",
     "TSLA",
     "MU",
-    "MSFT",
     "NBIS",
+    "IREN",
     "SKHY"
    ],
    "src": "live",
-   "updated_hkt": "2026-11-28 19:26"
+   "updated_hkt": "2026-11-29 04:47"
   }
  },
- "updated_hkt": "2026-11-28 19:26",
+ "updated_hkt": "2026-11-29 04:47",
  "note": "consensus tickers per HKT day (bull/bear = 2+ accounts' latest stance in that day's window; split = both sides)"
 }
