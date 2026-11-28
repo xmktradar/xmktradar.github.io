@@ -1,1 +1,74 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2126428971197977069": {
+      "en_summary": "@JonErlichman updates on the year: Nebius +7%, Sandisk +188%, Lumentum +40%, Datadog +22%, Marvell +65%, Micron +127%, Seagate +85%, Astera +24%, Teradyne +15%, Lam +13%, ARM +57%, Applied Materials +25%, AMD +98%, ASML +24%, CrowdStrike +85%.",
+      "zh_summary": "@JonErlichman 更新年度表現：Nebius +7%、Sandisk +188%、Lumentum +40%、Datadog +22%、Marvell +65%、Micron +127%、Seagate +85%、Astera +24%、Teradyne +15%、Lam +13%、ARM +57%、Applied Materials +25%、AMD +98%、ASML +24%、CrowdStrike +85%。",
+      "tickers": ["NBIS", "SNDK", "LITE", "DDOG", "MRVL", "MU", "STX", "ALAB", "TER", "LRCX", "ARM", "AMAT", "AMD", "ASML", "CRWD"],
+      "stance": "中性",
+      "stance_by_ticker": {"NBIS": "中性", "SNDK": "中性", "LITE": "中性", "DDOG": "中性", "MRVL": "中性", "MU": "中性", "STX": "中性", "ALAB": "中性", "TER": "中性", "LRCX": "中性", "ARM": "中性", "AMAT": "中性", "AMD": "中性", "ASML": "中性", "CRWD": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2126428852532773213": {
+      "en_summary": "@steve_hanke shares his take reported by @Benzinga on Palantir's valuation problem: Palantir is still a highly overvalued company with forward P/E of 67.46 vs S&P 500 at 17.78.",
+      "zh_summary": "@steve_hanke 分享其由 @Benzinga 報導的對 Palantir 估值問題的看法：Palantir 仍是高度高估的公司，遠期市盈率 67.46，標普 500 為 17.78。",
+      "tickers": ["PLTR", "SPY"],
+      "stance": "睇淡",
+      "stance_by_ticker": {"PLTR": "睇淡", "SPY": "中性"},
+      "horizon": "中線",
+      "basis": "估值",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"PLTR": "遠期市盈率 67.46，相對標普 500 的 17.78 高度高估"}
+    },
+    "2126428772429914546": {
+      "en_summary": "@JonErlichman notes November performance: Nebius -42%, Sandisk -41%, Lumentum -39%, Datadog -30%, Marvell -28%, Micron -27%, Seagate -21%, Astera -20%, Teradyne -19%, Lam -19%, ARM -17%, Applied Materials -17%, AMD -16%, ASML -15%, CrowdStrike -13%.",
+      "zh_summary": "@JonErlichman 指出 11 月表現：Nebius -42%、Sandisk -41%、Lumentum -39%、Datadog -30%、Marvell -28%、Micron -27%、Seagate -21%、Astera -20%、Teradyne -19%、Lam -19%、ARM -17%、Applied Materials -17%、AMD -16%、ASML -15%、CrowdStrike -13%。",
+      "tickers": ["NBIS", "SNDK", "LITE", "DDOG", "MRVL", "MU", "STX", "ALAB", "TER", "LRCX", "ARM", "AMAT", "AMD", "ASML", "CRWD"],
+      "stance": "中性",
+      "stance_by_ticker": {"NBIS": "中性", "SNDK": "中性", "LITE": "中性", "DDOG": "中性", "MRVL": "中性", "MU": "中性", "STX": "中性", "ALAB": "中性", "TER": "中性", "LRCX": "中性", "ARM": "中性", "AMAT": "中性", "AMD": "中性", "ASML": "中性", "CRWD": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2126428179300843615": {
+      "en_summary": "@SawyerMerritt notes SpaceX is going to introduce higher Grok Bot tiers that are thousands per month for people who need more usage capacity. This will be great because the $200/month plan felt too low to be the highest tier.",
+      "zh_summary": "@SawyerMerritt 指出 SpaceX 將推出更高的 Grok Bot 層級，每月數千美元，供需要更多使用容量的人。這將很好，因為每月 $200 的計劃感覺太低，不適合作為最高層級。",
+      "tickers": ["SPCX"],
+      "stance": "睇好",
+      "stance_by_ticker": {"SPCX": "睇好"},
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"SPCX": "推出每月數千美元的更高 Grok Bot 層級"}
+    },
+    "2126427543809266090": {
+      "en_summary": "@wliang replies to @georgemeres1 that while bullish on it being one of the runners of this cycle, it's still important to cut a trade if the structure is invalidated. PDs came in a while back; personally just patiently waiting to get back in.",
+      "zh_summary": "@wliang 回覆 @georgemeres1，雖然看好多它成為本周期的跑者之一，但如果結構被否定，仍須止損交易。PDs 已在一段時間前出現；個人只是耐心等待重新進場。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": "技術面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    }
+  }
+}
