@@ -467,6 +467,38 @@ window.CT_SHARE_OG_THEME = {
     return cardFromData(parsed) || dom;
   }
 
+  /* Both stance words in a highlight label, in the order the card states them.
+     Neu/none is not a side. One word alone is not a pair. */
+  function sidesInLabel(label) {
+    var bullAt = String(label || '').search(/看好|看多|睇好|偏多|bull/i);
+    var bearAt = String(label || '').search(/看淡|看空|睇淡|偏空|bear/i);
+    if (bullAt < 0 || bearAt < 0) return null;
+    return { first: bullAt < bearAt ? 'bull' : 'bear' };
+  }
+
+  /* Hero figures come from this card's big value and label, not consGroups.
+     A stated pair ("7 對 11" / "看好 vs 看淡") becomes nb/nr. A single stated
+     count ("14 個帳號") stays a solo numeral. Anything else is left as the
+     card's own bigValue + bigLabel so we do not invent a side. */
+  function cardFigures(card) {
+    var value = String(card && card.bigValue || '').replace(/\s+/g, ' ').trim();
+    var label = String(card && card.bigLabel || '').replace(/\s+/g, ' ').trim();
+    var pair = value.match(/^(\d+)\s*(?:對|vs\.?|versus)\s*(\d+)$/i);
+    if (pair) {
+      var sides = sidesInLabel(label);
+      var a = Number(pair[1]);
+      var b = Number(pair[2]);
+      if (!sides || !(a > 0) || !(b > 0)) return { mode: 'raw' };
+      return sides.first === 'bull'
+        ? { mode: 'pair', nb: a, nr: b }
+        : { mode: 'pair', nb: b, nr: a };
+    }
+    if (!card || card.kind === 'split') return { mode: 'raw' };
+    var one = value.match(/^(\d+)\s+(\S.*)$/);
+    if (!one || sidesInLabel(value + ' ' + label)) return { mode: 'raw' };
+    return { mode: 'solo', n: Number(one[1]), unit: one[2] };
+  }
+
   function packHighlight(key) {
     var card = highlightCard(key) || { headline: '', badge: '', kind: '', tickers: [], handles: [], points: [], source: '', bigValue: '', bigLabel: '' };
     var one = card.tickers.length === 1 ? card.tickers[0] : '';
@@ -476,10 +508,24 @@ window.CT_SHARE_OG_THEME = {
     var view = viewKey();
     var hit = one ? findGroup(groupsFor(view), one, '') : null;
     var g = hit && hit.g;
-    var kind = (g && hit.kind) || card.kind || '';
-    var badge = g ? badgeText(hit.kind) : (card.badge || '');
+    var fig = cardFigures(card);
     var bits = liveBits(one, g ? g.nPosts : null, view);
     var excerpts = mapPoints(card.points, card.handles, g);
+    var nb = null;
+    var nr = null;
+    var soloN = null;
+    var soloUnit = '';
+    var bigValue = card.bigValue || '';
+    var bigLabel = card.bigLabel || '';
+    if (fig.mode === 'pair') {
+      nb = fig.nb;
+      nr = fig.nr;
+      bigValue = '';
+      bigLabel = '';
+    } else if (fig.mode === 'solo') {
+      soloN = fig.n;
+      soloUnit = fig.unit;
+    }
     return {
       mode: 'hl',
       view: view,
@@ -487,16 +533,18 @@ window.CT_SHARE_OG_THEME = {
       ticker: one,
       tickers: card.tickers.slice(),
       name: one ? companyName(one) : '',
-      kind: kind,
-      badge: badge,
+      kind: card.kind || '',
+      badge: card.badge || '',
       headline: card.headline || '',
-      bigValue: g ? '' : (card.bigValue || ''),
-      bigLabel: g ? '' : (card.bigLabel || ''),
+      bigValue: bigValue,
+      bigLabel: bigLabel,
+      soloN: soloN,
+      soloUnit: soloUnit,
       points: (card.points || []).slice(0, 4),
       source: card.source || '',
-      nb: g ? g.nb : null,
-      nr: g ? g.nr : null,
-      meta: g ? metaText(hit.kind, g.nb, g.nr) : '',
+      nb: nb,
+      nr: nr,
+      meta: '',
       ret: bits.ret,
       retText: bits.retText,
       nPosts: bits.nPosts,
@@ -774,10 +822,11 @@ window.CT_SHARE_OG_THEME = {
 
   /* Cap is the caller's limit: the 9:16 card passes CT_SHARE_THEME.maxExcerpts,
      the OG card passes CT_SHARE_OG_THEME.maxExcerpts. A split card with real
-     text on both sides keeps one minority-side row inside that cap. Packing
-     once at the larger cap and slicing the front drops that row on the OG card.
-     Jointly bullish or bearish cards stay in existing row order. Neu/none is
-     not a side. An empty minority side does not take a reserved slot. */
+     text on both sides keeps at least one row from each side inside that cap,
+     then fills the rest in existing card row order. Packing once at the larger
+     cap and slicing the front would drop the later side. Jointly bullish or
+     bearish cards stay in existing row order. Neu/none is not a side. An empty
+     side does not take a reserved slot. */
   function packExcerpts(g, cap) {
     if (cap == null) cap = themeCap(window.CT_SHARE_THEME, 4);
     cap = Number(cap);
@@ -810,42 +859,40 @@ window.CT_SHARE_OG_THEME = {
     };
   }
 
+  function sideOfItem(item) {
+    var s = item && item.row && item.row.s;
+    return s === 'bull' || s === 'bear' ? s : '';
+  }
+
   function pickWithinCap(usable, cap, kind) {
-    var nBull = 0;
-    var nBear = 0;
-    var bullAt = -1;
-    var bearAt = -1;
+    var first = { bull: null, bear: null };
     for (var i = 0; i < usable.length; i++) {
-      var s = usable[i].row.s;
-      if (s === 'bull') {
-        if (bullAt < 0) bullAt = i;
-        nBull++;
-      } else if (s === 'bear') {
-        if (bearAt < 0) bearAt = i;
-        nBear++;
-      }
+      var side = sideOfItem(usable[i]);
+      if (side && !first[side]) first[side] = usable[i];
     }
-    var both = nBull > 0 && nBear > 0;
-    var reserve = both && kind !== 'bull' && kind !== 'bear';
+    var both = !!(first.bull && first.bear);
+    var reserve = both && kind !== 'bull' && kind !== 'bear' && cap >= 2;
     if (!reserve) return usable.slice(0, cap);
-    var minority = nBull < nBear ? 'bull' : nBear < nBull ? 'bear' : (bearAt > bullAt ? 'bear' : 'bull');
-    var firstMinor = null;
-    for (var k = 0; k < usable.length; k++) {
-      if (usable[k].row.s === minority) { firstMinor = usable[k]; break; }
-    }
-    if (!firstMinor) return usable.slice(0, cap);
     var out = [];
-    var seen = false;
-    for (var n = 0; n < usable.length && out.length < cap; n++) {
-      var item = usable[n];
-      var last = out.length === cap - 1;
-      if (last && !seen && item.row.s !== minority) {
-        out.push(firstMinor);
-        break;
-      }
-      out.push(item);
-      if (item.row.s === minority) seen = true;
+    var seen = { bull: false, bear: false };
+    function missing() {
+      var n = 0;
+      if (first.bull && !seen.bull) n++;
+      if (first.bear && !seen.bear) n++;
+      return n;
     }
+    for (var k = 0; k < usable.length && out.length < cap; k++) {
+      var item = usable[k];
+      var s = sideOfItem(item);
+      var room = cap - out.length;
+      var need = missing();
+      var fillsNeed = !!(s && first[s] === item && !seen[s]);
+      if (room <= need && !fillsNeed) continue;
+      out.push(item);
+      if (s) seen[s] = true;
+    }
+    if (first.bull && !seen.bull && out.length < cap) out.push(first.bull);
+    if (first.bear && !seen.bear && out.length < cap) out.push(first.bear);
     return out;
   }
 
@@ -989,8 +1036,36 @@ window.CT_SHARE_OG_THEME = {
     return weight + ' ' + size + 'px ' + family;
   }
 
+  function isLatinLetter(ch) {
+    var c = ch.charCodeAt(0);
+    return (c >= 65 && c <= 90) || (c >= 97 && c <= 122);
+  }
+
+  /* Noto Sans CJK/TC gives U+2018/U+2019 a wide punctuation advance, so a
+     contraction paints as "That’ s". Measure and draw those marks like ASCII
+     apostrophe. Stored excerpts are not rewritten. */
+  function isCurlyApos(ch) {
+    return ch === '\u2018' || ch === '\u2019' || ch === '\u201A' || ch === '\u201B'
+      || ch === '\u02BC' || ch === '\u02B9' || ch === '\u2032' || ch === '\uFF07';
+  }
+
+  function tightQuotes(text) {
+    var s = String(text == null ? '' : text);
+    var out = '';
+    var changed = false;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (isCurlyApos(ch) && i > 0 && i + 1 < s.length
+          && isLatinLetter(s.charAt(i - 1)) && isLatinLetter(s.charAt(i + 1))) {
+        out += "'";
+        changed = true;
+      } else out += ch;
+    }
+    return changed ? out : s;
+  }
+
   function fit(g, text, maxW) {
-    var chars = Array.from(String(text || ''));
+    var chars = Array.from(tightQuotes(text));
     var s = chars.join('');
     if (g.measureText(s).width <= maxW) return s;
     while (chars.length > 1 && g.measureText(chars.join('') + '…').width > maxW) chars.pop();
@@ -1008,6 +1083,7 @@ window.CT_SHARE_OG_THEME = {
   }
 
   function fillTop(g, text, x, y) {
+    text = tightQuotes(text);
     g.textAlign = 'left';
     g.textBaseline = 'alphabetic';
     var box = inkBox(g, text);
@@ -1064,6 +1140,7 @@ window.CT_SHARE_OG_THEME = {
   }
 
   function partWidth(g, part, bodyFont, tagFont, rich) {
+    part = tightQuotes(part);
     if (rich && isCashtag(part)) {
       g.font = tagFont;
       if (part.length > 1 && part.charAt(1) === 'I') {
@@ -1084,6 +1161,7 @@ window.CT_SHARE_OG_THEME = {
 
   function clampLines(g, text, maxW, maxLines, bodyFont, tagFont, rich) {
     maxLines = maxLines || 1;
+    text = tightQuotes(text);
     var parts = atomList(text, rich);
     if (!parts.length) return [];
     function widthOf(s) { return textWidth(g, s, bodyFont, tagFont, rich); }
@@ -1136,9 +1214,9 @@ window.CT_SHARE_OG_THEME = {
     g.font = bodyFont;
     var box = inkBox(g, '漢Ag');
     var baseline = y + box.a;
-    var parts = atomList(text, true);
+    var parts = atomList(tightQuotes(text), true);
     for (var i = 0; i < parts.length; i++) {
-      var part = parts[i];
+      var part = tightQuotes(parts[i]);
       if (isCashtag(part)) {
         g.font = tagFont;
         g.fillStyle = fill;
@@ -1169,6 +1247,7 @@ window.CT_SHARE_OG_THEME = {
   }
 
   function drawChip(g, x, y, text, font, fg, bg, padX, padY, radius) {
+    text = tightQuotes(text);
     g.font = font;
     var w = g.measureText(text).width;
     var h = inkBox(g, text).h;
@@ -1251,6 +1330,82 @@ window.CT_SHARE_OG_THEME = {
     return y + logo;
   }
 
+  /* Big numeral + label on one row. Returns the row height and the label's left edge. */
+  function drawNumeralRow(g, th, x, y, maxW, num, label, ink) {
+    var numStr = String(num);
+    g.font = fontOf(th.weightData, th.countSize, th.fontData);
+    g.fillStyle = ink;
+    var nh = inkBox(g, numStr).h;
+    var nw = g.measureText(numStr).width;
+    fillTop(g, numStr, x, y);
+    var labX = x + nw;
+    if (label) {
+      g.font = fontOf(th.weightLabel, th.countLabelSize, th.fontBody);
+      g.fillStyle = ink;
+      var labH = inkBox(g, label).h;
+      labX = x + nw + th.countGap;
+      fillTop(g, fit(g, label, Math.max(20, maxW - (labX - x))), labX, y + nh - labH - 8);
+    }
+    return { h: nh, labX: labX };
+  }
+
+  /* Story keeps the badge on the hero row when it fits; OG puts it underneath. */
+  function drawCountBadge(g, th, data, x, y, maxW, labX, rowTop) {
+    var badge = data.badge || '';
+    if (!badge) return { y: y, drawn: false };
+    var colors = kindColors(th, data.kind);
+    g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
+    if (th.badgeSide === 'right') {
+      var bw = g.measureText(badge).width + th.badgePadX * 2;
+      var bx = x + maxW - bw;
+      if (bx > labX + 12) {
+        drawChip(g, bx, rowTop + 8, badge, g.font, colors.fg, colors.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
+        return { y: y, drawn: true };
+      }
+    }
+    var chip = drawChip(g, x, y, badge, g.font, colors.fg, colors.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
+    return { y: y + chip.h + Math.max(6, Math.round(th.bearGap * 0.4)), drawn: true };
+  }
+
+  /* Both sides the same count: same numeral size, same label size. Neither row is the footnote. */
+  function drawTiedCounts(g, th, data, x, y, maxW, n) {
+    var rows = [
+      { label: countBullLabel(), ink: th.bull },
+      { label: countBearLabel(), ink: th.bear },
+    ];
+    var start = y;
+    var edge = x;
+    for (var i = 0; i < rows.length; i++) {
+      var row = drawNumeralRow(g, th, x, y, maxW, n, rows[i].label, rows[i].ink);
+      g.font = fontOf(th.weightLabel, th.countLabelSize, th.fontBody);
+      edge = Math.max(edge, row.labX + g.measureText(rows[i].label).width);
+      y += row.h;
+      if (i === 0) y += Math.max(th.countBlockGap, 8);
+    }
+    var badge = data.badge || '';
+    var colors = kindColors(th, data.kind);
+    var placed = false;
+    if (badge && th.badgeSide === 'right') {
+      g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
+      var bw = g.measureText(badge).width + th.badgePadX * 2;
+      var bx = x + maxW - bw;
+      if (bx > edge + 12) {
+        var chipH = inkBox(g, badge).h + th.badgePadY * 2;
+        var by = start + Math.max(0, (y - start - chipH) / 2);
+        drawChip(g, bx, by, badge, g.font, colors.fg, colors.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
+        placed = true;
+      }
+    }
+    if (badge && !placed) {
+      y += th.countBlockGap;
+      g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
+      var chip = drawChip(g, x, y, badge, g.font, colors.fg, colors.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
+      y += chip.h;
+    }
+    if (th.layout === 'story') y += th.bearGap;
+    return y;
+  }
+
   function drawTickerHero(g, th, data, x, y, maxW) {
     g.textAlign = 'left';
     if (data.ticker) {
@@ -1282,41 +1437,41 @@ window.CT_SHARE_OG_THEME = {
     if (hasCounts(data)) {
       var nb = Number(data.nb) || 0;
       var nr = Number(data.nr) || 0;
-      var bullInk = nb ? th.bull : th.muted;
-      var num = String(nb);
-      g.font = fontOf(th.weightData, th.countSize, th.fontData);
-      g.fillStyle = bullInk;
-      var nh = inkBox(g, num).h;
-      var nw = g.measureText(num).width;
-      fillTop(g, num, x, y);
-      var bullLab = countBullLabel();
-      g.font = fontOf(th.weightLabel, th.countLabelSize, th.fontBody);
-      g.fillStyle = bullInk;
-      var labH = inkBox(g, bullLab).h;
-      var labX = x + nw + th.countGap;
-      fillTop(g, fit(g, bullLab, Math.max(20, maxW - (labX - x))), labX, y + nh - labH - 8);
-      var colors = kindColors(th, data.kind);
-      var badge = data.badge || '';
-      var badgeDrawn = false;
-      if (badge && th.badgeSide === 'right') {
-        g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
-        var bw = g.measureText(badge).width + th.badgePadX * 2;
-        var bx = x + maxW - bw;
-        if (bx > labX + 12) {
-          drawChip(g, bx, y + 8, badge, g.font, colors.fg, colors.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
-          badgeDrawn = true;
-        }
+      if (nb > 0 && nr > 0 && nb === nr) {
+        y = drawTiedCounts(g, th, data, x, y, maxW, nb);
+      } else {
+        /* Both sides present: the large numeral is the majority. A pure side
+           keeps the bull numeral as the headline, with a stated 0 muted. */
+        var heroBear = nb > 0 && nr > nb;
+        var heroN = heroBear ? nr : nb;
+        var heroInk = heroBear ? th.bear : (nb ? th.bull : th.muted);
+        var heroLab = heroBear ? countBearLabel() : countBullLabel();
+        var minorN = heroBear ? nb : nr;
+        var minorInk = heroBear ? (nb ? th.bull : th.muted) : (nr ? th.bear : th.muted);
+        var minorLab = minorN + ' ' + (heroBear ? countBullLabel() : countBearLabel());
+        var rowTop = y;
+        var row = drawNumeralRow(g, th, x, y, maxW, heroN, heroLab, heroInk);
+        y += row.h + th.countBlockGap;
+        var badgeAt = drawCountBadge(g, th, data, x, y, maxW, row.labX, rowTop);
+        y = badgeAt.y;
+        g.font = fontOf(th.weightLabel, th.countLabelSize, th.fontBody);
+        g.fillStyle = minorInk;
+        y += fillTop(g, fit(g, minorLab, maxW), x, y) + (th.layout === 'story' ? th.bearGap : 0);
       }
-      y += nh + th.countBlockGap;
-      if (badge && !badgeDrawn) {
-        g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
-        var chip = drawChip(g, x, y, badge, g.font, colors.fg, colors.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
-        y += chip.h + Math.max(6, Math.round(th.bearGap * 0.4));
+    } else if (data.soloN != null && isFinite(Number(data.soloN))) {
+      var toneInk = data.kind === 'bear' ? th.bear : data.kind === 'bull' ? th.bull : th.fg;
+      var soloTop = y;
+      var solo = drawNumeralRow(g, th, x, y, maxW, Number(data.soloN), data.soloUnit || '', toneInk);
+      y += solo.h + th.countBlockGap;
+      var soloBadge = drawCountBadge(g, th, data, x, y, maxW, solo.labX, soloTop);
+      y = soloBadge.y;
+      if (data.bigLabel) {
+        var soloTone = kindColors(th, data.kind);
+        g.font = fontOf(th.weightLabel, th.countLabelSize, th.fontBody);
+        g.fillStyle = data.kind ? soloTone.fg : th.muted;
+        y += fillTop(g, fit(g, data.bigLabel, maxW), x, y) + 8;
       }
-      var bearLab = nr + ' ' + countBearLabel();
-      g.font = fontOf(th.weightLabel, th.countLabelSize, th.fontBody);
-      g.fillStyle = nr ? th.bear : th.muted;
-      y += fillTop(g, fit(g, bearLab, maxW), x, y) + (th.layout === 'story' ? th.bearGap : 0);
+      if (th.layout === 'story') y += th.bearGap;
     } else if (data.bigValue || data.bigLabel) {
       var tone = kindColors(th, data.kind);
       if (data.bigValue) {
@@ -1334,6 +1489,7 @@ window.CT_SHARE_OG_THEME = {
         var bchip = drawChip(g, x, y, data.badge, g.font, tone.fg, tone.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
         y += bchip.h;
       }
+      if (th.layout === 'story') y += th.bearGap;
     } else if (data.badge) {
       var tone2 = kindColors(th, data.kind);
       g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
@@ -1569,6 +1725,8 @@ window.CT_SHARE_OG_THEME = {
       th.width, th.height, th.layout || '', data.mode || '', data.url, data.view, data.ticker, data.name,
       data.kind, data.badge, data.meta, data.text, data.headline || '', data.retText || '',
       data.postsLabel || '', data.windowLabel || '', data.bigValue || '', data.bigLabel || '',
+      data.nb == null ? '' : data.nb, data.nr == null ? '' : data.nr,
+      data.soloN == null ? '' : data.soloN, data.soloUnit || '',
       tickers, points, data.source || '', rows,
     ].join('~');
   }
