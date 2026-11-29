@@ -2,6 +2,8 @@
    A consensus card shares that one stock. A 今日重點 card shares that one highlight
    in the same single-card composition. The picture is drawn from live current-view
    data and from the highlight's own text. Nothing on the card is a sample figure.
+   A Chinese card prints Chinese text from that same post when any exists. An
+   English card prints English. Painters ellipsize at a word or character boundary.
 
    CT_SHARE_THEME is the 9:16 story card. CT_SHARE_OG_THEME is the 1200×630 card.
    Colors, type, and spacing come from the theme the painter was given. */
@@ -632,23 +634,208 @@ window.CT_SHARE_OG_THEME = {
     return all[0] || null;
   }
 
-  function reasonFallback(x) {
-    var p = (x && x.p) || {};
-    var n = p.ticker_notes && p.ticker_notes[x.t];
-    if (n) return { t: n, full: n };
-    var z = p.zh_summary || p.summary_zh || '';
-    var h = String(x && x.acc || '').replace(/[^A-Za-z0-9_]/g, '');
-    var t = String(z).replace(new RegExp('^\\s*@?' + h + '\\s*(?:[:\\uFF1A]|表示|指出|認為|稱)\\s*', 'i'), '');
-    return { t: t, full: z };
+  /* Real CJK check. Do not reuse HAS_ZH: on the English page it is only /\S/. */
+  function hasCjk(s) {
+    return /[\u3400-\u9fff]/.test(String(s || ''));
+  }
+
+  function normSpace(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  }
+
+  function escRe(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function lastLatinToken(s) {
+    var m = String(s || '').match(/[A-Za-z]+$/);
+    return m ? m[0] : '';
+  }
+
+  /* The token occurs only as the start of a longer Latin word, not as its own word. */
+  function tokenExtended(token, longer) {
+    if (!token || token.length < 4 || !longer) return false;
+    var src = String(longer);
+    var whole = new RegExp('(?:^|[^A-Za-z])' + escRe(token) + '(?=[^A-Za-z]|$)', 'i');
+    if (whole.test(src)) return false;
+    var cont = new RegExp('(?:^|[^A-Za-z])' + escRe(token) + '[A-Za-z]', 'i');
+    return cont.test(src);
+  }
+
+  function prefixCut(stub, longer) {
+    stub = normSpace(stub);
+    longer = normSpace(longer);
+    if (!stub || !longer || longer.length <= stub.length) return false;
+    if (longer.slice(0, stub.length).toLowerCase() !== stub.toLowerCase()) return false;
+    var next = longer.charAt(stub.length);
+    return !!next && isLatinLetter(next);
+  }
+
+  /* A short sentence with no final period is not a cut. "power" stays.
+     "suppli" is a cut when a longer field on the same post continues it. */
+  function isMidWordStub(stub, pool) {
+    stub = normSpace(stub);
+    if (!stub || hasCjk(stub) || !/[A-Za-z]$/.test(stub)) return false;
+    if (/[.!?…。！？]$/.test(stub)) return false;
+    var token = lastLatinToken(stub);
+    var list = pool || [];
+    for (var i = 0; i < list.length; i++) {
+      var other = normSpace(list[i]);
+      if (!other || other === stub) continue;
+      if (prefixCut(stub, other)) return true;
+      if (other.length > stub.length && tokenExtended(token, other)) return true;
+    }
+    return false;
+  }
+
+  function trimToWholeWord(s) {
+    var cut = normSpace(s).replace(/[A-Za-z]+$/, '').replace(/[\s\u00a0\-/]+$/g, '');
+    cut = normSpace(cut);
+    if (!cut) return '';
+    return cut + '…';
+  }
+
+  function repairCut(s, pool) {
+    s = normSpace(s);
+    if (!s || !isMidWordStub(s, pool)) return s;
+    return trimToWholeWord(s);
+  }
+
+  function stripLead(text, handle) {
+    var s = String(text || '');
+    var h = String(handle || '').replace(/[^A-Za-z0-9_]/g, '');
+    if (h) {
+      s = s.replace(new RegExp('^\\s*@?' + h + '\\s*(?:[:\\uFF1A]|表示|指出|認為|稱)\\s*', 'i'), '');
+    }
+    return normSpace(s);
+  }
+
+  var postByUrl = null;
+  var postByUrlN = -1;
+
+  function sourceByUrl(url) {
+    if (!url || typeof D === 'undefined' || !D || !D.posts) return null;
+    if (!postByUrl || postByUrlN !== D.posts.length) {
+      postByUrl = {};
+      postByUrlN = D.posts.length;
+      for (var i = 0; i < D.posts.length; i++) {
+        var p = D.posts[i];
+        if (p && p.url && !postByUrl[p.url]) postByUrl[p.url] = p;
+      }
+    }
+    return postByUrl[url] || null;
+  }
+
+  function fieldsOf(x) {
+    var view = (x && x.p) || {};
+    var src = sourceByUrl((view && view.url) || (x && x.url) || '');
+    function take(key) {
+      var a = view[key];
+      if (typeof a === 'string' && normSpace(a)) return normSpace(a);
+      var b = src && src[key];
+      if (typeof b === 'string' && normSpace(b)) return normSpace(b);
+      return '';
+    }
+    var handle = (x && (x.acc || x.handle)) || view.acc || view.handle || (src && (src.reposted_by || src.handle)) || '';
+    var notes = (view.ticker_notes && typeof view.ticker_notes === 'object') ? view.ticker_notes
+      : (src && src.ticker_notes && typeof src.ticker_notes === 'object') ? src.ticker_notes : null;
+    var note = (notes && x && x.t != null && notes[x.t] != null) ? normSpace(notes[x.t]) : '';
+    function shown(raw) {
+      var s = stripLead(raw, handle);
+      return s || normSpace(raw);
+    }
+    var zh = shown(take('zh_summary'));
+    var summaryZh = shown(take('summary_zh'));
+    var summary = shown(take('summary'));
+    var en = normSpace(take('en_summary'));
+    var text = normSpace(take('text'));
+    var orig = normSpace(take('orig'));
+    function cjkOf(s) { return hasCjk(s) ? s : ''; }
+    var zhCjk = cjkOf(zh);
+    var summaryZhCjk = cjkOf(summaryZh);
+    if (summaryZhCjk === zhCjk) summaryZhCjk = '';
+    var summaryCjk = cjkOf(summary);
+    if (summaryCjk === zhCjk || summaryCjk === summaryZhCjk) summaryCjk = '';
+    var textCjk = cjkOf(text);
+    var origCjk = cjkOf(orig);
+    var english = [];
+    function addEn(s) {
+      s = normSpace(s);
+      if (!s || hasCjk(s) || english.indexOf(s) >= 0) return;
+      english.push(s);
+    }
+    addEn(en); addEn(zh); addEn(summaryZh); addEn(summary); addEn(text); addEn(orig);
+    var pool = [];
+    function addP(s) {
+      s = normSpace(s);
+      if (s && pool.indexOf(s) < 0) pool.push(s);
+    }
+    addP(note); addP(zh); addP(summaryZh); addP(summary); addP(en); addP(text); addP(orig);
+    return {
+      note: note,
+      zhCjk: zhCjk,
+      summaryZhCjk: summaryZhCjk,
+      summaryCjk: summaryCjk,
+      textCjk: textCjk,
+      origCjk: origCjk,
+      english: english,
+      pool: pool,
+    };
+  }
+
+  function firstComplete(list, pool) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && !isMidWordStub(list[i], pool)) return list[i];
+    }
+    return '';
+  }
+
+  /* Longest sentence that is not a mid-word stub. A lone stub is trimmed. */
+  function fullestOriginal(f) {
+    var cands = f.english.slice();
+    if (f.note && !hasCjk(f.note) && cands.indexOf(f.note) < 0) cands.push(f.note);
+    var best = '';
+    for (var i = 0; i < cands.length; i++) {
+      if (!cands[i] || isMidWordStub(cands[i], f.pool)) continue;
+      if (cands[i].length > best.length) best = cands[i];
+    }
+    if (best) return best;
+    var longest = '';
+    for (var j = 0; j < cands.length; j++) {
+      if (cands[j] && cands[j].length > longest.length) longest = cands[j];
+    }
+    return repairCut(longest, f.pool);
+  }
+
+  function chooseExcerpt(x) {
+    var f = fieldsOf(x);
+    if (isZh()) {
+      if (f.note && hasCjk(f.note)) return f.note;
+      if (f.zhCjk) return f.zhCjk;
+      if (f.summaryZhCjk) return f.summaryZhCjk;
+      if (f.summaryCjk) return f.summaryCjk;
+      if (f.textCjk) return f.textCjk;
+      if (f.origCjk) return f.origCjk;
+      return fullestOriginal(f) || '';
+    }
+    if (f.note && !hasCjk(f.note) && !isMidWordStub(f.note, f.pool)) return f.note;
+    var en = firstComplete(f.english, f.pool);
+    if (en) return en;
+    if (f.note && !hasCjk(f.note)) {
+      var trimmed = repairCut(f.note, f.pool);
+      if (trimmed) return trimmed;
+    }
+    var full = fullestOriginal(f);
+    if (full && !hasCjk(full)) return full;
+    if (f.zhCjk) return f.zhCjk;
+    if (f.summaryZhCjk) return f.summaryZhCjk;
+    if (f.summaryCjk) return f.summaryCjk;
+    return full || '';
   }
 
   function excerptText(x) {
-    var r = null;
-    try { if (typeof reasonOf === 'function') r = reasonOf(x); } catch (e) { r = null; }
-    if (!r) r = reasonFallback(x);
-    var t = r && r.t != null ? String(r.t).replace(/\s+/g, ' ').trim() : '';
-    var full = r && r.full != null ? String(r.full).replace(/\s+/g, ' ').trim() : '';
-    return t || full;
+    if (!x) return '';
+    return chooseExcerpt(x) || '';
   }
 
   function personName(h) {
@@ -796,19 +983,53 @@ window.CT_SHARE_OG_THEME = {
     return { handle: canon, text: excerpt };
   }
 
+  function textInPageLang(text) {
+    var cjk = hasCjk(text);
+    return isZh() ? cjk : !cjk;
+  }
+
+  function rowForHandle(group, handle) {
+    var rows = (group && group.rows) || [];
+    var want = String(handle || '').toLowerCase();
+    if (!want) return null;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i] && String(rows[i].acc || '').toLowerCase() === want) return rows[i];
+    }
+    return null;
+  }
+
+  /* Keep a 今日重點 sentence when it is already in the page language.
+     Do not invent a translation. A mapped post's live Chinese (or English)
+     is used only when the point itself is in the other language. */
+  function highlightExcerpt(parsed, group) {
+    var text = normSpace(parsed && parsed.text);
+    var row = rowForHandle(group, parsed && parsed.handle);
+    var pool = row ? fieldsOf(row).pool.slice() : [];
+    if (text && pool.indexOf(text) < 0) pool.push(text);
+    if (text && textInPageLang(text)) return repairCut(text, pool);
+    if (row) {
+      var alt = excerptText(row);
+      if (alt && textInPageLang(alt)) return alt;
+    }
+    var fixed = repairCut(text, pool);
+    return fixed || text;
+  }
+
   function mapPoints(points, handles, group) {
     var out = [];
     var list = points || [];
     for (var i = 0; i < list.length && out.length < 4; i++) {
       var parsed = pointAccount(list[i], handles);
       if (!parsed) continue;
+      var text = highlightExcerpt(parsed, group);
+      if (!text) continue;
       var stance = stanceFromText(list[i]) || stanceInGroup(group, parsed.handle);
       out.push({
         handle: parsed.handle,
         name: personName(parsed.handle),
         stance: stance,
         stanceLabel: stance ? stanceWord(stance) : '',
-        text: parsed.text,
+        text: text,
         avatar: avatarSrc(parsed.handle),
       });
     }
@@ -1191,21 +1412,54 @@ window.CT_SHARE_OG_THEME = {
     if (cur) lines.push(cur);
     if (lines.length <= maxLines) return lines;
     lines = lines.slice(0, maxLines);
-    var ell = '…';
-    var last = lines[maxLines - 1];
-    while (last && widthOf(last + ell) > maxW) last = Array.from(last).slice(0, -1).join('');
-    var cut = last.replace(/[\s\t,;:/\-]+$/, '');
-    var seps = [' ', '，', '。', '、', '；'];
-    for (var s = 0; s < seps.length; s++) {
-      var sep = seps[s];
-      var at = cut.lastIndexOf(sep);
-      if (at > 0) {
-        var cand = cut.slice(0, at).replace(/[\s\t,;:/\-]+$/, '');
-        if (cand && widthOf(cand + ell) <= maxW) { last = cand; break; }
-      }
-    }
-    lines[maxLines - 1] = last.replace(/\s+$/, '') + ell;
+    lines[maxLines - 1] = ellipsizeLine(lines[maxLines - 1], text, widthOf, maxW);
     return lines;
+  }
+
+  /* Two-line (or maxLines) clamp. Latin backs up to a space, hyphen, or other
+     word boundary. CJK may end on any whole character. Never leave a cut token. */
+  function ellipsizeLine(line, full, widthOf, maxW) {
+    var ell = '…';
+    var chars = Array.from(String(line || ''));
+    function isSpace(ch) { return ch === ' ' || ch === '\t' || ch === '\n' || ch === '\u00a0'; }
+    function isDigit(ch) { return ch >= '0' && ch <= '9'; }
+    function stemAt(k) {
+      while (k > 0 && isSpace(chars[k - 1])) k--;
+      return chars.slice(0, k).join('').replace(/[\s]+$/g, '');
+    }
+    function inside(k) {
+      if (k <= 0 || k >= chars.length) return false;
+      var ch = chars[k - 1];
+      var next = chars[k];
+      if (isSpace(ch)) return true;
+      if (isLatinLetter(ch) && isLatinLetter(next)) return true;
+      if (isLatinLetter(ch) && (next === "'" || isCurlyApos(next))) return true;
+      if ((ch === "'" || isCurlyApos(ch)) && isLatinLetter(next)) return true;
+      if (ch === '$' && isLatinLetter(next)) return true;
+      if (isDigit(ch) && (isDigit(next) || next === '.' || next === ',')) return true;
+      if ((ch === '.' || ch === ',') && isDigit(next)) return true;
+      return false;
+    }
+    function cutAgainstSource(k) {
+      var s = stemAt(k);
+      if (!s || !full || !/[A-Za-z]$/.test(s)) return false;
+      if (prefixCut(s, full)) return true;
+      return tokenExtended(lastLatinToken(s), full);
+    }
+    var keep = chars.length;
+    while (keep > 1 && widthOf(stemAt(keep) + ell) > maxW) keep--;
+    while (keep > 1 && (inside(keep) || cutAgainstSource(keep))) keep--;
+    var s = stemAt(keep);
+    while (s && widthOf(s + ell) > maxW) s = Array.from(s).slice(0, -1).join('');
+    var guard = 0;
+    while (s && guard < 8 && /[A-Za-z]$/.test(s) && (prefixCut(s, full) || tokenExtended(lastLatinToken(s), full))) {
+      var shorter = trimToWholeWord(s).replace(/…$/, '');
+      if (!shorter || shorter.length >= s.length) break;
+      s = shorter;
+      guard++;
+    }
+    s = normSpace(s);
+    return s ? (s + ell) : ell;
   }
 
   function drawRich(g, text, x, y, bodyFont, tagFont, fill) {
