@@ -1,6 +1,7 @@
 /* Visitor share for the homepage.
-   One stock per card: the picture is drawn from that consensus group's live rows,
-   not from a screenshot and not from a list of other tickers.
+   A consensus card shares that one stock. A 今日重點 card shares that one highlight.
+   The picture is drawn from the card's own live text, not from a screenshot
+   and not from another card's rows.
 
    CT_SHARE_THEME is an engineering placeholder for the 9:16 story card.
    CT_SHARE_OG_THEME is the swappable 1200×630 painter for the same stock.
@@ -223,6 +224,156 @@ window.CT_SHARE_OG_THEME = {
 
   function stockShareUrl(ticker) {
     return langRoot() + searchOf() + '#stock/' + encodeURIComponent(ticker);
+  }
+
+  /* #daily, or #daily/N when the visitor is already on a book page. */
+  function dailyHomeHash() {
+    var h = hashOf();
+    if (/^#daily(?:\/\d+)?$/.test(h)) return h;
+    return '#daily';
+  }
+
+  function highlightShareUrl(tickers) {
+    var list = tickers || [];
+    var hash = list.length === 1
+      ? ('#stock/' + encodeURIComponent(list[0]))
+      : dailyHomeHash();
+    return langRoot() + searchOf() + hash;
+  }
+
+  function hlLabel() {
+    return dict('hl-label', isZh() ? '今日重點' : "Today's highlights");
+  }
+
+  /* Same visible badge the highlight card already prints. */
+  var TONE_ZH = { '看好': '看多', '看淡': '看空', '分歧': '好淡分歧', '中性': '中性', 'Bullish': '看多', 'Bearish': '看空', 'Mixed': 'Mixed', 'Neutral': 'Neutral' };
+  var TONE_EN = { '看好': 'Bullish', '看淡': 'Bearish', '分歧': 'Mixed', '中性': 'Neutral', 'Bullish': 'Bullish', 'Bearish': 'Bearish', 'Mixed': 'Mixed', 'Neutral': 'Neutral' };
+
+  function toneBadge(tone) {
+    var map = isZh() ? TONE_ZH : TONE_EN;
+    return (tone && map[tone]) || tone || '';
+  }
+
+  function toneKindOf(tone, badge) {
+    var t = String(tone || '') + '\n' + String(badge || '');
+    if (/看好|睇好|看多|偏多|bullish/i.test(t)) return 'bull';
+    if (/看淡|睇淡|看空|偏空|bearish/i.test(t)) return 'bear';
+    if (/分歧|mixed|split/i.test(t)) return 'split';
+    return '';
+  }
+
+  function flatText(el) {
+    return el ? String(el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function parseHlKey(key) {
+    var s = String(key || '');
+    var i = s.lastIndexOf(':');
+    if (i <= 0) return null;
+    var idx = Number(s.slice(i + 1));
+    if (!isFinite(idx) || idx < 0) return null;
+    return { date: s.slice(0, i), index: Math.floor(idx) };
+  }
+
+  function hlArticle(key) {
+    var nodes = document.querySelectorAll('[data-ct-share-hl]');
+    for (var i = 0; i < nodes.length; i++) {
+      if ((nodes[i].getAttribute('data-ct-share-hl') || '') === String(key || '')) {
+        return nodes[i].closest('article.hl');
+      }
+    }
+    return null;
+  }
+
+  function cardFromDom(article) {
+    if (!article) return null;
+    var badge = flatText(article.querySelector('.hl-tone'));
+    var points = [];
+    var lis = article.querySelectorAll('.hl-body ol li');
+    for (var i = 0; i < lis.length && points.length < 3; i++) {
+      var t = flatText(lis[i]);
+      if (t) points.push(t);
+    }
+    var tickers = [];
+    var tbs = article.querySelectorAll('.hl-tk b');
+    for (var j = 0; j < tbs.length; j++) {
+      var tk = flatText(tbs[j]).replace(/^\$/, '').trim();
+      if (tk) tickers.push(tk);
+    }
+    var source = flatText(article.querySelector('.hl-src-tx'));
+    return {
+      headline: flatText(article.querySelector('h3')),
+      badge: badge,
+      kind: toneKindOf('', badge),
+      tickers: tickers,
+      points: points,
+      source: source,
+    };
+  }
+
+  function cardFromData(parsed) {
+    var bag = null;
+    try { bag = (typeof D !== 'undefined' && D && D.highlights) ? D.highlights[parsed.date] : null; } catch (e) { bag = null; }
+    var cards = bag && bag.cards;
+    if (!cards || !cards[parsed.index]) return null;
+    var c = cards[parsed.index];
+    var tone = c.tone || '';
+    var badge = toneBadge(tone);
+    var points = [];
+    var raw = c.points || [];
+    for (var i = 0; i < raw.length && points.length < 3; i++) {
+      var t = String(raw[i] == null ? '' : raw[i]).replace(/\s+/g, ' ').trim();
+      if (t) points.push(t);
+    }
+    var tickers = [];
+    var ts = c.tickers || [];
+    for (var j = 0; j < ts.length; j++) {
+      var tk = String(ts[j] || '').trim();
+      if (tk) tickers.push(tk);
+    }
+    return {
+      headline: String(c.headline || '').replace(/\s+/g, ' ').trim(),
+      badge: badge,
+      kind: toneKindOf(tone, badge),
+      tickers: tickers,
+      points: points,
+      source: String(c.source_note || '').replace(/\s+/g, ' ').trim(),
+    };
+  }
+
+  function highlightCard(key) {
+    var dom = cardFromDom(hlArticle(key));
+    if (dom && (dom.headline || dom.points.length || dom.tickers.length || dom.source)) return dom;
+    var parsed = parseHlKey(key);
+    if (!parsed) return dom;
+    return cardFromData(parsed) || dom;
+  }
+
+  function packHighlight(key) {
+    var card = highlightCard(key) || { headline: '', badge: '', kind: '', tickers: [], points: [], source: '' };
+    var url = highlightShareUrl(card.tickers);
+    var label = hlLabel();
+    var head = card.headline || label;
+    return {
+      mode: 'hl',
+      view: 'hl',
+      viewLabel: label,
+      ticker: card.tickers.length === 1 ? card.tickers[0] : '',
+      tickers: card.tickers.slice(),
+      name: '',
+      kind: card.kind,
+      badge: card.badge,
+      headline: card.headline,
+      points: card.points.slice(0, 3),
+      source: card.source,
+      nb: 0,
+      nr: 0,
+      meta: '',
+      excerpts: [],
+      url: url,
+      displayUrl: displayOf(url),
+      text: head,
+    };
   }
 
   function displayOf(url) {
@@ -463,6 +614,7 @@ window.CT_SHARE_OG_THEME = {
   }
 
   function collect() {
+    if (focus && focus.hl) return packHighlight(focus.hl);
     var view = viewKey();
     var G = groupsFor(view);
     if (focus && focus.ticker) {
@@ -851,8 +1003,107 @@ window.CT_SHARE_OG_THEME = {
     drawUrl(g, th, data, x, leftW);
   }
 
+  function lineStep(th, size) {
+    var ratio = (th.excerptLine && th.excerptSize) ? (th.excerptLine / th.excerptSize) : 1.35;
+    return Math.max(size, Math.round(size * ratio));
+  }
+
+  function paintHighlight(g, th, data, icon) {
+    var x = th.marginX;
+    var y = th.safeTop;
+    var inner = th.width - th.marginX * 2;
+    var color = inkOf(th, data.kind);
+    g.fillStyle = th.bg;
+    g.fillRect(0, 0, th.width, th.height);
+    y = drawBrand(g, th, icon, x, y, inner);
+    g.textAlign = 'left';
+    g.textBaseline = 'top';
+    g.fillStyle = th.muted;
+    g.font = th.weightDisplay + ' ' + th.viewSize + 'px ' + th.fontDisplay;
+    g.fillText(fit(g, data.viewLabel || '', inner), x, y);
+    y += th.viewSize + th.sectionGap;
+    if (data.badge) {
+      var padX = 18;
+      var bh = th.badgeSize + 18;
+      g.font = th.weightBadge + ' ' + th.badgeSize + 'px ' + th.fontBody;
+      var bw = Math.min(inner, g.measureText(data.badge).width + padX * 2);
+      g.fillStyle = th.pill;
+      roundRect(g, x, y, bw, bh, bh / 2);
+      g.fill();
+      g.fillStyle = color;
+      g.textBaseline = 'middle';
+      g.fillText(fit(g, data.badge, Math.max(8, bw - padX * 2)), x + padX, y + bh / 2);
+      g.textBaseline = 'top';
+      y += bh + th.headerGap;
+    }
+    var hSize = th.layout === 'wide' ? th.nameSize : th.brandSize;
+    var hStep = lineStep(th, hSize);
+    g.fillStyle = th.fg;
+    g.font = th.weightDisplay + ' ' + hSize + 'px ' + th.fontDisplay;
+    var hLines = wrapText(g, data.headline || '', inner, th.excerptLines || 3);
+    for (var hi = 0; hi < hLines.length; hi++) {
+      g.fillText(hLines[hi], x, y);
+      y += hStep;
+    }
+    if (hLines.length) y += Math.round(th.headerGap * 0.5);
+    if (data.tickers && data.tickers.length) {
+      g.fillStyle = th.fg;
+      g.font = th.weightData + ' ' + th.metaSize + 'px ' + th.fontData;
+      g.fillText(fit(g, data.tickers.map(function (t) { return '$' + t; }).join(' · '), inner), x, y);
+      y += th.metaSize + th.headerGap;
+    }
+    var points = (data.points || []).slice(0, 3);
+    var urlTop = th.height - th.safeBottom - th.urlSize;
+    var sourceH = data.source ? (lineStep(th, th.handleSize) + th.headerGap) : 0;
+    var limit = urlTop - th.headerGap - sourceH;
+    if (points.length && y < limit) {
+      g.strokeStyle = th.line;
+      g.lineWidth = th.rule;
+      g.beginPath();
+      g.moveTo(x, y + 0.5);
+      g.lineTo(x + inner, y + 0.5);
+      g.stroke();
+      y += th.sectionGap;
+    }
+    var col = th.badgeSize + th.headerGap;
+    var textW = Math.max(40, inner - col);
+    var pStep = lineStep(th, th.excerptSize);
+    for (var i = 0; i < points.length; i++) {
+      g.font = th.weightBody + ' ' + th.excerptSize + 'px ' + th.fontBody;
+      var lines = wrapText(g, points[i], textW, th.excerptLines || 3);
+      var boxH = Math.max(th.badgeSize, lines.length * pStep);
+      if (y + boxH > limit) break;
+      g.fillStyle = color;
+      g.font = th.weightBadge + ' ' + th.badgeSize + 'px ' + th.fontBody;
+      g.fillText(String(i + 1), x, y);
+      g.fillStyle = th.fg;
+      g.font = th.weightBody + ' ' + th.excerptSize + 'px ' + th.fontBody;
+      var ty = y;
+      for (var k = 0; k < lines.length; k++) {
+        g.fillText(lines[k], x + col, ty);
+        ty += pStep;
+      }
+      y += boxH + th.excerptGap;
+    }
+    if (data.source && y + lineStep(th, th.handleSize) <= urlTop - th.headerGap) {
+      g.fillStyle = th.muted;
+      g.font = th.weightBody + ' ' + th.handleSize + 'px ' + th.fontBody;
+      var srcLines = wrapText(g, data.source, inner, 2);
+      var room = urlTop - th.headerGap - y;
+      var srcStep = lineStep(th, th.handleSize);
+      for (var s = 0; s < srcLines.length; s++) {
+        if (srcStep > room) break;
+        g.fillText(srcLines[s], x, y);
+        y += srcStep;
+        room -= srcStep;
+      }
+    }
+    drawUrl(g, th, data, x, inner);
+  }
+
   function paint(g, th, data, icon, faces) {
-    if (th.layout === 'wide') paintWide(g, th, data, icon, faces || []);
+    if (data && data.mode === 'hl') paintHighlight(g, th, data, icon);
+    else if (th.layout === 'wide') paintWide(g, th, data, icon, faces || []);
     else paintStory(g, th, data, icon, faces || []);
   }
 
@@ -860,9 +1111,11 @@ window.CT_SHARE_OG_THEME = {
     var rows = (data.excerpts || []).map(function (r) {
       return [r.handle, r.name, r.stance, r.stanceLabel, r.text].join('\u0001');
     }).join('\u0002');
+    var points = (data.points || []).join('\u0002');
+    var tickers = (data.tickers || []).join(',');
     return [
-      th.width, th.height, th.layout || '', data.url, data.view, data.ticker, data.name,
-      data.kind, data.badge, data.meta, data.text, rows,
+      th.width, th.height, th.layout || '', data.mode || '', data.url, data.view, data.ticker, data.name,
+      data.kind, data.badge, data.meta, data.text, data.headline || '', tickers, points, data.source || '', rows,
     ].join('~');
   }
 
@@ -1072,7 +1325,9 @@ window.CT_SHARE_OG_THEME = {
   function applyHeading(data) {
     var h = document.getElementById('ct-share-h');
     if (!h) return;
-    if (data && data.ticker) {
+    if (data && data.mode === 'hl') {
+      h.textContent = dict('share-hl', isZh() ? '分享此重點' : 'Share this highlight');
+    } else if (data && data.ticker) {
       h.textContent = dict('share-one', isZh() ? '分享此股票' : 'Share this stock') + ' · ' + data.ticker;
     } else {
       h.textContent = dict('share-page', isZh() ? '分享此頁' : 'Share this page');
@@ -1080,7 +1335,7 @@ window.CT_SHARE_OG_THEME = {
   }
 
   function markExpanded(src, open) {
-    var nodes = document.querySelectorAll('#ct-share-btn,[data-ct-share-ticker]');
+    var nodes = document.querySelectorAll('#ct-share-btn,[data-ct-share-ticker],[data-ct-share-hl]');
     for (var i = 0; i < nodes.length; i++) {
       if (!nodes[i].hasAttribute('aria-expanded') && nodes[i].id !== 'ct-share-btn') continue;
       nodes[i].setAttribute('aria-expanded', open && nodes[i] === src ? 'true' : 'false');
@@ -1140,27 +1395,32 @@ window.CT_SHARE_OG_THEME = {
       openPanel(els.btn);
       if (isPhone() && navigator.share) shareSystem().catch(function () {});
     });
-    document.addEventListener('pointerdown', function (e) {
-      var hit = e.target.closest && e.target.closest('[data-ct-share-ticker]');
-      if (!hit) return;
-      var next = {
+    function focusSame(a, b) {
+      if (!a || !b) return false;
+      return (a.hl || '') === (b.hl || '') && (a.ticker || '') === (b.ticker || '') && (a.kind || '') === (b.kind || '');
+    }
+    function focusFrom(hit) {
+      if (hit.hasAttribute('data-ct-share-hl')) return { hl: hit.getAttribute('data-ct-share-hl') || '' };
+      return {
         ticker: hit.getAttribute('data-ct-share-ticker') || '',
         kind: hit.getAttribute('data-ct-share-kind') || '',
       };
-      var same = focus && focus.ticker === next.ticker && focus.kind === next.kind;
+    }
+    document.addEventListener('pointerdown', function (e) {
+      var hit = e.target.closest && (e.target.closest('[data-ct-share-hl]') || e.target.closest('[data-ct-share-ticker]'));
+      if (!hit) return;
+      var next = focusFrom(hit);
+      var same = focusSame(focus, next);
       focus = next;
       if (!same) dropCache();
       renderCard().catch(function () {});
     }, true);
     document.addEventListener('click', function (e) {
-      var hit = e.target.closest && e.target.closest('[data-ct-share-ticker]');
+      var hit = e.target.closest && (e.target.closest('[data-ct-share-hl]') || e.target.closest('[data-ct-share-ticker]'));
       if (hit) {
         e.preventDefault();
         e.stopPropagation();
-        focus = {
-          ticker: hit.getAttribute('data-ct-share-ticker') || '',
-          kind: hit.getAttribute('data-ct-share-kind') || '',
-        };
+        focus = focusFrom(hit);
         if (els.panel.hidden) {
           openPanel(hit);
           if (isPhone() && navigator.share) shareSystem().catch(function () {});

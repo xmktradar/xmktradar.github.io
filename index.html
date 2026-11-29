@@ -553,6 +553,11 @@ header.top .meta .hdr-duo{flex-basis:100%;width:100%;display:flex;flex-wrap:wrap
 .hl-avs img{width:100%;height:100%;object-fit:cover}
 .hl-who{font-size:12px;color:var(--mut);line-height:1.4;min-width:0}
 .hl-who a{color:var(--link);text-decoration:none}.hl-who a:hover{text-decoration:underline}
+.hl-who .hl-src{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;flex-wrap:nowrap}
+.hl-who .hl-src-tx{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl-share{width:44px;height:44px;min-width:44px;min-height:44px;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;padding:0;box-sizing:border-box;border:0;background:transparent;border-radius:50%;color:var(--link);cursor:pointer;flex:0 0 auto}
+.hl-share:hover{background:var(--panel)}
+.hl-share svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 .hl-big.inline{display:flex;align-items:baseline;gap:10px;padding:8px 12px}
 .hl-big.inline .v{font-size:24px;white-space:nowrap}
@@ -567,7 +572,8 @@ header.top .meta .hdr-duo{flex-basis:100%;width:100%;display:flex;flex-wrap:wrap
 @media(max-width:640px){
 .hl-foot{flex-direction:column;align-items:flex-start;gap:8px}
 .hl-avs a{width:30px;height:30px;margin-left:-8px}
-.hl-who{flex:none;width:100%}
+.hl-who{flex:none;width:100%;max-width:100%}
+.hl-who .hl-src{width:100%;max-width:100%;flex-wrap:nowrap}
 }
 
 
@@ -1997,7 +2003,7 @@ function hlAvatar(h){const i=infoOf(h);const name=i.name||h;return `<a href="${x
 // 寫手嘅 tone（看好／看淡／分歧／中性）用返全站同一套字眼顯示，en／ko 亦會翻譯（原本直接顯示資料入面嘅中文）
 const TONE_TXT={'看好':'看多','看淡':'看空','分歧':'好淡分歧','中性':'中性','Bullish':'看多','Bearish':'看空','Mixed':'Mixed','Neutral':'Neutral'};
 function highlightsHtml(date,w){const H=D.highlights&&D.highlights[date];if(!H)return '';if(!H.cards||!H.cards.length){ if(!(H.gap||H.gap_note))return ''; const note=H.gap_note||(PAGE_LANG==='en'?('No SuperGrok write-up was produced for '+date+'; highlights intentionally left empty.'):(date+' 當日無 SuperGrok 重點稿，故留空並標明缺口。')); return `<section class="c12 panel hl-gap"><p class="note">${esc(note)}</p></section>`;}
- const card=c=>`<article class="hl ${toneCls(c.tone)}"><div class="hl-body"><div class="hl-tags">${c.theme?`<span class="hl-theme">${esc(c.theme)}</span>`:''}${c.tone?`<span class="hl-tone">${esc(TONE_TXT[c.tone]||c.tone)}</span>`:''}</div><h3>${esc(c.headline)}</h3>${c.big?`<div class="hl-big${c.tickers.length?' inline':''}"><div class="v">${esc(c.big.value)}</div>${c.big.label?`<div class="l">${esc(c.big.label)}</div>`:''}</div>`:''}${c.tickers.length?`<div class="hl-tks">${c.tickers.map(hlTicker).join('')}</div>`:''}${c.points.length?`<ol>${c.points.slice(0,3).map(x=>`<li><span>${numHi(x)}</span></li>`).join('')}</ol>`:''}</div>${c.handles.length||c.source_note?`<div class="hl-foot">${c.handles.length?`<div class="hl-avs">${c.handles.map(hlAvatar).join('')}</div>`:''}<div class="hl-who">${c.handles.map(h=>`<a href="${xUrl(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`).join('、')}${c.handles.length&&c.source_note?'<br>':''}${c.source_note?esc(c.source_note):''}</div></div>`:''}</article>`;
+ const card=(c,i)=>{const share=`<button type="button" class="hl-share" data-ct-share-hl="${esc(date)}:${i}" aria-label="分享此重點" title="分享此重點" aria-haspopup="dialog" aria-controls="ct-share-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v10"/><path d="M8.2 7.2 12 3.4l3.8 3.8"/><path d="M6 11.5v6.2A1.8 1.8 0 0 0 7.8 19.5h8.4a1.8 1.8 0 0 0 1.8-1.8v-6.2"/></svg></button>`;const srcRow=`<div class="hl-src"><span class="hl-src-tx">${c.source_note?esc(c.source_note):''}</span>${share}</div>`;const who=`<div class="hl-who">${c.handles.map(h=>`<a href="${xUrl(h)}" target="_blank" rel="noopener">@${esc(h)}</a>`).join('、')}${c.handles.length?'<br>':''}${srcRow}</div>`;const foot=`<div class="hl-foot">${c.handles.length?`<div class="hl-avs">${c.handles.map(hlAvatar).join('')}</div>`:''}${who}</div>`;return `<article class="hl ${toneCls(c.tone)}"><div class="hl-body"><div class="hl-tags">${c.theme?`<span class="hl-theme">${esc(c.theme)}</span>`:''}${c.tone?`<span class="hl-tone">${esc(TONE_TXT[c.tone]||c.tone)}</span>`:''}</div><h3>${esc(c.headline)}</h3>${c.big?`<div class="hl-big${c.tickers.length?' inline':''}"><div class="v">${esc(c.big.value)}</div>${c.big.label?`<div class="l">${esc(c.big.label)}</div>`:''}</div>`:''}${c.tickers.length?`<div class="hl-tks">${c.tickers.map(hlTicker).join('')}</div>`:''}${c.points.length?`<ol>${c.points.slice(0,3).map(x=>`<li><span>${numHi(x)}</span></li>`).join('')}</ol>`:''}</div>${foot}</article>`};
  const lead=analysisLead(date);const rg=lead||(w&&w.from&&w.to?`${fmtR(w.from)} – ${fmtR(w.to)} HKT`:(H.range||''));
  return `<section class="c12 hl-sec" aria-label="今日重點"><div class="hl-head"><h2>今日重點</h2>${rg?`<span class="rg">${esc(rg)}</span>`:''}</div><div class="hl-grid">${H.cards.slice(0,3).map(card).join('')}</div>${H.stats_note?`<p class="note" style="margin:10px 0 0">${esc(H.stats_note)}</p>`:''}</section>`}
 
@@ -2729,6 +2735,8 @@ apply();
       <span data-k="ig-fallback">已下載圖片並複製連結，可以加到限時動態</span>
       <span data-k="share-one">分享此股票</span>
       <span data-k="share-page">分享此頁</span>
+      <span data-k="share-hl">分享此重點</span>
+      <span data-k="hl-label">今日重點</span>
     </div>
   </div>
 </div>
