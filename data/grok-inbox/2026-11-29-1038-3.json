@@ -1,1 +1,74 @@
-PLACEHOLDER_BATCH3
+{
+  "posts": {
+    "2126728083998687519": {
+      "en_summary": "Institutional consensus sees 2027 as resilient but unspectacular growth. Constructive on AI infrastructure build-out with capex rising into 2027, but impulse peaks in H1 2027, capital markets more selective, focus on companies with power, contracts, and path to cash flow. Economy expected to expand without recession, supported by AI spending, solid US consumer, some fiscal support, easing energy prices. 2027 for businesses proving financial discipline and growing revenue. $IREN $CIFR $NBIS $AAOI $RKLB $MU $NVDA $SPCX $COHR $MRVL $WULF",
+      "zh_summary": "機構共識認為 2027 年是有韌性但不 spectacular 的增長。對 AI 基礎設施建設持建設性態度，資本開支持續上升至 2027 年，但脈衝在 2027 年上半年達到峰值，資本市場更加選擇性，專注於擁有電力、合同和現金流路徑的公司。經濟預計擴張而不衰退，由 AI 支出、堅實的美國消費、一些財政支持和能源價格緩解支持。2027 年是證明財務紀律和實際增長收入的企業的年份。$IREN $CIFR $NBIS $AAOI $RKLB $MU $NVDA $SPCX $COHR $MRVL $WULF",
+      "tickers": ["IREN", "CIFR", "NBIS", "AAOI", "RKLB", "MU", "NVDA", "SPCX", "COHR", "MRVL", "WULF"],
+      "stance": "中性",
+      "stance_by_ticker": {"IREN": "睇好", "CIFR": "睇好", "NBIS": "睇好", "AAOI": "睇好", "RKLB": "睇好", "MU": "睇好", "NVDA": "中性", "SPCX": "睇好", "COHR": "睇好", "MRVL": "睇好", "WULF": "睇好"},
+      "horizon": "中線",
+      "basis": "宏觀",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "growth",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    },
+    "2126727934735958080": {
+      "en_summary": "(Reposted by @JasonL_Capital) Leopold Aschenbrenner just dropped his 167-page investor letter. Here's what he's betting on for the next leg of AI, and what he's betting against: 1. $ANT - Anthropic. Anthropic is the fund's largest position. It started as a private stake and became public with Anthropic's November IPO. The letter calls it highly bullish at the IPO price and forecasts combined AI lab revenue above $1 trillion annualized by the end of 2027.",
+      "zh_summary": "（由 @JasonL_Capital 轉推）Leopold Aschenbrenner 剛剛發布了他的 167 頁投資者信。以下是他對 AI 下一階段的押注，以及他反對的：1. $ANT - Anthropic。Anthropic 是基金最大的持倉。它始於私人股權，並隨著 Anthropic 的 11 月 IPO 成為公開。信中稱其在 IPO 價格上高度看漲，並預測到 2027 年底 AI 實驗室合計收入超過 1 萬億美元年化。",
+      "tickers": ["ANT"],
+      "stance": "睇好",
+      "stance_by_ticker": {"ANT": "睇好"},
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"ANT": "highly bullish at IPO price, AI lab revenue >$1T annualized by end 2027"}
+    },
+    "2126727013964603547": {
+      "en_summary": "Leopold’s head of research is Carl Shulman, one of the most prominent voices in Effective Altruism and a senior advisor to Dustin Moskovitz’s Coefficient Giving, one of the organizations behind the recent media campaign against Jensen Huang $NVDA",
+      "zh_summary": "Leopold 的研究主管是 Carl Shulman，他是有效利他主義最突出的聲音之一，也是 Dustin Moskovitz 的 Coefficient Giving 的高級顧問，該組織是最近針對 Jensen Huang $NVDA 媒體活動背後的組織之一。",
+      "tickers": ["NVDA"],
+      "stance": "中性",
+      "stance_by_ticker": {"NVDA": "未表態"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2126725540128408003": {
+      "en_summary": "@cantonrd @InvariantPersp1 Yes, for $GOOGL",
+      "zh_summary": "@cantonrd @InvariantPersp1 是的，對於 $GOOGL",
+      "tickers": ["GOOGL"],
+      "stance": "中性",
+      "stance_by_ticker": {"GOOGL": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2126723395186491880": {
+      "en_summary": "(Reposted by @Beth_Kindig) Goldman Sachs: “Year-to-date, data-center power capacity and demand have increased by nearly 30% in the US, contributing to more than one third of US total power demand growth.” $GOOG $AMZN $META $MSFT",
+      "zh_summary": "（由 @Beth_Kindig 轉推）高盛：「年初至今，美國數據中心電力容量和需求增加了近 30%，貢獻了美國總電力需求增長的三分之一以上。」$GOOG $AMZN $META $MSFT",
+      "tickers": ["GOOG", "AMZN", "META", "MSFT"],
+      "stance": "中性",
+      "stance_by_ticker": {"GOOG": "中性", "AMZN": "中性", "META": "中性", "MSFT": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": true,
+      "macro_theme": "energy",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    }
+  }
+}
