@@ -1,0 +1,74 @@
+{
+  "posts": {
+    "2126673023575155080": {
+      "en_summary": "$NVDA",
+      "zh_summary": "$NVDA",
+      "tickers": ["NVDA"],
+      "stance": "中性",
+      "stance_by_ticker": {"NVDA": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2126672883355197821": {
+      "en_summary": "$SPY",
+      "zh_summary": "$SPY",
+      "tickers": ["SPY"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPY": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": true,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2126672676261708222": {
+      "en_summary": "$IONQ",
+      "zh_summary": "$IONQ",
+      "tickers": ["IONQ"],
+      "stance": "中性",
+      "stance_by_ticker": {"IONQ": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2126671169570890145": {
+      "en_summary": "Nike kept its dividend flat, breaking its usual habit of an annual hike right now. Technically, the clock isn't at zero. Under US rules, Nike still has until next year to raise it before losing its status.",
+      "zh_summary": "Nike 維持股息不變，打破了目前每年上調的習慣。技術上，時鐘還沒到零。根據美國規則，Nike 仍有到明年提高的時間，然後才會失去其地位。",
+      "tickers": ["NKE"],
+      "stance": "中性",
+      "stance_by_ticker": {"NKE": "中性"},
+      "horizon": null,
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2126670709363458521": {
+      "en_summary": "The Bloomberg investigative team unearths new details about Nvidia's powerful Blackwell chips turning up at a China site tied to Jensen Huang's mistress. The Blackwell chips have always been illegal to export to China.",
+      "zh_summary": "彭博調查團隊挖掘出關於 Nvidia 強大的 Blackwell 晶片出現在與黃仁勳情婦有關的中國網站的新細節。Blackwell 晶片一直是非法出口到中國的。",
+      "tickers": ["NVDA"],
+      "stance": "睇淡",
+      "stance_by_ticker": {"NVDA": "睇淡"},
+      "horizon": "中線",
+      "basis": "催化劑",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "利淡",
+      "ticker_notes": {"NVDA": "Blackwell chips at China site tied to Jensen's mistress, illegal export"}
+    }
+  }
+}
