@@ -1,58 +1,106 @@
 /* Visitor share for the homepage.
-   A consensus card shares that one stock. A 今日重點 card shares that one highlight.
-   The picture is drawn from the card's own live text, not from a screenshot
-   and not from another card's rows.
+   A consensus card shares that one stock. A 今日重點 card shares that one highlight
+   in the same single-card composition. The picture is drawn from live current-view
+   data and from the highlight's own text. Nothing on the card is a sample figure.
 
-   CT_SHARE_THEME is an engineering placeholder for the 9:16 story card.
-   CT_SHARE_OG_THEME is the swappable 1200×630 painter for the same stock.
-   Director will replace typography, colors, and layout.
-   Every paint reads from the theme object it was given. Do not hard-code colors, type, or spacing in the painter. */
+   CT_SHARE_THEME is the 9:16 story card. CT_SHARE_OG_THEME is the 1200×630 card.
+   Colors, type, and spacing come from the theme the painter was given. */
 window.CT_SHARE_THEME = {
   width: 1080,
   height: 1920,
   layout: 'story',
-  bg: '#161a21',
-  fg: '#F5F5F7',
+  bg: '#0e1116',
+  fg: '#e6e9ee',
   muted: '#9aa2b0',
-  bull: '#11845a',
-  bear: '#c3343a',
-  split: '#d7b15e',
-  line: 'rgba(245,245,247,0.16)',
-  pill: 'rgba(245,245,247,0.08)',
+  bull: '#3cc58b',
+  bullSoft: '#143326',
+  bear: '#f2686d',
+  bearSoft: '#3a1a1c',
+  split: '#93a5ff',
+  splitSoft: '#222a4a',
+  line: '#2a303a',
+  surface: '#161a21',
+  sunk: '#1c212a',
+  accent: '#93a5ff',
+  accentSoft: '#222a4a',
+  pill: '#1c212a',
   fontDisplay: '"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",Georgia,serif',
   fontBody: '"Noto Sans TC","PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif',
   fontData: '"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
   weightDisplay: 700,
-  weightBody: 500,
+  weightBody: 400,
+  weightLabel: 700,
   weightData: 600,
+  weightUrl: 500,
   weightBadge: 700,
-  marginX: 88,
-  safeTop: 250,
+  marginX: 72,
+  safeTop: 180,
   safeBottom: 250,
-  logo: 64,
-  brandSize: 46,
-  viewSize: 36,
-  heroSize: 92,
-  nameSize: 32,
-  tickerSize: 92,
-  metaSize: 32,
-  badgeSize: 26,
-  urlSize: 28,
+  brandNudge: 24,
+  logo: 56,
+  logoGap: 16,
+  brandSize: 30,
+  brandGap: 40,
+  heroSize: 120,
+  tickerSize: 120,
+  tickerGap: 10,
+  nameSize: 26,
+  companyLines: 3,
+  companyGap: 10,
+  returnSize: 52,
+  returnLabelSize: 24,
+  returnGap: 16,
+  returnBlockGap: 28,
+  countSize: 96,
+  countLabelSize: 28,
+  countGap: 16,
+  countBlockGap: 8,
+  bearGap: 36,
+  metaSize: 20,
+  metaGap: 14,
+  badgeSize: 22,
+  badgePadX: 14,
+  badgePadY: 8,
+  badgeH: 40,
+  badgeRadius: 20,
+  urlSize: 26,
   avatar: 80,
-  avatarGap: 24,
-  nameRowSize: 34,
-  handleSize: 24,
-  excerptSize: 28,
-  excerptLine: 40,
-  excerptLines: 3,
+  avatarRing: 2,
+  avatarPad: 20,
+  avatarGap: 16,
+  nameRowSize: 24,
+  stanceSize: 18,
+  chipPadX: 10,
+  chipPadY: 4,
+  chipRadius: 10,
+  chipGap: 12,
+  excerptSize: 24,
+  excerptLine: 32,
+  excerptLines: 2,
+  excerptGap: 10,
   maxExcerpts: 4,
-  excerptGap: 28,
-  headerGap: 22,
+  rowGap: 14,
+  rowMin: 148,
+  rowMax: 200,
+  rowRadius: 22,
+  rowPadTop: 18,
+  footerH: 110,
+  footerNudge: 8,
+  headerGap: 16,
   sectionGap: 28,
-  rail: 8,
-  rule: 2,
-  radius: 18,
+  headlineSize: 40,
+  headlineLines: 4,
+  bigSize: 48,
   letterSize: 32,
+  divider: 0,
+  footerReserve: 0,
+  cashtag: false,
+  badgeSide: 'right',
+  viewSize: 30,
+  handleSize: 20,
+  rail: 0,
+  rule: 0,
+  radius: 22,
   colW: 0,
 };
 
@@ -60,54 +108,105 @@ window.CT_SHARE_OG_THEME = {
   width: 1200,
   height: 630,
   layout: 'wide',
-  bg: '#161a21',
-  fg: '#F5F5F7',
+  bg: '#0e1116',
+  fg: '#e6e9ee',
   muted: '#9aa2b0',
-  bull: '#11845a',
-  bear: '#c3343a',
-  split: '#d7b15e',
-  line: 'rgba(245,245,247,0.16)',
-  pill: 'rgba(245,245,247,0.08)',
+  bull: '#3cc58b',
+  bullSoft: '#143326',
+  bear: '#f2686d',
+  bearSoft: '#3a1a1c',
+  split: '#93a5ff',
+  splitSoft: '#222a4a',
+  line: '#2a303a',
+  surface: '#161a21',
+  sunk: '#1c212a',
+  accent: '#93a5ff',
+  accentSoft: '#222a4a',
+  pill: '#1c212a',
   fontDisplay: '"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",Georgia,serif',
   fontBody: '"Noto Sans TC","PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif',
   fontData: '"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace',
   weightDisplay: 700,
-  weightBody: 500,
+  weightBody: 400,
+  weightLabel: 700,
   weightData: 600,
+  weightUrl: 500,
   weightBadge: 700,
-  marginX: 56,
+  marginX: 48,
   safeTop: 48,
-  safeBottom: 44,
-  logo: 52,
-  brandSize: 32,
-  viewSize: 24,
-  heroSize: 64,
-  nameSize: 24,
-  tickerSize: 64,
-  metaSize: 22,
-  badgeSize: 20,
-  urlSize: 20,
-  avatar: 56,
-  avatarGap: 16,
-  nameRowSize: 24,
-  handleSize: 18,
-  excerptSize: 22,
-  excerptLine: 30,
+  safeBottom: 48,
+  brandNudge: 0,
+  logo: 44,
+  logoGap: 12,
+  brandSize: 24,
+  brandGap: 14,
+  heroSize: 72,
+  tickerSize: 72,
+  tickerGap: 6,
+  nameSize: 18,
+  companyLines: 2,
+  companyGap: 6,
+  returnSize: 36,
+  returnLabelSize: 18,
+  returnGap: 12,
+  returnBlockGap: 12,
+  countSize: 56,
+  countLabelSize: 20,
+  countGap: 12,
+  countBlockGap: 8,
+  bearGap: 6,
+  metaSize: 15,
+  metaGap: 8,
+  badgeSize: 16,
+  badgePadX: 10,
+  badgePadY: 5,
+  badgeH: 26,
+  badgeRadius: 13,
+  urlSize: 18,
+  avatar: 42,
+  avatarRing: 1,
+  avatarPad: 10,
+  avatarGap: 8,
+  nameRowSize: 17,
+  stanceSize: 13,
+  chipPadX: 7,
+  chipPadY: 3,
+  chipRadius: 7,
+  chipGap: 8,
+  excerptSize: 16,
+  excerptLine: 20,
   excerptLines: 2,
+  excerptGap: 5,
   maxExcerpts: 4,
-  excerptGap: 18,
-  headerGap: 14,
-  sectionGap: 16,
-  rail: 6,
-  rule: 2,
-  radius: 14,
-  letterSize: 22,
-  colW: 520,
+  rowGap: 6,
+  rowMin: 0,
+  rowMax: 0,
+  rowRadius: 12,
+  rowPadTop: 8,
+  footerH: 0,
+  footerNudge: 0,
+  footerReserve: 36,
+  headerGap: 12,
+  sectionGap: 12,
+  headlineSize: 26,
+  headlineLines: 3,
+  bigSize: 32,
+  letterSize: 16,
+  divider: 428,
+  cashtag: true,
+  badgeSide: 'below',
+  viewSize: 22,
+  handleSize: 15,
+  rail: 0,
+  rule: 0,
+  radius: 12,
+  colW: 428,
 };
 
 (function () {
   /* English lines for the share card. The on-page badge keeps its own ui translation. */
-  var BADGE_EN = { bull: 'Jointly bullish', bear: 'Jointly bearish', split: 'Split' };
+  var BADGE_EN = { bull: 'Consensus bullish', bear: 'Consensus bearish', split: 'Mixed' };
+  var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var cache = { key: '', canvas: null, pending: null };
   var iconP = null;
   var focus = null;
@@ -290,7 +389,7 @@ window.CT_SHARE_OG_THEME = {
     var badge = flatText(article.querySelector('.hl-tone'));
     var points = [];
     var lis = article.querySelectorAll('.hl-body ol li');
-    for (var i = 0; i < lis.length && points.length < 3; i++) {
+    for (var i = 0; i < lis.length && points.length < 4; i++) {
       var t = flatText(lis[i]);
       if (t) points.push(t);
     }
@@ -300,13 +399,22 @@ window.CT_SHARE_OG_THEME = {
       var tk = flatText(tbs[j]).replace(/^\$/, '').trim();
       if (tk) tickers.push(tk);
     }
+    var handles = [];
+    var hs = article.querySelectorAll('.hl-who a');
+    for (var k = 0; k < hs.length; k++) {
+      var h = flatText(hs[k]).replace(/^@/, '').trim();
+      if (/^[A-Za-z0-9_]{1,15}$/.test(h) && handles.indexOf(h) < 0) handles.push(h);
+    }
     var source = flatText(article.querySelector('.hl-src-tx'));
     return {
       headline: flatText(article.querySelector('h3')),
       badge: badge,
       kind: toneKindOf('', badge),
       tickers: tickers,
+      handles: handles,
       points: points,
+      bigValue: flatText(article.querySelector('.hl-big .v')),
+      bigLabel: flatText(article.querySelector('.hl-big .l')),
       source: source,
     };
   }
@@ -321,7 +429,7 @@ window.CT_SHARE_OG_THEME = {
     var badge = toneBadge(tone);
     var points = [];
     var raw = c.points || [];
-    for (var i = 0; i < raw.length && points.length < 3; i++) {
+    for (var i = 0; i < raw.length && points.length < 4; i++) {
       var t = String(raw[i] == null ? '' : raw[i]).replace(/\s+/g, ' ').trim();
       if (t) points.push(t);
     }
@@ -331,12 +439,22 @@ window.CT_SHARE_OG_THEME = {
       var tk = String(ts[j] || '').trim();
       if (tk) tickers.push(tk);
     }
+    var handles = [];
+    var hs = c.handles || [];
+    for (var k = 0; k < hs.length; k++) {
+      var h = String(hs[k] || '').replace(/^@/, '').trim();
+      if (/^[A-Za-z0-9_]{1,15}$/.test(h) && handles.indexOf(h) < 0) handles.push(h);
+    }
+    var big = c.big || {};
     return {
       headline: String(c.headline || '').replace(/\s+/g, ' ').trim(),
       badge: badge,
       kind: toneKindOf(tone, badge),
       tickers: tickers,
+      handles: handles,
       points: points,
+      bigValue: String(big.value || '').replace(/\s+/g, ' ').trim(),
+      bigLabel: String(big.label || '').replace(/\s+/g, ' ').trim(),
       source: String(c.source_note || '').replace(/\s+/g, ' ').trim(),
     };
   }
@@ -350,26 +468,41 @@ window.CT_SHARE_OG_THEME = {
   }
 
   function packHighlight(key) {
-    var card = highlightCard(key) || { headline: '', badge: '', kind: '', tickers: [], points: [], source: '' };
+    var card = highlightCard(key) || { headline: '', badge: '', kind: '', tickers: [], handles: [], points: [], source: '', bigValue: '', bigLabel: '' };
+    var one = card.tickers.length === 1 ? card.tickers[0] : '';
     var url = highlightShareUrl(card.tickers);
     var label = hlLabel();
     var head = card.headline || label;
+    var view = viewKey();
+    var hit = one ? findGroup(groupsFor(view), one, '') : null;
+    var g = hit && hit.g;
+    var kind = (g && hit.kind) || card.kind || '';
+    var badge = g ? badgeText(hit.kind) : (card.badge || '');
+    var bits = liveBits(one, g ? g.nPosts : null, view);
+    var excerpts = mapPoints(card.points, card.handles, g);
     return {
       mode: 'hl',
-      view: 'hl',
+      view: view,
       viewLabel: label,
-      ticker: card.tickers.length === 1 ? card.tickers[0] : '',
+      ticker: one,
       tickers: card.tickers.slice(),
-      name: '',
-      kind: card.kind,
-      badge: card.badge,
-      headline: card.headline,
-      points: card.points.slice(0, 3),
-      source: card.source,
-      nb: 0,
-      nr: 0,
-      meta: '',
-      excerpts: [],
+      name: one ? companyName(one) : '',
+      kind: kind,
+      badge: badge,
+      headline: card.headline || '',
+      bigValue: g ? '' : (card.bigValue || ''),
+      bigLabel: g ? '' : (card.bigLabel || ''),
+      points: (card.points || []).slice(0, 4),
+      source: card.source || '',
+      nb: g ? g.nb : null,
+      nr: g ? g.nr : null,
+      meta: g ? metaText(hit.kind, g.nb, g.nr) : '',
+      ret: bits.ret,
+      retText: bits.retText,
+      nPosts: bits.nPosts,
+      postsLabel: bits.postsLabel,
+      windowLabel: bits.windowLabel,
+      excerpts: excerpts,
       url: url,
       displayUrl: displayOf(url),
       text: head,
@@ -395,9 +528,14 @@ window.CT_SHARE_OG_THEME = {
       name: '',
       kind: '',
       badge: '',
-      nb: 0,
-      nr: 0,
+      nb: null,
+      nr: null,
       meta: '',
+      ret: null,
+      retText: '',
+      nPosts: null,
+      postsLabel: '',
+      windowLabel: windowText(rangeFor(view)),
       excerpts: [],
       url: url,
       displayUrl: displayOf(url),
@@ -497,6 +635,138 @@ window.CT_SHARE_OG_THEME = {
     return '';
   }
 
+  function liveReturn(t) {
+    if (!t) return null;
+    try {
+      if (typeof pchg !== 'function') return null;
+      var v = pchg(t, 1);
+      if (v == null || !isFinite(Number(v))) return null;
+      return Number(v);
+    } catch (e) { return null; }
+  }
+
+  function retTextOf(v) {
+    if (v == null || !isFinite(Number(v))) return '';
+    var n = Number(v);
+    var body = n.toFixed(1) + '%';
+    return n > 0 ? ('+' + body) : body;
+  }
+
+  function retLabel() {
+    return dict('ret-label', isZh() ? '1 日回報' : '1 d return');
+  }
+
+  function countBullLabel() {
+    return dict('count-bull', isZh() ? '個帳號看多' : 'accounts bullish');
+  }
+
+  function countBearLabel() {
+    return dict('count-bear', isZh() ? '個帳號看空' : 'accounts bearish');
+  }
+
+  function postsLabel(n) {
+    if (n == null || !isFinite(Number(n))) return '';
+    var v = Math.round(Number(n));
+    return isZh() ? (v + ' 篇原帖') : (v + ' posts');
+  }
+
+  function parseStamp(v) {
+    var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+    if (!m) return null;
+    return { y: +m[1], mo: +m[2], d: +m[3], hm: m[4] ? (m[4] + ':' + m[5]) : '' };
+  }
+
+  function windowText(range) {
+    if (!range || !range.from || !range.to) return '';
+    var a = parseStamp(range.from);
+    var b = parseStamp(range.to);
+    if (!a || !b) return '';
+    var same = a.y === b.y && a.mo === b.mo && a.d === b.d && a.hm === b.hm;
+    if (isZh()) {
+      var left = a.y + '年' + a.mo + '月' + a.d + '日' + (a.hm ? (' ' + a.hm) : '');
+      if (same) return left + '（香港時間）';
+      var right = (b.y !== a.y ? (b.y + '年') : '') + b.mo + '月' + b.d + '日' + (b.hm ? (' ' + b.hm) : '');
+      return left + ' 至 ' + right + '（香港時間）';
+    }
+    var lEn = a.d + ' ' + MONTHS_EN[a.mo - 1] + (a.hm ? (' ' + a.hm) : '');
+    if (same) return lEn + ' (HKT), ' + a.y;
+    var rEn = b.d + ' ' + MONTHS_EN[b.mo - 1] + (b.hm ? (' ' + b.hm) : '');
+    var years = a.y === b.y ? String(a.y) : (a.y + '–' + b.y);
+    return lEn + ' – ' + rEn + ' (HKT), ' + years;
+  }
+
+  function liveBits(ticker, nPosts, view) {
+    var ret = liveReturn(ticker);
+    var n = (nPosts != null && isFinite(Number(nPosts))) ? Number(nPosts) : null;
+    return {
+      ret: ret,
+      retText: retTextOf(ret),
+      nPosts: n,
+      postsLabel: n == null ? '' : postsLabel(n),
+      windowLabel: windowText(rangeFor(view)),
+    };
+  }
+
+  function hasCounts(data) {
+    return !!(data && data.nb != null && data.nr != null
+      && isFinite(Number(data.nb)) && isFinite(Number(data.nr)));
+  }
+
+  function stanceFromText(text) {
+    var t = String(text || '');
+    var bull = /看多|看好|睇好|偏多|bullish/i.test(t);
+    var bear = /看空|看淡|睇淡|偏空|bearish/i.test(t);
+    if (bull && !bear) return 'bull';
+    if (bear && !bull) return 'bear';
+    return '';
+  }
+
+  function stanceInGroup(g, handle) {
+    var rows = (g && g.rows) || [];
+    var want = String(handle || '').toLowerCase();
+    if (!want) return '';
+    for (var i = 0; i < rows.length; i++) {
+      if (!rows[i] || String(rows[i].acc || '').toLowerCase() !== want) continue;
+      if (rows[i].s === 'bull' || rows[i].s === 'bear') return rows[i].s;
+    }
+    return '';
+  }
+
+  /* A point maps to an account only when it opens with @handle and that handle is on the card. */
+  function pointAccount(text, handles) {
+    var m = String(text || '').match(/^@([A-Za-z0-9_]{1,15})\s*[:\uFF1A]\s*(\S[\s\S]*)$/);
+    if (!m) return null;
+    var raw = m[1];
+    var canon = '';
+    var list = handles || [];
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i] || '').toLowerCase() === raw.toLowerCase()) { canon = String(list[i]); break; }
+    }
+    if (!canon) return null;
+    var excerpt = String(m[2] || '').replace(/\s+/g, ' ').trim();
+    if (!excerpt) return null;
+    return { handle: canon, text: excerpt };
+  }
+
+  function mapPoints(points, handles, group) {
+    var out = [];
+    var list = points || [];
+    for (var i = 0; i < list.length && out.length < 4; i++) {
+      var parsed = pointAccount(list[i], handles);
+      if (!parsed) continue;
+      var stance = stanceFromText(list[i]) || stanceInGroup(group, parsed.handle);
+      out.push({
+        handle: parsed.handle,
+        name: personName(parsed.handle),
+        stance: stance,
+        stanceLabel: stance ? stanceWord(stance) : '',
+        text: parsed.text,
+        avatar: avatarSrc(parsed.handle),
+      });
+    }
+    return out;
+  }
+
   function themeCap(th, fallback) {
     var n = th && th.maxExcerpts;
     return n != null ? n : fallback;
@@ -585,6 +855,7 @@ window.CT_SHARE_OG_THEME = {
     var url = stockShareUrl(g.t);
     var badge = badgeText(kind);
     var rows = (g && g.rows) || [];
+    var bits = liveBits(g.t, g.nPosts, view);
     return {
       view: view,
       viewLabel: viewLabel(view),
@@ -595,6 +866,11 @@ window.CT_SHARE_OG_THEME = {
       nb: g.nb,
       nr: g.nr,
       meta: metaText(kind, g.nb, g.nr),
+      ret: bits.ret,
+      retText: bits.retText,
+      nPosts: bits.nPosts,
+      postsLabel: bits.postsLabel,
+      windowLabel: bits.windowLabel,
       excerpts: packExcerpts({ rows: rows, kind: kind }, themeCap(window.CT_SHARE_THEME, 4)),
       _rows: rows,
       url: url,
@@ -606,7 +882,16 @@ window.CT_SHARE_OG_THEME = {
   function tickerOnly(view, ticker) {
     var url = stockShareUrl(ticker);
     var base = emptyPayload(view);
+    var bits = liveBits(ticker, null, view);
     base.ticker = ticker;
+    base.name = companyName(ticker);
+    base.ret = bits.ret;
+    base.retText = bits.retText;
+    base.nPosts = bits.nPosts;
+    base.postsLabel = bits.postsLabel;
+    base.windowLabel = bits.windowLabel;
+    base.nb = null;
+    base.nr = null;
     base.url = url;
     base.displayUrl = displayOf(url);
     base.text = stockText(ticker, '');
@@ -671,24 +956,37 @@ window.CT_SHARE_OG_THEME = {
 
   function readyFonts(th) {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    function load(weight, size, family) {
+      return document.fonts.load(weight + ' ' + size + 'px ' + family);
+    }
     var jobs = [
       document.fonts.ready,
-      document.fonts.load(th.weightDisplay + ' ' + th.brandSize + 'px ' + th.fontDisplay),
-      document.fonts.load(th.weightDisplay + ' ' + th.viewSize + 'px ' + th.fontDisplay),
-      document.fonts.load(th.weightData + ' ' + (th.heroSize || th.tickerSize) + 'px ' + th.fontData),
-      document.fonts.load(th.weightBody + ' ' + th.metaSize + 'px ' + th.fontBody),
-      document.fonts.load(th.weightBody + ' ' + th.nameSize + 'px ' + th.fontBody),
-      document.fonts.load(th.weightBadge + ' ' + th.badgeSize + 'px ' + th.fontBody),
-      document.fonts.load(th.weightBadge + ' ' + th.nameRowSize + 'px ' + th.fontBody),
-      document.fonts.load(th.weightBody + ' ' + th.excerptSize + 'px ' + th.fontBody),
-      document.fonts.load(th.weightBody + ' ' + th.handleSize + 'px ' + th.fontBody),
-      document.fonts.load(th.weightBadge + ' ' + th.letterSize + 'px ' + th.fontBody),
-      document.fonts.load(th.weightData + ' ' + th.urlSize + 'px ' + th.fontData),
+      load(th.weightDisplay, th.brandSize, th.fontDisplay),
+      load(th.weightData, th.heroSize || th.tickerSize, th.fontData),
+      load(th.weightData, th.returnSize, th.fontData),
+      load(th.weightData, th.countSize, th.fontData),
+      load(th.weightUrl, th.urlSize, th.fontData),
+      load(th.weightUrl, th.excerptSize, th.fontData),
+      load(th.weightBody, th.nameSize, th.fontBody),
+      load(th.weightBody, th.metaSize, th.fontBody),
+      load(th.weightBody, th.excerptSize, th.fontBody),
+      load(th.weightBody, th.returnLabelSize, th.fontBody),
+      load(th.weightLabel, th.countLabelSize, th.fontBody),
+      load(th.weightLabel, th.nameRowSize, th.fontBody),
+      load(th.weightLabel, th.headlineSize, th.fontBody),
+      load(th.weightLabel, th.bigSize, th.fontBody),
+      load(th.weightBadge, th.badgeSize, th.fontBody),
+      load(th.weightBadge, th.stanceSize, th.fontBody),
+      load(th.weightBadge, th.letterSize, th.fontBody),
     ];
     return Promise.race([
       Promise.all(jobs).then(function () {}, function () {}),
       new Promise(function (resolve) { setTimeout(resolve, 2500); }),
     ]);
+  }
+
+  function fontOf(weight, size, family) {
+    return weight + ' ' + size + 'px ' + family;
   }
 
   function fit(g, text, maxW) {
@@ -699,61 +997,189 @@ window.CT_SHARE_OG_THEME = {
     return chars.join('') + '…';
   }
 
-  function wrapText(g, text, maxW, maxLines) {
-    var rest = Array.from(String(text || '').replace(/\s+/g, ' ').trim());
-    var lines = [];
-    maxLines = maxLines || 1;
-    while (rest.length && lines.length < maxLines) {
-      var whole = rest.join('');
-      if (g.measureText(whole).width <= maxW) { lines.push(whole); break; }
-      var lo = 1;
-      var hi = rest.length;
-      var cut = 1;
-      while (lo <= hi) {
-        var mid = (lo + hi) >> 1;
-        if (g.measureText(rest.slice(0, mid).join('')).width <= maxW) { cut = mid; lo = mid + 1; }
-        else hi = mid - 1;
+  function inkBox(g, text) {
+    var m = g.measureText(text || '8');
+    var a = m.actualBoundingBoxAscent || 0;
+    var d = m.actualBoundingBoxDescent || 0;
+    if (a + d > 0) return { a: a, d: d, h: a + d, w: m.width };
+    var fa = m.fontBoundingBoxAscent || 0;
+    var fd = m.fontBoundingBoxDescent || 0;
+    return { a: fa, d: fd, h: fa + fd || 16, w: m.width };
+  }
+
+  function fillTop(g, text, x, y) {
+    g.textAlign = 'left';
+    g.textBaseline = 'alphabetic';
+    var box = inkBox(g, text);
+    g.fillText(text, x, y + box.a);
+    return box.h;
+  }
+
+  /* Mono figures: advance "." and "+" by ink width so "+4.8%" does not open a gap. */
+  function drawTight(g, text, x, y, fill) {
+    g.textAlign = 'left';
+    g.textBaseline = 'alphabetic';
+    g.fillStyle = fill;
+    var digit = inkBox(g, '8');
+    var baseline = y + digit.a;
+    var em = g.measureText('0').width || digit.h;
+    var s = String(text || '');
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if ('.+-%'.indexOf(ch) >= 0) {
+        var m = g.measureText(ch);
+        var left = m.actualBoundingBoxLeft || 0;
+        var right = m.actualBoundingBoxRight || 0;
+        var iw = left + right;
+        if (!(iw > 0)) iw = m.width * 0.4;
+        g.fillText(ch, x + left, baseline);
+        x += iw + em * (ch === '.' ? 0.10 : 0.14);
+      } else {
+        g.fillText(ch, x, baseline);
+        x += g.measureText(ch).width;
       }
-      var chunk = rest.slice(0, cut).join('');
-      if (cut < rest.length) {
-        var sp = chunk.lastIndexOf(' ');
-        if (sp > 0) {
-          var word = chunk.slice(0, sp);
-          if (g.measureText(word).width <= maxW) {
-            chunk = word;
-            cut = Array.from(word).length;
-          }
-        }
-      }
-      if (lines.length === maxLines - 1 && cut < rest.length) {
-        var line = chunk.trim();
-        var marked = line + '…';
-        chunk = g.measureText(marked).width <= maxW ? marked : fit(g, line, maxW);
-      }
-      if (!chunk) break;
-      lines.push(chunk.trim());
-      rest = rest.slice(cut);
-      while (rest.length && rest[0] === ' ') rest = rest.slice(1);
     }
+    return { x: x, h: digit.h };
+  }
+
+  function isCashtag(part) {
+    return /^\$[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*)*$/.test(part);
+  }
+
+  function atomList(text, rich) {
+    var re = /\$[A-Za-z0-9.]+|\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\d+(?:\.\d+)?%|\d+(?:\.\d+)?|[A-Za-z]+(?:['’-][A-Za-z]+)*|./gu;
+    var src = String(text || '').replace(/\s+/g, ' ').trim();
+    var parts = src.match(re) || [];
+    if (!rich) return parts;
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      var m = part.match(/^(\$[A-Za-z][A-Za-z0-9]*(?:\.[A-Za-z][A-Za-z0-9]*)*)(.*)$/);
+      if (m && m[1]) {
+        out.push(m[1]);
+        if (m[2]) out.push(m[2]);
+      } else out.push(part);
+    }
+    return out;
+  }
+
+  function partWidth(g, part, bodyFont, tagFont, rich) {
+    if (rich && isCashtag(part)) {
+      g.font = tagFont;
+      if (part.length > 1 && part.charAt(1) === 'I') {
+        return g.measureText('$').width + 1 + g.measureText(part.slice(1)).width;
+      }
+      return g.measureText(part).width;
+    }
+    g.font = bodyFont;
+    return g.measureText(part).width;
+  }
+
+  function textWidth(g, text, bodyFont, tagFont, rich) {
+    var parts = atomList(text, rich);
+    var w = 0;
+    for (var i = 0; i < parts.length; i++) w += partWidth(g, parts[i], bodyFont, tagFont, rich);
+    return w;
+  }
+
+  function clampLines(g, text, maxW, maxLines, bodyFont, tagFont, rich) {
+    maxLines = maxLines || 1;
+    var parts = atomList(text, rich);
+    if (!parts.length) return [];
+    function widthOf(s) { return textWidth(g, s, bodyFont, tagFont, rich); }
+    if (widthOf(parts.join('')) <= maxW) return [parts.join('')];
+    var lines = [];
+    var cur = '';
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      var trial = cur + part;
+      if (cur && widthOf(trial) > maxW) {
+        lines.push(cur);
+        cur = part.charAt(0) === ' ' ? part.replace(/^\s+/, '') : part;
+        if (widthOf(cur) > maxW) {
+          var buf = '';
+          var chars = Array.from(cur);
+          for (var c = 0; c < chars.length; c++) {
+            var t2 = buf + chars[c];
+            if (buf && widthOf(t2) > maxW) {
+              lines.push(buf);
+              buf = chars[c];
+            } else buf = t2;
+          }
+          cur = buf;
+        }
+      } else cur = trial;
+    }
+    if (cur) lines.push(cur);
+    if (lines.length <= maxLines) return lines;
+    lines = lines.slice(0, maxLines);
+    var ell = '…';
+    var last = lines[maxLines - 1];
+    while (last && widthOf(last + ell) > maxW) last = Array.from(last).slice(0, -1).join('');
+    var cut = last.replace(/[\s\t,;:/\-]+$/, '');
+    var seps = [' ', '，', '。', '、', '；'];
+    for (var s = 0; s < seps.length; s++) {
+      var sep = seps[s];
+      var at = cut.lastIndexOf(sep);
+      if (at > 0) {
+        var cand = cut.slice(0, at).replace(/[\s\t,;:/\-]+$/, '');
+        if (cand && widthOf(cand + ell) <= maxW) { last = cand; break; }
+      }
+    }
+    lines[maxLines - 1] = last.replace(/\s+$/, '') + ell;
     return lines;
   }
 
-  function inkOf(th, kind) {
-    if (kind === 'bear') return th.bear;
-    if (kind === 'split') return th.split;
-    if (kind === 'bull') return th.bull;
-    return th.muted;
+  function drawRich(g, text, x, y, bodyFont, tagFont, fill) {
+    g.textAlign = 'left';
+    g.textBaseline = 'alphabetic';
+    g.font = bodyFont;
+    var box = inkBox(g, '漢Ag');
+    var baseline = y + box.a;
+    var parts = atomList(text, true);
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      if (isCashtag(part)) {
+        g.font = tagFont;
+        g.fillStyle = fill;
+        if (part.length > 1 && part.charAt(1) === 'I') {
+          g.fillText('$', x, baseline);
+          x += g.measureText('$').width + 1;
+          g.fillText(part.slice(1), x, baseline);
+          x += g.measureText(part.slice(1)).width;
+        } else {
+          g.fillText(part, x, baseline);
+          x += g.measureText(part).width;
+        }
+      } else {
+        g.font = bodyFont;
+        g.fillStyle = fill;
+        g.fillText(part, x, baseline);
+        x += g.measureText(part).width;
+      }
+    }
+    return box.h;
   }
 
-  function stanceInk(th, s) {
-    if (s === 'bear') return th.bear;
-    if (s === 'bull') return th.bull;
-    return th.muted;
+  function kindColors(th, kind) {
+    if (kind === 'bear') return { fg: th.bear, bg: th.bearSoft };
+    if (kind === 'split') return { fg: th.split, bg: th.splitSoft };
+    if (kind === 'bull') return { fg: th.bull, bg: th.bullSoft };
+    return { fg: th.fg, bg: th.sunk };
   }
 
-  function letterOf(handle) {
-    var ch = Array.from(String(handle || ''))[0] || '?';
-    return ch.toUpperCase();
+  function drawChip(g, x, y, text, font, fg, bg, padX, padY, radius) {
+    g.font = font;
+    var w = g.measureText(text).width;
+    var h = inkBox(g, text).h;
+    var bw = w + padX * 2;
+    var bh = h + padY * 2;
+    g.fillStyle = bg;
+    roundRect(g, x, y, bw, bh, radius);
+    g.fill();
+    g.fillStyle = fg;
+    fillTop(g, text, x + padX, y + padY);
+    return { w: bw, h: bh };
   }
 
   function drawCover(g, img, x, y, size) {
@@ -765,345 +1191,371 @@ window.CT_SHARE_OG_THEME = {
     var dh = ih * s;
     g.save();
     g.beginPath();
-    g.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+    g.arc(x + size / 2, y + size / 2, size / 2 - 1, 0, Math.PI * 2);
     g.clip();
     g.drawImage(img, x + (size - dw) / 2, y + (size - dh) / 2, dw, dh);
     g.restore();
     return true;
   }
 
-  function drawLetter(g, th, x, y, handle) {
-    var size = th.avatar;
-    g.fillStyle = th.pill;
-    g.beginPath();
-    g.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
-    g.fill();
-    g.fillStyle = th.fg;
-    g.font = th.weightBadge + ' ' + th.letterSize + 'px ' + th.fontBody;
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.fillText(letterOf(handle), x + size / 2, y + size / 2);
-    g.textAlign = 'left';
-    g.textBaseline = 'top';
+  function letterOf(row) {
+    var src = (row && (row.name || row.handle)) || '?';
+    var ch = Array.from(String(src).replace(/^@/, ''))[0] || '?';
+    return ch.toUpperCase();
   }
 
-  function drawAvatar(g, th, img, x, y, handle) {
+  function drawAvatar(g, th, img, x, y, row) {
+    var size = th.avatar;
+    var cx = x + size / 2;
+    var cy = y + size / 2;
+    var r = size / 2 - 1;
+    g.beginPath();
+    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.fillStyle = th.sunk;
+    g.fill();
     var ok = false;
     if (img) {
-      try { ok = drawCover(g, img, x, y, th.avatar); } catch (e) { ok = false; }
+      try { ok = drawCover(g, img, x, y, size); } catch (e) { ok = false; }
     }
-    if (!ok) drawLetter(g, th, x, y, handle);
+    if (!ok) {
+      g.fillStyle = th.fg;
+      g.font = fontOf(th.weightBadge, th.letterSize, th.fontBody);
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText(letterOf(row), cx, cy);
+      g.textAlign = 'left';
+      g.textBaseline = 'alphabetic';
+    }
+    g.beginPath();
+    g.arc(cx, cy, r, 0, Math.PI * 2);
+    g.strokeStyle = th.line;
+    g.lineWidth = th.avatarRing || 2;
+    g.stroke();
   }
 
   function drawBrand(g, th, icon, x, y, inner) {
+    var logo = th.logo;
     if (icon) {
       g.save();
-      roundRect(g, x, y, th.logo, th.logo, Math.round(th.radius * 0.55));
+      roundRect(g, x, y, logo, logo, Math.max(8, Math.round(logo / 6)));
       g.clip();
-      g.drawImage(icon, x, y, th.logo, th.logo);
+      g.drawImage(icon, x, y, logo, logo);
       g.restore();
     }
     g.fillStyle = th.fg;
-    g.textBaseline = 'middle';
+    g.font = fontOf(th.weightDisplay, th.brandSize, th.fontDisplay);
+    var brandX = icon ? x + logo + th.logoGap : x;
+    var label = 'The Crowd Tape';
+    var bh = inkBox(g, label).h;
+    fillTop(g, fit(g, label, Math.max(40, x + inner - brandX)), brandX, y + (logo - bh) / 2);
+    return y + logo;
+  }
+
+  function drawTickerHero(g, th, data, x, y, maxW) {
     g.textAlign = 'left';
-    g.font = th.weightDisplay + ' ' + th.brandSize + 'px ' + th.fontDisplay;
-    var brandX = icon ? x + th.logo + th.headerGap : x;
-    g.fillText(fit(g, 'The Crowd Tape', x + inner - brandX), brandX, y + th.logo / 2);
-    return y + Math.max(th.logo, th.brandSize) + th.headerGap;
-  }
-
-  function showHandle(row) {
-    if (!row || !row.handle) return false;
-    var name = String(row.name || '').replace(/^@/, '');
-    return name.toLowerCase() !== String(row.handle).toLowerCase();
-  }
-
-  function excerptHeight(g, th, row, textW) {
-    g.font = th.weightBody + ' ' + th.excerptSize + 'px ' + th.fontBody;
-    var lines = wrapText(g, row.text, textW, th.excerptLines || 3);
-    var h = th.nameRowSize + 6;
-    if (showHandle(row)) h += th.handleSize + 8;
-    h += lines.length * th.excerptLine;
-    return { lines: lines, h: Math.max(th.avatar, h) };
-  }
-
-  function drawExcerpt(g, th, row, img, x, y, inner) {
-    var textX = x + th.avatar + th.avatarGap;
-    var textW = Math.max(40, inner - th.avatar - th.avatarGap);
-    var measured = excerptHeight(g, th, row, textW);
-    drawAvatar(g, th, img, x, y, row.handle);
-    var stance = row.stanceLabel || '';
-    g.font = th.weightBadge + ' ' + th.badgeSize + 'px ' + th.fontBody;
-    var stanceW = stance ? g.measureText(stance).width : 0;
-    var nameMax = Math.max(40, textW - (stance ? stanceW + 16 : 0));
-    g.textAlign = 'left';
-    g.textBaseline = 'top';
-    g.font = th.weightBadge + ' ' + th.nameRowSize + 'px ' + th.fontBody;
-    g.fillStyle = th.fg;
-    g.fillText(fit(g, row.name || ('@' + row.handle), nameMax), textX, y);
-    if (stance) {
-      g.font = th.weightBadge + ' ' + th.badgeSize + 'px ' + th.fontBody;
-      g.fillStyle = stanceInk(th, row.stance);
-      g.fillText(fit(g, stance, stanceW + 2), textX + textW - stanceW, y + Math.max(0, (th.nameRowSize - th.badgeSize) / 2));
+    if (data.ticker) {
+      g.font = fontOf(th.weightData, th.tickerSize, th.fontData);
+      g.fillStyle = th.fg;
+      var tk = fit(g, data.ticker, maxW);
+      y += fillTop(g, tk, x, y) + th.tickerGap;
     }
-    var ty = y + th.nameRowSize + 6;
-    if (showHandle(row)) {
-      g.fillStyle = th.muted;
-      g.font = th.weightBody + ' ' + th.handleSize + 'px ' + th.fontBody;
-      g.fillText(fit(g, '@' + row.handle, textW), textX, ty);
-      ty += th.handleSize + 8;
-    }
-    g.fillStyle = th.fg;
-    g.font = th.weightBody + ' ' + th.excerptSize + 'px ' + th.fontBody;
-    measured.lines.forEach(function (line) {
-      g.fillText(line, textX, ty);
-      ty += th.excerptLine;
-    });
-    return measured.h;
-  }
-
-  function drawHero(g, th, data, x, y, inner) {
-    var color = inkOf(th, data.kind);
-    var rail = th.rail || 0;
-    var tx = x + (rail ? rail + th.headerGap : 0);
-    var top = y;
-    var badge = data.badge || '';
-    var bw = 0;
-    var bh = th.badgeSize + 18;
-    var padX = 18;
-    if (badge) {
-      g.font = th.weightBadge + ' ' + th.badgeSize + 'px ' + th.fontBody;
-      bw = Math.min(inner * 0.56, g.measureText(badge).width + padX * 2);
-    }
-    var bx = x + inner - bw;
-    var tickerMax = Math.max(40, (bw ? bx - 16 : x + inner) - tx);
-    g.textAlign = 'left';
-    g.textBaseline = 'top';
-    g.fillStyle = th.fg;
-    g.font = th.weightData + ' ' + th.heroSize + 'px ' + th.fontData;
-    g.fillText(fit(g, data.ticker, tickerMax), tx, y);
-    if (badge) {
-      var by = y + (th.heroSize - bh) / 2;
-      g.fillStyle = th.pill;
-      roundRect(g, bx, by, bw, bh, bh / 2);
-      g.fill();
-      g.fillStyle = color;
-      g.textBaseline = 'middle';
-      g.font = th.weightBadge + ' ' + th.badgeSize + 'px ' + th.fontBody;
-      g.fillText(fit(g, badge, bw - padX * 2), bx + padX, by + bh / 2);
-      g.textBaseline = 'top';
-    }
-    y += th.heroSize + Math.round(th.headerGap * 0.55);
     if (data.name) {
+      g.font = fontOf(th.weightBody, th.nameSize, th.fontBody);
       g.fillStyle = th.muted;
-      g.font = th.weightBody + ' ' + th.nameSize + 'px ' + th.fontBody;
-      g.fillText(fit(g, data.name, inner - (tx - x)), tx, y);
-      y += th.nameSize + Math.round(th.headerGap * 0.4);
+      var co = clampLines(g, data.name, maxW, th.companyLines || 2, g.font, g.font, false);
+      for (var i = 0; i < co.length; i++) {
+        y += fillTop(g, co[i], x, y) + 4;
+      }
+      y += th.companyGap;
     }
-    if (data.meta) {
+    if (data.retText) {
+      var up = data.ret > 0 ? th.bull : data.ret < 0 ? th.bear : th.muted;
+      g.font = fontOf(th.weightData, th.returnSize, th.fontData);
+      var ret = drawTight(g, data.retText, x, y, up);
+      g.font = fontOf(th.weightBody, th.returnLabelSize, th.fontBody);
       g.fillStyle = th.muted;
-      g.font = th.weightBody + ' ' + th.metaSize + 'px ' + th.fontBody;
-      g.fillText(fit(g, data.meta, inner - (tx - x)), tx, y);
-      y += th.metaSize;
+      var lab = retLabel();
+      var lh = inkBox(g, lab).h;
+      fillTop(g, fit(g, lab, Math.max(20, maxW - (ret.x - x) - th.returnGap)), ret.x + th.returnGap, y + ret.h - lh - 4);
+      y += ret.h + th.returnBlockGap;
     }
-    if (rail && data.kind) {
-      g.fillStyle = color;
-      var rh = Math.max(rail, y - top - 8);
-      roundRect(g, x, top + 6, rail, rh, rail / 2);
-      g.fill();
+    if (hasCounts(data)) {
+      var nb = Number(data.nb) || 0;
+      var nr = Number(data.nr) || 0;
+      var bullInk = nb ? th.bull : th.muted;
+      var num = String(nb);
+      g.font = fontOf(th.weightData, th.countSize, th.fontData);
+      g.fillStyle = bullInk;
+      var nh = inkBox(g, num).h;
+      var nw = g.measureText(num).width;
+      fillTop(g, num, x, y);
+      var bullLab = countBullLabel();
+      g.font = fontOf(th.weightLabel, th.countLabelSize, th.fontBody);
+      g.fillStyle = bullInk;
+      var labH = inkBox(g, bullLab).h;
+      var labX = x + nw + th.countGap;
+      fillTop(g, fit(g, bullLab, Math.max(20, maxW - (labX - x))), labX, y + nh - labH - 8);
+      var colors = kindColors(th, data.kind);
+      var badge = data.badge || '';
+      var badgeDrawn = false;
+      if (badge && th.badgeSide === 'right') {
+        g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
+        var bw = g.measureText(badge).width + th.badgePadX * 2;
+        var bx = x + maxW - bw;
+        if (bx > labX + 12) {
+          drawChip(g, bx, y + 8, badge, g.font, colors.fg, colors.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
+          badgeDrawn = true;
+        }
+      }
+      y += nh + th.countBlockGap;
+      if (badge && !badgeDrawn) {
+        g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
+        var chip = drawChip(g, x, y, badge, g.font, colors.fg, colors.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
+        y += chip.h + Math.max(6, Math.round(th.bearGap * 0.4));
+      }
+      var bearLab = nr + ' ' + countBearLabel();
+      g.font = fontOf(th.weightLabel, th.countLabelSize, th.fontBody);
+      g.fillStyle = nr ? th.bear : th.muted;
+      y += fillTop(g, fit(g, bearLab, maxW), x, y) + (th.layout === 'story' ? th.bearGap : 0);
+    } else if (data.bigValue || data.bigLabel) {
+      var tone = kindColors(th, data.kind);
+      if (data.bigValue) {
+        g.font = fontOf(th.weightLabel, th.bigSize, th.fontBody);
+        g.fillStyle = th.fg;
+        y += fillTop(g, fit(g, data.bigValue, maxW), x, y) + 6;
+      }
+      if (data.bigLabel) {
+        g.font = fontOf(th.weightLabel, th.countLabelSize, th.fontBody);
+        g.fillStyle = data.kind ? tone.fg : th.muted;
+        y += fillTop(g, fit(g, data.bigLabel, maxW), x, y) + 8;
+      }
+      if (data.badge) {
+        g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
+        var bchip = drawChip(g, x, y, data.badge, g.font, tone.fg, tone.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
+        y += bchip.h;
+      }
+    } else if (data.badge) {
+      var tone2 = kindColors(th, data.kind);
+      g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
+      var only = drawChip(g, x, y, data.badge, g.font, tone2.fg, tone2.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
+      y += only.h;
     }
     return y;
   }
 
-  function drawUrl(g, th, data, x, inner) {
-    var urlTop = th.height - th.safeBottom - th.urlSize;
-    g.textAlign = 'left';
-    g.textBaseline = 'top';
-    g.fillStyle = th.muted;
-    g.font = th.weightData + ' ' + th.urlSize + 'px ' + th.fontData;
-    g.fillText(fit(g, data.displayUrl || '', inner), x, urlTop);
-    return urlTop;
+  function drawHeadlineHero(g, th, data, x, y, maxW) {
+    var tone = kindColors(th, data.kind);
+    if (data.badge) {
+      g.font = fontOf(th.weightBadge, th.badgeSize, th.fontBody);
+      var chip = drawChip(g, x, y, data.badge, g.font, tone.fg, tone.bg, th.badgePadX, th.badgePadY, th.badgeRadius);
+      y += chip.h + th.headerGap;
+    }
+    if (data.headline) {
+      g.font = fontOf(th.weightLabel, th.headlineSize, th.fontBody);
+      g.fillStyle = th.fg;
+      var lines = clampLines(g, data.headline, maxW, th.headlineLines || 3, g.font, g.font, false);
+      for (var i = 0; i < lines.length; i++) y += fillTop(g, lines[i], x, y) + 6;
+    }
+    if (data.bigValue) {
+      y += 6;
+      g.font = fontOf(th.weightLabel, th.bigSize, th.fontBody);
+      g.fillStyle = th.fg;
+      y += fillTop(g, fit(g, data.bigValue, maxW), x, y) + 4;
+    }
+    if (data.bigLabel) {
+      g.font = fontOf(th.weightBody, th.countLabelSize, th.fontBody);
+      g.fillStyle = th.muted;
+      y += fillTop(g, fit(g, data.bigLabel, maxW), x, y) + 4;
+    }
+    if (data.tickers && data.tickers.length > 1) {
+      g.font = fontOf(th.weightData, th.metaSize, th.fontData);
+      g.fillStyle = th.muted;
+      var line = data.tickers.map(function (t) { return '$' + t; }).join(' · ');
+      y += fillTop(g, fit(g, line, maxW), x, y);
+    }
+    return y;
+  }
+
+  function excerptFonts(th) {
+    return {
+      body: fontOf(th.weightBody, th.excerptSize, th.fontBody),
+      tag: fontOf(th.weightUrl, th.excerptSize, th.fontData),
+    };
+  }
+
+  function drawCommentRows(g, th, rows, faces, x, y, width, bottom) {
+    var n = rows.length;
+    if (!n || y >= bottom) return y;
+    var gap = th.rowGap || 0;
+    var avail = bottom - y;
+    var raw = (avail - gap * (n - 1)) / n;
+    var rowH = raw;
+    var full = th.maxExcerpts || 4;
+    if (th.rowMax && n >= full) rowH = Math.min(rowH, th.rowMax);
+    if (th.rowMin) rowH = Math.max(rowH, th.rowMin);
+    if (n * rowH + gap * (n - 1) > avail + 1) rowH = Math.max(1, (avail - gap * (n - 1)) / n);
+    var fonts = excerptFonts(th);
+    var rich = !!th.cashtag;
+    for (var i = 0; i < n; i++) {
+      var ry = y + i * (rowH + gap);
+      g.save();
+      roundRect(g, x, ry, width, rowH, th.rowRadius);
+      g.fillStyle = th.sunk;
+      g.fill();
+      g.clip();
+      var row = rows[i];
+      var av = th.avatar;
+      var ax = x + th.avatarPad;
+      var ay = ry + (rowH - av) / 2;
+      drawAvatar(g, th, faces[i], ax, ay, row);
+      var tx = ax + av + th.avatarGap;
+      var textW = Math.max(40, x + width - th.avatarPad - tx);
+      var st = row.stanceLabel || '';
+      var stFont = fontOf(th.weightBadge, th.stanceSize, th.fontBody);
+      var nameFont = fontOf(th.weightLabel, th.nameRowSize, th.fontBody);
+      var chipW = 0;
+      var chipH = 0;
+      if (st) {
+        g.font = stFont;
+        chipW = g.measureText(st).width + th.chipPadX * 2;
+        chipH = inkBox(g, st).h + th.chipPadY * 2;
+      }
+      g.font = nameFont;
+      var nameMax = Math.max(24, textW - (chipW ? chipW + th.chipGap : 0));
+      var name = fit(g, row.name || row.handle || '', nameMax);
+      var nameH = inkBox(g, name).h;
+      var nameW = g.measureText(name).width;
+      var chipBelow = !!(st && nameW + th.chipGap + chipW > textW);
+      var lines = clampLines(g, row.text || '', textW, th.excerptLines || 2, fonts.body, fonts.tag, rich);
+      var blockH = nameH
+        + (chipBelow ? chipH + 3 : 0)
+        + (lines.length ? th.excerptGap + lines.length * th.excerptLine : 0);
+      var ny = ry + Math.max(th.rowPadTop, (rowH - blockH) / 2);
+      g.font = nameFont;
+      g.fillStyle = th.fg;
+      fillTop(g, name, tx, ny);
+      if (st) {
+        var stance = kindColors(th, row.stance);
+        var px = chipBelow ? tx : (tx + nameW + th.chipGap);
+        var py = chipBelow ? (ny + nameH + 3) : (ny + (nameH - chipH) / 2);
+        drawChip(g, px, py, st, stFont, stance.fg, stance.bg, th.chipPadX, th.chipPadY, th.chipRadius);
+      }
+      var ey = ny + nameH + th.excerptGap + (chipBelow ? chipH + 3 : 0);
+      for (var li = 0; li < lines.length; li++) {
+        if (rich) drawRich(g, lines[li], tx, ey, fonts.body, fonts.tag, th.muted);
+        else {
+          g.font = fonts.body;
+          g.fillStyle = th.muted;
+          fillTop(g, lines[li], tx, ey);
+        }
+        ey += th.excerptLine;
+      }
+      g.restore();
+    }
+    return y + n * rowH + gap * (n - 1);
+  }
+
+  function footerMeta(data) {
+    return [data.postsLabel || '', data.windowLabel || ''].filter(Boolean).join('  ·  ');
+  }
+
+  function drawStoryFooter(g, th, data, x, inner) {
+    var url = data.displayUrl || '';
+    var meta = footerMeta(data);
+    var fy = th.height - th.safeBottom - (th.footerNudge || 0);
+    g.font = fontOf(th.weightUrl, th.urlSize, th.fontData);
+    var urlH = inkBox(g, url || 'thecrowdtape.com').h;
+    g.font = fontOf(th.weightBody, th.metaSize, th.fontBody);
+    var metaH = inkBox(g, meta || '原帖').h;
+    var posts = data.postsLabel || '';
+    var win = data.windowLabel || '';
+    if (meta && g.measureText(meta).width <= inner) {
+      g.fillStyle = th.muted;
+      fillTop(g, meta, x, fy - urlH - th.metaGap - metaH);
+    } else if (posts || win) {
+      var lines = [posts, win].filter(Boolean);
+      var y = fy - urlH - 8 - lines.length * (metaH + 6);
+      g.fillStyle = th.muted;
+      for (var i = 0; i < lines.length; i++) {
+        g.font = fontOf(th.weightBody, th.metaSize, th.fontBody);
+        fillTop(g, fit(g, lines[i], inner), x, y);
+        y += metaH + 6;
+      }
+    }
+    g.font = fontOf(th.weightUrl, th.urlSize, th.fontData);
+    g.fillStyle = th.accent;
+    fillTop(g, fit(g, url, inner), x, fy - urlH);
+  }
+
+  function drawOgFooter(g, th, data) {
+    var url = data.displayUrl || '';
+    var meta = footerMeta(data);
+    var fy = th.height - th.safeBottom;
+    g.font = fontOf(th.weightUrl, th.urlSize, th.fontData);
+    var urlH = inkBox(g, url || 'thecrowdtape.com').h;
+    var urlW = g.measureText(url).width;
+    g.font = fontOf(th.weightBody, th.metaSize, th.fontBody);
+    var metaH = inkBox(g, meta || 'posts').h;
+    var maxMeta = th.width - th.marginX - urlW - th.marginX - 24;
+    if (meta && g.measureText(meta).width > maxMeta) meta = data.postsLabel || '';
+    if (meta && g.measureText(meta).width > maxMeta) meta = fit(g, meta, Math.max(40, maxMeta));
+    var metaW = meta ? g.measureText(meta).width : 0;
+    var urlMax = meta ? (th.width - th.marginX * 2 - metaW - 24) : (th.width - th.marginX * 2);
+    g.font = fontOf(th.weightUrl, th.urlSize, th.fontData);
+    g.fillStyle = th.accent;
+    fillTop(g, fit(g, url, Math.max(40, urlMax)), th.marginX, fy - urlH);
+    if (meta) {
+      g.font = fontOf(th.weightBody, th.metaSize, th.fontBody);
+      g.fillStyle = th.muted;
+      fillTop(g, meta, th.width - th.marginX - metaW, fy - metaH);
+    }
   }
 
   function paintStory(g, th, data, icon, faces) {
     var x = th.marginX;
-    var y = th.safeTop;
     var inner = th.width - th.marginX * 2;
     g.fillStyle = th.bg;
     g.fillRect(0, 0, th.width, th.height);
+    var y = th.safeTop + (th.brandNudge || 0);
     y = drawBrand(g, th, icon, x, y, inner);
-    g.textBaseline = 'top';
-    g.fillStyle = th.muted;
-    g.font = th.weightDisplay + ' ' + th.viewSize + 'px ' + th.fontDisplay;
-    g.fillText(fit(g, data.viewLabel || '', inner), x, y);
-    y += th.viewSize + th.sectionGap;
-    if (data.ticker) {
-      y = drawHero(g, th, data, x, y, inner);
-      var excerpts = (data.excerpts || []).slice(0, th.maxExcerpts != null ? th.maxExcerpts : 4);
-      if (excerpts.length) {
-        y += th.sectionGap;
-        g.strokeStyle = th.line;
-        g.lineWidth = th.rule;
-        g.beginPath();
-        g.moveTo(x, y + 0.5);
-        g.lineTo(x + inner, y + 0.5);
-        g.stroke();
-        y += th.sectionGap;
-        var limit = th.height - th.safeBottom - th.urlSize - th.headerGap;
-        for (var i = 0; i < excerpts.length; i++) {
-          var row = excerpts[i];
-          var textW = Math.max(40, inner - th.avatar - th.avatarGap);
-          var box = excerptHeight(g, th, row, textW);
-          if (y + box.h > limit) break;
-          drawExcerpt(g, th, row, faces[i], x, y, inner);
-          y += box.h + th.excerptGap;
-        }
-      }
+    y += th.brandGap;
+    if (data.ticker) y = drawTickerHero(g, th, data, x, y, inner);
+    else if (data.headline || data.badge || data.bigValue) y = drawHeadlineHero(g, th, data, x, y, inner);
+    var rows = (data.excerpts || []).slice(0, th.maxExcerpts != null ? th.maxExcerpts : 4);
+    var listBot = th.height - th.safeBottom - (th.footerH || 0);
+    if (rows.length && y + 40 < listBot) {
+      /* Ticker heroes already close with bearGap. Headline heroes need a small lead-in. */
+      if (!data.ticker) y += Math.round(th.headerGap * 0.5);
+      drawCommentRows(g, th, rows, faces || [], x, y, inner, listBot);
     }
-    drawUrl(g, th, data, x, inner);
+    drawStoryFooter(g, th, data, x, inner);
   }
 
   function paintWide(g, th, data, icon, faces) {
     var x = th.marginX;
-    var y = th.safeTop;
     var full = th.width - th.marginX * 2;
     g.fillStyle = th.bg;
     g.fillRect(0, 0, th.width, th.height);
-    var excerpts = (data.excerpts || []).slice(0, th.maxExcerpts != null ? th.maxExcerpts : 4);
-    var split = !!(data.ticker && excerpts.length && th.colW);
-    var leftW = split ? th.colW : full;
-    y = drawBrand(g, th, icon, x, y, leftW);
-    g.textBaseline = 'top';
-    g.fillStyle = th.muted;
-    g.font = th.weightDisplay + ' ' + th.viewSize + 'px ' + th.fontDisplay;
-    g.fillText(fit(g, data.viewLabel || '', leftW), x, y);
-    y += th.viewSize + th.sectionGap;
-    if (data.ticker) y = drawHero(g, th, data, x, y, leftW);
+    var rows = (data.excerpts || []).slice(0, th.maxExcerpts != null ? th.maxExcerpts : 4);
+    var split = !!(rows.length && th.divider);
+    var leftW = split ? Math.max(120, th.divider - th.marginX - 16) : full;
+    var y = th.safeTop + (th.brandNudge || 0);
+    y = drawBrand(g, th, icon, x, y, split ? leftW : full);
+    y += th.brandGap;
+    if (data.ticker) drawTickerHero(g, th, data, x, y, leftW);
+    else if (data.headline || data.badge || data.bigValue) drawHeadlineHero(g, th, data, x, y, leftW);
     if (split) {
-      var rx = x + th.colW + th.sectionGap;
-      var rw = th.width - th.marginX - rx;
-      g.strokeStyle = th.line;
-      g.lineWidth = th.rule;
-      var ruleBottom = th.height - th.safeBottom - th.urlSize - th.headerGap;
-      g.beginPath();
-      g.moveTo(x + th.colW + th.sectionGap / 2, th.safeTop);
-      g.lineTo(x + th.colW + th.sectionGap / 2, ruleBottom);
-      g.stroke();
-      var ry = th.safeTop;
-      var limit = th.height - th.safeBottom - th.headerGap;
-      for (var i = 0; i < excerpts.length; i++) {
-        var row = excerpts[i];
-        var textW = Math.max(40, rw - th.avatar - th.avatarGap);
-        var box = excerptHeight(g, th, row, textW);
-        if (ry + box.h > limit) break;
-        drawExcerpt(g, th, row, faces[i], rx, ry, rw);
-        ry += box.h + th.excerptGap;
-      }
+      var rightX = th.divider + 10;
+      var rightW = th.width - th.marginX - rightX;
+      var listTop = th.safeTop + th.logo + 12;
+      var listBot = th.height - th.safeBottom - (th.footerReserve || 0);
+      drawCommentRows(g, th, rows, faces || [], rightX, listTop, rightW, listBot);
     }
-    drawUrl(g, th, data, x, leftW);
-  }
-
-  function lineStep(th, size) {
-    var ratio = (th.excerptLine && th.excerptSize) ? (th.excerptLine / th.excerptSize) : 1.35;
-    return Math.max(size, Math.round(size * ratio));
-  }
-
-  function paintHighlight(g, th, data, icon) {
-    var x = th.marginX;
-    var y = th.safeTop;
-    var inner = th.width - th.marginX * 2;
-    var color = inkOf(th, data.kind);
-    g.fillStyle = th.bg;
-    g.fillRect(0, 0, th.width, th.height);
-    y = drawBrand(g, th, icon, x, y, inner);
-    g.textAlign = 'left';
-    g.textBaseline = 'top';
-    g.fillStyle = th.muted;
-    g.font = th.weightDisplay + ' ' + th.viewSize + 'px ' + th.fontDisplay;
-    g.fillText(fit(g, data.viewLabel || '', inner), x, y);
-    y += th.viewSize + th.sectionGap;
-    if (data.badge) {
-      var padX = 18;
-      var bh = th.badgeSize + 18;
-      g.font = th.weightBadge + ' ' + th.badgeSize + 'px ' + th.fontBody;
-      var bw = Math.min(inner, g.measureText(data.badge).width + padX * 2);
-      g.fillStyle = th.pill;
-      roundRect(g, x, y, bw, bh, bh / 2);
-      g.fill();
-      g.fillStyle = color;
-      g.textBaseline = 'middle';
-      g.fillText(fit(g, data.badge, Math.max(8, bw - padX * 2)), x + padX, y + bh / 2);
-      g.textBaseline = 'top';
-      y += bh + th.headerGap;
-    }
-    var hSize = th.layout === 'wide' ? th.nameSize : th.brandSize;
-    var hStep = lineStep(th, hSize);
-    g.fillStyle = th.fg;
-    g.font = th.weightDisplay + ' ' + hSize + 'px ' + th.fontDisplay;
-    var hLines = wrapText(g, data.headline || '', inner, th.excerptLines || 3);
-    for (var hi = 0; hi < hLines.length; hi++) {
-      g.fillText(hLines[hi], x, y);
-      y += hStep;
-    }
-    if (hLines.length) y += Math.round(th.headerGap * 0.5);
-    if (data.tickers && data.tickers.length) {
-      g.fillStyle = th.fg;
-      g.font = th.weightData + ' ' + th.metaSize + 'px ' + th.fontData;
-      g.fillText(fit(g, data.tickers.map(function (t) { return '$' + t; }).join(' · '), inner), x, y);
-      y += th.metaSize + th.headerGap;
-    }
-    var points = (data.points || []).slice(0, 3);
-    var urlTop = th.height - th.safeBottom - th.urlSize;
-    var sourceH = data.source ? (lineStep(th, th.handleSize) + th.headerGap) : 0;
-    var limit = urlTop - th.headerGap - sourceH;
-    if (points.length && y < limit) {
-      g.strokeStyle = th.line;
-      g.lineWidth = th.rule;
-      g.beginPath();
-      g.moveTo(x, y + 0.5);
-      g.lineTo(x + inner, y + 0.5);
-      g.stroke();
-      y += th.sectionGap;
-    }
-    var col = th.badgeSize + th.headerGap;
-    var textW = Math.max(40, inner - col);
-    var pStep = lineStep(th, th.excerptSize);
-    for (var i = 0; i < points.length; i++) {
-      g.font = th.weightBody + ' ' + th.excerptSize + 'px ' + th.fontBody;
-      var lines = wrapText(g, points[i], textW, th.excerptLines || 3);
-      var boxH = Math.max(th.badgeSize, lines.length * pStep);
-      if (y + boxH > limit) break;
-      g.fillStyle = color;
-      g.font = th.weightBadge + ' ' + th.badgeSize + 'px ' + th.fontBody;
-      g.fillText(String(i + 1), x, y);
-      g.fillStyle = th.fg;
-      g.font = th.weightBody + ' ' + th.excerptSize + 'px ' + th.fontBody;
-      var ty = y;
-      for (var k = 0; k < lines.length; k++) {
-        g.fillText(lines[k], x + col, ty);
-        ty += pStep;
-      }
-      y += boxH + th.excerptGap;
-    }
-    if (data.source && y + lineStep(th, th.handleSize) <= urlTop - th.headerGap) {
-      g.fillStyle = th.muted;
-      g.font = th.weightBody + ' ' + th.handleSize + 'px ' + th.fontBody;
-      var srcLines = wrapText(g, data.source, inner, 2);
-      var room = urlTop - th.headerGap - y;
-      var srcStep = lineStep(th, th.handleSize);
-      for (var s = 0; s < srcLines.length; s++) {
-        if (srcStep > room) break;
-        g.fillText(srcLines[s], x, y);
-        y += srcStep;
-        room -= srcStep;
-      }
-    }
-    drawUrl(g, th, data, x, inner);
+    drawOgFooter(g, th, data);
   }
 
   function paint(g, th, data, icon, faces) {
-    if (data && data.mode === 'hl') paintHighlight(g, th, data, icon);
-    else if (th.layout === 'wide') paintWide(g, th, data, icon, faces || []);
+    if (th.layout === 'wide') paintWide(g, th, data, icon, faces || []);
     else paintStory(g, th, data, icon, faces || []);
   }
 
@@ -1115,7 +1567,9 @@ window.CT_SHARE_OG_THEME = {
     var tickers = (data.tickers || []).join(',');
     return [
       th.width, th.height, th.layout || '', data.mode || '', data.url, data.view, data.ticker, data.name,
-      data.kind, data.badge, data.meta, data.text, data.headline || '', tickers, points, data.source || '', rows,
+      data.kind, data.badge, data.meta, data.text, data.headline || '', data.retText || '',
+      data.postsLabel || '', data.windowLabel || '', data.bigValue || '', data.bigLabel || '',
+      tickers, points, data.source || '', rows,
     ].join('~');
   }
 
