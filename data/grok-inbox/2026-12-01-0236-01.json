@@ -1,1 +1,74 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2127387743915327647": {
+      "en_summary": "Strategy $MSTR purchased 1,195 Bitcoin for $71.5 million at an average price of $59,842, bringing total holdings to 852,500 BTC acquired for $64.3 billion at an average cost of $75,424. The company raised $22.8 million through stock sales and repurchased $227.1 million in STRC preferred shares. It now holds $3.71 billion in USD reserves and $810.6 million in additional cash while continuing Bitcoin accumulation.",
+      "zh_summary": "Strategy $MSTR 以平均價格 59,842 美元購入 1,195 枚比特幣，花費 7,150 萬美元，總持有量增至 852,500 枚，收購成本 643 億美元，平均 75,424 美元。公司透過股票銷售籌集 2,280 萬美元，並回購 2.271 億美元 STRC 優先股。目前持有 37.1 億美元儲備及額外 8.106 億美元現金，同時繼續累積比特幣。",
+      "tickers": ["MSTR"],
+      "stance": "睇好",
+      "stance_by_ticker": {"MSTR": "睇好"},
+      "horizon": "長線",
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"MSTR": "增持 BTC 至 852,500 枚，平均成本 75,424 美元，持有大量現金儲備"}
+    },
+    "2127387704283599107": {
+      "en_summary": "Strive acquired 48 $BTC for $3 million at an average cost of $62,257 per bitcoin, bringing total holdings to 43,452 BTC. Mentioned tickers $ASST $SATA $SATS.",
+      "zh_summary": "Strive 以平均成本每枚 62,257 美元購入 48 枚 $BTC，花費 300 萬美元，總持有量增至 43,452 枚。提及代號 $ASST $SATA $SATS。",
+      "tickers": ["ASST", "SATA", "SATS"],
+      "stance": "睇好",
+      "stance_by_ticker": {"ASST": "睇好", "SATA": "睇好", "SATS": "睇好"},
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"ASST": "收購更多 BTC，總持有 43,452 枚"}
+    },
+    "2127387222458744896": {
+      "en_summary": "A big week for software earnings with Salesforce $CRM, Snowflake $SNOW, MongoDB $MDB, Okta $OKTA, Rubrik $RBRK, GitLab $GTLB, UiPath $PATH and DocuSign $DOCU all reporting. Plenty of management commentary to look forward to.",
+      "zh_summary": "軟件公司財報重要一週，Salesforce $CRM、Snowflake $SNOW、MongoDB $MDB、Okta $OKTA、Rubrik $RBRK、GitLab $GTLB、UiPath $PATH 及 DocuSign $DOCU 均將公布業績。可期待大量管理層評論。",
+      "tickers": ["CRM", "SNOW", "MDB", "OKTA", "RBRK", "GTLB", "PATH", "DOCU"],
+      "stance": "中性",
+      "stance_by_ticker": {"CRM": "中性", "SNOW": "中性", "MDB": "中性", "OKTA": "中性", "RBRK": "中性", "GTLB": "中性", "PATH": "中性", "DOCU": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127387185485640095": {
+      "en_summary": "ETFs holding the most $ANT (Anthropic): Baron First Principles ETF 4.1%, Capital Group Growth ETF 2.9%, iShares Dynamic Equity Active ETF 2.5%, Natixis Loomis Sayles Focused Growth ETF 2.3%, Alger 35 ETF 2.1%, and others down to 1.4%.",
+      "zh_summary": "持有最多 $ANT（Anthropic）的 ETF：Baron First Principles ETF 4.1%、Capital Group Growth ETF 2.9%、iShares Dynamic Equity Active ETF 2.5%、Natixis Loomis Sayles Focused Growth ETF 2.3%、Alger 35 ETF 2.1%，以及其他低至 1.4%。",
+      "tickers": ["ANT"],
+      "stance": "中性",
+      "stance_by_ticker": {"ANT": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127387083748880768": {
+      "en_summary": "New analysis on how bonds finally acted like bonds during the recent selloff and have taken a step towards regaining 60/40 investors' trust. Compared to $GLD (out to lunch) and $BTAL (one of the best non-leveraged bubble burst hedges).",
+      "zh_summary": "新分析指出，在近期拋售中債券終於表現得像債券，並向重獲 60/40 投資者信任邁出一步。與 $GLD（未參與）及 $BTAL（最佳非槓桿泡沫破裂對沖之一）比較。",
+      "tickers": ["GLD", "BTAL"],
+      "stance": "中性",
+      "stance_by_ticker": {"GLD": "中性", "BTAL": "睇好"},
+      "horizon": null,
+      "basis": "宏觀",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "yields",
+      "macro_impact": "中性",
+      "ticker_notes": {"BTAL": "最佳非槓桿泡沫破裂對沖之一"}
+    }
+  }
+}
