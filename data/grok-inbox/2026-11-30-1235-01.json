@@ -1,1 +1,74 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2127186464601747542": {
+      "en_summary": "$SPX gamma map showing negative gamma slope steepens above 7350 and continues into 7500s before flattening 7650-7700. Doesn't mean it goes there but the setup and fuel is there. Important to stay above 7250 which is the largest negative gamma bar. Dealers are short puts at that strike since Dec 31st 7250 puts are a long put hedge from a customer. Higher SPX above 7250 shrinks dealers exposure fast. Decline in volatility would spur vanna flows to upside and more dealer buying of futures. Break under 7250 fades bullish picture as ITM put delta grows forcing dealers to short futures. Volatility should persist into first week of Dec.",
+      "zh_summary": "$SPX gamma 圖顯示負 gamma 斜率在 7350 以上陡峭，並持續進入 7500 區間，然後在 7650-7700 趨於平坦。這不意味著一定到達那裡，但設置和燃料已備。重要的是維持在 7250 以上，這是圖中最大負 gamma 柱。由於 12 月 31 日 7250 看跌期權是客戶的長看跌對沖，交易商在該行使價做空看跌。SPX 高於 7250 時交易商敞口快速縮小。波動率下降將刺激 vanna 流動至上行並觸發更多交易商期貨買入。若跌破 7250，看漲圖景減弱，因價內看跌 delta 增長迫使交易商做空期貨。波動應持續至 12 月第一週。",
+      "tickers": ["SPY"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPY": "中性"},
+      "horizon": null,
+      "basis": "技術面",
+      "specific": true,
+      "macro": true,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127185751406227474": {
+      "en_summary": "Good read from @mattmday on $AMZN's chip ambitions. Bloomberg feature on Amazon's AI chip ambitions setting it on course to compete with Nvidia.",
+      "zh_summary": "來自 @mattmday 關於 $AMZN 芯片野心的好文章。彭博專題報道亞馬遜 AI 芯片野心使其走上與英偉達競爭的道路。",
+      "tickers": ["AMZN", "NVDA"],
+      "stance": "中性",
+      "stance_by_ticker": {"AMZN": "中性", "NVDA": "中性"},
+      "horizon": null,
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127184895604851155": {
+      "en_summary": "$ES_F quickly up 30 points now key to hold above that 7300 to start week with 7250 the more pivotal zone. One day left in November and the monthly VWAP up at 7418 currently would be a nice target into Mon/Tues. Big VPOC at 7362.50 also a first target on the futures. Bigger picture if this breadth keeps rising and implied vol's continue to decline no reason why cant rally straight up to 7600 VPOC up above to squeeze shorts.",
+      "zh_summary": "$ES_F 快速上漲 30 點，現在關鍵是維持在 7300 以上開始本週，7250 是更關鍵區域。十一月還剩一天，目前月度 VWAP 在 7418 將是週一/週二的好目標。期貨上大 VPOC 在 7362.50 也是第一目標。更大圖景如果廣度持續上升且隱含波動率繼續下降，沒有理由不能直接上漲至 7600 VPOC 以上擠壓空頭。",
+      "tickers": ["SPY"],
+      "stance": "睇好",
+      "stance_by_ticker": {"SPY": "睇好"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": true,
+      "macro": true,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"SPY": "目標 7418 VWAP 和 7362.50 VPOC，更大至 7600"}
+    },
+    "2127181549644730511": {
+      "en_summary": "Not sure why you’re focused on the supply side of the equation when it’s demand that drives revenues and earnings. This is reminiscent of Elon’s 2021-2022 focus on $TSLA EV production rather than demand - it’s as if they build it, the demand will just magically materialize?",
+      "zh_summary": "不確定為什麼你專注於供應方，而需求才是驅動收入和盈利的因素。這讓人想起埃隆 2021-2022 年專注於 $TSLA EV 生產而非需求，好像建好就會有需求自動出現。",
+      "tickers": ["TSLA"],
+      "stance": "中性",
+      "stance_by_ticker": {"TSLA": "中性"},
+      "horizon": null,
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127181376164151342": {
+      "en_summary": "$SPCX / $TSLA: SPACEX AND TESLA ARE CLOSING IN ON A MERGER, WSJ REPORTS. The two companies are nearing an all-stock deal that could be reached before year-end or soon after. It would be the largest corporate tie-up ever. Investors and advisers think Tesla holders may need a premium of about 20% or more.",
+      "zh_summary": "$SPCX / $TSLA：SpaceX 和特斯拉正在接近合併，WSJ 報道。兩家公司接近全股票交易，可能在年底前或不久後達成。這將是史上最大企業綁定。投資者和顧問認為特斯拉股東可能需要約 20% 或更多溢價。",
+      "tickers": ["SPCX", "TSLA"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPCX": "中性", "TSLA": "中性"},
+      "horizon": null,
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"TSLA": "股東可能需約 20% 或更多溢價"}
+    }
+  }
+}
