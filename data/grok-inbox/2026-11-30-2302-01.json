@@ -1,1 +1,90 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2127406158323523625": {
+      "en_summary": "It seems quite reasonable that we need 4 different 2x short $ANT ETFs: $ANS, $ANTD, $ANTQ, $ANTZ.",
+      "zh_summary": "似乎相当合理，我們需要 4 種不同的 2 倍做空 $ANT ETF：$ANS、$ANTD、$ANTQ、$ANTZ。",
+      "tickers": ["ANT", "ANS", "ANTD", "ANTQ", "ANTZ"],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "ANT": "中性",
+        "ANS": "中性",
+        "ANTD": "中性",
+        "ANTQ": "中性",
+        "ANTZ": "中性"
+      },
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127406082977132748": {
+      "en_summary": "Anthropic delays pretraining of its next frontier model by at least six weeks from November to January. General release of new frontier models paused pending better misuse classifiers. 14-day hold before new models can be used for capabilities research. Delay was not due to any safety or security incidents. Will extend the delay if not satisfied with safety and security progress by January. $ANT. (Reposted by @KawzInvests, quoting @DarioAmodei on pacing the AI frontier.)",
+      "zh_summary": "Anthropic 將其下一代前沿模型的預訓練延遲至少六週，從 11 月延至 1 月。新前沿模型的一般發布暫停，待更好的濫用分類器就緒。新模型用於能力研究前有 14 天等待期。延遲並非因任何安全或安全事件。若至 1 月仍不滿意安全與保安進展，將延長延遲。$ANT。（由 @KawzInvests 轉載，引用 @DarioAmodei 關於放慢 AI 前沿步伐的內容。）",
+      "tickers": ["ANT"],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "ANT": "中性"
+      },
+      "horizon": null,
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127405488111333408": {
+      "en_summary": "Cantor Fitzgerald says Rocket Lab $RKLB shares are materially undervalued and calls this a great entry point. The firm keeps its Overweight rating and $111 target. It points to 101 successful launches, a growing launch lineup, a diversified customer base and the pending Iridium deal, expected to close in 1H27. Cantor stays optimistic ahead of Neutron's commercial debut.",
+      "zh_summary": "Cantor Fitzgerald 表示 Rocket Lab $RKLB 股份嚴重低估，並稱此為絕佳入場點。該公司維持超重評級及 111 美元目標價。指出 101 次成功發射、日益擴大的發射陣容、多元化客戶群，以及預計 2027 年上半年完成的 Iridium 交易。Cantor 對 Neutron 商業首飛保持樂觀。",
+      "tickers": ["RKLB"],
+      "stance": "眼好",
+      "stance_by_ticker": {
+        "RKLB": "眼好"
+      },
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {
+        "RKLB": "Cantor Fitzgerald Overweight with $111 target, materially undervalued entry point citing launches and pending Iridium deal"
+      }
+    },
+    "2127405296351887660": {
+      "en_summary": "NVIDIA $NVDA announces expanded national security and export controls compliance programs.",
+      "zh_summary": "NVIDIA $NVDA 宣布擴大國家安全及出口管制合規計劃。",
+      "tickers": ["NVDA"],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "NVDA": "中性"
+      },
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127405288302997730": {
+      "en_summary": "AST SpaceMobile $ASTS: BlueBird 17 is on its way to the Cape. BlueBirds 18 and 19 are already completed and will follow soon. AST SpaceMobile says production is now underway through spacecraft #53.",
+      "zh_summary": "AST SpaceMobile $ASTS：BlueBird 17 正前往 Cape。BlueBird 18 和 19 已完成，將隨後跟進。AST SpaceMobile 表示生產已進行至太空船 #53。",
+      "tickers": ["ASTS"],
+      "stance": "眼好",
+      "stance_by_ticker": {
+        "ASTS": "眼好"
+      },
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    }
+  }
+}
