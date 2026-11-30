@@ -1,1 +1,74 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2127198682273448288": {
+      "en_summary": "Elite Options TRADE IDEAS for week of Dec 4th: $MU Dec 2 700C above 652 target 700, 720 SL 640. $TSLA Dec 4 410C above 400 target 410, 414 SL 393. $SPX Dec 2 7400C above 7300 target 7350, 7400, 7430 SL 7275. $SPX Dec 2 7050P under 7150 target 7100, 7070, 7050 SL 7175. $QQQ Dec 2 655C above 652 target 662, 676 SL 648.",
+      "zh_summary": "精英期權交易點子，12 月 4 日當週：$MU 12 月 2 日 700C 高於 652，目標 700、720，止損 640。$TSLA 12 月 4 日 410C 高於 400，目標 410、414，止損 393。$SPX 12 月 2 日 7400C 高於 7300，目標 7350、7400、7430，止損 7275。$SPX 12 月 2 日 7050P 低於 7150，目標 7100、7070、7050，止損 7175。$QQQ 12 月 2 日 655C 高於 652，目標 662、676，止損 648。",
+      "tickers": ["MU", "TSLA", "SPY", "QQQ"],
+      "stance": "中性",
+      "stance_by_ticker": {"MU": "睇好", "TSLA": "睇好", "SPY": "中性", "QQQ": "睇好"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"MU": "目標 700 720", "TSLA": "目標 410 414", "QQQ": "目標 662 676"}
+    },
+    "2127198560257216856": {
+      "en_summary": "Is this current market environment leading to the next 2000 or 2008 downturn? $SPY $QQQ $IWM",
+      "zh_summary": "當前市場環境是否正導致下一次 2000 年或 2008 年式的下跌？$SPY $QQQ $IWM",
+      "tickers": ["SPY", "QQQ", "IWM"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPY": "中性", "QQQ": "中性", "IWM": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": true,
+      "macro_theme": "growth",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    },
+    "2127198449355366684": {
+      "en_summary": "$QQQ Trade Idea: Dec 2 655C. Trigger 652, targets 662, 676, stop 648. QQQ closed at 650.99 right at 651 level, finishing week up 7% closing at highs. Monday high of 657 is big level; if through 657 can see move to 662 then 676. If lose 645 can drop to 638, 630.",
+      "zh_summary": "$QQQ 交易點子：12 月 2 日 655C。觸發 652，目標 662、676，止損 648。QQQ 收於 650.99，正好在 651 水平，本週上漲 7% 收於高點。週一高點 657 是重要水平；突破 657 可見上漲至 662 再至 676。若失守 645 可能回落至 638、630。",
+      "tickers": ["QQQ"],
+      "stance": "睇好",
+      "stance_by_ticker": {"QQQ": "睇好"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"QQQ": "目標 662 676，止損 648"}
+    },
+    "2127197171648692658": {
+      "en_summary": "$SPX Trade Ideas. Bullish Dec 2 7400C trigger 7300 targets 7350 7400 7430 stop 7275. Bearish Dec 2 7050P trigger 7150 targets 7100 7070 7050 stop 7175. SPX closed 7297.49 after tagging 7304. Bounced 6% last week after NVIDIA reinstated Jensen Huang bringing AI trade back. Higher inflation report flushed to 6970 then bought back near 7300. 7300 key level. If holds push to 7350 7400. If dead cat bounce watch 7150 for puts.",
+      "zh_summary": "$SPX 交易點子。看多 12 月 2 日 7400C 觸發 7300 目標 7350 7400 7430 止損 7275。看空 12 月 2 日 7050P 觸發 7150 目標 7100 7070 7050 止損 7175。SPX 收於 7297.49，曾觸及 7304。上週反彈 6%，因英偉達恢復黃仁勳帶動 AI 交易。高於預期通脹報告將價格打至 6970 後買回接近 7300。7300 是關鍵水平。若守住可推至 7350 7400。若死貓反彈則關注 7150 轉空。",
+      "tickers": ["SPY", "NVDA"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPY": "中性", "NVDA": "中性"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": true,
+      "macro": true,
+      "macro_theme": "inflation",
+      "macro_impact": "中性",
+      "ticker_notes": {"SPY": "看多目標 7350-7430，看空 7100-7050"}
+    },
+    "2127196293395366326": {
+      "en_summary": "Starting the December $100 to $100,000 account challenge tomorrow. Last time made millions and many retired by following. Like the post for full access to free account challenge group with all trades. $SPY",
+      "zh_summary": "明天開始十二月 100 美元到 10 萬美元帳戶挑戰。上次跟隨我們賺了數百萬，許多人退休。點讚此帖以獲得免費帳戶挑戰群組完全訪問權，包括所有交易。$SPY",
+      "tickers": ["SPY"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPY": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    }
+  }
+}
