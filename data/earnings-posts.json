@@ -1,27 +1,6 @@
 {
  "queue": [
   {
-   "t": "D",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-10-31 01:32",
-   "backlog": true
-  },
-  {
-   "t": "DASH",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-10-31 05:34",
-   "backlog": true
-  },
-  {
-   "t": "DLR",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-10-31 05:34",
-   "backlog": true
-  },
-  {
    "t": "ETR",
    "end": "2026-09-30",
    "label": "FY2026 Q3",
@@ -127,13 +106,6 @@
    "backlog": true
   },
   {
-   "t": "MELI",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-05 19:56",
-   "backlog": true
-  },
-  {
    "t": "AJG",
    "end": "2026-09-30",
    "label": "FY2026 Q3",
@@ -176,13 +148,6 @@
    "backlog": true
   },
   {
-   "t": "EOG",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-06 08:21",
-   "backlog": true
-  },
-  {
    "t": "APO",
    "end": "2026-09-30",
    "label": "FY2026 Q3",
@@ -222,13 +187,6 @@
    "end": "2026-09-30",
    "label": "FY2026 Q3",
    "found_hkt": "2026-11-07 02:11",
-   "backlog": true
-  },
-  {
-   "t": "ORLY",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-07 08:04",
    "backlog": true
   },
   {
@@ -362,6 +320,13 @@
    "end": "2025-06-30",
    "label": "FY2025 Q2",
    "found_hkt": "2026-11-11 00:00",
+   "backlog": true
+  },
+  {
+   "t": "CVE",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-04 00:00",
    "backlog": true
   }
  ],
@@ -2384,6 +2349,65 @@
    "backlog": true,
    "posted": "2026-11-30",
    "slot": "1000"
+  },
+  {
+   "t": "D",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-10-31 01:32",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "DASH",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-10-31 05:34",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "DLR",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-10-31 05:34",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "WMT",
+   "end": "2026-10-31",
+   "label": "FY2027 Q3",
+   "found_hkt": "2026-12-01 08:19",
+   "posted": "2026-12-01",
+   "slot": "1000"
+  },
+  {
+   "t": "EOG",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-06 08:21",
+   "backlog": true,
+   "posted": "2026-12-01",
+   "slot": "1000"
+  },
+  {
+   "t": "MELI",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-05 19:56",
+   "backlog": true,
+   "posted": "2026-12-01",
+   "slot": "1000"
+  },
+  {
+   "t": "ORLY",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-07 08:04",
+   "backlog": true,
+   "posted": "2026-12-01",
+   "slot": "1000"
   }
  ],
  "slots": {
@@ -2400,9 +2424,9 @@
    "items": []
   },
   "1000": {
-   "day": "2026-11-30",
+   "day": "2026-12-01",
    "post_at": "10:00",
-   "made_hkt": "2026-11-30 09:02",
+   "made_hkt": "2026-12-01 08:28",
    "platforms": [
     "x",
     "threads",
@@ -2411,212 +2435,290 @@
    ],
    "items": [
     {
-     "t": "PBR",
-     "name": "Petróleo Brasileiro S.A. - Petrobras",
-     "label": "FY2025 Q2",
-     "end": "2025-06-30",
-     "mcap": 108523126784,
-     "backlog": true,
-     "tag": "補發",
+     "t": "WMT",
+     "name": "Walmart Inc.",
+     "label": "FY2027 Q3",
+     "end": "2026-10-31",
+     "mcap": 1031624982528,
+     "backlog": false,
+     "tag": "",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-5.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-5.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-zh-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-zh-5-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-PBR-en-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-WMT-en-5-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$PBR 剛公布 FY2025 Q2 財報，重點數字整理如下。\n\n・收入 US$210 億，按年 -10.4%\n・毛利率 47.6%｜淨利率 22.6%\n\n只是整理公開財報數字\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #PBR",
-       "threads": "$PBR 剛公布 FY2025 Q2 財報，重點數字整理如下。\n\n・收入 US$210 億，按年 -10.4%\n・毛利率 47.6%｜淨利率 22.6%\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #PBR",
-       "instagram": "$PBR 剛公布 FY2025 Q2 財報，重點數字整理如下。\n\n・收入 US$210 億，按年 -10.4%\n・毛利率 47.6%｜淨利率 22.6%\n\n你覺得 $PBR 這次財報是好是壞？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #PBR",
-       "facebook": "$PBR 剛公布 FY2025 Q2 財報，重點數字整理如下。\n\n・收入 US$210 億，按年 -10.4%\n・毛利率 47.6%｜淨利率 22.6%\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #PBR"
+       "x": "$WMT 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$1,888 億，按年 +5.2%，優於市場預期 0.8%\n\nX 大神怎麼看（近 28 天）：10 個看多、3 個看空\n\n只是整理公開財報數字\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #WMT",
+       "threads": "$WMT 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$1,888 億，按年 +5.2%，優於市場預期 0.8%\n・經調整 EPS $0.65，預期 $0.64 ✅\n・毛利率 25.3%｜淨利率 2.6%\n・最大收入線：Walmart U.S. 佔 67%（按年 +3.6%）\n・自由現金流（過去 4 季）US$129 億\n\nX 大神怎麼看（近 28 天）：10 個看多、3 個看空\n看多 @jonnajarian：Cyber Monday 購物數據顯示經濟強勁\n看空 @danielnewmanUV：47.6x P/E\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #WMT",
+       "instagram": "$WMT 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$1,888 億，按年 +5.2%，優於市場預期 0.8%\n・經調整 EPS $0.65，預期 $0.64 ✅\n・毛利率 25.3%｜淨利率 2.6%\n・最大收入線：Walmart U.S. 佔 67%（按年 +3.6%）\n・自由現金流（過去 4 季）US$129 億\n\nX 大神怎麼看（近 28 天）：10 個看多、3 個看空\n看多 @jonnajarian：Cyber Monday 購物數據顯示經濟強勁\n看空 @danielnewmanUV：47.6x P/E\n\n你覺得 $WMT 這次財報是好是壞？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #WMT",
+       "facebook": "$WMT 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$1,888 億，按年 +5.2%，優於市場預期 0.8%\n・經調整 EPS $0.65，預期 $0.64 ✅\n・毛利率 25.3%｜淨利率 2.6%\n・最大收入線：Walmart U.S. 佔 67%（按年 +3.6%）\n・自由現金流（過去 4 季）US$129 億\n\nX 大神怎麼看（近 28 天）：10 個看多、3 個看空\n看多 @jonnajarian：Cyber Monday 購物數據顯示經濟強勁\n看空 @danielnewmanUV：47.6x P/E\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #WMT"
       },
       "en": {
-       "x": "$PBR just reported FY2025 Q2. Here are the numbers that matter.\n\n・Revenue $21.04B, -10.4% YoY\n\nWhat X accounts say\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #PBR",
+       "x": "$WMT just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $188.8B, +5.2% YoY, beat estimates by 0.8%\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #WMT",
        "threads": "",
        "instagram": "",
-       "facebook": "$PBR just reported FY2025 Q2. Here are the numbers that matter.\n\n・Revenue $21.04B, -10.4% YoY\n・Gross margin 47.6% | Net margin 22.6%\n\nWhat X accounts say\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #PBR"
+       "facebook": "$WMT just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $188.8B, +5.2% YoY, beat estimates by 0.8%\n・Adjusted EPS $0.65 vs $0.64 expected ✅\n・Gross margin 25.3% | Net margin 2.6%\n・Biggest line: Walmart U.S., 67% of revenue (+3.6% YoY)\n・Free cash flow (last 4 quarters) $12.91B\n\nWhat X accounts say (28 days): 10 bullish, 3 bearish\nBull @jonnajarian: Jon Najarian on Cyber Monday told Hena Doba on @NewsNation Prime that shopping numbers say the economy is str…\nBear @danielnewmanUV: Costco: 53.7x P/E, $WMT\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #WMT"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/PBR/",
-      "en": "https://thecrowdtape.com/en/earnings/PBR/"
+      "zh": "https://thecrowdtape.com/zh/earnings/WMT/",
+      "en": "https://thecrowdtape.com/en/earnings/WMT/"
      },
      "ig": true
     },
     {
-     "t": "CNQ",
-     "name": "Canadian Natural Resources Limited",
+     "t": "EOG",
+     "name": "EOG Resources, Inc.",
      "label": "FY2026 Q3",
      "end": "2026-09-30",
-     "mcap": 93961945088,
+     "mcap": 78560731136,
      "backlog": true,
      "tag": "補發",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-4.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-4.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-zh-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-zh-4-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-CNQ-en-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-EOG-en-4-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$CNQ 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$110 億，按年 +41.3%\n・經調整 EPS $1.65，預期 $1.40 ✅\n・毛利率 31.3%｜淨利率 19.2%\n・自由現金流（過去 4 季）US$91.6 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #CNQ",
-       "threads": "$CNQ 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$110 億，按年 +41.3%\n・經調整 EPS $1.65，預期 $1.40 ✅\n・毛利率 31.3%｜淨利率 19.2%\n・自由現金流（過去 4 季）US$91.6 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CNQ",
-       "instagram": "$CNQ 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$110 億，按年 +41.3%\n・經調整 EPS $1.65，預期 $1.40 ✅\n・毛利率 31.3%｜淨利率 19.2%\n・自由現金流（過去 4 季）US$91.6 億\n\n看完 $CNQ 這份成績單，你最在意哪個數字？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CNQ",
-       "facebook": "$CNQ 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$110 億，按年 +41.3%\n・經調整 EPS $1.65，預期 $1.40 ✅\n・毛利率 31.3%｜淨利率 19.2%\n・自由現金流（過去 4 季）US$91.6 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CNQ"
+       "x": "$EOG 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$85.5 億，按年 +46.2%，優於市場預期 17.3%\n・經調整 EPS $4.87，預期 $4.45 ✅\n・淨利率 32.5%\n\n只是整理公開財報數字\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #EOG",
+       "threads": "$EOG 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$85.5 億，按年 +46.2%，優於市場預期 17.3%\n・經調整 EPS $4.87，預期 $4.45 ✅\n・淨利率 32.5%\n・最大收入線：Crude Oil and Condensate 佔 51%（按年 +35.4%）\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #EOG",
+       "instagram": "$EOG 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$85.5 億，按年 +46.2%，優於市場預期 17.3%\n・經調整 EPS $4.87，預期 $4.45 ✅\n・淨利率 32.5%\n・最大收入線：Crude Oil and Condensate 佔 51%（按年 +35.4%）\n\n你覺得 $EOG 這次財報是好是壞？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #EOG",
+       "facebook": "$EOG 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$85.5 億，按年 +46.2%，優於市場預期 17.3%\n・經調整 EPS $4.87，預期 $4.45 ✅\n・淨利率 32.5%\n・最大收入線：Crude Oil and Condensate 佔 51%（按年 +35.4%）\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #EOG"
       },
       "en": {
-       "x": "$CNQ just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $10.97B, +41.3% YoY\n・Adjusted EPS $1.65 vs $1.40 expected ✅\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #CNQ",
+       "x": "$EOG just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $8.55B, +46.2% YoY, beat estimates by 17.3%\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #EOG",
        "threads": "",
        "instagram": "",
-       "facebook": "$CNQ just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $10.97B, +41.3% YoY\n・Adjusted EPS $1.65 vs $1.40 expected ✅\n・Gross margin 31.3% | Net margin 19.2%\n・Free cash flow (last 4 quarters) $9.16B\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #CNQ"
+       "facebook": "$EOG just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $8.55B, +46.2% YoY, beat estimates by 17.3%\n・Adjusted EPS $4.87 vs $4.45 expected ✅\n・Net margin 32.5%\n・Biggest line: Crude Oil and Condensate, 51% of revenue (+35.4% YoY)\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #EOG"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/CNQ/",
-      "en": "https://thecrowdtape.com/en/earnings/CNQ/"
+      "zh": "https://thecrowdtape.com/zh/earnings/EOG/",
+      "en": "https://thecrowdtape.com/en/earnings/EOG/"
      },
      "ig": true
     },
     {
-     "t": "ITUB",
-     "name": "Itaú Unibanco Holding S.A.",
+     "t": "MELI",
+     "name": "MercadoLibre, Inc.",
      "label": "FY2026 Q3",
      "end": "2026-09-30",
-     "mcap": 84428718080,
+     "mcap": 78174461952,
      "backlog": true,
      "tag": "補發",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-5.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-5.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-zh-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-zh-5-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-11-30-1000-ITUB-en-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-MELI-en-5-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$ITUB 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$82.6 億，按年 +8.9%\n・經調整 EPS $0.21，預期 $0.22 ❌\n・淨利率 26.6%\n・自由現金流（過去 4 季）US$117 億\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #ITUB",
-       "threads": "$ITUB 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$82.6 億，按年 +8.9%\n・經調整 EPS $0.21，預期 $0.22 ❌\n・淨利率 26.6%\n・自由現金流（過去 4 季）US$117 億\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ITUB",
-       "instagram": "$ITUB 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$82.6 億，按年 +8.9%\n・經調整 EPS $0.21，預期 $0.22 ❌\n・淨利率 26.6%\n・自由現金流（過去 4 季）US$117 億\n\n看完 $ITUB 這份成績單，你最在意哪個數字？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ITUB",
-       "facebook": "$ITUB 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$82.6 億，按年 +8.9%\n・經調整 EPS $0.21，預期 $0.22 ❌\n・淨利率 26.6%\n・自由現金流（過去 4 季）US$117 億\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ITUB"
+       "x": "$MELI 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$108 億，按年 +45.1%，與市場預期差不多\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n\n只是整理公開財報數字\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #MELI",
+       "threads": "$MELI 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$108 億，按年 +45.1%，與市場預期差不多\n・經調整 EPS $8.83，預期 $9.27 ❌\n・毛利率 40.8%｜淨利率 4.2%\n・最大收入線：Net service revenues and financial income 佔 86%（按年 -48.2%）\n・自由現金流（過去 4 季）US$123 億\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n看多 @StockMarketNerd：巴西新財長市場友好，財政紀律\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MELI",
+       "instagram": "$MELI 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$108 億，按年 +45.1%，與市場預期差不多\n・經調整 EPS $8.83，預期 $9.27 ❌\n・毛利率 40.8%｜淨利率 4.2%\n・最大收入線：Net service revenues and financial income 佔 86%（按年 -48.2%）\n・自由現金流（過去 4 季）US$123 億\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n看多 @StockMarketNerd：巴西新財長市場友好，財政紀律\n\n看完 $MELI 這份成績單，你最在意哪個數字？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MELI",
+       "facebook": "$MELI 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$108 億，按年 +45.1%，與市場預期差不多\n・經調整 EPS $8.83，預期 $9.27 ❌\n・毛利率 40.8%｜淨利率 4.2%\n・最大收入線：Net service revenues and financial income 佔 86%（按年 -48.2%）\n・自由現金流（過去 4 季）US$123 億\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n看多 @StockMarketNerd：巴西新財長市場友好，財政紀律\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MELI"
       },
       "en": {
-       "x": "$ITUB just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $8.26B, +8.9% YoY\n・Adjusted EPS $0.21 vs $0.22 expected ❌\n・Net margin 26.6%\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #ITUB",
+       "x": "$MELI just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $10.75B, +45.1% YoY, in line with estimates\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #MELI",
        "threads": "",
        "instagram": "",
-       "facebook": "$ITUB just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $8.26B, +8.9% YoY\n・Adjusted EPS $0.21 vs $0.22 expected ❌\n・Net margin 26.6%\n・Free cash flow (last 4 quarters) $11.68B\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #ITUB"
+       "facebook": "$MELI just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $10.75B, +45.1% YoY, in line with estimates\n・Adjusted EPS $8.83 vs $9.27 expected ❌\n・Gross margin 40.8% | Net margin 4.2%\n・Biggest line: Net service revenues and financial income, 86% of revenue (-48.2% YoY)\n・Free cash flow (last 4 quarters) $12.25B\n\nWhat X accounts say (28 days): 5 bullish, 0 bearish\nBull @StockMarketNerd: Good news for $MELI, $NU & Brazil: Luiz Carlos Trabuco has been named Brazil’s next Finance Minister. He’s se…\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #MELI"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/ITUB/",
-      "en": "https://thecrowdtape.com/en/earnings/ITUB/"
+      "zh": "https://thecrowdtape.com/zh/earnings/MELI/",
+      "en": "https://thecrowdtape.com/en/earnings/MELI/"
+     },
+     "ig": false
+    },
+    {
+     "t": "ORLY",
+     "name": "O'Reilly Automotive, Inc.",
+     "label": "FY2026 Q3",
+     "end": "2026-09-30",
+     "mcap": 75873804288,
+     "backlog": true,
+     "tag": "補發",
+     "images": {
+      "zh": [
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-4.jpg"
+      ],
+      "en": [
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-4.jpg"
+      ]
+     },
+     "images_x": {
+      "zh": [
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-4.jpg"
+      ],
+      "en": [
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-4.jpg"
+      ]
+     },
+     "images_fb": {
+      "zh": [
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-zh-4-fb.jpg"
+      ],
+      "en": [
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-01-1000-ORLY-en-4-fb.jpg"
+      ]
+     },
+     "posts": {
+      "zh": {
+       "x": "$ORLY 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$51.2 億，按年 +8.8%，優於市場預期 2.1%\n・經調整 EPS $0.97，預期 $0.93 ✅\n・毛利率 52.4%｜淨利率 15.3%\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #ORLY",
+       "threads": "$ORLY 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$51.2 億，按年 +8.8%，優於市場預期 2.1%\n・經調整 EPS $0.97，預期 $0.93 ✅\n・毛利率 52.4%｜淨利率 15.3%\n・自由現金流（過去 4 季）US$21.0 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ORLY",
+       "instagram": "$ORLY 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$51.2 億，按年 +8.8%，優於市場預期 2.1%\n・經調整 EPS $0.97，預期 $0.93 ✅\n・毛利率 52.4%｜淨利率 15.3%\n・自由現金流（過去 4 季）US$21.0 億\n\n看完 $ORLY 這份成績單，你最在意哪個數字？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ORLY",
+       "facebook": "$ORLY 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$51.2 億，按年 +8.8%，優於市場預期 2.1%\n・經調整 EPS $0.97，預期 $0.93 ✅\n・毛利率 52.4%｜淨利率 15.3%\n・自由現金流（過去 4 季）US$21.0 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ORLY"
+      },
+      "en": {
+       "x": "$ORLY just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $5.12B, +8.8% YoY, beat estimates by 2.1%\n・Adjusted EPS $0.97 vs $0.93 expected ✅\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #ORLY",
+       "threads": "",
+       "instagram": "",
+       "facebook": "$ORLY just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $5.12B, +8.8% YoY, beat estimates by 2.1%\n・Adjusted EPS $0.97 vs $0.93 expected ✅\n・Gross margin 52.4% | Net margin 15.3%\n・Free cash flow (last 4 quarters) $2.10B\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #ORLY"
+      }
+     },
+     "url": {
+      "zh": "https://thecrowdtape.com/zh/earnings/ORLY/",
+      "en": "https://thecrowdtape.com/en/earnings/ORLY/"
      },
      "ig": false
     }
@@ -2624,25 +2726,25 @@
   }
  },
  "video": {
-  "day": "2026-11-27",
-  "t": "LOW",
+  "day": "2026-12-01",
+  "t": "WMT",
   "post_at": "11:00",
   "video": {
-   "zh": "https://thecrowdtape.com/og/e/2026-11-27-video-zh.mp4",
-   "en": "https://thecrowdtape.com/og/e/2026-11-27-video-en.mp4"
+   "zh": "https://thecrowdtape.com/og/e/2026-12-01-video-zh.mp4",
+   "en": "https://thecrowdtape.com/og/e/2026-12-01-video-en.mp4"
   },
   "video_cover": {
-   "zh": "https://thecrowdtape.com/og/e/2026-11-27-video-zh-cover.jpg",
-   "en": "https://thecrowdtape.com/og/e/2026-11-27-video-en-cover.jpg"
+   "zh": "https://thecrowdtape.com/og/e/2026-12-01-video-zh-cover.jpg",
+   "en": "https://thecrowdtape.com/og/e/2026-12-01-video-en-cover.jpg"
   },
   "posts": {
    "zh": {
-    "instagram": "$LOW 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$228 億，按年 +9.3%，優於市場預期 1.8%\n・經調整 EPS $3.10，預期 $2.88 ✅\n・毛利率 32.9%｜淨利率 7.4%\n・最大收入線：Products 佔 95%（按年 +9.6%）\n・自由現金流（過去 4 季）US$79.9 億\n\nX 大神怎麼看（近 28 天）：7 個看多、0 個看空\n看多 @LiveSquawk：$LOW | Lowe's 2026財年第三季業績：可比銷售額+1.8%（預期+0.37%），調整後EPS 3.10美…\n\n看完 $LOW 這份成績單，你最在意哪個數字？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #LOW",
-    "facebook": "$LOW 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$228 億，按年 +9.3%，優於市場預期 1.8%\n・經調整 EPS $3.10，預期 $2.88 ✅\n・毛利率 32.9%｜淨利率 7.4%\n・最大收入線：Products 佔 95%（按年 +9.6%）\n・自由現金流（過去 4 季）US$79.9 億\n\nX 大神怎麼看（近 28 天）：7 個看多、0 個看空\n看多 @LiveSquawk：$LOW | Lowe's 2026財年第三季業績：可比銷售額+1.8%（預期+0.37%），調整後EPS 3.10美…\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #LOW"
+    "instagram": "$WMT 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$1,888 億，按年 +5.2%，優於市場預期 0.8%\n・經調整 EPS $0.65，預期 $0.64 ✅\n・毛利率 25.3%｜淨利率 2.6%\n・最大收入線：Walmart U.S. 佔 67%（按年 +3.6%）\n・自由現金流（過去 4 季）US$129 億\n\nX 大神怎麼看（近 28 天）：10 個看多、3 個看空\n看多 @jonnajarian：Cyber Monday 購物數據顯示經濟強勁\n看空 @danielnewmanUV：47.6x P/E\n\n你覺得 $WMT 這次財報是好是壞？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #WMT",
+    "facebook": "$WMT 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$1,888 億，按年 +5.2%，優於市場預期 0.8%\n・經調整 EPS $0.65，預期 $0.64 ✅\n・毛利率 25.3%｜淨利率 2.6%\n・最大收入線：Walmart U.S. 佔 67%（按年 +3.6%）\n・自由現金流（過去 4 季）US$129 億\n\nX 大神怎麼看（近 28 天）：10 個看多、3 個看空\n看多 @jonnajarian：Cyber Monday 購物數據顯示經濟強勁\n看空 @danielnewmanUV：47.6x P/E\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #WMT"
    },
    "en": {
     "instagram": "",
-    "facebook": "$LOW just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $22.76B, +9.3% YoY, beat estimates by 1.8%\n・Adjusted EPS $3.10 vs $2.88 expected ✅\n・Gross margin 32.9% | Net margin 7.4%\n・Biggest line: Products, 95% of revenue (+9.6% YoY)\n・Free cash flow (last 4 quarters) $7.99B\n\nWhat X accounts say (28 days): 7 bullish, 0 bearish\nBull @LiveSquawk: $LOW | Lowe's Q3 2026 Earnings: Comp Sales +1.8% (est +0.37%), Adj EPS $3.10 (est $2.92). Still Sees FY Total…\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #LOW"
+    "facebook": "$WMT just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $188.8B, +5.2% YoY, beat estimates by 0.8%\n・Adjusted EPS $0.65 vs $0.64 expected ✅\n・Gross margin 25.3% | Net margin 2.6%\n・Biggest line: Walmart U.S., 67% of revenue (+3.6% YoY)\n・Free cash flow (last 4 quarters) $12.91B\n\nWhat X accounts say (28 days): 10 bullish, 3 bearish\nBull @jonnajarian: Jon Najarian on Cyber Monday told Hena Doba on @NewsNation Prime that shopping numbers say the economy is str…\nBear @danielnewmanUV: Costco: 53.7x P/E, $WMT\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #WMT"
    }
   }
  },
