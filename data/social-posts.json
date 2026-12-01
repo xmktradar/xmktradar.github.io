@@ -1646,9 +1646,175 @@
      ],
      "bear": []
     }
+   },
+   "intraday_1": {
+    "post_et": "11:00",
+    "post_hkt": "00:00",
+    "generated_at": "2026-11-30T22:36:09-05:00",
+    "date": "2026-11-30",
+    "date_kst": "2026-12-01",
+    "quotes": {
+     "SPY": {
+      "price": 732.92,
+      "prev_close": 728.32,
+      "chg_pct": 0.63,
+      "time": "2026-11-30T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 658.15,
+      "prev_close": 650.99,
+      "chg_pct": 1.1,
+      "time": "2026-11-30T16:00:01-05:00"
+     },
+     "DIA": {
+      "price": 507.43,
+      "prev_close": 507.6,
+      "chg_pct": -0.03,
+      "time": "2026-11-30T16:00:00-05:00"
+     },
+     "SNDK": {
+      "price": 89.83,
+      "prev_close": 85.36,
+      "chg_pct": 5.24,
+      "time": "2026-11-30T16:00:01-05:00"
+     },
+     "AVGO": {
+      "price": 324.3,
+      "prev_close": 312.34,
+      "chg_pct": 3.83,
+      "time": "2026-11-30T16:00:01-05:00"
+     },
+     "GOOG": {
+      "price": 291.78,
+      "prev_close": 272.44,
+      "chg_pct": 7.1,
+      "time": "2026-11-30T16:00:01-05:00"
+     },
+     "META": {
+      "price": 633.47,
+      "prev_close": 628.96,
+      "chg_pct": 0.72,
+      "time": "2026-11-30T16:00:00-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-11-30T16:00:01-05:00",
+     "hkt": "2026-12-01 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "SNDK",
+      "chg_pct": 5.24,
+      "bull": 5,
+      "bear": 0,
+      "accounts": [
+       "wliang",
+       "EliteOptions2",
+       "MarketRebels",
+       "MrZackMorris",
+       "themissinglinks",
+       "WheelieInvestor",
+       "IUTraders",
+       "Jake__Wujastyk"
+      ]
+     },
+     {
+      "ticker": "AVGO",
+      "chg_pct": 3.83,
+      "bull": 4,
+      "bear": 0,
+      "accounts": [
+       "JasonL_Capital",
+       "DeItaone",
+       "garyblack00",
+       "MrZackMorris",
+       "TheValueist",
+       "traderstewie"
+      ]
+     },
+     {
+      "ticker": "GOOG",
+      "chg_pct": 7.1,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "Beth_Kindig",
+       "TrendSpider",
+       "howardlindzon",
+       "TheTranscript_",
+       "WheelieInvestor",
+       "negligible_cap"
+      ]
+     },
+     {
+      "ticker": "META",
+      "chg_pct": 0.72,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "Beth_Kindig",
+       "StockMarketNerd",
+       "scheplick",
+       "Jake__Wujastyk"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Late morning · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.6% · $QQQ +1.1% · $DIA -0.0%\n\n$SNDK +5.2%, 5 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #SNDK #AVGO",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "早盤觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.6% · $QQQ +1.1% · $DIA -0.0%\n\n$SNDK +5.2%，網站 5 個帳號看好\n$AVGO +3.8%，網站 4 個帳號看好\n$GOOG +7.1%，網站 3 個帳號看好\n$META +0.7%，網站 3 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SNDK #AVGO",
+      "url": null
+     },
+     "en": {
+      "text": "Late morning · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.6% · $QQQ +1.1% · $DIA -0.0%\n\n$SNDK +5.2%, 5 accounts bullish on site\n$AVGO +3.8%, 4 accounts bullish on site\n$GOOG +7.1%, 3 accounts bullish on site\n$META +0.7%, 3 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #SNDK #AVGO",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "BE",
+      "AMZN",
+      "MU",
+      "ANT",
+      "SNDK",
+      "AVGO",
+      "GOOG",
+      "META",
+      "COHR",
+      "HOOD",
+      "SKHY",
+      "WMT",
+      "GOOGL",
+      "CRWV",
+      "SCHD",
+      "AMD",
+      "MSTR",
+      "RKLB",
+      "KLAR",
+      "MA",
+      "STX",
+      "V"
+     ],
+     "bear": []
+    }
    }
   },
-  "generated_at": "2026-11-30T22:36:01-05:00",
+  "generated_at": "2026-11-30T22:36:09-05:00",
   "generated_hkt": "2026-12-01 11:36"
  }
 }
