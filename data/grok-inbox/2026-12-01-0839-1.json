@@ -1,1 +1,85 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2127549915836338468": {
+      "en_summary": "@DevotedDividend asks if $SPYI is on sale right now at ~$51, citing blended P/E of 22.6x vs 25.2x fair value, 12.5% dividend yield, 25% earnings growth rate, and S&P 500 holdings trading ~10% below their normal multiple.",
+      "zh_summary": "@DevotedDividend 詢問 $SPYI 目前約 51 美元是否值得買入，指出混合市盈率 22.6 倍對比公允價值 25.2 倍、股息收益率 12.5%、盈利增長率 25%，以及標普 500 持倉約低於正常倍數 10%。",
+      "tickers": ["SPYI"],
+      "stance": "睇好",
+      "stance_by_ticker": {"SPYI": "睇好"},
+      "horizon": "中線",
+      "basis": "估值",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"SPYI": "估值折讓約 10%，高股息及盈利增長"}
+    },
+    "2127549493461610725": {
+      "en_summary": "@adamfeuerstein says the only thing we should hear tomorrow from $CAPR is Linda Marban’s resignation.",
+      "zh_summary": "@adamfeuerstein 表示明天從 $CAPR 應該只會聽到 Linda Marban 辭職的消息。",
+      "tickers": ["CAPR"],
+      "stance": "睇淡",
+      "stance_by_ticker": {"CAPR": "睇淡"},
+      "horizon": "短線",
+      "basis": "催化劑",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"CAPR": "預期管理層辭職"}
+    },
+    "2127548259736715477": {
+      "en_summary": "@traderstewie advises @JxBoss_vg to wait for a pullback to the $22 level on $SAIL, describing it as a very good relative strength leader that loves to pullback often, so a good buy on the pullback to the 20-day MA rather than at 52-week highs.",
+      "zh_summary": "@traderstewie 建議 @JxBoss_vg 等待 $SAIL 回調至 22 美元水平，認為它是相對強度良好的領導股但經常回調，因此在 20 日均線回調時買入較佳，而非在 52 週高位。",
+      "tickers": ["SAIL"],
+      "stance": "睇好",
+      "stance_by_ticker": {"SAIL": "睇好"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"SAIL": "相對強度領先，等待回調至 22 美元及 20 日均線"}
+    },
+    "2127548143046934795": {
+      "en_summary": "@wliang highlights highest potential themes/ETFs into 2027 including $CIBR (cybersecurity) due to ongoing hacks and AI-driven capacity shortage similar to $MU/$SNDK memory rally, citing $CRWD CEO on maxed-out capacity; $WGMI and $NCLD for neoclouds/AI bottlenecks showing revival with $NBIS as leader and $SHAZ/$NUAI interesting; $BWET (marine shipping) as temporary hedge that has been a safe haven but ends if US-Iran peace deal. Notes 2026 similar to 2018/2022 in final stages of capitulation and suggests DCA into stronger tickers.",
+      "zh_summary": "@wliang 指出進入 2027 年最高潛力主題/ETF 包括 $CIBR（網絡安全）因持續黑客攻擊及 AI 導致產能短缺，類似 $MU/$SNDK 記憶體短缺反彈，引用 $CRWD CEO 稱產能已滿；$WGMI 和 $NCLD 用於新雲/AI 瓶頸，在超賣後開始復甦，$NBIS 為領導者，$SHAZ/$NUAI 同樣有趣；$BWET（海運）作為臨時對沖一直是避風港，但美伊和平協議可能結束該交易。指出 2026 年類似 2018/2022，處於投降最終階段，建議對較強股票定投。",
+      "tickers": ["CIBR", "CRWD", "MU", "SNDK", "WGMI", "NCLD", "NBIS", "SHAZ", "NUAI", "BWET"],
+      "stance": "睇好",
+      "stance_by_ticker": {
+        "CIBR": "睇好",
+        "CRWD": "睇好",
+        "MU": "睇好",
+        "SNDK": "睇好",
+        "WGMI": "睇好",
+        "NCLD": "睇好",
+        "NBIS": "睇好",
+        "SHAZ": "睇好",
+        "NUAI": "睇好",
+        "BWET": "睇好"
+      },
+      "horizon": "長線",
+      "basis": "基本面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "other",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    },
+    "2127547317326926037": {
+      "en_summary": "@StockSavvyShay reports that $RKLB Neutron just passed 1 million flight simulations across ascent, stage separation, deployment, reentry and landing.",
+      "zh_summary": "@StockSavvyShay 報告 $RKLB Neutron 剛通過 100 萬次飛行模擬，涵蓋上升、級間分離、部署、再入及著陸。",
+      "tickers": ["RKLB"],
+      "stance": "睇好",
+      "stance_by_ticker": {"RKLB": "睇好"},
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"RKLB": "Neutron 通過 100 萬次飛行模擬"}
+    }
+  }
+}
