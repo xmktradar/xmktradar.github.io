@@ -1,1 +1,74 @@
-PLACEHOLDER_TO_BE_REPLACED
+{
+  "posts": {
+    "2127658639649300852": {
+      "en_summary": "@PabloGSnch56912 Yes I was one of the biggest $TSLA bulls on X from 2019-2923 when it went up 17x. I have also been hugely bullish on $NVDA for years.",
+      "zh_summary": "@PabloGSnch56912 \u662f\u7684\uff0c\u6211\u662fX\u4e0a2019-2923\u5e74\u9593\u6700\u5927\u7684$TSLA\u591a\u982d\u4e4b\u4e00\uff0c\u7576\u6642\u5b83\u4e0a\u6f32\u4e8617\u500d\u3002\u6211\u4e5f\u591a\u5e74\u4f86\u4e00\u76f4\u975e\u5e38\u770b\u597d$NVDA\u3002",
+      "tickers": ["TSLA", "NVDA"],
+      "stance": "\u8997\u597d",
+      "stance_by_ticker": {"TSLA": "\u8997\u597d", "NVDA": "\u8997\u597d"},
+      "horizon": "\u9577\u7dda",
+      "basis": "\u60c5\u7dd2",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127649362113089536": {
+      "en_summary": "$SPCX $BE SpaceX plans to power its $24 billion supercomputing facility in Texas with 4.3 GW of Bloom Energy fuel cells, according to a newly filed air quality permit application.",
+      "zh_summary": "$SPCX $BE \u6839\u64da\u65b0\u63d0\u4ea4\u7684\u7a7a\u6c23\u8cea\u91cf\u8a31\u53ef\u7533\u8acb\uff0cSpaceX\u8a08\u5283\u75284.3 GW\u7684Bloom Energy\u71c3\u6599\u96fb\u6c60\u70ba\u5176\u5728\u5fb7\u514b\u85a9\u65af\u5dde\u7684240\u5104\u7f8e\u5143\u8d85\u7d1a\u8a08\u7b97\u8a2d\u65bd\u4f9b\u96fb\u3002",
+      "tickers": ["SPCX", "BE"],
+      "stance": "\u8997\u597d",
+      "stance_by_ticker": {"SPCX": "\u8997\u597d", "BE": "\u8997\u597d"},
+      "horizon": "\u4e2d\u7dda",
+      "basis": "\u50ac\u5316\u5291",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"SPCX": "\u8a08\u5283\u7528Bloom Energy\u71c3\u6599\u96fb\u6c60\u70ba240\u5104\u7f8e\u5143\u8d85\u7d1a\u8a08\u7b97\u8a2d\u65bd\u4f9b\u96fb4.3GW", "BE": "\u70baSpaceX\u8a2d\u65bd\u63d0\u4f9b\u71c3\u6599\u96fb\u6c60"}
+    },
+    "2127643860948156495": {
+      "en_summary": "Story contrasting those who fled the market in 2022 with those who continued buying. In Oct 2022 with high inflation and rising rates, most said market won't recover. One person invested $1,000 in $VOO S&P 500 ETF on Oct 12 2022, now about $2,040 or $2,160 with dividends reinvested, doubling in ~4 years. Even buying at Jan 3 2022 peak would be ~$1,630 today with dividends. Long-term investors stayed in market. Past performance not guarantee.",
+      "zh_summary": "\u5c0d\u6bd42022\u5e74\u9003\u96e2\u5e02\u5834\u7684\u4eba\u8207\u7e7c\u7e8c\u8cb7\u5165\u7684\u4eba\u7684\u6545\u4e8b\u30022022\u5e7410\u6708\u901a\u8139\u9ad8\u3001\u5229\u7387\u4e0a\u5347\uff0c\u5927\u591a\u6578\u4eba\u8aaa\u5e02\u5834\u4e0d\u6703\u6062\u5fa9\u3002\u4e00\u4eba\u57282022\u5e7410\u670812\u65e5\u5411$VOO\u6a19\u666e500 ETF\u6295\u8cc71,000\u7f8e\u5143\uff0c\u73fe\u5728\u7d042,040\u7f8e\u5143\u6216\u518d\u6295\u8cc7\u80a1\u606f\u7d042,160\u7f8e\u5143\uff0c\u7d044\u5e74\u7ffb\u500d\u3002\u5373\u4f7f\u57282022\u5e741\u67083\u65e5\u9ad8\u5cf0\u8cb7\u5165\uff0c\u4eca\u5929\u9023\u80a1\u606f\u4e5f\u7d041,630\u7f8e\u5143\u3002\u9577\u671f\u6295\u8cc7\u8005\u7559\u5728\u5e02\u5834\u3002\u904e\u53bb\u8868\u73fe\u4e0d\u4fdd\u8b49\u672a\u4f86\u3002",
+      "tickers": ["VOO", "SPY"],
+      "stance": "\u8997\u597d",
+      "stance_by_ticker": {"VOO": "\u8997\u597d", "SPY": "\u8997\u597d"},
+      "horizon": "\u9577\u7dda",
+      "basis": "\u57fa\u672c\u9762",
+      "specific": true,
+      "macro": true,
+      "macro_theme": "inflation",
+      "macro_impact": "\u4e2d\u6027",
+      "ticker_notes": {"VOO": "2022\u5e7410\u6708\u6295\u8cc71,000\u7f8e\u5143\u73fe\u5728\u7d04\u7ffb\u500d\uff0c\u5373\u4f7f\u9ad8\u5cf0\u8cb7\u5165\u4e5f\u6709\u6536\u76ca"}
+    },
+    "2127637175919595707": {
+      "en_summary": "$NKE giving me $DIS vibes. And $DIS just hit a fresh 4.5 yr high. Just be patient with Nike. It\u2019ll have it\u2019s moment\u2026",
+      "zh_summary": "$NKE \u7d66\u6211$DIS\u7684\u611f\u89ba\u3002\u800c$DIS\u525b\u525b\u5275\u4e0b4.5\u5e74\u65b0\u9ad8\u3002\u5c0d\u8010\u514b\u4fdd\u6301\u8010\u5fc3\u3002\u5b83\u6703\u6709\u81ea\u5df1\u7684\u6642\u523b\u2026\u2026",
+      "tickers": ["NKE", "DIS"],
+      "stance": "\u8997\u597d",
+      "stance_by_ticker": {"NKE": "\u8997\u597d", "DIS": "\u8997\u597d"},
+      "horizon": "\u4e2d\u7dda",
+      "basis": "\u60c5\u7dd2",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"NKE": "\u985e\u4f3cDIS\uff0c\u4fdd\u6301\u8010\u5fc3\u6703\u6709\u6642\u523b"}
+    },
+    "2127628931868328377": {
+      "en_summary": "$SPCX will be a $1000 stock one day once it merges with $TSLA. They will be the largest AI company in the world. Larger than $NVDA.",
+      "zh_summary": "$SPCX \u4e00\u65e6\u8207$TSLA\u5408\u4f75\uff0c\u6709\u4e00\u5929\u6703\u6210\u70ba1000\u7f8e\u5143\u7684\u80a1\u7968\u3002\u5b83\u5011\u5c07\u6210\u70ba\u4e16\u754c\u4e0a\u6700\u5927\u7684AI\u516c\u53f8\u3002\u5927\u65bc$NVDA\u3002",
+      "tickers": ["SPCX", "TSLA", "NVDA"],
+      "stance": "\u8997\u597d",
+      "stance_by_ticker": {"SPCX": "\u8997\u597d", "TSLA": "\u8997\u597d", "NVDA": "\u4e2d\u6027"},
+      "horizon": "\u9577\u7dda",
+      "basis": "\u57fa\u672c\u9762",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"SPCX": "\u5408\u4f75TSLA\u5f8c\u5c07\u62101000\u7f8e\u5143\u80a1\u7968\uff0c\u6700\u5927AI\u516c\u53f8\u5927\u65bcNVDA", "TSLA": "\u8207SPCX\u5408\u4f75\u6210\u6700\u5927AI\u516c\u53f8"}
+    }
+  }
+}
