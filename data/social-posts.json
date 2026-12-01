@@ -1812,9 +1812,177 @@
      ],
      "bear": []
     }
+   },
+   "intraday_2": {
+    "post_et": "12:15",
+    "post_hkt": "01:15",
+    "generated_at": "2026-11-30T22:36:15-05:00",
+    "date": "2026-11-30",
+    "date_kst": "2026-12-01",
+    "quotes": {
+     "SPY": {
+      "price": 732.92,
+      "prev_close": 728.32,
+      "chg_pct": 0.63,
+      "time": "2026-11-30T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 658.15,
+      "prev_close": 650.99,
+      "chg_pct": 1.1,
+      "time": "2026-11-30T16:00:01-05:00"
+     },
+     "DIA": {
+      "price": 507.43,
+      "prev_close": 507.6,
+      "chg_pct": -0.03,
+      "time": "2026-11-30T16:00:00-05:00"
+     },
+     "SPCX": {
+      "price": 137.92,
+      "prev_close": 133.59,
+      "chg_pct": 3.24,
+      "time": "2026-11-30T16:00:00-05:00"
+     },
+     "NVDA": {
+      "price": 152.55,
+      "prev_close": 150.49,
+      "chg_pct": 1.37,
+      "time": "2026-11-30T16:00:01-05:00"
+     },
+     "TSLA": {
+      "price": 413.73,
+      "prev_close": 400.0,
+      "chg_pct": 3.43,
+      "time": "2026-11-30T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-11-30T16:00:01-05:00",
+     "hkt": "2026-12-01 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "SPCX",
+      "chg_pct": 3.24,
+      "bull": 8,
+      "bear": 1,
+      "accounts": [
+       "OphirGottlieb",
+       "firesidealpha",
+       "michaelsikand",
+       "SpaceInvestor_D",
+       "DivesTech",
+       "TheTranscript_",
+       "MrZackMorris",
+       "JasonL_Capital"
+      ]
+     },
+     {
+      "ticker": "NVDA",
+      "chg_pct": 1.37,
+      "bull": 6,
+      "bear": 2,
+      "accounts": [
+       "StockSavvyShay",
+       "dividend_data",
+       "spotgamma",
+       "JasonL_Capital",
+       "benitoz",
+       "firesidealpha",
+       "danielnewmanUV",
+       "garyblack00"
+      ]
+     },
+     {
+      "ticker": "TSLA",
+      "chg_pct": 3.43,
+      "bull": 6,
+      "bear": 1,
+      "accounts": [
+       "firesidealpha",
+       "3PeaksTrading",
+       "EliteOptions2",
+       "SpaceInvestor_D",
+       "DivesTech",
+       "themissinglinks",
+       "garyblack00",
+       "GerberKawasaki"
+      ]
+     },
+     {
+      "ticker": "SPY",
+      "chg_pct": 0.63,
+      "bull": 5,
+      "bear": 1,
+      "accounts": [
+       "3PeaksTrading",
+       "Bluekurtic",
+       "AdamMancini4",
+       "themissinglinks",
+       "KobeissiLetter",
+       "DougKass",
+       "RedDogT3",
+       "fundstrat"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Midday · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.6% · $QQQ +1.1% · $DIA -0.0%\n\n$SPCX +3.2%, 8 accounts bullish on site\n$NVDA +1.4%, 6 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SPCX #NVDA",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "午市觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.6% · $QQQ +1.1% · $DIA -0.0%\n\n$SPCX +3.2%，網站 8 個帳號看好\n$NVDA +1.4%，網站 6 個帳號看好\n$TSLA +3.4%，網站 6 個帳號看好\n$SPY +0.6%，網站 5 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SPCX #NVDA",
+      "url": ""
+     },
+     "en": {
+      "text": "Midday · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.6% · $QQQ +1.1% · $DIA -0.0%\n\n$SPCX +3.2%, 8 accounts bullish on site\n$NVDA +1.4%, 6 accounts bullish on site\n$TSLA +3.4%, 6 accounts bullish on site\n$SPY +0.6%, 5 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SPCX #NVDA",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "BE",
+      "AMZN",
+      "MU",
+      "ANT",
+      "SNDK",
+      "AVGO",
+      "GOOG",
+      "META",
+      "COHR",
+      "HOOD",
+      "SKHY",
+      "WMT",
+      "GOOGL",
+      "CRWV",
+      "SCHD",
+      "AMD",
+      "MSTR",
+      "RKLB",
+      "KLAR",
+      "MA",
+      "STX",
+      "V"
+     ],
+     "bear": []
+    }
    }
   },
-  "generated_at": "2026-11-30T22:36:09-05:00",
+  "generated_at": "2026-11-30T22:36:15-05:00",
   "generated_hkt": "2026-12-01 11:36"
  }
 }
