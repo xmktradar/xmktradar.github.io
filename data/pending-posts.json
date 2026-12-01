@@ -2,6 +2,98 @@
  "note": "已抓取但未經 Grok 分析嘅帖，只收股票同宏觀帖（閒聊帖唔寫），有股票代號嘅排最前，等超過 24 個鐘就唔再等。",
  "posts": [
   {
+   "id": "2127581138495697153",
+   "handle": "StockSavvyShay",
+   "name": "Shay Boloor",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:50:46Z",
+   "url": "https://x.com/StockSavvyShay/status/2127581138495697153",
+   "text": "I think the reason $RBRK is down over 15% despite beating and raising across every guided metric is that its full year ARR guide implies ~$123M of net new ARR in Q4 representing just 7% YoY growth compared to 25% in Q3.\n\nThe commentary around moderating NRR and prioritizing growth over margin expansion in FY28 didn't help either given that investors were paying 60x FCF for a business they believed could sustain ~30% ARR growth while simultaneously becoming much more profitable.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/amplify_video_thumb/2127580508385398784/img/5Z2HNgx3Ha197n3V.jpg"
+   ],
+   "likes": 36,
+   "views": 11381,
+   "cashtags": [
+    "RBRK"
+   ],
+   "n_media": 1
+  },
+  {
+   "id": "2127580726518542546",
+   "handle": "biancoresearch",
+   "name": "Jim Bianco",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:49:08Z",
+   "url": "https://x.com/biancoresearch/status/2127580726518542546",
+   "text": "Bitcoin tick chart, arrow is when this was released\n\n(relief $BTC was not going to get hacked)",
+   "quoted": {
+    "handle": "AnthropicAI",
+    "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making cryptographic security harder to attack.\n\nThe results do not have practical, real-world consequences for today’s security systems. The main result from one paper is an algorithm that, in theory, solves some of the math problems behind two “post-quantum” standards (ML-KEM and ML-DSA) on quantum computers asymptotically faster than previously-known methods. But it does so only for very large key sizes (much larger than are used in reality; key size is the length of the data string used when protecting or verifying information).\n\nFor real-world key sizes, the method is still dramatically slower than the methods that already exist. We tested whether it could be extended to pose a practical threat to widely-deployed security schemes—it could not. We still believe that ML-KEM and ML-DSA are two of the strongest public key algorithms available. These results do, however, lower our long-term confidence in structured lattices, on which both schemes rely; we see the results as a limited signal that weaknesses in structured lattices could be found in the future. Notably, though, the other three papers we’re releasing today raise our overall confidence in unstructured lattices.\n\nWe shared these results, which were "
+   },
+   "media": [
+    "https://pbs.twimg.com/media/HYavI3IXsAAd5Vo.png?name=orig"
+   ],
+   "likes": 10,
+   "views": 5551,
+   "cashtags": [
+    "BTC"
+   ],
+   "n_media": 1
+  },
+  {
+   "id": "2127577826304098582",
+   "handle": "AlderLaneEggs",
+   "name": "Marc Cohodes",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:37:36Z",
+   "url": "https://x.com/AlderLaneEggs/status/2127577826304098582",
+   "text": "This was one of my all time favorites... Happens to be where $Nvda is right now",
+   "quoted": {
+    "handle": "halfkelly",
+    "text": "It's the most obvious thing in the public market. \n\nYou see a stock that's complete nonsense, and it has a bunch of hype.\n\nSo just short it into oblivion right?\n\nNot so fast.\n\nYou only have to talk to experienced short sellers to learn why.\n\nFrom @AlderLaneEggs ⏬"
+   },
+   "media": [],
+   "likes": 5,
+   "views": 2594,
+   "cashtags": [
+    "NVDA"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2127576723411907040",
+   "handle": "JasonL_Capital",
+   "name": "Jason Luongo",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:33:13Z",
+   "url": "https://x.com/JasonL_Capital/status/2127576723411907040",
+   "text": "Does $SPCX become a must own stock in your portfolio if they merge with $TSLA?",
+   "quoted": {
+    "handle": "Kalshi",
+    "text": "BREAKING: Tesla surges nearly $60,000,000,000.00 on reports that company is \"moving toward\" merger with SpaceX\n\n55% chance it happens this year."
+   },
+   "media": [
+    "https://pbs.twimg.com/media/HYafVU5WYAA3wxd.jpg?name=orig"
+   ],
+   "likes": 11,
+   "views": 2366,
+   "cashtags": [
+    "SPCX",
+    "TSLA"
+   ],
+   "n_media": 1
+  },
+  {
    "id": "2127572078756802828",
    "handle": "InvestmentGuru_",
    "name": "InvestmentGuru",
@@ -95,8 +187,8 @@
    "media": [
     "https://pbs.twimg.com/media/HYanDYTXwAEOVHa.jpg?name=orig"
    ],
-   "likes": 22,
-   "views": 2846,
+   "likes": 49,
+   "views": 6220,
    "cashtags": [
     "QQQ"
    ],
@@ -274,8 +366,8 @@
     "text": "$SPX - Right back to the scene of the crime."
    },
    "media": [],
-   "likes": 10,
-   "views": 785,
+   "likes": 21,
+   "views": 1455,
    "cashtags": [
     "SPX"
    ],
@@ -295,8 +387,8 @@
    "media": [
     "https://pbs.twimg.com/media/HYai0KmXYAAotA7.jpg?name=orig"
    ],
-   "likes": 1,
-   "views": 147,
+   "likes": 2,
+   "views": 236,
    "cashtags": [
     "AMZN",
     "ANT",
@@ -344,6 +436,27 @@
    "n_media": 0
   },
   {
+   "id": "2127566037512261831",
+   "handle": "WheelieInvestor",
+   "name": "The Wheelie Investor",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T00:50:46Z",
+   "url": "https://x.com/WheelieInvestor/status/2127566037512261831",
+   "text": "This agent is simple but it works\n\nAnd it outperforms $SPY\n\nI think this is the perfect agent to give people a taste of what agentic trading can be\n\nI am all in on trading agents and all of my money is managed by them\n\nI’m making this agent free for everyone because I want everyone to be using trading agents\n\nSimply DM me for access and I will send you the link",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HYaiCSkaEAApg_J.jpg?name=orig"
+   ],
+   "likes": 11,
+   "views": 1811,
+   "cashtags": [
+    "SPY"
+   ],
+   "n_media": 1
+  },
+  {
    "id": "2127565164354662893",
    "handle": "PatrickMoorhead",
    "name": "Patrick Moorhead",
@@ -362,6 +475,28 @@
    "views": 1621,
    "cashtags": [],
    "n_media": 0
+  },
+  {
+   "id": "2127564841879830929",
+   "handle": "WheelieInvestor",
+   "name": "The Wheelie Investor",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T00:46:01Z",
+   "url": "https://x.com/WheelieInvestor/status/2127564841879830929",
+   "text": "$SOXL agent is ready for the masses\n\nIf you’re interested, DM me and I will send you the link to get it",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HYag8qnbgAASt9o.jpg?name=orig",
+    "https://pbs.twimg.com/media/HYag8q8bgAA4ek7.jpg?name=orig"
+   ],
+   "likes": 36,
+   "views": 7807,
+   "cashtags": [
+    "SOXL"
+   ],
+   "n_media": 2
   },
   {
    "id": "2127563963487727839",
@@ -525,6 +660,27 @@
    "n_media": 0
   },
   {
+   "id": "2127561936074129458",
+   "handle": "FromValue",
+   "name": "From Growth To Value",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T00:34:28Z",
+   "url": "https://x.com/FromValue/status/2127561936074129458",
+   "text": "$RBRK's earnings are out.\n\nThe stock is down 15% AH.\n\nRevenue: $461.5M, a very strong beat of 7.1% vs. consensus of $430.96M, +32% YoY\n\nNon-GAAP EPS: $0.27 vs. consensus of $0.08, +170% YoY \n\nGAAP EPS: -$0.23 vs. -$0.32 a year ago\n\nSubscription revenue: $439.4M vs. consensus of $417.23M, +31% YoY (Beat by 5.31%)\n\nOther revenue: $22.1M, +61% YoY\n\nSubscription ARR: $1.78B vs. consensus of $1.77B, +32% YoY (Beat by 0.67%)\n\nCloud ARR: $1.59B, +36% YoY, in line with consensus\n\nSubscription NRR: about 119%\n\nFree cash flow: $96.3M, +25% YoY, 21% FCF margin\n\nCustomers with $100K+ ARR: 3,206, +22% YoY\n\nGross profit: $364.1M, +29% YoY\nGAAP gross margin 78.9%, down from 80.5%\n\nOperating loss: $58.4M vs $75.5M a year ago\nNet loss: $48.7M vs $63.8M a year ago\n\nGuidance:\n\nQ4 revenue $456M to $458M vs. consensus of $446.33M (Beat by 2.39%)\n\nFY27 revenue $1.732B to $1.734B vs. consensus of $1.69B (Beat by 2.54%)\n\nFY27 non-GAAP EPS $0.70 to $0.72 vs. consensus of $0.52 (Beat by 36.54%)\n\nFY27 Subscription ARR $1.900B to $1.904B\nFY27 free cash flow $332M to $342M\n\nThis looks like a very strong quarter, with a clear beat-beat-raise.\n\nI still have to dive deeper.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HYadDs7WkAApsAM.jpg?name=orig"
+   ],
+   "likes": 6,
+   "views": 2818,
+   "cashtags": [
+    "RBRK'S"
+   ],
+   "n_media": 1
+  },
+  {
    "id": "2127561935755284790",
    "handle": "BarbarianCap",
    "name": "Barbarian Capital",
@@ -542,27 +698,6 @@
     "HOOD"
    ],
    "n_media": 0
-  },
-  {
-   "id": "2127561936074129458",
-   "handle": "FromValue",
-   "name": "From Growth To Value",
-   "type": "post",
-   "reposted_by": null,
-   "replying_to": null,
-   "time_utc": "2026-12-01T00:34:28Z",
-   "url": "https://x.com/FromValue/status/2127561936074129458",
-   "text": "$RBRK's earnings are out.\n\nThe stock is down 15% AH.\n\nRevenue: $461.5M, a very strong beat of 7.1% vs. consensus of $430.96M, +32% YoY\n\nNon-GAAP EPS: $0.27 vs. consensus of $0.08, +170% YoY \n\nGAAP EPS: -$0.23 vs. -$0.32 a year ago\n\nSubscription revenue: $439.4M vs. consensus of $417.23M, +31% YoY (Beat by 5.31%)\n\nOther revenue: $22.1M, +61% YoY\n\nSubscription ARR: $1.78B vs. consensus of $1.77B, +32% YoY (Beat by 0.67%)\n\nCloud ARR: $1.59B, +36% YoY, in line with consensus\n\nSubscription NRR: about 119%\n\nFree cash flow: $96.3M, +25% YoY, 21% FCF margin\n\nCustomers with $100K+ ARR: 3,206, +22% YoY\n\nGross profit: $364.1M, +29% YoY\nGAAP gross margin 78.9%, down from 80.5%\n\nOperating loss: $58.4M vs $75.5M a year ago\nNet loss: $48.7M vs $63.8M a year ago\n\nGuidance:\n\nQ4 revenue $456M to $458M vs. consensus of $446.33M (Beat by 2.39%)\n\nFY27 revenue $1.732B to $1.734B vs. consensus of $1.69B (Beat by 2.54%)\n\nFY27 non-GAAP EPS $0.70 to $0.72 vs. consensus of $0.52 (Beat by 36.54%)\n\nFY27 Subscription ARR $1.900B to $1.904B\nFY27 free cash flow $332M to $342M\n\nThis looks like a very strong quarter, with a clear beat-beat-raise.\n\nI still have to dive deeper.",
-   "quoted": null,
-   "media": [
-    "https://pbs.twimg.com/media/HYadDs7WkAApsAM.jpg?name=orig"
-   ],
-   "likes": 3,
-   "views": 2046,
-   "cashtags": [
-    "RBRK'S"
-   ],
-   "n_media": 1
   },
   {
    "id": "2127561147394199888",
@@ -637,6 +772,69 @@
     "VIX"
    ],
    "n_media": 1
+  },
+  {
+   "id": "2127560121014469082",
+   "handle": "StockSavvyShay",
+   "name": "Shay Boloor",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T00:27:15Z",
+   "url": "https://x.com/StockSavvyShay/status/2127560121014469082",
+   "text": "Jim Cramer says he doesn’t think $IREN can get back to $20 calling it a stock that “is not going to be the winner in the new world.”\n\nHe also added that he’d use any rebound to $18 as an opportunity to get out by saying “I would skedaddle.”",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HYacp8Xa8AIajUo.jpg?name=orig",
+    "https://pbs.twimg.com/media/HYacp8ia4AA_h83.jpg?name=orig"
+   ],
+   "likes": 317,
+   "views": 50899,
+   "cashtags": [
+    "IREN"
+   ],
+   "n_media": 2
+  },
+  {
+   "id": "2127559715848872373",
+   "handle": "WheelieInvestor",
+   "name": "The Wheelie Investor",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T00:25:39Z",
+   "url": "https://x.com/WheelieInvestor/status/2127559715848872373",
+   "text": "Emails have been sent out to everyone who requested\n\nPlease check your emails for access",
+   "quoted": {
+    "handle": "WheelieInvestor",
+    "text": "Using Codex to write prompts to build agents on Public\n\nThis is the future\n\n$SOXL agent will be sent out to everyone who requested access in 30 minutes\n\nLink here: https://agentictradinggroup.com/soxl"
+   },
+   "media": [],
+   "likes": 7,
+   "views": 1575,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127557833818583073",
+   "handle": "WheelieInvestor",
+   "name": "The Wheelie Investor",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "WeAreUnitedFC1"
+   },
+   "time_utc": "2026-12-01T00:18:10Z",
+   "url": "https://x.com/WheelieInvestor/status/2127557833818583073",
+   "text": "@WeAreUnitedFC1 Starts with a $5000 buy and buys more whenever $SOXL drops 10%",
+   "quoted": null,
+   "media": [],
+   "likes": 0,
+   "views": 103,
+   "cashtags": [
+    "SOXL"
+   ],
+   "n_media": 0
   },
   {
    "id": "2127556987932066108",
@@ -780,8 +978,8 @@
     "text": "This is how I like to think about a stock as I consider it for an entry\n\n1- Daily chart $DCTH (from @Marketsurge ) was up big on EPS report and has spent the last 3 wks consolidating those gains above the 🔴20sma\n\n2- Intraday 30 minute timeframe inset.  The stock has  rallied from 1850 to 2030 (10%) from its low last week.  That makes it extended near term so I want it to pullback.\n\n3-It has bumped up against VWAP from EPS (sketched in green on intraday) a couple of times in the last week.\n\n4- I want to see it pullback towards the 🟠5sma and then buy strength.\n\n5- Depending on how (and if) a pullback materializes I want to buy strength, not the pullback.\n\n6- A stop would go under either of the two ❌ or maybe split the stops with half below each.\n\n7- The target is the same as all stocks in an uptrend- HIGHER, but it seems like a reasonable upside level is a minimum of a new high above the post earnings high of 2251.  That is enough to justify the trade from a risk reward standpoint.\n\nI will update this setup for X subscribers in the next few days and follow it with swing suggestions along the way as the trade unfolds.  If it fails to develop in a low risk way I will also update that."
    },
    "media": [],
-   "likes": 64,
-   "views": 9331,
+   "likes": 89,
+   "views": 11544,
    "cashtags": [],
    "n_media": 0
   },
@@ -804,6 +1002,25 @@
    "views": 2235,
    "cashtags": [
     "HOOD"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2127553266364096881",
+   "handle": "TheTranscript_",
+   "name": "The Transcript",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T00:00:01Z",
+   "url": "https://x.com/TheTranscript_/status/2127553266364096881",
+   "text": "$SAP SAP CFO expects headcount to trend down as AI productivity gains outpace the additional work created by growth.\n\n“And you know that we've also committed to take a couple of billion euros of cost plus out. And I think we've now -- we see a productivity boost also in our own operations that is exceeding the work increase we have by virtue of growth. So that is why I think the head count should actually trend down over time from here.”",
+   "quoted": null,
+   "media": [],
+   "likes": 7,
+   "views": 3330,
+   "cashtags": [
+    "SAP"
    ],
    "n_media": 0
   },
@@ -10325,6 +10542,165 @@
    "n_media": 1
   },
   {
+   "id": "2127584611945546230",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T02:04:34Z",
+   "url": "https://x.com/FirstSquawk/status/2127584611945546230",
+   "text": "Rubio Walks a Political Tightrope Over Nvidia as China Policy and Trump Allegiance Collide - WSJ",
+   "quoted": null,
+   "media": [],
+   "likes": 0,
+   "views": 4376,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127584226073862276",
+   "handle": "cobraalerts",
+   "name": "Cobra",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T02:03:02Z",
+   "url": "https://x.com/cobraalerts/status/2127584226073862276",
+   "text": "How to beat the 24/7 market *Read below* \n\nthere's a hack you should learn that no one is talking about. It makes finding 100% trades way more consistent.\n\nI grew an account from $1k → $1,057,000 in 1 year using the exact same two concepts every single day. \n\nI made a FREE 5-page PDF that will teach you this same exact strategy. \n\nLike + comment “PDF” must be following to DM.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HYayk9TWwAAcHT_.jpg?name=orig"
+   ],
+   "likes": 3,
+   "views": 1706,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2127583178286375291",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:58:52Z",
+   "url": "https://x.com/FirstSquawk/status/2127583178286375291",
+   "text": "Gold Prices Decline 1%, With Spot Bullion Falling to $3,589.33/Oz",
+   "quoted": null,
+   "media": [],
+   "likes": 8,
+   "views": 7908,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127581926987042867",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:53:54Z",
+   "url": "https://x.com/FirstSquawk/status/2127581926987042867",
+   "text": "U.S. Signals Tougher China Stance, Cautions Businesses Over Ties With Beijing Ahead of Nvidia CEO's Congressional Testimony - CNN",
+   "quoted": null,
+   "media": [],
+   "likes": 6,
+   "views": 10058,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127578639646769475",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:40:50Z",
+   "url": "https://x.com/FirstSquawk/status/2127578639646769475",
+   "text": "Microsoft Outlook Users in the U.S. May Experience Mail Flow Delays",
+   "quoted": null,
+   "media": [],
+   "likes": 8,
+   "views": 11717,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127577353652203735",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:35:44Z",
+   "url": "https://x.com/FirstSquawk/status/2127577353652203735",
+   "text": "Tencent Shares Extend Losses, Dropping Over 2%",
+   "quoted": null,
+   "media": [],
+   "likes": 4,
+   "views": 12354,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127575632468992166",
+   "handle": "CliffordAsness",
+   "name": "Clifford Asness",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "tmmcm"
+   },
+   "time_utc": "2026-12-01T01:28:53Z",
+   "url": "https://x.com/CliffordAsness/status/2127575632468992166",
+   "text": "I have actually told many people to use a log scale. But when I did a google search this was the best looking one I could find and I wasn’t going to work too hard at this (I have produced the logged version in excel in the distant past). The log scale is basically the same idea but it shows more (very gradual) improvement before the industrial revolution. But it makes the same point.\n\nAlso, the log scale is correct if you want increases in the later part to be comparable to increases in the first part (and it refutes the idea that there wasn’t at least mild growth pre industrial revolution). BUT, absolute (non-logged) are actually what we consume so they are pretty relevant. The power of compounding actually makes us much better off. If that’s what you want to show this may be the right graph.\n\n@JonahDispatch check this out I’m being chastised for not using a log scale. Some poetic justice no?\n\nOh, finally, I do not get Ds.",
+   "quoted": null,
+   "media": [],
+   "likes": 0,
+   "views": 38,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127574018911863071",
+   "handle": "TBerlaga",
+   "name": "Tanya Berlaga 🇮🇱",
+   "type": "repost",
+   "reposted_by": "CliffordAsness",
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:22:29Z",
+   "url": "https://x.com/TBerlaga/status/2127574018911863071",
+   "text": "@NYCMayor NYC's problems will end when Mayor Mamdani hates Hamas more than he hates Amazon.",
+   "quoted": null,
+   "media": [],
+   "likes": 15,
+   "views": 954,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127573560185290779",
+   "handle": "EricBalchunas",
+   "name": "Eric Balchunas",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "DilksJay"
+   },
+   "time_utc": "2026-12-01T01:20:39Z",
+   "url": "https://x.com/EricBalchunas/status/2127573560185290779",
+   "text": "@DilksJay Exactly.   Google = tech Berkshire.",
+   "quoted": null,
+   "media": [],
+   "likes": 4,
+   "views": 334,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
    "id": "2127571596080828781",
    "handle": "howardlindzon",
    "name": "Howard Lindzon",
@@ -10341,6 +10717,23 @@
    "media": [],
    "likes": 6,
    "views": 491,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127570290729488778",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:07:40Z",
+   "url": "https://x.com/FirstSquawk/status/2127570290729488778",
+   "text": "Alphabet Leads Gains on Wall Street as AI Stocks Continue Rebound, Lifting U.S. Markets Higher",
+   "quoted": null,
+   "media": [],
+   "likes": 14,
+   "views": 12795,
    "cashtags": [],
    "n_media": 0
   },
@@ -10414,8 +10807,8 @@
     "text": "J.P.Morgan indicates the effect of 2 geopolitical shocks on global crude oil 🛢 production + Russia 🇷🇺 exports of hydrocarbons since 2022"
    },
    "media": [],
-   "likes": 0,
-   "views": 522,
+   "likes": 1,
+   "views": 900,
    "cashtags": [],
    "n_media": 0
   },
@@ -10442,8 +10835,8 @@
    "id": "2127567164689535214",
    "handle": "onechancefreedm",
    "name": "EndGame Macro",
-   "type": "post",
-   "reposted_by": null,
+   "type": "repost",
+   "reposted_by": "onechancefreedm",
    "replying_to": null,
    "time_utc": "2026-12-01T00:55:15Z",
    "url": "https://x.com/onechancefreedm/status/2127567164689535214",
@@ -10455,8 +10848,8 @@
    "media": [
     "https://pbs.twimg.com/tweet_video_thumb/HYajCuZXUAIHuY6.jpg"
    ],
-   "likes": 7,
-   "views": 1772,
+   "likes": 13,
+   "views": 2913,
    "cashtags": [],
    "n_media": 1
   },
@@ -10492,8 +10885,27 @@
     "text": "New Tesla Megacharger: Charlotte, NC (2 stalls) \nhttps://www.tesla.com/findus?location=488704"
    },
    "media": [],
-   "likes": 236,
-   "views": 14378,
+   "likes": 421,
+   "views": 23323,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127565145253585041",
+   "handle": "Biotech2k1",
+   "name": "Biotech2k",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "Henry431171040"
+   },
+   "time_utc": "2026-12-01T00:47:13Z",
+   "url": "https://x.com/Biotech2k1/status/2127565145253585041",
+   "text": "@Henry431171040 I would not buy IOVA either lol.",
+   "quoted": null,
+   "media": [],
+   "likes": 1,
+   "views": 74,
    "cashtags": [],
    "n_media": 0
   },
@@ -10548,8 +10960,8 @@
    "text": "An open above about 7,360–7,375 on SPX puts spot in positive gamma for the first time since November 12.",
    "quoted": null,
    "media": [],
-   "likes": 23,
-   "views": 2559,
+   "likes": 28,
+   "views": 3317,
    "cashtags": [],
    "n_media": 0
   },
@@ -10605,8 +11017,8 @@
    "media": [
     "https://pbs.twimg.com/media/HYac31KWcAA-HOQ.jpg"
    ],
-   "likes": 6,
-   "views": 1591,
+   "likes": 10,
+   "views": 2341,
    "cashtags": [],
    "n_media": 1
   },
@@ -10625,8 +11037,8 @@
     "text": "Exclusive: Rental prices for multiyear contracts on some of Nvidia's most advanced server chips have dropped 30% to 40% in a couple of weeks, one inference provider executive said. \n\nIf the slide persists, it could squeeze cloud providers that borrowed heavily for hardware and eventually curb chip orders.\n\nFull story: https://thein.fo/4BoPbgf"
    },
    "media": [],
-   "likes": 445,
-   "views": 84917,
+   "likes": 608,
+   "views": 122998,
    "cashtags": [],
    "n_media": 0
   },
@@ -10684,8 +11096,8 @@
     "text": "The drop of more than 60% in World Liberty Financial’s crypto token in three days over the weekend has pushed total losses for investors in the Trump family-backed venture to $1.84 billion, according to Reuters estimates as of midday on Monday https://reut.rs/4g4JgV4"
    },
    "media": [],
-   "likes": 145,
-   "views": 6572,
+   "likes": 243,
+   "views": 10312,
    "cashtags": [],
    "n_media": 0
   },
@@ -10745,8 +11157,8 @@
     "https://pbs.twimg.com/media/HYaZu0RXUAEVyeB.jpg?name=orig",
     "https://pbs.twimg.com/media/HYaZu0LWYAAgLzW.jpg?name=orig"
    ],
-   "likes": 119,
-   "views": 4915,
+   "likes": 158,
+   "views": 6068,
    "cashtags": [],
    "n_media": 2
   },
@@ -10762,8 +11174,28 @@
    "text": "In August we wrote All Roads and Rockets Lead to NVIDIA, the day Musk said SpaceX had \"decided to build exclusively on Nvidia.\"\n\nTokens per second is this decade's frames per second. Worth a reread before GTC DC. 🛣️🚀🟩\n\nhttps://newsletter.bepresearch.com/p/all-roads-and-rockets-lead-to-nvidia",
    "quoted": null,
    "media": [],
-   "likes": 8,
-   "views": 839,
+   "likes": 11,
+   "views": 998,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127556828280365120",
+   "handle": "IUTraders",
+   "name": "Investors Underground",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T00:14:10Z",
+   "url": "https://x.com/IUTraders/status/2127556828280365120",
+   "text": "No better time to join us! 🔥\n\nhttps://tandemtrader.com/investors-underground",
+   "quoted": {
+    "handle": "IClovertrading",
+    "text": "🍀 Clover is officially moving to @TandemTrader \n\nMembers, check your email for next steps.\n\n🔥 Cyber Monday sale is live on @tandemtrader\n: https://app.tandemtrader.com/2cs6s\n--------------------------------------\nTo everyone who's been part of Clover, thank you. 🍀\n\nWhen we started"
+   },
+   "media": [],
+   "likes": 1,
+   "views": 848,
    "cashtags": [],
    "n_media": 0
   },
@@ -10784,8 +11216,8 @@
    "media": [
     "https://pbs.twimg.com/amplify_video_thumb/2127556610096508928/img/wjNKVXAf_yDt2iY_.jpg"
    ],
-   "likes": 39,
-   "views": 5219,
+   "likes": 48,
+   "views": 7199,
    "cashtags": [],
    "n_media": 1
   },
@@ -10820,8 +11252,8 @@
    "text": "Gold Holds Drop As Rate-Hike Bets Offset Equity-Driven Recovery - BBG\n\nhttps://www.bloomberg.com/news/articles/2026-12-01/gold-holds-drop-as-rate-hike-bets-offset-equity-driven-recovery",
    "quoted": null,
    "media": [],
-   "likes": 6,
-   "views": 6155,
+   "likes": 8,
+   "views": 7020,
    "cashtags": [],
    "n_media": 0
   },
@@ -10837,8 +11269,8 @@
    "text": "UK Minister’s Trip To China, Hong Kong Risks Friction With EU - BBG\n\nhttps://www.bloomberg.com/news/articles/2026-12-01/uk-minister-s-trip-to-china-hong-kong-risks-friction-with-eu",
    "quoted": null,
    "media": [],
-   "likes": 2,
-   "views": 5816,
+   "likes": 4,
+   "views": 6613,
    "cashtags": [],
    "n_media": 0
   },
@@ -10878,7 +11310,7 @@
    },
    "media": [],
    "likes": 4,
-   "views": 2874,
+   "views": 3576,
    "cashtags": [],
    "n_media": 0
   },
@@ -10913,8 +11345,8 @@
    "media": [
     "https://pbs.twimg.com/media/HYYUCEtXwAAwujr.jpg?name=orig"
    ],
-   "likes": 402,
-   "views": 74447,
+   "likes": 481,
+   "views": 87639,
    "cashtags": [],
    "n_media": 1
   },
@@ -10950,8 +11382,8 @@
    "text": "Apple Alleges 481 Secrets Stolen By OpenAI Are ‘Tip’ Of Iceberg - BBG\n\nhttps://www.bloomberg.com/news/articles/2026-11-30/apple-alleges-481-secrets-stolen-by-openai-are-tip-of-iceberg",
    "quoted": null,
    "media": [],
-   "likes": 6,
-   "views": 6810,
+   "likes": 7,
+   "views": 7485,
    "cashtags": [],
    "n_media": 0
   },
@@ -16527,6 +16959,25 @@
    "n_media": 0
   },
   {
+   "id": "2127407391813804427",
+   "handle": "dlawant",
+   "name": "David Lawant",
+   "type": "repost",
+   "reposted_by": "LONGCONVEXITY",
+   "replying_to": null,
+   "time_utc": "2026-11-30T14:20:22Z",
+   "url": "https://x.com/dlawant/status/2127407391813804427",
+   "text": "After flirting with multi-year lows for most of 2026, the CME BTC basis (30-day constant maturity, 7-day moving aveerage) is now under 3%.\n\nThe last time this happened was in March 2023, shortly after the Silicon Valley Bank/Silvergate/Signature banking crises.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HYYQr5YbcAEoez4.jpg?name=orig"
+   ],
+   "likes": 18,
+   "views": 1632,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
    "id": "2127407366928773299",
    "handle": "LukeGromen",
    "name": "Luke Gromen",
@@ -17570,44 +18021,125 @@
    "n_media": 0
   },
   {
-   "id": "2127222532260687980",
-   "handle": "3PeaksTrading",
-   "name": "Jason",
-   "type": "reply",
+   "id": "2127584771727671774",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
    "reposted_by": null,
-   "replying_to": {
-    "screen_name": "SweetBWMango"
-   },
-   "time_utc": "2026-11-30T02:05:48Z",
-   "url": "https://x.com/3PeaksTrading/status/2127222532260687980",
-   "text": "@SweetBWMango One week at a time but definitely could see VIX futures calm back to contango soon which helps stability",
+   "replying_to": null,
+   "time_utc": "2026-12-01T02:05:12Z",
+   "url": "https://x.com/FirstSquawk/status/2127584771727671774",
+   "text": "Indonesia's Currency Gains Ground, Strengthening to 18,370 per Dollar",
    "quoted": null,
    "media": [],
-   "likes": 1,
-   "views": 226,
+   "likes": 0,
+   "views": null,
    "cashtags": [],
    "n_media": 0
   },
   {
-   "id": "2127214632960201172",
-   "handle": "bearlyai",
-   "name": "Bearly AI",
-   "type": "reply",
+   "id": "2127583669904646268",
+   "handle": "ReutersAsia",
+   "name": "Reuters Asia",
+   "type": "repost",
+   "reposted_by": "LiveSquawk",
+   "replying_to": null,
+   "time_utc": "2026-12-01T02:00:50Z",
+   "url": "https://x.com/ReutersAsia/status/2127583669904646268",
+   "text": "Dollar hovers near 20-month high ahead of US labour data https://www.reuters.com/world/africa/dollar-hovers-near-20-month-high-ahead-us-labour-data-2026-12-01/?taid=6b0e2a52eacbd00001935bce&utm_campaign=trueAnthem%3A+Trending+Content&utm_medium=trueAnthem&utm_source=twitter",
+   "quoted": null,
+   "media": [],
+   "likes": 0,
+   "views": 969,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127578783331098983",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
    "reposted_by": null,
-   "replying_to": {
-    "screen_name": "bearlyai"
-   },
-   "time_utc": "2026-11-30T01:34:24Z",
-   "url": "https://x.com/bearlyai/status/2127214632960201172",
-   "text": "From August via Reuters: https://www.reuters.com/world/inside-google-executive-moves-that-led-its-big-ai-reshuffle-2026-08-12/",
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:41:25Z",
+   "url": "https://x.com/FirstSquawk/status/2127578783331098983",
+   "text": "China Finance Ministry Conducts Two-Month Deposit Auction at 1.35% Yield",
+   "quoted": null,
+   "media": [],
+   "likes": 1,
+   "views": 11806,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127576034480648386",
+   "handle": "KobeissiLetter",
+   "name": "The Kobeissi Letter",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:30:29Z",
+   "url": "https://x.com/KobeissiLetter/status/2127576034480648386",
+   "text": "The US economy remains remarkably resilient:\n\nUS real final sales to private domestic purchasers rose +5.8% at an annualized rate in Q3 2026, its strongest quarterly expansion since Q2 2021.\n\nThis metric measures inflation-adjusted spending by US households and private domestic investment, serving as a key gauge of domestic private sector demand.\n\nThis also marks the 2nd consecutive quarterly improvement, up from +1.8% growth in Q1 2026.\n\nExcluding the pandemic recovery, this is the strongest quarterly expansion since Q3 2003.\n\nThis is also more than double the average quarterly growth recorded in 2022-2025.\n\nThe US economy is on fire amid the AI buildout.",
    "quoted": null,
    "media": [
-    "https://pbs.twimg.com/media/HYVib7gaIAAHk3P.jpg?name=orig"
+    "https://pbs.twimg.com/media/HYImC-TXsAAaGP-.jpg?name=orig"
    ],
-   "likes": 4,
-   "views": 895,
+   "likes": 201,
+   "views": 52155,
    "cashtags": [],
    "n_media": 1
+  },
+  {
+   "id": "2127573934937927898",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:22:09Z",
+   "url": "https://x.com/FirstSquawk/status/2127573934937927898",
+   "text": "China's Central Bank Pumps 1.397 Trillion Yuan Into Banking System via Overnight Reverse Repos at 1.25%",
+   "quoted": null,
+   "media": [],
+   "likes": 21,
+   "views": 14162,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127573377615564939",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:19:56Z",
+   "url": "https://x.com/FirstSquawk/status/2127573377615564939",
+   "text": "South Korean President Signals Inevitable Rate Adjustment to Stabilise Inflation",
+   "quoted": null,
+   "media": [],
+   "likes": 7,
+   "views": 12696,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127572470710604240",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:16:20Z",
+   "url": "https://x.com/FirstSquawk/status/2127572470710604240",
+   "text": "China's Central Bank Sets Yuan Midpoint at 6.7069 Per Dollar",
+   "quoted": null,
+   "media": [],
+   "likes": 4,
+   "views": 13136,
+   "cashtags": [],
+   "n_media": 0
   },
   {
    "id": "2127570743785644046",
@@ -17699,7 +18231,7 @@
    },
    "media": [],
    "likes": 0,
-   "views": 298,
+   "views": 628,
    "cashtags": [],
    "n_media": 0
   },
@@ -17721,6 +18253,23 @@
    "views": 2120,
    "cashtags": [],
    "n_media": 1
+  },
+  {
+   "id": "2127568802020032903",
+   "handle": "FirstSquawk",
+   "name": "First Squawk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T01:01:45Z",
+   "url": "https://x.com/FirstSquawk/status/2127568802020032903",
+   "text": "ECB Raises Concerns About Potential Consequences of Increased Bank Taxes in Italy",
+   "quoted": null,
+   "media": [],
+   "likes": 3,
+   "views": 12856,
+   "cashtags": [],
+   "n_media": 0
   },
   {
    "id": "2127568229765709902",
@@ -17775,7 +18324,7 @@
    "quoted": null,
    "media": [],
    "likes": 0,
-   "views": 348,
+   "views": 517,
    "cashtags": [],
    "n_media": 0
   },
@@ -17815,7 +18364,7 @@
     "https://pbs.twimg.com/ext_tw_video_thumb/2127564692147023872/pu/img/0yIMFaw3oxXHNPxz.jpg"
    ],
    "likes": 3,
-   "views": 1322,
+   "views": 1960,
    "cashtags": [],
    "n_media": 1
   },
@@ -17852,8 +18401,8 @@
    "media": [
     "https://pbs.twimg.com/amplify_video_thumb/2127472504591486977/img/CjbcQkwudpuKEffr.jpg"
    ],
-   "likes": 18,
-   "views": 8785,
+   "likes": 24,
+   "views": 11321,
    "cashtags": [],
    "n_media": 1
   },
@@ -17875,7 +18424,7 @@
    },
    "media": [],
    "likes": 1,
-   "views": 67,
+   "views": 90,
    "cashtags": [],
    "n_media": 0
   },
@@ -17891,8 +18440,8 @@
    "text": "Australia BoP Current Account Bal Q3: -A$37.7B (est -A$25.0B; prev -A$27.2B; prevR -A$32.8B)\n\n- Net Exports Contribution To GDP: -0.9 (est -0.3; prev 0.1)",
    "quoted": null,
    "media": [],
-   "likes": 2,
-   "views": 5310,
+   "likes": 4,
+   "views": 6507,
    "cashtags": [],
    "n_media": 0
   },
@@ -17908,8 +18457,8 @@
    "text": "Japan S&P Global Manufacturing PMI Nov F: 53.6 (prev 53.7)",
    "quoted": null,
    "media": [],
-   "likes": 0,
-   "views": 5272,
+   "likes": 2,
+   "views": 6297,
    "cashtags": [],
    "n_media": 0
   },
@@ -17945,8 +18494,28 @@
     "text": "In September 2026, US dry natural gas production was at 115.37 billion cubic feet per day - EIA"
    },
    "media": [],
-   "likes": 29,
-   "views": 4856,
+   "likes": 48,
+   "views": 5921,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2127557435946860951",
+   "handle": "HFI_Research",
+   "name": "HFI Research",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-01T00:16:35Z",
+   "url": "https://x.com/HFI_Research/status/2127557435946860951",
+   "text": "US crude oil production continues to be overstated.",
+   "quoted": {
+    "handle": "staunovo",
+    "text": "U.S. Supply Adjustment of Crude Oil remained another month negative in September, at -205kbpd - EIA #oott"
+   },
+   "media": [],
+   "likes": 97,
+   "views": 6617,
    "cashtags": [],
    "n_media": 0
   },
@@ -17965,7 +18534,7 @@
    "quoted": null,
    "media": [],
    "likes": 0,
-   "views": 50,
+   "views": 105,
    "cashtags": [],
    "n_media": 0
   },
@@ -17987,8 +18556,8 @@
     "https://pbs.twimg.com/media/HYaXqP6aUAACzw8.jpg?name=orig",
     "https://pbs.twimg.com/media/HYaYQNfa4AEg20o.jpg?name=orig"
    ],
-   "likes": 178,
-   "views": 9499,
+   "likes": 249,
+   "views": 12980,
    "cashtags": [],
    "n_media": 2
   },
@@ -18009,7 +18578,7 @@
     "https://pbs.twimg.com/media/HYaYIyMXgAAhlh8.jpg?name=orig"
    ],
    "likes": 3,
-   "views": 732,
+   "views": 1010,
    "cashtags": [],
    "n_media": 1
   },
@@ -18046,8 +18615,8 @@
    "media": [
     "https://pbs.twimg.com/amplify_video_thumb/2127544717919260672/img/IbGs6hRRKpPCjdza.jpg"
    ],
-   "likes": 80,
-   "views": 57816,
+   "likes": 87,
+   "views": 81466,
    "cashtags": [],
    "n_media": 1
   },
@@ -18063,8 +18632,8 @@
    "text": "BTC -> $180,000  -> 2027",
    "quoted": null,
    "media": [],
-   "likes": 1163,
-   "views": 34307,
+   "likes": 1562,
+   "views": 47600,
    "cashtags": [],
    "n_media": 0
   },
@@ -20543,25 +21112,6 @@
    "n_media": 0
   },
   {
-   "id": "2127407391813804427",
-   "handle": "dlawant",
-   "name": "David Lawant",
-   "type": "repost",
-   "reposted_by": "LONGCONVEXITY",
-   "replying_to": null,
-   "time_utc": "2026-11-30T14:20:22Z",
-   "url": "https://x.com/dlawant/status/2127407391813804427",
-   "text": "After flirting with multi-year lows for most of 2026, the CME BTC basis (30-day constant maturity, 7-day moving aveerage) is now under 3%.\n\nThe last time this happened was in March 2023, shortly after the Silicon Valley Bank/Silvergate/Signature banking crises.",
-   "quoted": null,
-   "media": [
-    "https://pbs.twimg.com/media/HYYQr5YbcAEoez4.jpg?name=orig"
-   ],
-   "likes": 18,
-   "views": 1632,
-   "cashtags": [],
-   "n_media": 1
-  },
-  {
    "id": "2127406184034394201",
    "handle": "darioperkins",
    "name": "Dario Perkins",
@@ -21664,153 +22214,6 @@
    "views": 1177,
    "cashtags": [],
    "n_media": 0
-  },
-  {
-   "id": "2127224203044909113",
-   "handle": "BarbarianCap",
-   "name": "Barbarian Capital",
-   "type": "post",
-   "reposted_by": null,
-   "replying_to": null,
-   "time_utc": "2026-11-30T02:12:26Z",
-   "url": "https://x.com/BarbarianCap/status/2127224203044909113",
-   "text": "\"Many investors distrust earnings forecasts suggesting that stocks are cheap.\"\nAI Stocks Look Cheap, But Skeptics Say It’s a Mirage https://www.wsj.com/finance/stocks/ai-stocks-look-cheap-but-skeptics-say-its-a-mirage-c42b72a0",
-   "quoted": null,
-   "media": [],
-   "likes": 4,
-   "views": 1871,
-   "cashtags": [],
-   "n_media": 0
-  },
-  {
-   "id": "2127224092633788447",
-   "handle": "steve_hanke",
-   "name": "Steve Hanke",
-   "type": "post",
-   "reposted_by": null,
-   "replying_to": null,
-   "time_utc": "2026-11-30T02:12:00Z",
-   "url": "https://x.com/steve_hanke/status/2127224092633788447",
-   "text": "Today, Ukrainian drones struck the Nizhnekamsk oil refinery in Tatarstan, Russia. \n\nZELENSKY KEEPS IGNORING TRUMP’S REQUEST TO STOP HITTING RUSSIAN REFINERIES.",
-   "quoted": null,
-   "media": [
-    "https://pbs.twimg.com/amplify_video_thumb/2126963867955630080/img/0wkbvkBHWzl20pCn.jpg"
-   ],
-   "likes": 41,
-   "views": 10603,
-   "cashtags": [],
-   "n_media": 1
-  },
-  {
-   "id": "2127223910458622170",
-   "handle": "NateGeraci",
-   "name": "Nate Geraci",
-   "type": "post",
-   "reposted_by": null,
-   "replying_to": null,
-   "time_utc": "2026-11-30T02:11:16Z",
-   "url": "https://x.com/NateGeraci/status/2127223910458622170",
-   "text": "Call your shot…\n\nI believe US stocks will deliver _______ returns over the next 12 months and I also believe aggregate US bonds will deliver _______ returns over the same time period.",
-   "quoted": null,
-   "media": [],
-   "likes": 8,
-   "views": 3761,
-   "cashtags": [],
-   "n_media": 0
-  },
-  {
-   "id": "2127220491903476099",
-   "handle": "SqueezeMetrics",
-   "name": "SqueezeMetrics",
-   "type": "reply",
-   "reposted_by": null,
-   "replying_to": {
-    "screen_name": "DFG456DFG789"
-   },
-   "time_utc": "2026-11-30T01:57:41Z",
-   "url": "https://x.com/SqueezeMetrics/status/2127220491903476099",
-   "text": "@DFG456DFG789 I'm assuming that little to no \"institutional\" liquidity will be present in overnight hours. I'm assuming that large dealers and opportunistic traders will be present.\n\nThe whole point is that \"institutions\" are hamstrung by their need to transact slowly or at-close.",
-   "quoted": null,
-   "media": [],
-   "likes": 5,
-   "views": 271,
-   "cashtags": [],
-   "n_media": 0
-  },
-  {
-   "id": "2127219508586971577",
-   "handle": "NateGeraci",
-   "name": "Nate Geraci",
-   "type": "post",
-   "reposted_by": null,
-   "replying_to": null,
-   "time_utc": "2026-11-30T01:53:47Z",
-   "url": "https://x.com/NateGeraci/status/2127219508586971577",
-   "text": "Crypto now dictating the rules for tradfi…\n\nYou may not like it.\n\nBut 24/7 market access will be table stakes moving forward.",
-   "quoted": {
-    "handle": "FirstSquawk",
-    "text": "U.S. stocks to transition to 23-hour trading sessions, five days a week, beginning December 6."
-   },
-   "media": [],
-   "likes": 41,
-   "views": 7928,
-   "cashtags": [],
-   "n_media": 0
-  },
-  {
-   "id": "2127216500771815698",
-   "handle": "LiveSquawk",
-   "name": "LiveSquawk",
-   "type": "post",
-   "reposted_by": null,
-   "replying_to": null,
-   "time_utc": "2026-11-30T01:41:50Z",
-   "url": "https://x.com/LiveSquawk/status/2127216500771815698",
-   "text": "BoJ’s Ueda Gives Speech That Reinforces December Rate Hike View - BBG\n\nhttps://www.bloomberg.com/news/articles/2026-11-30/ueda-says-boj-to-mull-rate-hike-at-every-meeting-including-next",
-   "quoted": null,
-   "media": [],
-   "likes": 9,
-   "views": 12918,
-   "cashtags": [],
-   "n_media": 0
-  },
-  {
-   "id": "2127214275038949543",
-   "handle": "KevInvestingYT",
-   "name": "Kevin Maro",
-   "type": "reply",
-   "reposted_by": null,
-   "replying_to": {
-    "screen_name": "ren_stocks"
-   },
-   "time_utc": "2026-11-30T01:32:59Z",
-   "url": "https://x.com/KevInvestingYT/status/2127214275038949543",
-   "text": "Chip smuggling to China (export violations), capex peaking & semi cyclicality, competitors taking market share, possible prison time for Jensen, a disconnect between the board & Jensen, rates likely going up, and artificial inflation of revenue & demand from circular financing with neoclouds, dems slowing the buildout",
-   "quoted": null,
-   "media": [],
-   "likes": 5,
-   "views": 720,
-   "cashtags": [],
-   "n_media": 0
-  },
-  {
-   "id": "2127213908704571762",
-   "handle": "bespokeinvest",
-   "name": "Bespoke",
-   "type": "post",
-   "reposted_by": null,
-   "replying_to": null,
-   "time_utc": "2026-11-30T01:31:32Z",
-   "url": "https://x.com/bespokeinvest/status/2127213908704571762",
-   "text": "Good start to the new week based on Sunday night equity futures. Nasdaq futures are up 1%:",
-   "quoted": null,
-   "media": [
-    "https://pbs.twimg.com/media/HYVhxosWkAAjDr0.jpg?name=orig"
-   ],
-   "likes": 34,
-   "views": 10433,
-   "cashtags": [],
-   "n_media": 1
   }
  ]
 }
