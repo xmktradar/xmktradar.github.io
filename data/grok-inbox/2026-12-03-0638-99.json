@@ -1,1 +1,74 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2127931259733029295": {
+      "en_summary": "Nvidia had 26 years of winning. Then it fell more than half from $243 in seven weeks. @SlopeOfHope's read on the chart now: a mess that can rip either way. In his words, \"pregnant with terror.\" He isn't going near it.",
+      "zh_summary": "輝達有26年的連勝。然後在七週內從243美元下跌超過一半。@SlopeOfHope對圖表的解讀：一團亂，可以往任一方向急拉。用他的話說，「充滿恐懼」。他不會靠近。",
+      "tickers": ["NVDA"],
+      "stance": "中性",
+      "stance_by_ticker": {"NVDA": "中性"},
+      "horizon": null,
+      "basis": "技術面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"NVDA": "從$243下跌超過一半"}
+    },
+    "2127931238506021170": {
+      "en_summary": "Detailed account of Jensen Huang's December 1, 2026 closed-door transcribed interview with House Foreign Affairs and Select Committee on China leaders. His five-page prepared statement denied knowledge of Megaspeed diversion and sharing sensitive information with Alice Huang, admitted personal infidelity, session ran over six hours, transcript expected December 2, chairs framed as damage assessment on chips to China.",
+      "zh_summary": "詳細記述黃仁勳於2026年12月1日與眾議院外交事務委員會及中國特別委員會領導進行的閉門筆錄訪談。其五頁準備聲明否認對Megaspeed轉移的知情及向Alice Huang分享敏感資訊，承認個人不忠，會議超過六小時，筆錄預計12月2日公開，主席將其框架為對晶片流向中國的損害評估。",
+      "tickers": ["NVDA"],
+      "stance": "中性",
+      "stance_by_ticker": {"NVDA": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    },
+    "2127930872506577090": {
+      "en_summary": "With @munster_gene at GTC we agreed a lot on Nvidia, Apple, and Tesla. Beware bears.",
+      "zh_summary": "在GTC與@munster_gene大量同意輝達、蘋果和特斯拉的觀點。小心空頭。",
+      "tickers": ["NVDA", "AAPL", "TSLA"],
+      "stance": "睇好",
+      "stance_by_ticker": {"NVDA": "睇好", "AAPL": "睇好", "TSLA": "睇好"},
+      "horizon": "中線",
+      "basis": "情緒",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127930752637558884": {
+      "en_summary": "At 9:47, TRACE showed a lot of positive gamma, with pockets building at 7,350 below and just over 7,400 above. Brent marked 7,400 as resistance. SPX tagged it by 10:00. Then HIRO's S&P Equities flow rolled over instead of pushing through. SPX sat near 7,400 the rest of the day.",
+      "zh_summary": "9:47時TRACE顯示大量正gamma，在7350下方及略高於7400上方有口袋。Brent將7400標為阻力。SPX在10:00觸及。然後HIRO的標普股票流量反轉而非突破。SPX全天接近7400。",
+      "tickers": ["SPY"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPY": "中性"},
+      "horizon": null,
+      "basis": "技術面",
+      "specific": true,
+      "macro": true,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"SPY": "觸及7400阻力後停留"}
+    },
+    "2127930069700018681": {
+      "en_summary": "AVs in Austin are doing an ok job — certainly seems better than humans! Need to see these stats by miles driven (and v humans). Would be savvy for all AV operators to stay slow and safe in 2027 while they’re under the microscope.",
+      "zh_summary": "奧斯汀的自動駕駛車輛表現尚可——確實似乎優於人類！需要按行駛里程（及相對人類）查看這些統計。2027年在顯微鏡下，所有AV營運商保持緩慢安全將是明智的。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    }
+  }
+}
