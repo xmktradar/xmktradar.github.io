@@ -1,0 +1,74 @@
+{
+  "posts": {
+    "2127590185172877460": {
+      "en_summary": "SqueezeMetrics reply: Wondering if someone else benefited from the decline in the inflation-basket. When inflation-linked assets hiccuped, did someone else gain? Swap out SPY for TLT and the loss in AVIE did indeed precede a rally in bonds.",
+      "zh_summary": "SqueezeMetrics回覆：想知道是否有其他人從通脹籃子下跌中受益。當通脹相關資產波動時，是否有其他人獲利？將SPY換成TLT，你會看到AVIE的損失確實先於債券反彈。",
+      "tickers": ["SPY", "TLT"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPY": "中性", "TLT": "中性"},
+      "horizon": null,
+      "basis": "基本面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "inflation",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    },
+    "2127590178726519171": {
+      "en_summary": "SPY has a strong relationship with AVIE (actively managed ETF basket of perceived inflation beneficiaries) over the past four years. Current AVIE price-action predicts a substantial rally in SPY, because according to the basket, inflation expectations are falling.",
+      "zh_summary": "過去四年SPY與AVIE（被認為是通脹受益者的主動管理ETF籃子）有強關係。當前AVIE價格走勢預測SPY將大幅反彈，因為根據籃子，通脹預期正在下降。",
+      "tickers": ["SPY"],
+      "stance": "睇好",
+      "stance_by_ticker": {"SPY": "睇好"},
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "inflation",
+      "macro_impact": "利好",
+      "ticker_notes": {"SPY": "AVIE price-action predicts substantial rally as inflation expectations fall"}
+    },
+    "2127588326966255844": {
+      "en_summary": "The VIX topped 35 for the 19th time since 1990. In 15 of the 18 earlier years, the S&P 500 was higher a year later. Meanwhile, consumer confidence is depressed and real spending just grew 4.2%.",
+      "zh_summary": "自1990年以來VIX第19次超過35。在之前18年中有15年，標普500一年後更高。同時，消費者信心低迷，實際支出剛增長4.2%。",
+      "tickers": ["SPY"],
+      "stance": "睇好",
+      "stance_by_ticker": {"SPY": "睇好"},
+      "horizon": "長線",
+      "basis": "宏觀",
+      "specific": true,
+      "macro": true,
+      "macro_theme": "growth",
+      "macro_impact": "利好",
+      "ticker_notes": {"SPY": "Historical: VIX >35, S&P higher a year later in 15 of 18 cases; real spending +4.2%"}
+    },
+    "2127588032564048014": {
+      "en_summary": "Four years that changed so many people's lives for the better. So many new businesses have been created, productivity has increased dramatically, and investors have built tremendous wealth. And we're still in the early days of the AI revolution. Thank you, Jensen, Elon, Sam, OpenAI, NVIDIA, and everyone who helped make it happen. (Quoted @sama on ChatGPT launch)",
+      "zh_summary": "改變了許多人生活的四年。許多新業務被創造，生產力大幅提高，投資者建立了巨大財富。我們仍處於AI革命的早期。感謝Jensen、Elon、Sam、OpenAI、NVIDIA以及所有幫助實現它的人。（引用@sama關於ChatGPT推出）",
+      "tickers": ["NVDA"],
+      "stance": "睇好",
+      "stance_by_ticker": {"NVDA": "睇好"},
+      "horizon": "長線",
+      "basis": "情緒",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"NVDA": "Early days of AI revolution, productivity and wealth creation ongoing"}
+    },
+    "2127586523675558359": {
+      "en_summary": "(Quoted @theinformation) Exclusive: Rental prices for multiyear contracts on some of Nvidia's most advanced server chips have dropped 30% to 40% in a couple of weeks, one inference provider executive said. If the slide persists, it could squeeze cloud providers that borrowed heavily for hardware and eventually curb chip orders.",
+      "zh_summary": "（引用@theinformation）獨家：一些輝達最先進伺服器晶片的多年合約租賃價格在幾週內下跌30%至40%，一名推理提供商高管表示。如果下跌持續，可能擠壓大量借貸購買硬件的雲端提供商，並最終抑制晶片訂單。",
+      "tickers": ["NVDA"],
+      "stance": "睇淡",
+      "stance_by_ticker": {"NVDA": "睇淡"},
+      "horizon": "短線",
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"NVDA": "Rental prices for advanced server chips dropped 30-40% in weeks, may curb orders"}
+    }
+  }
+}
