@@ -1,0 +1,74 @@
+{
+  "posts": {
+    "2127899852046778613": {
+      "en_summary": "Most investors right now…",
+      "zh_summary": "大多數投資者現在…",
+      "tickers": [],
+      "stance": null,
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127899589541871810": {
+      "en_summary": "If I think my Signal & my analyst have edge on the quarter AND its in the right spot to short it like that, I will $MDB (in Real-Time Alerts) @HedgeyeComm",
+      "zh_summary": "如果我認為我的訊號與分析師在本季有優勢，且位置適合這樣做空，我會做空 $MDB（在實時警報中）@HedgeyeComm",
+      "tickers": ["MDB"],
+      "stance": "睇淡",
+      "stance_by_ticker": {"MDB": "睇淡"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"MDB": "potential short if signal and analyst have edge on the quarter"}
+    },
+    "2127899342782726155": {
+      "en_summary": "$ES_F new monthly value area now started for Dec and opened the month inside value with the key lower level to hold now clear at 7262.50 which lines up close with 7250 SPX key put strike. POC is up at 7571.50 so would be an ideal target still above here with the top of monthly value 7681 and stiffer resistance if got there. Continue to lean bullish into FOMC and monthly OPEX Dec 18 while can still see some pullbacks along the way next few days.",
+      "zh_summary": "$ES_F 12 月新月度價值區域已開始，本月開盤在價值區內，關鍵下方持有水平現明確為 7262.50，與 7250 SPX 關鍵認沽行權價接近。控制點（POC）在 7571.50，因此上方仍是理想目標，月度價值頂部 7681 若到達會有更強阻力。在 FOMC 及 12 月 18 日月度 OPEX 前繼續偏多，未來幾天仍可能出現回調。",
+      "tickers": ["SPY"],
+      "stance": "睇好",
+      "stance_by_ticker": {"SPY": "睇好"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": true,
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "利好",
+      "ticker_notes": {"SPY": "key support 7262.50 / 7250, target 7571.50 POC, lean bullish into FOMC/OPEX"}
+    },
+    "2127898738483978412": {
+      "en_summary": "You could buy 100 shares of $HOOD right now for about $7,300. Or you could sell the $65 put expiring January 15 and get paid about $284 to wait. If stays above $65 keep $284 (4.4% in 45 days ~35% annualized). If drops below can roll down and out. If assigned buy at $65, real cost lower after premium.",
+      "zh_summary": "你現在可以用約 7300 美元買入 100 股 $HOOD。或者賣出 1 月 15 日到期的 $65 認沽期權，獲得約 284 美元等待。若維持在 65 美元以上則保留 284 美元（45 天 4.4%，年化約 35%）。若跌破可向下向外展期。若被指派則以 65 美元買入，扣減權利金後實際成本更低。",
+      "tickers": ["HOOD"],
+      "stance": "中性",
+      "stance_by_ticker": {"HOOD": "中性"},
+      "horizon": null,
+      "basis": "估值",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"HOOD": "sell $65 put Jan 15 for ~$284 premium; alternatives to buying shares at ~$73"}
+    },
+    "2127898720213561521": {
+      "en_summary": "It REALLY is this simple: POLICY INTERVENTION✅ AND MONEY PRINTING✅ $NDX $VIX",
+      "zh_summary": "真的就是這麼簡單：政策干預✅ 與印錢✅ $NDX $VIX",
+      "tickers": ["QQQ"],
+      "stance": "睇好",
+      "stance_by_ticker": {"QQQ": "睇好"},
+      "horizon": "中線",
+      "basis": "宏觀",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "利好",
+      "ticker_notes": {"QQQ": "policy intervention and money printing supportive"}
+    }
+  }
+}
