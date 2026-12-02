@@ -1170,7 +1170,7 @@ header.ap-top .site-nav{display:flex;flex-wrap:nowrap;align-items:center;gap:14p
 header.ap-top .site-nav a,header.ap-top .site-nav .save-site{box-sizing:border-box;max-width:100%;border:0;background:none;color:var(--tx);font:400 14px/1 var(--f-body);padding:0;text-decoration:none;white-space:nowrap}
 header.ap-top .ap-r{display:flex;align-items:center;margin-left:auto}
 header.ap-top .lang-sw{position:static!important;float:none!important;inset:auto!important;display:flex;gap:2px;margin:0!important}
-@media(max-width:734px){header.ap-top{position:fixed;top:0;left:0;right:0;z-index:40;width:100%}header.ap-top .ap-bar{flex-wrap:nowrap;gap:8px;row-gap:0;padding-inline:8px;min-height:44px}header.ap-top .site-nav{flex-wrap:nowrap;gap:8px}main.stock-static{padding-top:var(--stock-hd,60px);scroll-margin-top:0}html{scroll-padding-top:var(--stock-hd,60px)}}
+@media(max-width:734px){header.ap-top{position:fixed;top:0;left:0;right:0;z-index:40;width:100%}header.ap-top .ap-bar{flex-wrap:wrap;align-items:center;gap:2px 8px;row-gap:2px;padding-inline:10px;min-height:44px}header.ap-top .ap-logo{order:1;flex:1 1 auto;height:auto;min-height:44px;min-width:max-content}header.ap-top .ap-logo .brand{white-space:nowrap;overflow:visible;text-overflow:clip}header.ap-top .ap-r{order:2;flex:0 0 auto;margin-left:auto}header.ap-top .site-nav{order:3;flex:1 1 100%;min-width:100%;flex-wrap:wrap;align-items:center;gap:2px 12px}header.ap-top .nav-donate,header.ap-top .ap-don{display:none}main.stock-static{padding-top:var(--stock-hd,104px);scroll-margin-top:0}html{scroll-padding-top:var(--stock-hd,104px)}.ct-ledger,.ct-ledger-btn{scroll-margin-top:calc(var(--stock-hd,104px) + 8px)}main.stock-static :is(h1,h2,h3,p,li,.advice,.ct-ledger,.post,.money-bar){padding-inline-end:56px}main.stock-static :is(.post,.ct-ledger) :is(h1,h2,h3,p,li){padding-inline-end:0}}
 main.stock-static{scroll-margin-top:64px}
 .stock-static{padding-top:8px}.stock-static .back{text-decoration:none;display:inline-block}
 .advice{margin:8px 16px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--accent-soft);font-size:14px;line-height:1.45}
@@ -1186,9 +1186,11 @@ background:var(--accent);color:#fff;text-decoration:none}
 .px-sec{box-sizing:border-box;max-width:100%;overflow:hidden}
 .px-chart text{fill:var(--ink);font-size:11px;font-family:var(--f-data,system-ui,sans-serif)}
 .px-cap{margin:6px 0 0;max-width:100%;overflow-wrap:anywhere}
-.tv-chart{box-sizing:border-box;max-width:100%;min-width:0;overflow:hidden}
-.tv-embed{display:block;width:100%;max-width:100%;min-width:0;overflow:hidden}
-.tv-frame{display:block;width:100%;max-width:100%;height:420px;border:0;box-sizing:border-box}
+.tv-chart{box-sizing:border-box;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden}
+.tv-embed{display:block;width:100%;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tv-frame{display:block;width:100%;height:420px;border:0;box-sizing:border-box}
+@media(max-width:734px){.tv-frame{min-width:600px;max-width:none}}
+@media(min-width:735px){.tv-frame{min-width:0;max-width:100%}.tv-embed,.tv-chart{overflow:hidden}}
 @media(max-width:480px){.tv-frame{height:320px}}
 .tv-chart .px-fallback{margin-top:10px;max-width:100%;min-width:0;overflow:hidden}
 .tv-chart .px-sec{border:0;padding:0;background:transparent;box-shadow:none}
@@ -1547,7 +1549,7 @@ tip.classList.toggle('ios',ios);tip.hidden=false;tip.querySelector('.save-x').fo
 <button type="button" class="to-top" aria-label="回到頂部" title="回到頂部">↑</button>
 <style>.to-top{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);color:var(--tx-strong);font:700 19px/1 var(--f-body);cursor:pointer;box-shadow:0 3px 10px rgba(59,47,37,.15);opacity:0;pointer-events:none;transition:opacity .2s}
 .to-top.on{opacity:1;pointer-events:auto}
-@media(max-width:700px){.to-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}</style>
+@media(max-width:734px){.to-top{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:40px;height:40px}}</style>
 <script>(function(){var b=document.querySelector('.to-top');if(!b)return;var on=false,q=false;
 function u(){q=false;var s=scrollY>innerHeight;if(s!==on){on=s;b.classList.toggle('on',s)}}
 addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(u)}},{passive:true});u();
