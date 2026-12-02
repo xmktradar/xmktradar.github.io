@@ -1,1 +1,74 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2127828326349996412": {
+      "en_summary": "Sarcastic remark questioning those who thought $NVDA was finished, in response to AWS CEO Matt Garman announcing plans to deploy 2 million more NVIDIA GPUs over the next two years due to strong customer demand for more GPUs. $NVDA",
+      "zh_summary": "諷刺回應質疑那些認為$NVDA已完結的人，針對AWS CEO Matt Garman宣布因客戶對更多GPU的強勁需求，計劃未來兩年部署200萬塊更多NVIDIA GPU。$NVDA",
+      "tickers": ["NVDA"],
+      "stance": "睇好",
+      "stance_by_ticker": {"NVDA": "睇好"},
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127828316300214315": {
+      "en_summary": "$GME momentum is starting to build again on the hourly chart. Watch for a potential break of this small descending channel.",
+      "zh_summary": "$GME在小時圖上動能再次開始積累。留意這個小的下降通道可能突破。",
+      "tickers": ["GME"],
+      "stance": "睇好",
+      "stance_by_ticker": {"GME": "睇好"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127828146728898880": {
+      "en_summary": "Discussion on $GOOG trading relative to dealers and market makers, emphasizing the edge from knowing gamma, delta strikes, hedge walls, and negative gamma/deltas that need hedging. Recommends studying or using AI tools for better trading. $GOOG",
+      "zh_summary": "討論$GOOG相對於交易商和做市商的交易位置，強調了解gamma、delta行權價、對沖牆以及需要對沖的負gamma/deltas所帶來的優勢。建議學習或使用AI工具以成為更好的交易者。$GOOG",
+      "tickers": ["GOOG"],
+      "stance": "中性",
+      "stance_by_ticker": {"GOOG": "中性"},
+      "horizon": null,
+      "basis": "技術面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2127828021788786942": {
+      "en_summary": "$USDJPY attempt to break the inverted head and shoulders pattern.",
+      "zh_summary": "$USDJPY嘗試突破倒轉頭肩形態。",
+      "tickers": [],
+      "stance": null,
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": "技術面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "fx",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    },
+    "2127827486088053175": {
+      "en_summary": "$AMZN $NVDA: AWS and Nvidia launch EC2 P7 Ultraservers with Vera Rubin.",
+      "zh_summary": "$AMZN $NVDA：AWS和Nvidia推出配備Vera Rubin的EC2 P7 Ultraservers。",
+      "tickers": ["AMZN", "NVDA"],
+      "stance": "睇好",
+      "stance_by_ticker": {"AMZN": "睇好", "NVDA": "睇好"},
+      "horizon": "中線",
+      "basis": "催化劑",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    }
+  }
+}
