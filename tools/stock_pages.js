@@ -975,7 +975,12 @@ if (require.main === module) {
         };
       });
       const expectH = w <= 480 ? 320 : 420;
-      const ok = !info.ovf && info.len > 500 && Math.abs(info.frameH - expectH) <= 2 && info.frameW > 100 && info.frameW <= info.vw + 1;
+      // #369: @media (max-width: 734px) sets .tv-frame { min-width: 600px }.
+      // That width scrolls inside .tv-embed / .tv-chart, so a ~600px frame on a
+      // <=734px viewport is valid when page-level overflow (info.ovf) is false.
+      const narrowMinFrame = info.vw <= 734 && Math.abs(info.frameW - 600) <= 2;
+      const frameWOk = info.frameW > 100 && (info.frameW <= info.vw + 1 || narrowMinFrame);
+      const ok = !info.ovf && info.len > 500 && Math.abs(info.frameH - expectH) <= 2 && frameWOk;
       console.log(`${ok ? 'ok ' : 'BAD'} ${w}px ${u}`, info.ovf ? 'overflow' : '', info.len, 'frame', info.frameW + 'x' + info.frameH);
       if (!ok) bad.push(`${w}px ${u}`);
       await p.close();
