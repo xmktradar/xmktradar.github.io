@@ -16,8 +16,9 @@ on:
     - cron: '30 3,11,19 * * *'  # backup +30m if GitHub drops/delays the :00 slot
   push:
     branches: [main]
-    # grok-inbox pushes handled by inbox-lite.yml (debounce + skip heavy steps). Full rebuild stays on schedule/dispatch/tools.
-    paths: ['tools/**', '.github/workflows/update-site.yml', 'data/super-grok-analysis.json', 'data/super-grok-writeups.json']
+    # Content JSON (grok-inbox, super-grok-analysis, super-grok-writeups) is published by
+    # inbox-lite.yml (JSON auto). Do not queue this group for those files.
+    paths: ['tools/**', '.github/workflows/update-site.yml']
 permissions:
   contents: write
 concurrency:
