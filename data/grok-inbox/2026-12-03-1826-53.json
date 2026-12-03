@@ -1,0 +1,74 @@
+{
+  "posts": {
+    "2128203043950694850": {
+      "en_summary": "Two S&P 500 stocks, $SJM and $BR, had perfect 10/10 Trend Scores on December 1, yet sentiment was still extremely pessimistic. $SJM had an Optix reading of just 18.50, while $BR stood at 19.20. Both also had bullish signals in SentimenTrader's Smart Stock Scanner.",
+      "zh_summary": "兩隻標普 500 股票，$SJM 和 $BR，在 12 月 1 日有完美的 10/10 趨勢分數，但情緒仍然極度悲觀。$SJM 的 Optix 讀數僅 18.50，而 $BR 為 19.20。兩者在 SentimenTrader 的 Smart Stock Scanner 中也有看漲信號。",
+      "tickers": ["SJM", "BR"],
+      "stance": "睇好",
+      "stance_by_ticker": {"SJM": "睇好", "BR": "睇好"},
+      "horizon": "中線",
+      "basis": "技術面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128203019053646212": {
+      "en_summary": "JUST IN: Attorney General Todd Blanche says the DOJ's multiple investigations into illegal chip sales do not include Nvidia ($NVDA), calling the company \"a good corporate citizen\" that has been cooperative - Fox News.",
+      "zh_summary": "最新：司法部長 Todd Blanche 說 DOJ 對非法晶片銷售的多項調查不包括 Nvidia（$NVDA），稱該公司是「良好的企業公民」並一直合作 - Fox News。",
+      "tickers": ["NVDA"],
+      "stance": "中性",
+      "stance_by_ticker": {"NVDA": "中性"},
+      "horizon": null,
+      "basis": "宏觀",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    },
+    "2128202571428806669": {
+      "en_summary": "Dip buyers knew exactly where to look 🎯 $QQQ",
+      "zh_summary": "回調買家知道準確在哪裡看 🎯 $QQQ",
+      "tickers": ["QQQ"],
+      "stance": "睇好",
+      "stance_by_ticker": {"QQQ": "睇好"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128201347719893143": {
+      "en_summary": "$MRVL Revenue Trajectory. Marvell’s revenue trajectory points to rapid expansion, with analysts projecting growth from $12.1B in FY2027 to $32.9B by FY2029. That represents a projected 456% increase from FY2023 levels.",
+      "zh_summary": "$MRVL 收入軌跡。Marvell 的收入軌跡指向快速擴張，分析師預測從 FY2027 的 121 億美元增長到 FY2029 的 329 億美元。這代表從 FY2023 水平預計增長 456%。",
+      "tickers": ["MRVL"],
+      "stance": "睇好",
+      "stance_by_ticker": {"MRVL": "睇好"},
+      "horizon": "長線",
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"MRVL": "分析師預測 FY2029 收入 329 億，從 FY2023 增長 456%"}
+    },
+    "2128201203515613426": {
+      "en_summary": "After hearing yesterday that Samsung has locked up their HBM capacity for CY2027 at +150% price increases over CY2026... I'm even more bullish on memory companies... especially with $MU down -42% from the highs, Samsung down -48% from the highs and SK Hynix down 56% from the highs. Assumptions for SK Hynix: HBM demand +60-65%, price +150%, etc. Revenues grow ~82% in CY2027, earnings ~100%. Trading at ~1.8x 2027 EPS.",
+      "zh_summary": "昨天聽到 Samsung 已鎖定其 CY2027 HBM 產能，價格較 CY2026 上升 +150%... 我對記憶體公司更加看漲... 尤其是 $MU 從高點下跌 -42%，Samsung 從高點下跌 -48%，SK Hynix 從高點下跌 56%。對 SK Hynix 的假設：HBM 需求 +60-65%，價格 +150% 等。CY2027 收入增長約 82%，盈利約 100%。以約 1.8 倍 2027 EPS 交易。",
+      "tickers": ["MU"],
+      "stance": "睇好",
+      "stance_by_ticker": {"MU": "睇好"},
+      "horizon": "長線",
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"MU": "HBM 價格大幅上漲利好，股價已大幅回調"}
+    }
+  }
+}
