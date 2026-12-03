@@ -1,0 +1,74 @@
+{
+  "posts": {
+    "2128142149682167938": {
+      "en_summary": "ETF flows: +$29B in one week. $SPY +$6.9B, $QQQ +$5.4B, $QQQM +$2.6B. Leveraged: $SOXL +$4.3B, $TQQQ +$1.76B. Unlevered: $DRAM -$834M, $BAI -$579M. 1-month returns: $NVDL -51.4%, $MSTU -65.9%. Outflows: $TCAF -$4.6B, $IBIT -$2.1B, $GLD -$1.2B. SEC closing $NERD and $WEED ETFs Dec 15, 76 new fund filings.",
+      "zh_summary": "ETF資金流：一週內+$29B。$SPY +$6.9B，$QQQ +$5.4B，$QQQM +$2.6B。槓桿：$SOXL +$4.3B，$TQQQ +$1.76B。無槓桿：$DRAM -$834M，$BAI -$579M。1個月回報：$NVDL -51.4%，$MSTU -65.9%。流出：$TCAF -$4.6B，$IBIT -$2.1B，$GLD -$1.2B。SEC將於12月15日關閉$NERD和$WEED ETF，76個新基金申請。",
+      "tickers": ["SPY", "QQQ", "QQQM", "SOXL", "TQQQ", "DRAM", "BAI", "NVDL", "MSTU", "MSTX", "SNXX", "SOXX", "TCAF", "IBIT", "GLD", "XLV", "SBIT", "NERD", "WEED"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPY": "中性", "QQQ": "中性", "SOXL": "中性", "TQQQ": "中性", "IBIT": "睇淡", "GLD": "睇淡"},
+      "horizon": null,
+      "basis": "宏觀",
+      "specific": true,
+      "macro": true,
+      "macro_theme": "other",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    },
+    "2128142132557054277": {
+      "en_summary": "$UPS highs out of flag",
+      "zh_summary": "$UPS從旗形突破新高",
+      "tickers": ["UPS"],
+      "stance": "睇好",
+      "stance_by_ticker": {"UPS": "睇好"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128141369642487882": {
+      "en_summary": "$TQQQ 2750 March $53 short puts open $2.2M as well",
+      "zh_summary": "$TQQQ 2750張3月53美元賣出看跌期權開倉220萬美元",
+      "tickers": ["TQQQ"],
+      "stance": "睇好",
+      "stance_by_ticker": {"TQQQ": "睇好"},
+      "horizon": "短線",
+      "basis": "情緒",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"TQQQ": "3月53賣出看跌開倉220萬美元"}
+    },
+    "2128141072291303812": {
+      "en_summary": "You can thank one person for $VXSMH reversing course and moving higher at the open. Quoted long post on Jensen Huang case: 24 hours in the Jensen Huang case. Huang sat for closed-door transcribed interview with House Foreign Affairs and Select Committee on China. Five-page prepared statement: belief Nvidia complied with export controls, no knowledge of Megaspeed diversion, no sensitive info shared with Alice Huang. Session over 6 hours. Transcript expected Dec 2.",
+      "zh_summary": "你可以感謝一個人讓$VXSMH逆轉並在開盤時走高。引用關於黃仁勳案件的長帖：黃仁勳案件24小時。黃與眾議院外交事務委員會和中國問題特別委員會進行閉門筆錄訪談。五頁準備聲明：相信Nvidia遵守出口管制，不知Megaspeed轉移，未與Alice Huang分享敏感信息。會議超過6小時。筆錄預計12月2日。",
+      "tickers": ["VXSMH"],
+      "stance": "中性",
+      "stance_by_ticker": {"VXSMH": "中性"},
+      "horizon": null,
+      "basis": "催化劑",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    },
+    "2128140359872241972": {
+      "en_summary": "Goldman Sachs Nasdaq-100 Premium Income ETF (5.85% of my portfolio is $GPIQ) announces their December 7th distribution dividend of $0.4509/shr/mo, which lowers their TTM by 0.25% to $5.74920.",
+      "zh_summary": "高盛納斯達克100溢價收入ETF（我的投資組合中5.85%是$GPIQ）宣布12月7日分配股息每股每月0.4509美元，這將其TTM降低0.25%至5.74920美元。",
+      "tickers": ["GPIQ"],
+      "stance": "中性",
+      "stance_by_ticker": {"GPIQ": "中性"},
+      "horizon": null,
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"GPIQ": "12月7日股息0.4509美元，TTM降至5.74920"}
+    }
+  }
+}
