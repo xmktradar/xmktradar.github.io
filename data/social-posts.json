@@ -1667,9 +1667,196 @@
       "F"
      ]
     }
+   },
+   "intraday_1": {
+    "post_et": "11:00",
+    "post_hkt": "00:00",
+    "generated_at": "2026-12-03T10:38:39-05:00",
+    "date": "2026-12-03",
+    "date_kst": "2026-12-04",
+    "quotes": {
+     "SPY": {
+      "price": 734.86,
+      "prev_close": 738.86,
+      "chg_pct": -0.54,
+      "time": "2026-12-03T10:38:39-05:00"
+     },
+     "QQQ": {
+      "price": 667.38,
+      "prev_close": 666.26,
+      "chg_pct": 0.17,
+      "time": "2026-12-03T10:38:38-05:00"
+     },
+     "DIA": {
+      "price": 509.42,
+      "prev_close": 512.61,
+      "chg_pct": -0.62,
+      "time": "2026-12-03T10:38:22-05:00"
+     },
+     "NBIS": {
+      "price": 109.62,
+      "prev_close": 102.32,
+      "chg_pct": 7.13,
+      "time": "2026-12-03T10:38:40-05:00"
+     },
+     "ANT": {
+      "price": 119.365,
+      "prev_close": 111.78,
+      "chg_pct": 6.79,
+      "time": "2026-12-03T10:38:41-05:00"
+     },
+     "AVGO": {
+      "price": 338.6,
+      "prev_close": 340.36,
+      "chg_pct": -0.52,
+      "time": "2026-12-03T10:38:39-05:00"
+     },
+     "INTC": {
+      "price": 62.057,
+      "prev_close": 60.5,
+      "chg_pct": 2.57,
+      "time": "2026-12-03T10:38:40-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-03T10:38:41-05:00",
+     "hkt": "2026-12-03 23:38"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "NBIS",
+      "chg_pct": 7.13,
+      "bull": 6,
+      "bear": 0,
+      "accounts": [
+       "TheValueist",
+       "JonkooTrades",
+       "CheddarFlow",
+       "JonahLupton",
+       "Kaizen_Investor",
+       "ripster47",
+       "moninvestor",
+       "BlackPantherCap"
+      ]
+     },
+     {
+      "ticker": "ANT",
+      "chg_pct": 6.79,
+      "bull": 5,
+      "bear": 0,
+      "accounts": [
+       "OptionsMike",
+       "bespokeinvest",
+       "3PeaksTrading",
+       "midascabal",
+       "Couzin_Vinny",
+       "unusual_whales",
+       "tenet_research",
+       "MikeZaccardi"
+      ]
+     },
+     {
+      "ticker": "AVGO",
+      "chg_pct": -0.52,
+      "bull": 5,
+      "bear": 0,
+      "accounts": [
+       "JonkooTrades",
+       "JasonL_Capital",
+       "traderstewie",
+       "damnang2",
+       "MikeZaccardi",
+       "SunriseTrader",
+       "edzitron",
+       "rubicon59"
+      ]
+     },
+     {
+      "ticker": "INTC",
+      "chg_pct": 2.57,
+      "bull": 4,
+      "bear": 0,
+      "accounts": [
+       "josenajarro",
+       "PhotonCap",
+       "petenajarian",
+       "MikeZaccardi",
+       "CNBCFastMoney",
+       "MarketRebels",
+       "ZeeContrarian1"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Late morning · As of 10:38 ET (23:38 HKT)\n\n$SPY -0.5% · $QQQ +0.2% · $DIA -0.6%\n\n$NBIS +7.1%, 6 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #NBIS #ANT",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "早盤觀察 · 截至 10:38 ET（23:38 HKT）\n\n$SPY -0.5% · $QQQ +0.2% · $DIA -0.6%\n\n$NBIS +7.1%，網站 6 個帳號看好\n$ANT +6.8%，網站 5 個帳號看好\n$AVGO -0.5%，網站 5 個帳號看好\n$INTC +2.6%，網站 4 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NBIS #ANT",
+      "url": ""
+     },
+     "en": {
+      "text": "Late morning · As of 10:38 ET (23:38 HKT)\n\n$SPY -0.5% · $QQQ +0.2% · $DIA -0.6%\n\n$NBIS +7.1%, 6 accounts bullish on site\n$ANT +6.8%, 5 accounts bullish on site\n$AVGO -0.5%, 5 accounts bullish on site\n$INTC +2.6%, 4 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #NBIS #ANT",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "SPY",
+      "AMZN",
+      "SNDK",
+      "SNOW",
+      "NBIS",
+      "ANT",
+      "AVGO",
+      "INTC",
+      "BRK.B",
+      "MSFT",
+      "IREN",
+      "GTLB",
+      "DELL",
+      "CBRS",
+      "PLTR",
+      "BB",
+      "FIVE",
+      "SN",
+      "META",
+      "LAES",
+      "MRNA",
+      "PINS",
+      "SMH",
+      "CRWD",
+      "NTSK",
+      "AMGN",
+      "RIVN",
+      "ARQQ",
+      "ROIV",
+      "RSP",
+      "SG",
+      "SIRI",
+      "WGS"
+     ],
+     "bear": [
+      "AI",
+      "F"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-03T10:38:30-05:00",
+  "generated_at": "2026-12-03T10:38:39-05:00",
   "generated_hkt": "2026-12-03 23:38"
  }
 }
