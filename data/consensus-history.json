@@ -2777,11 +2777,11 @@
     "NBIS",
     "ANT",
     "AVGO",
+    "INTC",
     "BRK.B",
     "MSFT",
     "IREN",
     "GTLB",
-    "INTC",
     "DELL",
     "CBRS",
     "PLTR",
@@ -2794,9 +2794,12 @@
     "CRWD",
     "NTSK",
     "BB",
+    "RIVN",
     "ARQQ",
     "ROIV",
+    "RSP",
     "SG",
+    "SIRI",
     "SN",
     "WGS"
    ],
@@ -2806,20 +2809,20 @@
    ],
    "split": [
     "NVDA",
-    "MU",
-    "TSLA",
     "QQQ",
+    "TSLA",
+    "MU",
     "SPCX",
-    "CRDO",
     "AMD",
+    "CRDO",
     "GOOGL",
     "OKTA",
     "CRM",
+    "AAPL",
     "MDB",
     "BE",
     "DIS",
     "NTAP",
-    "AAPL",
     "ALAB"
    ],
    "window": [
@@ -2832,16 +2835,16 @@
     "SPY",
     "QQQ",
     "MRVL",
-    "SPCX",
     "TSLA",
+    "SPCX",
     "MU",
     "AMZN",
     "GOOGL"
    ],
    "src": "live",
-   "updated_hkt": "2026-12-03 22:04"
+   "updated_hkt": "2026-12-03 23:03"
   }
  },
- "updated_hkt": "2026-12-03 22:04",
+ "updated_hkt": "2026-12-03 23:03",
  "note": "consensus tickers per HKT day (bull/bear = 2+ accounts' latest stance in that day's window; split = both sides)"
 }
