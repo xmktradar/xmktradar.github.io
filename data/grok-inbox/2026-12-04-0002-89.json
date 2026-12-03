@@ -1,0 +1,74 @@
+{
+  "posts": {
+    "2128299372979028157": {
+      "en_summary": "Update: OpenAI and SpaceX reach deal to bring OpenAI models to Grok build. Link to Reuters article.",
+      "zh_summary": "更新：OpenAI與SpaceX達成協議，將OpenAI模型引入Grok構建。附路透社文章連結。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": "催化劑",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128296253549154556": {
+      "en_summary": "Google’s former top scientist raises $1.2 bn for AI start-up. Link to FT article.",
+      "zh_summary": "Google前首席科學家為AI初創公司籌集12億美元。附金融時報文章連結。",
+      "tickers": ["GOOGL"],
+      "stance": "中性",
+      "stance_by_ticker": {"GOOGL": "中性"},
+      "horizon": null,
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128295371051061335": {
+      "en_summary": "@j_a_w_s_o_c_k @MoonTradeSPX Usually February. But there were substantial gains the last two years. So the strategy has been hold over the new calendar year and then sell. The tax bill does not come due for another 8-10 months. With no gains this year that logic changes.",
+      "zh_summary": "@j_a_w_s_o_c_k @MoonTradeSPX 通常是二月。但過去兩年有大幅收益。所以策略是持有到新曆年然後賣出。稅單要再過8-10個月才到期。今年沒有收益，這個邏輯就變了。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128294896662364276": {
+      "en_summary": "Right now the weighted average forward P/E multiple on 10 largest tech companies is 21x. The average forward P/E is 37x because TSLA is dragging it higher. If take out TSLA, average drops to 23x. If take out TSLA and AAPL, drops to 21x. If take out TSLA, AAPL and SPCX, drops to 18x.",
+      "zh_summary": "目前10家最大科技公司的加權平均遠期市盈率是21倍。平均遠期市盈率是37倍，因為TSLA拉高了它。如果去掉TSLA，平均降至23倍。如果去掉TSLA和AAPL，降至21倍。如果去掉TSLA、AAPL和SPCX，降至18倍。",
+      "tickers": ["TSLA", "AAPL", "SPCX"],
+      "stance": "中性",
+      "stance_by_ticker": {"TSLA": "中性", "AAPL": "中性", "SPCX": "中性"},
+      "horizon": null,
+      "basis": "估值",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"TSLA": "拉高平均遠期市盈率至37倍"}
+    },
+    "2128294141667037640": {
+      "en_summary": "Twenty-four hours in the Jensen Huang case from 8PM to 8PM on 12/2/26. Center moved from Huang to general counsel Tim Teter. Lawmakers said Teter contradicted Huang in places and knew answers Huang met with non-recall. Senate letter on Singapore revenue, AG statement Nvidia not target of DOJ investigations. Transcript not released. Details on contradictions, Alice Huang job request, smuggling network characterization.",
+      "zh_summary": "黃仁勳案件從12月2日晚8點到晚8點的24小時。重心從黃轉移到總法律顧問Tim Teter。議員說Teter在一些地方與黃矛盾，並知道黃以「不知道」或「不記得」回答的問題。參議院關於新加坡收入的信函，司法部長聲明Nvidia不是司法部芯片銷售調查的目標。筆錄未公開。詳細矛盾、Alice Huang求職請求、走私網絡描述。",
+      "tickers": ["NVDA"],
+      "stance": "中性",
+      "stance_by_ticker": {"NVDA": "中性"},
+      "horizon": null,
+      "basis": "催化劑",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "中性",
+      "ticker_notes": {}
+    }
+  }
+}
