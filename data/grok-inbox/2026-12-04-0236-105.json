@@ -1,1 +1,74 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2128220119700807708": {
+      "en_summary": "Steve Eisman recounts writing 95% of his weekly wrap over the weekend on the implications of Jensen Huang's firing from Nvidia, only for his wife to text him Monday morning that Huang was rehired. He initially thought the headline was a joke from The Onion, then had to rewrite the entire wrap. (Quoted: Eisman says if OpenAI went bankrupt, Oracle would be in serious trouble as over half of its $600 billion backlog is tied to OpenAI.)",
+      "zh_summary": "Steve Eisman 講述他在週末已寫好每週總結的 95%，內容關於 Jensen Huang 從 Nvidia 被解雇的影響，結果週一早上妻子傳訊告知 Huang 被重新聘用。他起初以為標題是《洋蔥報》的玩笑，之後不得不重寫整篇總結。（引述：Eisman 表示若 OpenAI 破產，Oracle 將陷入嚴重困境，因其 6000 億美元訂單積壓中超過一半與 OpenAI 相關。）",
+      "tickers": ["NVDA", "ORCL"],
+      "stance": "中性",
+      "stance_by_ticker": {"NVDA": "未表態", "ORCL": "睇淡"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"ORCL": "若 OpenAI 破產，超過一半 6000 億美元訂單積壓受影響"}
+    },
+    "2128219602824130767": {
+      "en_summary": "Tesla has officially announced its robotaxi fleet has driven over 10 million miles. The fleet now averages 230,400 miles per day, up from 80,600 miles per day 1.5 months ago, a nearly 3x increase, after updating the counter for a larger fleet and longer operating hours.",
+      "zh_summary": "Tesla 已正式宣布其 robotaxi 車隊累計行駛超過 1000 萬英里。車隊現平均每天行駛 230400 英里，較 1.5 個月前的每天 80600 英里上升近 3 倍，更新計數器以反映更大車隊與更長營運時間。",
+      "tickers": ["TSLA"],
+      "stance": "睇好",
+      "stance_by_ticker": {"TSLA": "睇好"},
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128219388130267554": {
+      "en_summary": "Mike Mish Shedlock notes that ADP Private Payrolls have been negative versus last year for three months. Over time ADP and BLS payrolls track closely, but there is a significant divergence now. Links to his analysis on mishtalk.com.",
+      "zh_summary": "Mike Mish Shedlock 指出 ADP 私營薪資數據已連續三個月較去年同期為負。長期以來 ADP 與 BLS 薪資數據走勢接近，但目前出現重大分歧。文中連結至其 mishtalk.com 的分析。",
+      "tickers": [],
+      "stance": null,
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": true,
+      "macro_theme": "jobs",
+      "macro_impact": "利淡",
+      "ticker_notes": {}
+    },
+    "2128218784444125409": {
+      "en_summary": "SPX zero-day charm flows are boosting the market nicely into the end of day. At the current pace, dealers need to buy $1.3B to hedge if it gets over 7420 in the final hour. The market is not pricing much of a move in the final hour, with only +/-10 points implied, showing how much realized volatility has compressed.",
+      "zh_summary": "SPX 零日 charm 流量正在美股收盤前有效推升市場。按目前速度，若最終一小時突破 7420，交易商需買入 13 億美元以對沖。市場並未對最終一小時大幅波動定價，隱含僅 +/-10 點，顯示已實現波動率已大幅壓縮。",
+      "tickers": ["SPY"],
+      "stance": "中性",
+      "stance_by_ticker": {"SPY": "中性"},
+      "horizon": null,
+      "basis": "技術面",
+      "specific": true,
+      "macro": true,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128217060190941531": {
+      "en_summary": "(Reposted by @firesidealpha) Lessons from Warren Buffett's 2008 Goldman Sachs negotiation: only sign contracts with people you trust without needing them; provide certainty in panic to set terms. Buffett got preferred stock with 10% dividends and warrants, making about $3 billion. His name provided crucial credibility to Goldman. He cut the talk short to take his grandson to Dairy Queen, valuing family time.",
+      "zh_summary": "（由 @firesidealpha 轉發）Warren Buffett 2008 年與 Goldman Sachs 談判的教訓：只與無需合約亦信任的人簽約；在恐慌時提供確定性以設定條款。Buffett 獲得 10% 股息的優先股及認股權證，總計賺取約 30 億美元。其名字為 Goldman 帶來關鍵信譽。他提早結束談判帶孫子去 Dairy Queen，重視家庭時間。",
+      "tickers": ["GS", "BRK.B"],
+      "stance": "中性",
+      "stance_by_ticker": {"GS": "中性", "BRK.B": "睇好"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"BRK.B": "2008 年 GS 交易賺取約 30 億美元"}
+    }
+  }
+}
