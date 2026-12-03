@@ -1,27 +1,6 @@
 {
  "queue": [
   {
-   "t": "ETR",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-03 05:19",
-   "backlog": true
-  },
-  {
-   "t": "MSTR",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-03 09:17",
-   "backlog": true
-  },
-  {
-   "t": "O",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-03 19:51",
-   "backlog": true
-  },
-  {
    "t": "MPWR",
    "end": "2026-09-30",
    "label": "FY2026 Q3",
@@ -89,13 +68,6 @@
    "end": "2026-09-26",
    "label": "FY2026 Q3",
    "found_hkt": "2026-11-04 00:00",
-   "backlog": true
-  },
-  {
-   "t": "XYZ",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-03 00:00",
    "backlog": true
   },
   {
@@ -183,13 +155,6 @@
    "backlog": true
   },
   {
-   "t": "TEVA",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-03 00:00",
-   "backlog": true
-  },
-  {
    "t": "MFC",
    "end": "2026-09-30",
    "label": "FY2026 Q3",
@@ -201,13 +166,6 @@
    "end": "2026-09-30",
    "label": "FY2026 Q3",
    "found_hkt": "2026-11-12 00:00",
-   "backlog": true
-  },
-  {
-   "t": "RACE",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-03 00:00",
    "backlog": true
   },
   {
@@ -2514,6 +2472,54 @@
    "backlog": true,
    "posted": "2026-12-03",
    "slot": "2200"
+  },
+  {
+   "t": "ETR",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-03 05:19",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "MSTR",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-03 09:17",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "O",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-03 19:51",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "XYZ",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-03 00:00",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "TEVA",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-03 00:00",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "RACE",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-03 00:00",
+   "backlog": true,
+   "dropped": true
   }
  ],
  "slots": {
