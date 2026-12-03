@@ -15,13 +15,6 @@
    "backlog": true
   },
   {
-   "t": "IDXX",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-02 00:00",
-   "backlog": true
-  },
-  {
    "t": "O",
    "end": "2026-09-30",
    "label": "FY2026 Q3",
@@ -320,6 +313,40 @@
    "end": "2026-07-31",
    "label": "FY2026 Q3",
    "found_hkt": "2026-11-19 00:00",
+   "backlog": true
+  },
+  {
+   "t": "MDT",
+   "end": "2026-10-30",
+   "label": "FY2027 Q2",
+   "found_hkt": "2026-12-03 10:48"
+  },
+  {
+   "t": "BMO",
+   "end": "2026-07-31",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-12-02 00:00",
+   "backlog": true
+  },
+  {
+   "t": "BNS",
+   "end": "2026-07-31",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-12-02 00:00",
+   "backlog": true
+  },
+  {
+   "t": "CRM",
+   "end": "2026-07-31",
+   "label": "FY2027 Q2",
+   "found_hkt": "2026-12-02 00:00",
+   "backlog": true
+  },
+  {
+   "t": "SNOW",
+   "end": "2026-07-31",
+   "label": "FY2027 Q2",
+   "found_hkt": "2026-12-02 00:00",
    "backlog": true
   }
  ],
@@ -2444,6 +2471,14 @@
    "backlog": true,
    "posted": "2026-12-02",
    "slot": "1000"
+  },
+  {
+   "t": "IDXX",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-02 00:00",
+   "backlog": true,
+   "dropped": true
   }
  ],
  "slots": {

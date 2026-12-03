@@ -900,11 +900,11 @@ header.top .meta .social .social-row{flex-wrap:wrap;row-gap:6px}/* narrow phones
   .ap-slim .ap-r{margin-left:auto;gap:4px}
   html.m-pin,html.m-pin body{height:100%}
   html.m-pin body{overflow:hidden;display:flex;flex-direction:column;margin:0;padding-top:var(--slim-h,calc(48px + env(safe-area-inset-top,0px)));box-sizing:border-box}
-  html.m-pin .ap-slim{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;gap:6px;box-sizing:border-box;min-height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;background:var(--navbg,#fbfbfd);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line,#e3e3e8);overflow:visible}
+  html.m-pin .ap-slim{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;flex-wrap:wrap;align-items:center;gap:6px;row-gap:0;box-sizing:border-box;min-height:calc(48px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0;background:var(--navbg,#fbfbfd);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line,#e3e3e8);overflow:visible}
   html.m-pin header.ap-top{position:static;top:auto;z-index:auto;background:transparent!important;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none;flex:0 0 auto;min-height:0;margin:0;padding:0}
   html.m-pin header.ap-top .ap-bar{min-height:0!important;height:0;padding:0!important;overflow:visible;gap:0;border:0}
-  html.m-pin #m-rest{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
-  html.m-pin .ap-slim .ap-logo{height:48px}
+  html.m-pin #m-rest{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+  html.m-pin .ap-slim .ap-logo{height:auto;min-height:44px}
   html.m-pin .ap-slim .ap-srch{position:absolute;left:0;right:0;top:100%;height:0;margin:0;padding:0!important;overflow:visible;max-width:none}
   html.m-pin .ap-srch .srch{top:4px;left:12px;right:12px;width:auto;z-index:80}
   html.m-pin #m-rest>nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:8px 16px 10px;border:0;overflow:visible;justify-content:flex-start;background:var(--hero,#fff);border-bottom:1px solid var(--line,#e3e3e8);scrollbar-width:none}
@@ -1024,8 +1024,8 @@ header.ap-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hd-t
 /* 熱門個股 row under the hero (Tim, 2026-10-27): the most-discussed stocks at a glance */
 .hot-top{padding-top:22px!important;padding-bottom:0!important}
 .ht-h{margin:0 0 10px;font-size:17px;color:var(--tx-strong);letter-spacing:-.01em}.ht-h b{font-weight:600}.ht-h small{margin-left:6px;font-size:13px;color:var(--muted)}
-.ht-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;padding-inline-end:52px}
-.ht-row.ht-more{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 72px),transparent)}
+.ht-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;padding-inline-end:12px}
+.ht-row.ht-more::after{content:"›";position:sticky;right:0;flex:0 0 64px;width:64px;margin-left:-64px;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;padding-right:2px;font:700 28px/1 var(--f-body);color:var(--tx-strong);background:linear-gradient(90deg,transparent 0%,var(--bg) 62%);pointer-events:none;z-index:2}
 #view{scroll-margin-top:72px}
 .ht-row::-webkit-scrollbar{display:none}
 .ht-row a{flex:none;padding:8px 15px;border-radius:980px;background:var(--panel);color:var(--tx-strong);text-decoration:none;font-size:14px;font-weight:600;line-height:1.2}
@@ -1046,7 +1046,7 @@ header.ap-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hd-t
 .ap-stat .ap-ic{margin-bottom:14px}
 .ap-n{font:700 46px/1 var(--f-display);letter-spacing:-.03em;color:var(--tx-strong);font-variant-numeric:tabular-nums}
 .ap-n .up{color:var(--bull-ink)}.ap-n .dn{color:var(--bear-ink)}.ap-c{margin:0 6px;color:var(--faint);font-weight:500}
-.ap-l{margin-top:8px;font-size:15px;color:var(--mut)}
+.ap-l{margin-top:8px;font-size:15px;color:var(--mut);word-break:keep-all;line-break:strict;overflow-wrap:normal}
 .ap-meter{display:flex;height:8px;border-radius:8px;overflow:hidden;background:var(--panel2);margin-top:14px}
 .ap-meter .b{background:var(--bull)}.ap-meter .r{flex:1;background:var(--bear)}
 .ap-avs{display:inline-flex;align-items:center;vertical-align:middle;margin-left:10px}
@@ -1079,16 +1079,16 @@ header.ap-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hd-t
  .ap-meta>span:nth-child(2){display:none}
  .ap-social .soc{width:30px;height:30px}.ap-social .save-site{padding:7px 12px}
  .hot-top{padding-top:12px!important}.ht-h{font-size:15px;margin-bottom:8px}.ht-row a{padding:7px 13px;font-size:13.5px}
- .ap-promo{display:flex;overflow-x:auto;gap:10px;scrollbar-width:none;padding-top:12px!important;scroll-snap-type:x mandatory}
+ .ap-promo{display:flex;overflow-x:auto;gap:10px;scrollbar-width:none;padding-top:12px!important;padding-inline-end:0;scroll-padding-inline:16px;scroll-snap-type:x proximity}
  .ap-promo::-webkit-scrollbar{display:none}
- .ap-pt{flex:0 0 78%;padding:12px 14px;scroll-snap-align:start}
- .ap-promo.ap-more{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 64px),transparent)}
+ .ap-pt{flex:0 0 calc(100% - 72px);padding:12px 14px;scroll-snap-align:start}
+ .ap-promo.ap-more::after{content:"›";position:sticky;right:0;flex:0 0 72px;width:72px;margin-left:-72px;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;padding-right:4px;font:700 28px/1 var(--f-body);color:var(--tx-strong);background:linear-gradient(90deg,transparent 0%,var(--bg) 48%);pointer-events:none;z-index:2}
  .ap-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .ap-stat{padding:14px 12px;border-radius:16px}
  .ap-stat .ap-ic{display:none}
  .ap-n{font-size:25px}
  .ap-c{margin:0 2px}
- .ap-l{font-size:12px;margin-top:6px;line-height:1.35}
+ .ap-l{font-size:12px;margin-top:6px;line-height:1.35;word-break:keep-all;line-break:strict;overflow-wrap:normal}
  .ap-stat .ap-avs{margin:8px 0 0 6px;overflow:hidden;max-width:100%}
  .ap-stat .ap-av{width:22px;height:22px;margin-left:-7px}
  .ap-meter{margin-top:10px;height:6px}
@@ -1134,17 +1134,17 @@ header.ap-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hd-t
 
 <p class="ac-sum">Clearly bullish on 2 and bearish on 0 stocks in the last 28 days.</p>
 <p class="ac-note" role="note">Shows only the price change since the stance. It does not measure the account's accuracy. Not investment advice.</p>
-<ul class="ac-list"><li class="ac-row"><div class="ac-top"><a class="ac-tk" href="/en/stock/NVDA/">$NVDA</a> <span class="pill bull">Bullish</span> <span class="ac-prev">was Bearish</span></div><p class="ac-meta">Bullish since 2026-12-02 · <span class="ac-px na">No new close yet</span></p><p class="ac-why"><b>Reason: </b>Gene Munster on NVIDIA event (no Jensen keynote, instead Sr. Management Spotlight): still early in digital and physical AI buildout; agents taking off and increasingly need Vera Rubin; open models taking off and companies will likely choose Nvidia over custom silicon; AI factories to emphasize social responsibility, long-term jobs, power and water efficiency; next: Space GPUs launch in CY27 with $SPCX.</p><p class="ac-link"><a href="https://x.com/munster_gene/status/2127898466437210566" target="_blank" rel="noopener">Original post ↗</a></p></li><li class="ac-row"><div class="ac-top"><a class="ac-tk" href="/en/stock/SPCX/">$SPCX</a> <span class="pill bull">Bullish</span></div><p class="ac-meta">Bullish since 2026-12-02 · <span class="ac-px na">No new close yet</span></p><p class="ac-why"><b>Reason: </b>Gene Munster on NVIDIA event (no Jensen keynote, instead Sr. Management Spotlight): still early in digital and physical AI buildout; agents taking off and increasingly need Vera Rubin; open models taking off and companies will likely choose Nvidia over custom silicon; AI factories to emphasize social responsibility, long-term jobs, power and water efficiency; next: Space GPUs launch in CY27 with $SPCX.</p><p class="ac-link"><a href="https://x.com/munster_gene/status/2127898466437210566" target="_blank" rel="noopener">Original post ↗</a></p></li></ul>
+<ul class="ac-list"><li class="ac-row"><div class="ac-top"><a class="ac-tk" href="/en/stock/NVDA/">$NVDA</a> <span class="pill bull">Bullish</span> <span class="ac-prev">was Bearish</span></div><p class="ac-meta">Bullish since 2026-12-02 · <span class="ac-px"><span class="ac-pct down">since then -0.5%</span> <small>152.55 → 151.72</small></span></p><p class="ac-why"><b>Reason: </b>Gene Munster on NVIDIA event (no Jensen keynote, instead Sr. Management Spotlight): still early in digital and physical AI buildout; agents taking off and increasingly need Vera Rubin; open models taking off and companies will likely choose Nvidia over custom silicon; AI factories to emphasize social responsibility, long-term jobs, power and water efficiency; next: Space GPUs launch in CY27 with $SPCX.</p><p class="ac-link"><a href="https://x.com/munster_gene/status/2127898466437210566" target="_blank" rel="noopener">Original post ↗</a></p></li><li class="ac-row"><div class="ac-top"><a class="ac-tk" href="/en/stock/SPCX/">$SPCX</a> <span class="pill bull">Bullish</span></div><p class="ac-meta">Bullish since 2026-12-02 · <span class="ac-px"><span class="ac-pct up">since then +1.7%</span> <small>137.50 → 139.87</small></span></p><p class="ac-why"><b>Reason: </b>Gene Munster on NVIDIA event (no Jensen keynote, instead Sr. Management Spotlight): still early in digital and physical AI buildout; agents taking off and increasingly need Vera Rubin; open models taking off and companies will likely choose Nvidia over custom silicon; AI factories to emphasize social responsibility, long-term jobs, power and water efficiency; next: Space GPUs launch in CY27 with $SPCX.</p><p class="ac-link"><a href="https://x.com/munster_gene/status/2127898466437210566" target="_blank" rel="noopener">Original post ↗</a></p></li></ul>
 <!-- donate-box --><style>.ct-donate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;box-sizing:border-box;max-width:100%;margin:16px 0;padding:12px 14px;border-radius:16px;background:var(--accent-soft,#f8ecda);font-size:14px;line-height:1.45;color:var(--ink,#3b2f24)}.ct-donate p{flex:1 1 220px;min-width:0;margin:0;overflow-wrap:anywhere}.ct-donate a{flex:0 0 auto;display:inline-block;padding:8px 16px;border-radius:999px;background:var(--accent,#a5672c);color:#fff!important;font-weight:600;text-decoration:none;white-space:nowrap}.ct-donate.k-stock{margin:16px}</style><aside class="ct-donate k-account" aria-label="Support with PayPal"><p>This page is free and updates every 8 hours. If it helps you, you can buy us a coffee ☕</p><a href="https://www.paypal.com/qrcodes/p2pqrc/3KT8QNVNRWJMA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','donate_click',{method:'paypal',page:'account',lang:'en'})">Support with PayPal</a></aside><!-- /donate-box --><p class="ac-px-note">Start = last daily close before the post; end = latest daily close (Yahoo Finance). Not a live quote.</p>
 </div>
 <div class="open-live"><a href="/en/#account/munster_gene">Open the interactive page (all posts)</a></div>
 </main>
-<footer class="wrap foot"><p><a href="/en/">Home</a> · <a href="/en/tools/">Tools</a> · <a href="/en/support/">Support us</a> · <a href="/en/newsletter/">Newsletter</a> · Updated 2026-12-02 09:19 HKT</p></footer>
+<footer class="wrap foot"><p><a href="/en/">Home</a> · <a href="/en/tools/">Tools</a> · <a href="/en/support/">Support us</a> · <a href="/en/newsletter/">Newsletter</a> · Updated 2026-12-02 09:20 HKT</p></footer>
 <script>document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||typeof gtag!=='function')return;var h='';try{h=new URL(a.href).hostname.toLowerCase()}catch(err){return}if(h==='x.com'||h.endsWith('.x.com')||h==='twitter.com'||h.endsWith('.twitter.com'))gtag('event','x_outbound',{link_url:a.href,page:'account',lang:document.documentElement.lang||'',transport_type:'beacon'})});</script>
 <button type="button" class="to-top" aria-label="Back to top" title="Back to top">↑</button>
 <style>.to-top{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:30;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);color:var(--tx-strong);font:700 19px/1 var(--f-body);cursor:pointer;box-shadow:0 3px 10px rgba(59,47,37,.15);opacity:0;pointer-events:none;transition:opacity .2s}
 .to-top.on{opacity:1;pointer-events:auto}
-@media(max-width:700px){.to-top{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}</style>
+@media(max-width:734px){.to-top{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:40px;height:40px}}</style>
 <script>(function(){var b=document.querySelector('.to-top');if(!b)return;var on=false,q=false;
 function u(){q=false;var s=scrollY>innerHeight;if(s!==on){on=s;b.classList.toggle('on',s)}}
 addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(u)}},{passive:true});u();
