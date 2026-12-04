@@ -3,16 +3,16 @@
  "from": "2026-10-06",
  "horizon": 10,
  "benchmark": "QQQ,SPY",
- "updated_hkt": "2026-12-04 07:27",
+ "updated_hkt": "2026-12-04 08:24",
  "bull": {
-  "opened": 416,
+  "opened": 417,
   "settled": 269,
-  "immature": 147,
+  "immature": 148,
   "no_price": 0,
-  "avg_xs": -0.039723,
-  "median_xs": -0.02545,
+  "avg_xs": -0.039456,
+  "median_xs": -0.022521,
   "hit": 0.401487,
-  "avg_ret": -0.074717
+  "avg_ret": -0.07445
  },
  "bear": {
   "opened": 119,
@@ -475,11 +475,11 @@
    "signal": "2026-11-15",
    "entry": "2026-11-16",
    "exit": "2026-12-01",
-   "ret": -0.071869,
+   "ret": -0.000185,
    "qqq": 0.012482,
    "spy": -0.001216,
-   "xs": -0.084351,
-   "xs_spy": -0.070653
+   "xs": -0.012667,
+   "xs_spy": 0.001031
   },
   {
    "ticker": "QQQ",

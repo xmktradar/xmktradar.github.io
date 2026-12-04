@@ -274,26 +274,6 @@
    "backlog": true
   },
   {
-   "t": "BNS",
-   "end": "2026-07-31",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-12-02 00:00",
-   "backlog": true
-  },
-  {
-   "t": "CRM",
-   "end": "2026-10-31",
-   "label": "FY2027 Q3",
-   "found_hkt": "2026-12-03 20:05"
-  },
-  {
-   "t": "RY",
-   "end": "2026-07-31",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-12-03 00:00",
-   "backlog": true
-  },
-  {
    "t": "CM",
    "end": "2026-07-31",
    "label": "FY2026 Q3",
@@ -301,10 +281,10 @@
    "backlog": true
   },
   {
-   "t": "TD",
-   "end": "2026-07-31",
+   "t": "ONC",
+   "end": "2026-09-30",
    "label": "FY2026 Q3",
-   "found_hkt": "2026-12-03 00:00",
+   "found_hkt": "2026-11-05 00:00",
    "backlog": true
   }
  ],
@@ -2520,6 +2500,41 @@
    "found_hkt": "2026-11-03 00:00",
    "backlog": true,
    "dropped": true
+  },
+  {
+   "t": "CRM",
+   "end": "2026-10-31",
+   "label": "FY2027 Q3",
+   "found_hkt": "2026-12-03 20:05",
+   "posted": "2026-12-04",
+   "slot": "1000"
+  },
+  {
+   "t": "RY",
+   "end": "2026-07-31",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-12-03 00:00",
+   "backlog": true,
+   "posted": "2026-12-04",
+   "slot": "1000"
+  },
+  {
+   "t": "TD",
+   "end": "2026-07-31",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-12-03 00:00",
+   "backlog": true,
+   "posted": "2026-12-04",
+   "slot": "1000"
+  },
+  {
+   "t": "BNS",
+   "end": "2026-07-31",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-12-02 00:00",
+   "backlog": true,
+   "posted": "2026-12-04",
+   "slot": "1000"
   }
  ],
  "slots": {
@@ -2829,9 +2844,9 @@
    ]
   },
   "1000": {
-   "day": "2026-12-02",
+   "day": "2026-12-04",
    "post_at": "10:00",
-   "made_hkt": "2026-12-02 07:33",
+   "made_hkt": "2026-12-04 08:24",
    "platforms": [
     "x",
     "threads",
@@ -2840,364 +2855,286 @@
    ],
    "items": [
     {
-     "t": "TJX",
-     "name": "The TJX Companies, Inc.",
+     "t": "CRM",
+     "name": "Salesforce, Inc.",
      "label": "FY2027 Q3",
      "end": "2026-10-31",
-     "mcap": 149959458816,
+     "mcap": 150510239744,
      "backlog": false,
      "tag": "",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-5.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-5.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-zh-5-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-zh-5-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-TJX-en-5-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-CRM-en-5-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$TJX 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$160 億，按年 +5.5%，優於市場預期 0.6%\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n\n只是整理公開財報數字\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #TJX",
-       "threads": "$TJX 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$160 億，按年 +5.5%，優於市場預期 0.6%\n・經調整 EPS $1.34，預期 $1.34 ➖\n・毛利率 32.9%｜淨利率 9.7%\n・自由現金流（過去 4 季）US$60.1 億\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n看多 @InvestmentGuru_：$TJX 是當天最乾淨的零售勝利。調整後 EPS 1.34 美元，銷售額 159.5 億美元，同店銷售增長 4%，展望…\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TJX",
-       "instagram": "$TJX 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$160 億，按年 +5.5%，優於市場預期 0.6%\n・經調整 EPS $1.34，預期 $1.34 ➖\n・毛利率 32.9%｜淨利率 9.7%\n・自由現金流（過去 4 季）US$60.1 億\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n看多 @InvestmentGuru_：$TJX 是當天最乾淨的零售勝利。調整後 EPS 1.34 美元，銷售額 159.5 億美元，同店銷售增長 4%，展望…\n\n你覺得 $TJX 這次財報是好是壞？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TJX",
-       "facebook": "$TJX 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$160 億，按年 +5.5%，優於市場預期 0.6%\n・經調整 EPS $1.34，預期 $1.34 ➖\n・毛利率 32.9%｜淨利率 9.7%\n・自由現金流（過去 4 季）US$60.1 億\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n看多 @InvestmentGuru_：$TJX 是當天最乾淨的零售勝利。調整後 EPS 1.34 美元，銷售額 159.5 億美元，同店銷售增長 4%，展望…\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TJX"
+       "x": "$CRM 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$116 億，按年 +13.4%，優於市場預期 1.5%\n\nX 大神怎麼看（近 28 天）：5 個看多、4 個看空\n\n只是整理公開財報數字\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #CRM",
+       "threads": "$CRM 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$116 億，按年 +13.4%，優於市場預期 1.5%\n・經調整 EPS $4.14，預期 $3.45 ✅\n・毛利率 77.8%｜淨利率 17.5%\n・最大收入線：Apps 佔 64%（按年 +9.1%）\n・自由現金流（過去 4 季）US$144 億\n\nX 大神怎麼看（近 28 天）：5 個看多、4 個看空\n看多 @tenet_research：收入同比增長 13.3%，EPS 超預期，上調 FY27 收入指引\n看空 @TrendSpider：業績超預期但下調第四季指引，盤後下跌 14%\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CRM",
+       "instagram": "$CRM 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$116 億，按年 +13.4%，優於市場預期 1.5%\n・經調整 EPS $4.14，預期 $3.45 ✅\n・毛利率 77.8%｜淨利率 17.5%\n・最大收入線：Apps 佔 64%（按年 +9.1%）\n・自由現金流（過去 4 季）US$144 億\n\nX 大神怎麼看（近 28 天）：5 個看多、4 個看空\n看多 @tenet_research：收入同比增長 13.3%，EPS 超預期，上調 FY27 收入指引\n看空 @TrendSpider：業績超預期但下調第四季指引，盤後下跌 14%\n\n看完 $CRM 這份成績單，你最在意哪個數字？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CRM",
+       "facebook": "$CRM 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$116 億，按年 +13.4%，優於市場預期 1.5%\n・經調整 EPS $4.14，預期 $3.45 ✅\n・毛利率 77.8%｜淨利率 17.5%\n・最大收入線：Apps 佔 64%（按年 +9.1%）\n・自由現金流（過去 4 季）US$144 億\n\nX 大神怎麼看（近 28 天）：5 個看多、4 個看空\n看多 @tenet_research：收入同比增長 13.3%，EPS 超預期，上調 FY27 收入指引\n看空 @TrendSpider：業績超預期但下調第四季指引，盤後下跌 14%\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CRM"
       },
       "en": {
-       "x": "$TJX just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $15.95B, +5.5% YoY, beat estimates by 0.6%\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #TJX",
+       "x": "$CRM just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $11.63B, +13.4% YoY, beat estimates by 1.5%\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #CRM",
        "threads": "",
        "instagram": "",
-       "facebook": "$TJX just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $15.95B, +5.5% YoY, beat estimates by 0.6%\n・Adjusted EPS $1.34 vs $1.34 expected ➖\n・Gross margin 32.9% | Net margin 9.7%\n・Free cash flow (last 4 quarters) $6.01B\n\nWhat X accounts say (28 days): 5 bullish, 0 bearish\nBull @InvestmentGuru_: $TJX was the cleanest retail win of the day. Adjusted EPS $1.34, sales $15.95B, comps up 4%, and the outlook…\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #TJX"
+       "facebook": "$CRM just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $11.63B, +13.4% YoY, beat estimates by 1.5%\n・Adjusted EPS $4.14 vs $3.45 expected ✅\n・Gross margin 77.8% | Net margin 17.5%\n・Biggest line: Apps, 64% of revenue (+9.1% YoY)\n・Free cash flow (last 4 quarters) $14.44B\n\nWhat X accounts say (28 days): 5 bullish, 4 bearish\nBull @tenet_research: $CRM Earnings Review. Key highlights: Revenue: $11.60B, +13.3% YoY; Non-GAAP EPS: $4.14 vs. $3.45 expected; S…\nBear @TrendSpider: $CRM DOWN 14% ON EARNINGS. Q3 Adj EPS: $4.14 vs $3.44 est. Q3 Sales: $11.63B vs $11.46B est. Lowered Q4 Adj E…\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #CRM"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/TJX/",
-      "en": "https://thecrowdtape.com/en/earnings/TJX/"
-     },
-     "ig": true
-    },
-    {
-     "t": "MRVL",
-     "name": "Marvell Technology, Inc.",
-     "label": "FY2027 Q3",
-     "end": "2026-10-31",
-     "mcap": 138267017216,
-     "backlog": false,
-     "tag": "",
-     "images": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-5.jpg"
-      ]
-     },
-     "images_x": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-5.jpg"
-      ]
-     },
-     "images_fb": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-zh-5-fb.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-MRVL-en-5-fb.jpg"
-      ]
-     },
-     "posts": {
-      "zh": {
-       "x": "$MRVL 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$31.6 億，按年 +52.1%，與市場預期差不多\n\nX 大神怎麼看（近 28 天）：5 個看多、5 個看空\n\n只是整理公開財報數字\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #MRVL",
-       "threads": "$MRVL 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$31.6 億，按年 +52.1%，與市場預期差不多\n・毛利率 52.8%｜淨利率 22.0%\n・最大收入線：Data center 佔 84%（按年 +74.6%）\n・自由現金流（過去 4 季）US$18.2 億\n\nX 大神怎麼看（近 28 天）：5 個看多、5 個看空\n看多 @InvestmentGuru_：InvestmentGuru_ 強調光學名稱是AI建設的安靜贏家，$COHR、$LITE 和 $MRVL 是製造更大機…\n看空 @wliang：看到類似賣出信號\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MRVL",
-       "instagram": "$MRVL 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$31.6 億，按年 +52.1%，與市場預期差不多\n・毛利率 52.8%｜淨利率 22.0%\n・最大收入線：Data center 佔 84%（按年 +74.6%）\n・自由現金流（過去 4 季）US$18.2 億\n\nX 大神怎麼看（近 28 天）：5 個看多、5 個看空\n看多 @InvestmentGuru_：InvestmentGuru_ 強調光學名稱是AI建設的安靜贏家，$COHR、$LITE 和 $MRVL 是製造更大機…\n看空 @wliang：看到類似賣出信號\n\n你覺得 $MRVL 這次財報是好是壞？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MRVL #COHR",
-       "facebook": "$MRVL 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$31.6 億，按年 +52.1%，與市場預期差不多\n・毛利率 52.8%｜淨利率 22.0%\n・最大收入線：Data center 佔 84%（按年 +74.6%）\n・自由現金流（過去 4 季）US$18.2 億\n\nX 大神怎麼看（近 28 天）：5 個看多、5 個看空\n看多 @InvestmentGuru_：InvestmentGuru_ 強調光學名稱是AI建設的安靜贏家，$COHR、$LITE 和 $MRVL 是製造更大機…\n看空 @wliang：看到類似賣出信號\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MRVL"
-      },
-      "en": {
-       "x": "$MRVL just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $3.16B, +52.1% YoY, in line with estimates\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #MRVL",
-       "threads": "",
-       "instagram": "",
-       "facebook": "$MRVL just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $3.16B, +52.1% YoY, in line with estimates\n・Gross margin 52.8% | Net margin 22.0%\n・Biggest line: Data center, 84% of revenue (+74.6% YoY)\n・Free cash flow (last 4 quarters) $1.82B\n\nWhat X accounts say (28 days): 5 bullish, 5 bearish\nBull @InvestmentGuru_: InvestmentGuru_ highlights optical names as quiet winners of the AI buildout, with $COHR, $LITE and $MRVL as…\nBear @wliang: Similar signs are seen on $MRVL, $MU, and $SNDK.\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #MRVL"
-      }
-     },
-     "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/MRVL/",
-      "en": "https://thecrowdtape.com/en/earnings/MRVL/"
-     },
-     "ig": true
-    },
-    {
-     "t": "SU",
-     "name": "Suncor Energy Inc.",
-     "label": "FY2026 Q3",
-     "end": "2026-09-30",
-     "mcap": 76947824640,
-     "backlog": true,
-     "tag": "補發",
-     "images": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-4.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-4.jpg"
-      ]
-     },
-     "images_x": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-4.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-4.jpg"
-      ]
-     },
-     "images_fb": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-zh-4-fb.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-SU-en-4-fb.jpg"
-      ]
-     },
-     "posts": {
-      "zh": {
-       "x": "$SU 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$146 億，按年 +53.5%\n・經調整 EPS $3.97，預期 $3.53 ✅\n・毛利率 43.8%｜淨利率 18.3%\n・自由現金流（過去 4 季）US$89.1 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #SU",
-       "threads": "$SU 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$146 億，按年 +53.5%\n・經調整 EPS $3.97，預期 $3.53 ✅\n・毛利率 43.8%｜淨利率 18.3%\n・自由現金流（過去 4 季）US$89.1 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SU",
-       "instagram": "$SU 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$146 億，按年 +53.5%\n・經調整 EPS $3.97，預期 $3.53 ✅\n・毛利率 43.8%｜淨利率 18.3%\n・自由現金流（過去 4 季）US$89.1 億\n\n你覺得 $SU 這次財報是好是壞？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SU",
-       "facebook": "$SU 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$146 億，按年 +53.5%\n・經調整 EPS $3.97，預期 $3.53 ✅\n・毛利率 43.8%｜淨利率 18.3%\n・自由現金流（過去 4 季）US$89.1 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SU"
-      },
-      "en": {
-       "x": "$SU just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $14.59B, +53.5% YoY\n・Adjusted EPS $3.97 vs $3.53 expected ✅\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #SU",
-       "threads": "",
-       "instagram": "",
-       "facebook": "$SU just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $14.59B, +53.5% YoY\n・Adjusted EPS $3.97 vs $3.53 expected ✅\n・Gross margin 43.8% | Net margin 18.3%\n・Free cash flow (last 4 quarters) $8.91B\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SU"
-      }
-     },
-     "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/SU/",
-      "en": "https://thecrowdtape.com/en/earnings/SU/"
+      "zh": "https://thecrowdtape.com/zh/earnings/CRM/",
+      "en": "https://thecrowdtape.com/en/earnings/CRM/"
      },
      "ig": false
     },
     {
-     "t": "FCX",
-     "name": "Freeport-McMoRan Inc.",
+     "t": "RY",
+     "name": "Royal Bank of Canada",
      "label": "FY2026 Q3",
-     "end": "2026-09-30",
-     "mcap": 75219345408,
+     "end": "2026-07-31",
+     "mcap": 259580592128,
      "backlog": true,
      "tag": "補發",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-4.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-4.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-zh-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-zh-4-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-FCX-en-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-RY-en-4-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$FCX 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$75.5 億，按年 +8.2%，優於市場預期 2.0%\n・經調整 EPS $0.88，預期 $0.83 ✅\n・毛利率 33.8%｜淨利率 15.6%\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #FCX",
-       "threads": "$FCX 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$75.5 億，按年 +8.2%，優於市場預期 2.0%\n・經調整 EPS $0.88，預期 $0.83 ✅\n・毛利率 33.8%｜淨利率 15.6%\n・最大收入線：Copper Cathode 佔 39%（按年 +62.3%）\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #FCX",
-       "instagram": "$FCX 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$75.5 億，按年 +8.2%，優於市場預期 2.0%\n・經調整 EPS $0.88，預期 $0.83 ✅\n・毛利率 33.8%｜淨利率 15.6%\n・最大收入線：Copper Cathode 佔 39%（按年 +62.3%）\n\n你覺得 $FCX 這次財報是好是壞？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #FCX",
-       "facebook": "$FCX 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$75.5 億，按年 +8.2%，優於市場預期 2.0%\n・經調整 EPS $0.88，預期 $0.83 ✅\n・毛利率 33.8%｜淨利率 15.6%\n・最大收入線：Copper Cathode 佔 39%（按年 +62.3%）\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #FCX"
+       "x": "$RY 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$130 億，按年 +9.1%\n・經調整 EPS $4.28，預期 $4.07 ✅\n・淨利率 32.5%\n・自由現金流（過去 4 季）US$541 億\n\n只是整理公開財報數字\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #RY",
+       "threads": "$RY 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$130 億，按年 +9.1%\n・經調整 EPS $4.28，預期 $4.07 ✅\n・淨利率 32.5%\n・自由現金流（過去 4 季）US$541 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #RY",
+       "instagram": "$RY 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$130 億，按年 +9.1%\n・經調整 EPS $4.28，預期 $4.07 ✅\n・淨利率 32.5%\n・自由現金流（過去 4 季）US$541 億\n\n看完 $RY 這份成績單，你最在意哪個數字？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #RY",
+       "facebook": "$RY 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$130 億，按年 +9.1%\n・經調整 EPS $4.28，預期 $4.07 ✅\n・淨利率 32.5%\n・自由現金流（過去 4 季）US$541 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #RY"
       },
       "en": {
-       "x": "$FCX just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $7.55B, +8.2% YoY, beat estimates by 2.0%\n・Adjusted EPS $0.88 vs $0.83 expected ✅\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #FCX",
+       "x": "$RY just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $12.97B, +9.1% YoY\n・Adjusted EPS $4.28 vs $4.07 expected ✅\n・Net margin 32.5%\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #RY",
        "threads": "",
        "instagram": "",
-       "facebook": "$FCX just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $7.55B, +8.2% YoY, beat estimates by 2.0%\n・Adjusted EPS $0.88 vs $0.83 expected ✅\n・Gross margin 33.8% | Net margin 15.6%\n・Biggest line: Copper Cathode, 39% of revenue (+62.3% YoY)\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #FCX"
+       "facebook": "$RY just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $12.97B, +9.1% YoY\n・Adjusted EPS $4.28 vs $4.07 expected ✅\n・Net margin 32.5%\n・Free cash flow (last 4 quarters) $54.06B\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #RY"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/FCX/",
-      "en": "https://thecrowdtape.com/en/earnings/FCX/"
+      "zh": "https://thecrowdtape.com/zh/earnings/RY/",
+      "en": "https://thecrowdtape.com/en/earnings/RY/"
      },
-     "ig": false
+     "ig": true
     },
     {
-     "t": "APO",
-     "name": "Apollo Global Management, Inc.",
+     "t": "TD",
+     "name": "The Toronto-Dominion Bank",
      "label": "FY2026 Q3",
-     "end": "2026-09-30",
-     "mcap": 72936136704,
+     "end": "2026-07-31",
+     "mcap": 183665393664,
      "backlog": true,
      "tag": "補發",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-4.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-4.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-zh-5-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-zh-4-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-02-1000-APO-en-5-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-TD-en-4-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$APO 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$47.4 億，按年 -51.8%，優於市場預期 249.0%\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n\n只是整理公開財報數字\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #APO",
-       "threads": "$APO 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$47.4 億，按年 -51.8%，優於市場預期 249.0%\n・經調整 EPS $2.07，預期 $2.20 ❌\n・淨利率 -22.3%\n・最大收入線：Retirement Services 佔 73%（按年 -58.5%）\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n看空 @rcwhalen：在最近倫敦行程中回答問題時，Apollo Global Management 執行長表示，如果能一夜之間擴大該公司 1…\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #APO",
-       "instagram": "$APO 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$47.4 億，按年 -51.8%，優於市場預期 249.0%\n・經調整 EPS $2.07，預期 $2.20 ❌\n・淨利率 -22.3%\n・最大收入線：Retirement Services 佔 73%（按年 -58.5%）\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n看空 @rcwhalen：在最近倫敦行程中回答問題時，Apollo Global Management 執行長表示，如果能一夜之間擴大該公司 1…\n\n你覺得 $APO 這次財報是好是壞？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #APO",
-       "facebook": "$APO 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$47.4 億，按年 -51.8%，優於市場預期 249.0%\n・經調整 EPS $2.07，預期 $2.20 ❌\n・淨利率 -22.3%\n・最大收入線：Retirement Services 佔 73%（按年 -58.5%）\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n看空 @rcwhalen：在最近倫敦行程中回答問題時，Apollo Global Management 執行長表示，如果能一夜之間擴大該公司 1…\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #APO"
+       "x": "$TD 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$118 億，按年 +8.4%\n・經調整 EPS $2.77，預期 $2.47 ✅\n・淨利率 27.5%\n・自由現金流（過去 4 季）US$35.2 億\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #TD",
+       "threads": "$TD 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$118 億，按年 +8.4%\n・經調整 EPS $2.77，預期 $2.47 ✅\n・淨利率 27.5%\n・自由現金流（過去 4 季）US$35.2 億\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TD",
+       "instagram": "$TD 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$118 億，按年 +8.4%\n・經調整 EPS $2.77，預期 $2.47 ✅\n・淨利率 27.5%\n・自由現金流（過去 4 季）US$35.2 億\n\n你覺得 $TD 這次財報是好是壞？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TD",
+       "facebook": "$TD 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$118 億，按年 +8.4%\n・經調整 EPS $2.77，預期 $2.47 ✅\n・淨利率 27.5%\n・自由現金流（過去 4 季）US$35.2 億\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TD"
       },
       "en": {
-       "x": "$APO just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $4.74B, -51.8% YoY, beat estimates by 249.0%\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #APO",
+       "x": "$TD just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $11.76B, +8.4% YoY\n・Adjusted EPS $2.77 vs $2.47 expected ✅\n・Net margin 27.5%\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #TD",
        "threads": "",
        "instagram": "",
-       "facebook": "$APO just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $4.74B, -51.8% YoY, beat estimates by 249.0%\n・Adjusted EPS $2.07 vs $2.20 expected ❌\n・Net margin -22.3%\n・Biggest line: Retirement Services, 73% of revenue (-58.5% YoY)\n\nWhat X accounts say (28 days): 0 bullish, 1 bearish\nBear @rcwhalen: Addressing a question posed during a recent trip to London, the Apollo Global Management CEO said if he could…\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #APO"
+       "facebook": "$TD just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $11.76B, +8.4% YoY\n・Adjusted EPS $2.77 vs $2.47 expected ✅\n・Net margin 27.5%\n・Free cash flow (last 4 quarters) $3.52B\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #TD"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/APO/",
-      "en": "https://thecrowdtape.com/en/earnings/APO/"
+      "zh": "https://thecrowdtape.com/zh/earnings/TD/",
+      "en": "https://thecrowdtape.com/en/earnings/TD/"
+     },
+     "ig": true
+    },
+    {
+     "t": "BNS",
+     "name": "The Bank of Nova Scotia",
+     "label": "FY2026 Q3",
+     "end": "2026-07-31",
+     "mcap": 101706211328,
+     "backlog": true,
+     "tag": "補發",
+     "images": {
+      "zh": [
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-4.jpg"
+      ],
+      "en": [
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-4.jpg"
+      ]
+     },
+     "images_x": {
+      "zh": [
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-4.jpg"
+      ],
+      "en": [
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-4.jpg"
+      ]
+     },
+     "images_fb": {
+      "zh": [
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-zh-4-fb.jpg"
+      ],
+      "en": [
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-04-1000-BNS-en-4-fb.jpg"
+      ]
+     },
+     "posts": {
+      "zh": {
+       "x": "$BNS 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$72.3 億，按年 +10.5%\n・經調整 EPS $2.28，預期 $2.10 ✅\n・淨利率 28.2%\n・自由現金流（過去 4 季）US$44.3 億\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #BNS",
+       "threads": "$BNS 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$72.3 億，按年 +10.5%\n・經調整 EPS $2.28，預期 $2.10 ✅\n・淨利率 28.2%\n・自由現金流（過去 4 季）US$44.3 億\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #BNS",
+       "instagram": "$BNS 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$72.3 億，按年 +10.5%\n・經調整 EPS $2.28，預期 $2.10 ✅\n・淨利率 28.2%\n・自由現金流（過去 4 季）US$44.3 億\n\n你覺得 $BNS 這次財報是好是壞？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #BNS",
+       "facebook": "$BNS 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$72.3 億，按年 +10.5%\n・經調整 EPS $2.28，預期 $2.10 ✅\n・淨利率 28.2%\n・自由現金流（過去 4 季）US$44.3 億\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #BNS"
+      },
+      "en": {
+       "x": "$BNS just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $7.23B, +10.5% YoY\n・Adjusted EPS $2.28 vs $2.10 expected ✅\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #BNS",
+       "threads": "",
+       "instagram": "",
+       "facebook": "$BNS just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $7.23B, +10.5% YoY\n・Adjusted EPS $2.28 vs $2.10 expected ✅\n・Net margin 28.2%\n・Free cash flow (last 4 quarters) $4.43B\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #BNS"
+      }
+     },
+     "url": {
+      "zh": "https://thecrowdtape.com/zh/earnings/BNS/",
+      "en": "https://thecrowdtape.com/en/earnings/BNS/"
      },
      "ig": false
     }
@@ -3205,25 +3142,25 @@
   }
  },
  "video": {
-  "day": "2026-12-02",
-  "t": "TJX",
+  "day": "2026-12-04",
+  "t": "CRM",
   "post_at": "11:00",
   "video": {
-   "zh": "https://thecrowdtape.com/og/e/2026-12-02-video-zh.mp4",
-   "en": "https://thecrowdtape.com/og/e/2026-12-02-video-en.mp4"
+   "zh": "https://thecrowdtape.com/og/e/2026-12-04-video-zh.mp4",
+   "en": "https://thecrowdtape.com/og/e/2026-12-04-video-en.mp4"
   },
   "video_cover": {
-   "zh": "https://thecrowdtape.com/og/e/2026-12-02-video-zh-cover.jpg",
-   "en": "https://thecrowdtape.com/og/e/2026-12-02-video-en-cover.jpg"
+   "zh": "https://thecrowdtape.com/og/e/2026-12-04-video-zh-cover.jpg",
+   "en": "https://thecrowdtape.com/og/e/2026-12-04-video-en-cover.jpg"
   },
   "posts": {
    "zh": {
-    "instagram": "$TJX 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$160 億，按年 +5.5%，優於市場預期 0.6%\n・經調整 EPS $1.34，預期 $1.34 ➖\n・毛利率 32.9%｜淨利率 9.7%\n・自由現金流（過去 4 季）US$60.1 億\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n看多 @InvestmentGuru_：$TJX 是當天最乾淨的零售勝利。調整後 EPS 1.34 美元，銷售額 159.5 億美元，同店銷售增長 4%，展望…\n\n你覺得 $TJX 這次財報是好是壞？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TJX",
-    "facebook": "$TJX 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$160 億，按年 +5.5%，優於市場預期 0.6%\n・經調整 EPS $1.34，預期 $1.34 ➖\n・毛利率 32.9%｜淨利率 9.7%\n・自由現金流（過去 4 季）US$60.1 億\n\nX 大神怎麼看（近 28 天）：5 個看多、0 個看空\n看多 @InvestmentGuru_：$TJX 是當天最乾淨的零售勝利。調整後 EPS 1.34 美元，銷售額 159.5 億美元，同店銷售增長 4%，展望…\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TJX"
+    "instagram": "$CRM 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$116 億，按年 +13.4%，優於市場預期 1.5%\n・經調整 EPS $4.14，預期 $3.45 ✅\n・毛利率 77.8%｜淨利率 17.5%\n・最大收入線：Apps 佔 64%（按年 +9.1%）\n・自由現金流（過去 4 季）US$144 億\n\nX 大神怎麼看（近 28 天）：5 個看多、4 個看空\n看多 @tenet_research：收入同比增長 13.3%，EPS 超預期，上調 FY27 收入指引\n看空 @TrendSpider：業績超預期但下調第四季指引，盤後下跌 14%\n\n看完 $CRM 這份成績單，你最在意哪個數字？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CRM",
+    "facebook": "$CRM 剛公布 FY2027 Q3 財報，重點數字整理如下。\n\n・收入 US$116 億，按年 +13.4%，優於市場預期 1.5%\n・經調整 EPS $4.14，預期 $3.45 ✅\n・毛利率 77.8%｜淨利率 17.5%\n・最大收入線：Apps 佔 64%（按年 +9.1%）\n・自由現金流（過去 4 季）US$144 億\n\nX 大神怎麼看（近 28 天）：5 個看多、4 個看空\n看多 @tenet_research：收入同比增長 13.3%，EPS 超預期，上調 FY27 收入指引\n看空 @TrendSpider：業績超預期但下調第四季指引，盤後下跌 14%\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CRM"
    },
    "en": {
     "instagram": "",
-    "facebook": "$TJX just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $15.95B, +5.5% YoY, beat estimates by 0.6%\n・Adjusted EPS $1.34 vs $1.34 expected ➖\n・Gross margin 32.9% | Net margin 9.7%\n・Free cash flow (last 4 quarters) $6.01B\n\nWhat X accounts say (28 days): 5 bullish, 0 bearish\nBull @InvestmentGuru_: $TJX was the cleanest retail win of the day. Adjusted EPS $1.34, sales $15.95B, comps up 4%, and the outlook…\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #TJX"
+    "facebook": "$CRM just reported FY2027 Q3. Here are the numbers that matter.\n\n・Revenue $11.63B, +13.4% YoY, beat estimates by 1.5%\n・Adjusted EPS $4.14 vs $3.45 expected ✅\n・Gross margin 77.8% | Net margin 17.5%\n・Biggest line: Apps, 64% of revenue (+9.1% YoY)\n・Free cash flow (last 4 quarters) $14.44B\n\nWhat X accounts say (28 days): 5 bullish, 4 bearish\nBull @tenet_research: $CRM Earnings Review. Key highlights: Revenue: $11.60B, +13.3% YoY; Non-GAAP EPS: $4.14 vs. $3.45 expected; S…\nBear @TrendSpider: $CRM DOWN 14% ON EARNINGS. Q3 Adj EPS: $4.14 vs $3.44 est. Q3 Sales: $11.63B vs $11.46B est. Lowered Q4 Adj E…\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #CRM"
    }
   }
  },
