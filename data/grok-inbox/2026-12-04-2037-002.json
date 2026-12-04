@@ -1,1 +1,74 @@
-PLACEHOLDER_BATCH2
+{
+  "posts": {
+    "2128781720409235470": {
+      "en_summary": "Doug Kass asks when the crypto unwind becomes cumulative and reinforcing, noting many behind-the-line derivative plays and $MSTR alone still $30 billion, which could be one for the ages; quotes Strategy ($MSTR) holding 852,500 bitcoin valued ~$45B with average cost $75,790 vs current ~$54,030, unrealized loss near record ~$18B.",
+      "zh_summary": "Doug Kass 詢問加密貨幣平倉何時變得累積且自我強化，指出許多幕後衍生品交易，僅 $MSTR 仍有 300 億美元，這可能是史詩級事件；引用 Strategy（$MSTR）持有 852,500 枚比特幣，價值約 450 億美元，平均成本 75,790 美元對比當前約 54,030 美元，未實現虧損接近紀錄約 180 億美元。",
+      "tickers": ["MSTR"],
+      "stance": "睇淡",
+      "stance_by_ticker": {"MSTR": "睇淡"},
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"MSTR": "持有比特幣未實現虧損接近紀錄約 180 億美元"}
+    },
+    "2128780042356261208": {
+      "en_summary": "Doug Kass asks over the weekend when the crypto unwind becomes cumulative and reinforcing with $MSTR still $30 billion, tagging many analysts; quotes warning that if Nvidia doesn’t file its 10-Q on time like Enron, it confirms big troubles, with 24 hours left to file Q3 10-Q or NT 10-Q.",
+      "zh_summary": "Doug Kass 詢問週末時加密貨幣平倉何時變得累積且自我強化，$MSTR 仍有 300 億美元，並標註多名分析師；引用警告若 Nvidia 未能如 Enron 般準時提交 10-Q，將確認內部大問題，僅剩 24 小時提交第三季 10-Q 或 NT 10-Q。",
+      "tickers": ["MSTR", "NVDA"],
+      "stance": "睇淡",
+      "stance_by_ticker": {"MSTR": "睇淡", "NVDA": "睇淡"},
+      "horizon": "短線",
+      "basis": "催化劑",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"NVDA": "若未能準時提交 10-Q 可能確認大問題"}
+    },
+    "2128757969261101307": {
+      "en_summary": "MParekh posts ‘Missing the Mark’ in AI covering Jensen, OpenAI, DeepSeek & Agents (ARD #221), noting Jensen misses with both parties, OpenAI trails targets, DeepSeek reins in open models, and AI agents’ Black Friday, with $NVDA $META $ANT.",
+      "zh_summary": "MParekh 發布《AI 中的未達標》，涵蓋 Jensen、OpenAI、DeepSeek 與代理（ARD #221），指出 Jensen 與兩黨都未達標，OpenAI 落後目標，DeepSeek 收緊開放模型，以及 AI 代理的黑色星期五，涉及 $NVDA、$META、$ANT。",
+      "tickers": ["NVDA", "META", "ANT"],
+      "stance": "中性",
+      "stance_by_ticker": {"NVDA": "中性", "META": "中性", "ANT": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128750778647208099": {
+      "en_summary": "MParekh shares podcast ‘Missing the Mark’ in AI on Jensen, OpenAI, DeepSeek & Agents (ARD #221) for AI-RTZ with $NVDA $META.",
+      "zh_summary": "MParekh 分享關於 Jensen、OpenAI、DeepSeek 與代理的《AI 中的未達標》播客（ARD #221），針對 AI-RTZ，涉及 $NVDA、$META。",
+      "tickers": ["NVDA", "META"],
+      "stance": "中性",
+      "stance_by_ticker": {"NVDA": "中性", "META": "中性"},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128749429175767537": {
+      "en_summary": "Cryptadamist comments that the \"borrow money to buy bitcoin\" industry is going just great, quoting Metaplanet revising strategy to allow selling 15% of its $BTC holdings and canceling plans to accumulate 100,000 Bitcoin by year-end.",
+      "zh_summary": "Cryptadamist 評論「借錢買比特幣」行業進展順利，引用 Metaplanet 修訂策略允許出售其 15% 的 $BTC 持倉，並取消年底前累積 10 萬枚比特幣的計劃。",
+      "tickers": [],
+      "stance": "睇淡",
+      "stance_by_ticker": {},
+      "horizon": "短線",
+      "basis": "情緒",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    }
+  }
+}
