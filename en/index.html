@@ -1338,9 +1338,9 @@ function sumBody(x,clamp){if(x.brief&&x.full)return `<div class="brief">${x.brie
 // ---------- 共識卡（設計稿 consensus.css：.cc-sec／.cc-grid／.cc／.cc-empty） ----------
 const STW={bull:'Bullish',bear:'Bearish',neu:'Neutral',none:'No stance'},STC={bull:'bull',bear:'bear',neu:'neu',none:'unk'};
 const cut=(t,n)=>{t=String(t||'').replace(/\s+/g,' ').trim();const a=Array.from(t);return a.length>n?a.slice(0,n).join('')+'…':t};
-// 一句理由：寫手的 ticker_notes → 中文摘要（約 25 字）→ 原本摘要
+// 一句理由：中文逐股短句先用；英文短句唔好蓋過中文摘要（否則中文頁共同看多／看空會顯示英文）
 // 冇逐股摘要就用成篇摘要（唔再切 25 字，否則只剩「@帳號 表示 $XX ...」）；開頭重複嘅「@帳號 表示／：」刪走，長度交俾 CSS 三行收起，撳一下展開
-function reasonOf(x){const n=x.p.ticker_notes&&x.p.ticker_notes[x.t];if(n)return {t:n,full:n};const z=x.p.zh_summary||x.p.summary_zh||'';const h=String(x.acc).replace(/[^A-Za-z0-9_]/g,'');const t=z.replace(new RegExp('^\\s*@?'+h+'\\s*(?:[:\\uFF1A]|表示|指出|認為|稱)\\s*','i'),'');return {t,full:z}}
+function reasonOf(x){const raw=x.p.ticker_notes&&x.p.ticker_notes[x.t];const zh=/^zh/.test(PAGE_LANG);const n=raw&&(!zh||/[\u3400-\u9fff]/.test(raw))?raw:'';if(n)return {t:n,full:n};const z=zh?(x.p.summary_zh||''):(x.p.zh_summary||x.p.summary_zh||'');const h=String(x.acc).replace(/[^A-Za-z0-9_]/g,'');const t=z.replace(new RegExp('^\\s*@?'+h+'\\s*(?:[:\\uFF1A]|表示|指出|認為|稱)\\s*','i'),'');return {t,full:z}}
 function avImg(h,cls){const i=accInfo(h);const mini=AVMINI[h]||AVMINI[String(h).toLowerCase()];const src=(i.avatar&&/^data:image\//.test(i.avatar))?i.avatar:(mini||'');return src?`<img class="${cls}" src="${esc(src)}" alt="">`:`<span class="${cls}">${esc((Array.from(String(h)))[0].toUpperCase())}</span>`}
 function consGroups(from,to){const out={bull:[],bear:[],split:[]};
  TICKERS.forEach(t=>{if(UNC(t)||!isUS(t))return;const rows=accsOf(from,to).filter(inCons).map(a=>latest(a,t,from,to)).filter(Boolean);if(!rows.length)return;
