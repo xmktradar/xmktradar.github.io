@@ -1,34 +1,6 @@
 {
  "queue": [
   {
-   "t": "MPWR",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-04 05:16",
-   "backlog": true
-  },
-  {
-   "t": "MPLX",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-04 05:16",
-   "backlog": true
-  },
-  {
-   "t": "AME",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-04 05:16",
-   "backlog": true
-  },
-  {
-   "t": "LITE",
-   "end": "2026-09-26",
-   "label": "FY2027 Q1",
-   "found_hkt": "2026-11-04 09:33",
-   "backlog": true
-  },
-  {
    "t": "GWW",
    "end": "2026-09-30",
    "label": "FY2026 Q3",
@@ -61,13 +33,6 @@
    "end": "2026-09-30",
    "label": "FY2026 Q3",
    "found_hkt": "2026-11-05 08:34",
-   "backlog": true
-  },
-  {
-   "t": "MDLN",
-   "end": "2026-09-26",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-04 00:00",
    "backlog": true
   },
   {
@@ -155,13 +120,6 @@
    "backlog": true
   },
   {
-   "t": "MFC",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-04 00:00",
-   "backlog": true
-  },
-  {
    "t": "NU",
    "end": "2026-09-30",
    "label": "FY2026 Q3",
@@ -232,13 +190,6 @@
    "backlog": true
   },
   {
-   "t": "VMRK",
-   "end": "2020-03-31",
-   "label": "FY2020 Q1",
-   "found_hkt": "2026-11-04 00:00",
-   "backlog": true
-  },
-  {
    "t": "WPM",
    "end": "2025-06-30",
    "label": "FY2025 Q2",
@@ -250,20 +201,6 @@
    "end": "2025-06-30",
    "label": "FY2025 Q2",
    "found_hkt": "2026-11-11 00:00",
-   "backlog": true
-  },
-  {
-   "t": "CVE",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-04 00:00",
-   "backlog": true
-  },
-  {
-   "t": "COHR",
-   "end": "2026-09-30",
-   "label": "FY2026 Q1",
-   "found_hkt": "2026-11-04 00:00",
    "backlog": true
   },
   {
@@ -2535,6 +2472,78 @@
    "backlog": true,
    "posted": "2026-12-04",
    "slot": "1000"
+  },
+  {
+   "t": "MPWR",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-04 05:16",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "MPLX",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-04 05:16",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "AME",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-04 05:16",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "LITE",
+   "end": "2026-09-26",
+   "label": "FY2027 Q1",
+   "found_hkt": "2026-11-04 09:33",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "MDLN",
+   "end": "2026-09-26",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-04 00:00",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "MFC",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-04 00:00",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "VMRK",
+   "end": "2020-03-31",
+   "label": "FY2020 Q1",
+   "found_hkt": "2026-11-04 00:00",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "CVE",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-04 00:00",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "COHR",
+   "end": "2026-09-30",
+   "label": "FY2026 Q1",
+   "found_hkt": "2026-11-04 00:00",
+   "backlog": true,
+   "dropped": true
   }
  ],
  "slots": {
