@@ -1,1 +1,74 @@
-PLACEHOLDER
+{
+  "posts": {
+    "2128930603655475685": {
+      "en_summary": "HBM capacity increases with each GPU generation so volume growth can outpace accelerator unit growth. Nvidia $NVDA H100 offered 80GB HBM while B300 offers 288GB. Rubin Ultra expected up to 1TB HBM4E per GPU package, memory capacity nearly 13X in five years. Model allows accelerator unit growth to decelerate from 25% in 2027 to 15% 2028 and 10% 2029 yet HBM volume growth remains higher at 67% 62% 37%. Pricing per bit could decline ~40% 38% 27% before revenue contracts, yet memory stocks have path toward growth from HBM volume. Mentions $MU $SKHY $AMD.",
+      "zh_summary": "HBM 容量隨每一代 GPU 增加，量成長可超越加速器單位成長。Nvidia $NVDA H100 提供 80GB HBM，B300 提供 288GB。Rubin Ultra 預期每 GPU 套件高達 1TB HBM4E，記憶體容量五年內近 13 倍。模型允許加速器單位成長由 2027 年 25% 減速至 2028 年 15% 及 2029 年 10%，但 HBM 量成長仍較高為 67% 62% 37%。每 bit 定價可能下降約 40% 38% 27% 後營收才收縮，但記憶體股因 HBM 量有成長路徑。提到 $MU $SKHY $AMD。",
+      "tickers": ["NVDA", "MU", "AMD"],
+      "stance": "睇好",
+      "stance_by_ticker": {"NVDA": "中性", "MU": "睇好", "AMD": "中性"},
+      "horizon": "長線",
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {"MU": "HBM volume growth supports memory stocks despite potential pricing decline"}
+    },
+    "2128930572596805946": {
+      "en_summary": "Suggests @realDonaldTrump forget $BTC and rotate to zcash:native. Quoted Cointelegraph: Trump Media borrowed $450M against Bitcoin holdings to repay $883.5M debt, now $200M loan faces collateral liquidation between $49,200 and $51,500.",
+      "zh_summary": "建議 @realDonaldTrump 忘記 $BTC 轉至 zcash:native。引用 Cointelegraph：Trump Media 以比特幣持倉借貸 4.5 億美元償還 8.835 億美元債務，現在 2 億美元貸款面臨 49,200 至 51,500 美元抵押品清算。",
+      "tickers": [],
+      "stance": null,
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128930456527634786": {
+      "en_summary": "$IBIT relative strength line is negative.",
+      "zh_summary": "$IBIT 相對強度線為負值。",
+      "tickers": ["IBIT"],
+      "stance": "睇淡",
+      "stance_by_ticker": {"IBIT": "睇淡"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128929896193810816": {
+      "en_summary": "$ORCL has issues in the credit market so it could continue to drop to an oversold 30-RSI reading next week before a potential short-term bounce. It is in a downtrend so needs to hold the oversold 30-RSI zone and show a reversal and bullish candle close to signal bounce. Technical signals only not investment advice.",
+      "zh_summary": "$ORCL 在信貸市場有問題，可能繼續下跌至超賣 30-RSI 讀數下週才有潛在短線反彈。處於下降趨勢，需要守住超賣 30-RSI 區域並顯示反轉及看漲蠟燭收盤才信號反彈。僅技術信號非投資建議。",
+      "tickers": ["ORCL"],
+      "stance": "中性",
+      "stance_by_ticker": {"ORCL": "中性"},
+      "horizon": null,
+      "basis": "技術面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    },
+    "2128929483361321170": {
+      "en_summary": "$SNDK highs of day as a strong outlier today +3.5% now. Main Tech play this week and holding up amazing in this mess today.",
+      "zh_summary": "$SNDK 今日為強勢異類，日內高點現時 +3.5%。本週主要科技股持倉，在今日混亂中表現極佳。",
+      "tickers": ["SNDK"],
+      "stance": "睇好",
+      "stance_by_ticker": {"SNDK": "睇好"},
+      "horizon": "短線",
+      "basis": "技術面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "ticker_notes": {}
+    }
+  }
+}
