@@ -1867,9 +1867,151 @@
       "VIX"
      ]
     }
+   },
+   "intraday_1": {
+    "post_et": "11:00",
+    "post_hkt": "00:00",
+    "generated_at": "2026-12-04T16:30:05-05:00",
+    "date": "2026-12-04",
+    "date_kst": "2026-12-05",
+    "quotes": {
+     "SPY": {
+      "price": 728.08,
+      "prev_close": 739.18,
+      "chg_pct": -1.5,
+      "time": "2026-12-04T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 654.41,
+      "prev_close": 672.16,
+      "chg_pct": -2.64,
+      "time": "2026-12-04T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 507.56,
+      "prev_close": 511.73,
+      "chg_pct": -0.81,
+      "time": "2026-12-04T16:00:00-05:00"
+     },
+     "HACK": {
+      "price": 143.26,
+      "prev_close": 141.38,
+      "chg_pct": 1.33,
+      "time": "2026-12-04T16:00:00-05:00"
+     },
+     "IREN": {
+      "price": 14.48,
+      "prev_close": 16.3,
+      "chg_pct": -11.17,
+      "time": "2026-12-04T16:00:01-05:00"
+     },
+     "AMD": {
+      "price": 451.14,
+      "prev_close": 490.4884,
+      "chg_pct": -8.02,
+      "time": "2026-12-04T16:00:00-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-04T16:00:01-05:00",
+     "hkt": "2026-12-05 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "HACK",
+      "chg_pct": 1.33,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "TrendSpider",
+       "DKellerCMT",
+       "CNBCFastMoney"
+      ]
+     },
+     {
+      "ticker": "IREN",
+      "chg_pct": -11.17,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "wliang",
+       "PhotonBull"
+      ]
+     },
+     {
+      "ticker": "QQQ",
+      "chg_pct": -2.64,
+      "bull": 2,
+      "bear": 1,
+      "accounts": [
+       "EliteOptions2",
+       "TradingThomas3",
+       "Jake__Wujastyk",
+       "optionflys",
+       "JonkooTrades",
+       "wliang",
+       "awealthofcs",
+       "InvestmentGuru_"
+      ]
+     },
+     {
+      "ticker": "AMD",
+      "chg_pct": -8.02,
+      "bull": 2,
+      "bear": 1,
+      "accounts": [
+       "EliteOptions2",
+       "traderstewie",
+       "CKCapitalxx",
+       "OptionsMike",
+       "CheddarFlow"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Late morning · As of 16:00 ET (05:00 HKT)\n\n$SPY -1.5% · $QQQ -2.6% · $DIA -0.8%\n\n$HACK +1.3%, 2 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #HACK #IREN",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "早盤觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY -1.5% · $QQQ -2.6% · $DIA -0.8%\n\n$HACK +1.3%，網站 2 個帳號看好\n$IREN -11.2%，網站 2 個帳號看好\n$QQQ -2.6%，網站 2 個帳號看好\n$AMD -8.0%，網站 2 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #HACK #IREN",
+      "url": null
+     },
+     "en": {
+      "text": "Late morning · As of 16:00 ET (05:00 HKT)\n\n$SPY -1.5% · $QQQ -2.6% · $DIA -0.8%\n\n$HACK +1.3%, 2 accounts bullish on site\n$IREN -11.2%, 2 accounts bullish on site\n$QQQ -2.6%, 2 accounts bullish on site\n$AMD -8.0%, 2 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #HACK #IREN",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "SNDK",
+      "GOOG",
+      "NBIS",
+      "CRWD",
+      "HACK",
+      "IREN"
+     ],
+     "bear": [
+      "NVDA",
+      "ORCL",
+      "VIX"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-04T16:29:59-05:00",
-  "generated_hkt": "2026-12-05 05:29"
+  "generated_at": "2026-12-04T16:30:05-05:00",
+  "generated_hkt": "2026-12-05 05:30"
  }
 }
