@@ -1137,11 +1137,13 @@ const postsIn=(from,to)=>winOf(from,to).xs.slice();
 const rawIn=(from,to)=>ALLP.filter(p=>inR(p.date,p.ms,from,to));
 function latest(acc,t,from,to){const w=winOf(from,to);if(!w.last){w.last=new Map();for(const x of w.xs){const k=x.acc+'\n'+x.t,r=w.last.get(k);if(!r||x.ms>=r.ms)w.last.set(k,x)}}return w.last.get(acc+'\n'+t)||null}
 // 速度：每個帳號＋股票嘅已表態貼文按時間排好做索引（POSTS 變咗就重建），唔使每次掃晒全部貼文
-let PSI=null,PSI_SRC=null,PSI_N=-1,CHG_MEMO=new Map();
+let PSI=null,PSI_SRC=null,PSI_N=-1,CHG_MEMO=new Map(),CHG_FLOOR=null;
 function psIndex(){if(PSI&&PSI_SRC===POSTS&&PSI_N===POSTS.length)return PSI;PSI=new Map();PSI_SRC=POSTS;PSI_N=POSTS.length;CHG_MEMO=new Map();for(const x of POSTS){if(!stanced(x.s))continue;const k=x.acc+'\u0001'+x.t;let a=PSI.get(k);if(!a)PSI.set(k,a=[]);a.push(x)}PSI.forEach(a=>a.sort((p,q)=>p.ms-q.ms));return PSI}
 function prevStance(acc,t,beforeMs){const a=psIndex().get(acc+'\u0001'+t);if(!a)return null;let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m].ms<beforeMs)lo=m+1;else hi=m}let i=lo-1;if(i<0)return null;while(i>0&&a[i-1].ms===a[i].ms)i--;return a[i]}
 function change(prev,cur){if(!prev||!cur||!stanced(cur.s)||prev.s===cur.s)return null;if(explicit(prev.s)&&explicit(cur.s))return '反轉';const rank={bear:0,neu:1,bull:2};return rank[cur.s]>rank[prev.s]?'轉強':'轉弱'}
-const chgOf=x=>{psIndex();if(CHG_MEMO.has(x))return CHG_MEMO.get(x);const r=change(prevStance(x.acc,x.t,x.ms),x);CHG_MEMO.set(x,r);return r};
+// 每日頁把對比下限定在上一窗起點。再舊的帖中英 chunk 長度唔同，會顯示唔同的反轉。
+function setChgFloor(ms){if(CHG_FLOOR!==ms){CHG_FLOOR=ms;CHG_MEMO=new Map()}}
+const chgOf=x=>{psIndex();if(CHG_MEMO.has(x))return CHG_MEMO.get(x);const prev=prevStance(x.acc,x.t,x.ms);const r=(CHG_FLOOR!=null&&(!prev||prev.ms<CHG_FLOOR))?null:change(prev,x);CHG_MEMO.set(x,r);return r};
 function accsOf(from,to){const w=winOf(from,to);if(!w.accs)w.accs=[...new Set(w.xs.map(x=>x.acc))];return w.accs.slice()}
 // 共識計算（一致程度、共同看多／看空、好淡分歧）計所有追蹤帳號
 function dist(t,from,to,all){const c={bull:0,bear:0,neu:0,none:0,accs:0,mentions:0};accsOf(from,to).filter(a=>all||inCons(a)).forEach(a=>{const x=latest(a,t,from,to);if(x){c[x.s]++;c.accs++}});c.mentions=mentionsOf(t,from,to);return c}
@@ -1540,6 +1542,8 @@ function viewDaily(){
  const DD=tkNow.map(t=>({t,c:dist(t,w.from,w.to)}));
  const coBull=DD.filter(x=>x.c.bull>=2).sort((a,b)=>b.c.bull-a.c.bull),coBear=DD.filter(x=>x.c.bear>=2).sort((a,b)=>b.c.bear-a.c.bear);
  const split=DD.filter(x=>agreeLabel(x.c).l==='明顯分歧');
+ // 每日頁的轉變只同上一窗比。載完更舊的帖都唔好放寬，否則中英會突然換成另一隻股票。
+ setChgFloor(rk(pf));
  const chg=cur.map(x=>({x,ch:chgOf(x)})).filter(y=>y.ch);
  const att=[...new Set([...tkNow,...tkPrev])].map(t=>({t,n:cur.filter(x=>x.t===t).length,d:cur.filter(x=>x.t===t).length-prev.filter(x=>x.t===t).length})).filter(x=>x.n||x.d).sort((a,b)=>b.n-a.n||a.t.localeCompare(b.t));
  const attGone=att.filter(x=>!x.n).map(x=>x.t);att.splice(0,att.length,...att.filter(x=>x.n));
@@ -1987,7 +1991,7 @@ function macroHtml(){if(!MAC)return `<section class="c12 mk live-only" aria-labe
   const tMs=r.time?Date.parse(r.time.replace(' ','T')+':00+08:00'):null;const stale=asMs&&tMs&&asMs-tMs>6*36e5;
   return `<div class="mk-t"><div class="n">${esc(MK_NAME[r.name]||r.name||'')}</div><span class="v">${fmtV(r)}</span><span class="c ${cls}">${txt}</span>${stale?`<span class="stale">上個交易日收市（${esc(r.time.slice(5,10).replace('-','/'))} ${esc(r.time.slice(11,16))} HKT）</span>`:''}</div>`};
  const srcs=[...new Set(MAC.rows.map(r=>(r.src||'').replace(/（.*?）|\(.*?\)/g,'').trim()).filter(Boolean))];
- const ev=MAC.events.map(e=>{const c=e.imp==='高'?'hi':e.imp==='中'?'mid':'';const inner=`<i></i>${e.time?`<time>${esc(e.time.slice(5,10).replace('-','/'))} ${esc(e.time.slice(11,16))}</time>`:''}${esc(e.title)}`;return e.url?`<a class="${c}" href="${esc(e.url)}" target="_blank" rel="noopener" title="重要性：${esc(e.imp||'—')}">${inner}</a>`:`<a class="${c}" title="重要性：${esc(e.imp||'—')}">${inner}</a>`}).join('');
+ const ev=MAC.events.map(e=>{const c=e.imp==='高'?'hi':e.imp==='中'?'mid':'';const impShow=e.imp==='高'?(PAGE_LANG==='en'?'High':e.imp):e.imp==='中'?(PAGE_LANG==='en'?'Medium':e.imp):(e.imp||'—');const inner=`<i></i>${e.time?`<time>${esc(e.time.slice(5,10).replace('-','/'))} ${esc(e.time.slice(11,16))}</time>`:''}${esc(e.title)}`;return e.url?`<a class="${c}" href="${esc(e.url)}" target="_blank" rel="noopener" title="重要性：${esc(impShow)}">${inner}</a>`:`<a class="${c}" title="重要性：${esc(impShow)}">${inner}</a>`}).join('');
  // live-only：只顯示 TradingView 實時報價條＋事件；數字格保留喺 markup（CSS 隱藏），截至／來源字眼屬數字格，一齊收起
  return `<section class="c12 mk live-only" aria-label="大市背景"><div class="mk-top"><b>大市背景</b></div>${MAC.rows.length?`<div class="mk-row">${MAC.rows.map(cell).join('')}</div>`:''}${tapeHtml()}${ev?`<div class="mk-ev">${ev}</div>`:''}</section>`}
 
@@ -2129,7 +2133,8 @@ function mountMore(){if(postsReady())return;var h=decodeURIComponent((location.h
  p.appendChild(b);v.appendChild(p);
  if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();loadNextPosts().then(function(){render()})}},{rootMargin:'280px'});io.observe(b)}}
 window.__loadCore=loadCore;window.__loadAllPosts=loadAllPosts;window.__postsReady=postsReady();window.__dashReady=coreDone;
-// 每日英雄數字要等已載入的帖文蓋過今日分析窗起點先畫。inline 只得窗後的新帖，中途一頁會先顯示未完成的 300 再跳到 364。
+// 每日英雄數字要等已載入的帖文蓋過今日分析窗，以及再早 24 小時的對比窗。
+// 只蓋到今日窗起點的話，中英最後一截 chunk 多出的舊帖唔同，共識變化同反轉會揀到唔同股票。
 function dailyFromMs(w){if(!w||!w.from)return null;return w.from.length>10?rk(w.from):hkMs(w.from)}
 function dailyCovered(){
  if(postsFailed||postsReady())return true;
@@ -2139,19 +2144,30 @@ function dailyCovered(){
  if(!ALLP.length)return false;
  return ALLP[0].ms<=need;
 }
+function heroCovered(){
+ if(postsFailed||postsReady())return true;
+ if(!D._ext||!D._ext.posts||!D._ext.posts.length)return true;
+ let w;try{w=dailyWindow()}catch(e){return dailyCovered()}
+ if(!w||!w.from)return dailyCovered();
+ const need=rk(priorDailyRange(w.from,w.to).pf);
+ if(need==null||!isFinite(need))return dailyCovered();
+ const xs=ALLP.filter(p=>p.platform!=='truthsocial');
+ if(!xs.length)return false;
+ return xs[0].ms<=need;
+}
 let coverP=null;
 function loadDailyCover(){
- if(dailyCovered())return Promise.resolve();
+ if(heroCovered())return Promise.resolve();
  if(coverP)return coverP;
- function step(){rebuildDerived();if(dailyCovered())return Promise.resolve();return loadNextPosts(true).then(step)}
+ function step(){rebuildDerived();if(heroCovered())return Promise.resolve();return loadNextPosts(true).then(step)}
  coverP=step().finally(function(){coverP=null;rebuildDerived()});
  return coverP;
 }
-function render(){const h=decodeURIComponent((location.hash||'#daily').slice(1)).replace(/^(daily|weekly|monthly)\/\d+$/,'$1');
+function render(){setChgFloor(null);const h=decodeURIComponent((location.hash||'#daily').slice(1)).replace(/^(daily|weekly|monthly)\/\d+$/,'$1');
  if(h==='tracked'||/^account\//.test(h)||/^stock[\/-]/.test(h))loadAvatars();
  const ms=h.match(/^stock[\/-](.+)$/),ma=h.match(/^account\/(.+)$/);
  if((ms||ma||h==='weekly'||h==='monthly'||h==='macro')&&(!postsReady()||!coreDone)){window.__viewDone=false;if(!waitT&&!document.getElementById('dash-wait'))waitT=setTimeout(function(){waitT=0;if(postsReady()&&coreDone)return;var v=document.getElementById('view');if(v&&!v.querySelector('#dash-wait'))v.insertAdjacentHTML('afterbegin','<p id="dash-wait" class="note">'+esc(uiText('正在載入其餘資料','Loading the rest'))+'</p>')},400);Promise.all([loadAllPosts(),loadCore()]).then(function(){if(waitT){clearTimeout(waitT);waitT=0}var w=document.getElementById('dash-wait');if(w)w.remove();render()}).catch(function(e){console.error(e);coreDone=true;postsFailed=true;if(waitT){clearTimeout(waitT);waitT=0}render()});return}
- if(!ms&&!ma&&h!=='weekly'&&h!=='monthly'&&h!=='macro'&&h!=='tracked'&&!dailyCovered()){window.__viewDone=false;loadDailyCover().then(function(){render()}).catch(function(e){console.error(e);postsFailed=true;render()});return}
+ if(!ms&&!ma&&h!=='weekly'&&h!=='monthly'&&h!=='macro'&&h!=='tracked'&&!heroCovered()){window.__viewDone=false;loadDailyCover().then(function(){render()}).catch(function(e){console.error(e);postsFailed=true;render()});return}
  if(ms||ma){if(!document.getElementById('view').innerHTML)drawView();try{ms?openDive(ms[1].toUpperCase()):openAccount(ma[1])}catch(e){console.error(e);document.getElementById('dive').innerHTML='<div class="wrap">'+empty('畫面顯示錯誤：'+esc(e.message))+'</div>';showDive(document.getElementById('dive'))}return}
  closeDive();current=VIEWS[h]?h:'daily';drawView();
  if(h==='donate')setTimeout(()=>{const f=document.querySelector('[data-jump="donate"]');if(f)f.click()},50)}
