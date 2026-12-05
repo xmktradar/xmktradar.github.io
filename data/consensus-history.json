@@ -2913,49 +2913,61 @@
    "bull": [
     "NBIS",
     "SNDK",
-    "GOOGL",
     "MRVL",
-    "AAOI"
+    "SE"
    ],
    "bear": [
-    "MSFT",
     "SPY",
+    "ORCL",
     "MSTR",
-    "YOU",
-    "IBIT"
+    "TSLA",
+    "MSFT",
+    "SMH",
+    "META",
+    "SMCI",
+    "YOU"
    ],
    "split": [
     "NVDA",
+    "QQQ",
     "ANT",
+    "GOOGL",
     "MU",
     "AVGO",
-    "QQQ",
-    "AMD",
     "AMZN",
+    "TSM",
+    "AMD",
+    "MOD",
+    "SPCX",
+    "XLK",
     "LITE",
-    "CRWV",
-    "XLK"
+    "ASML",
+    "DELL",
+    "IWM",
+    "AAOI",
+    "GLD",
+    "RBRK"
    ],
    "window": [
-    "2026-12-04T11:30",
-    "2026-12-05T16:26"
+    "2026-12-04T19:30",
+    "2026-12-05T19:33"
    ],
    "top": [
     "NVDA",
     "ANT",
     "QQQ",
-    "NBIS",
     "SPCX",
     "SPY",
     "MU",
     "AMD",
-    "MSTR",
+    "NBIS",
+    "TSM",
     "ORCL"
    ],
    "src": "live",
-   "updated_hkt": "2026-12-05 19:36"
+   "updated_hkt": "2026-12-06 06:07"
   }
  },
- "updated_hkt": "2026-12-05 19:36",
+ "updated_hkt": "2026-12-06 06:07",
  "note": "consensus tickers per HKT day (bull/bear = 2+ accounts' latest stance in that day's window; split = both sides)"
 }
