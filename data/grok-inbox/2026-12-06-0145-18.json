@@ -1,0 +1,139 @@
+{
+  "posts": {
+    "2129095696116818075": {
+      "zh_summary": "帖文說 Tesla 改變了一名失明少年的生活。17 歲的 Parker 現在可以獨自乘 Robotaxi 去雜貨店。他說這打開了原本不會有的獨立能力。",
+      "en_summary": "The post says Tesla changed a blind teenager's life. 17-year-old Parker can now take a Robotaxi to the grocery store on his own, which he says unlocks an independence he would not otherwise have.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "macro": false
+    },
+    "2129095389307699315": {
+      "zh_summary": "作者只寫下 bitcoin:native，沒有再說明。",
+      "en_summary": "The author posts only \"bitcoin:native,\" with no further explanation.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "macro": false
+    },
+    "2129093677146644521": {
+      "zh_summary": "帖文把「幾乎所有人都在喊一切會到 0」和「長期 Tesla 投資者」並列，但沒有寫出後者要說什麼。",
+      "en_summary": "The post sets \"literally everyone\" shouting that everything is going to 0 against \"long time Tesla investors,\" without stating what those investors say.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "basis": "情緒",
+      "macro": false
+    },
+    "2129087916349735175": {
+      "zh_summary": "帖文引 SpaceXSI 的 Lauren Tan：Grok Bot 對非工程師來說像是 iPhone 時刻。團隊常用 Cursor 做代理式寫程式並大量用 token，但市場或會計的同事沒有同等經驗。把每天的工作變成自動化其實是一門技能，而 Grok Bot 最自然的方式就是直接跟代理說話。另一段引 Matt Palmer：理想是不用自己處理電郵、約會議、報銷或預算，交給人工智能，自己去拍片、行山和做有趣的工作。他說如果一星期沒有這東西，自己就會很糟。",
+      "en_summary": "The post quotes SpaceXSI's Lauren Tan calling Grok Bot an iPhone moment for people who are not engineers. The team already used Cursor for agentic coding and heavy token use, but colleagues in go-to-market or accounting had not. She says turning everyday work into automation is a skill, and Grok Bot is the most natural way: just talk to an agent. Matt Palmer is quoted saying he would ideally never do email, scheduling, expenses or budgeting, leaving that to AI so he can make videos, hike and do fun work, and that he would be in trouble if he went a week without it.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "macro": false
+    },
+    "2129087137782050897": {
+      "zh_summary": "作者說從 Dr. Papa Johns 學到很多。所引觀點指，H100 的信任根從 GPU 內部開始：安全啟動會先核實韌體簽名，用戶可在載入模型權重或敏感數據前，確認裝置是真品並運行 NVIDIA 簽署的韌體。但晶片離開晶圓廠，經過板卡廠、OEM 和渠道後，設計方看不見也控制不了最終用戶。安全啟動只保護使用中裝置的完整性，不能追蹤或限制下游歸屬。聽證會卻把這兩層當成同一件事。",
+      "en_summary": "The author says they learned a lot from Dr. Papa Johns. The quoted point is that on the H100 the root of trust starts inside the GPU: secure boot checks the firmware signature first, and a user can attest the device is genuine and running NVIDIA-signed firmware before loading model weights or sensitive data. Once the chip leaves the fab and passes through board makers, OEMs and channel partners, the designer cannot see or control the end user. Secure boot protects the integrity of the device for whoever is using it, but does not track or restrict downstream ownership. The hearing treated those two layers as the same thing.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "macro": false
+    },
+    "2129086112039944409": {
+      "zh_summary": "unusual_whales 引 CNBC：Tesla 與 SpaceX 正進行全股票合併談判，目標在聖誕節前公佈交易，但尚未簽署任何協議。",
+      "en_summary": "unusual_whales, citing CNBC, says Tesla and SpaceX are in all-stock merger talks and aim to announce a deal by Christmas, with no agreement signed yet.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "macro": false
+    },
+    "2129081810009092129": {
+      "zh_summary": "Grant Cardone 說這些恐慌很誇張。比特幣持有者好像覺得整套 BTC 敘事消失了：美國政府再也不會印錢、會回到金本位，有錢人又帶著金銀幣，其餘世界回到以物易物。他說會往個人帳戶再加（原文用省略號隱去對象），並會繼續 CardonesCapital 的房地產與 BTC 混合做法。",
+      "en_summary": "Grant Cardone says the fear is wild. Bitcoiners act as if the whole BTC story has vanished: the US government will never print money again and will return to a gold standard, the well-off will carry silver and gold coins, and the rest of the world will go back to barter. He says he is adding to his personal accounts, with the object left as an ellipsis, and will continue CardonesCapital's real estate and BTC hybrid.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "basis": "情緒",
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "中性"
+    },
+    "2129080435926045061": {
+      "zh_summary": "作者以 This! 表示同意。所引 Gavin Baker 自稱真正的對華鷹派，認為美國必須在人工智能上贏中國，其餘地緣政治都相對次要。他說舊的 GPU 出口管制本可保住美國領先，正在採用的更嚴政策有風險，可能讓中國贏得人工智能競賽。政策分歧不是罪。Jensen 主張的出口政策符合美國國家安全，拜登與特朗普政府都支持過。他未被起訴，司法部說他不是目標。指望 Nvidia 杜絕走私不切實際：一枚高階 GPU 價值約為同等重量批發可卡因的兩倍。儘管近期在芬太尼上有明顯成效，美國在禁毒上已花超過一萬億美元、監禁數十萬人，可卡因仍大量流入，更難要求一家私人公司阻止更有價值的 GPU 走私。他認識 Jensen 近 30 年，認為他愛國，並致力讓美國全面領先中國。",
+      "en_summary": "The author agrees with a quoted argument from Gavin Baker. Baker calls himself a true China hawk and says America must win AI against China, with other geopolitics trivial by comparison. He says the old GPU export-control policy kept the US ahead, while the stricter policy now being adopted is risky and could let China win the AI race. A policy disagreement is not a crime. The export policy Jensen advocates is, he says, pro-American national security and was supported by both the Biden and Trump administrations. Jensen has not been charged and the DOJ has said he is not a target. Expecting Nvidia to stop all smuggling is unrealistic: a high-end GPU is worth about twice its weight in wholesale cocaine. Even with recent success against fentanyl, America has spent more than a trillion dollars and jailed hundreds of thousands in the drug war while cocaine still arrives in volume, so one private company cannot be expected to stop much more valuable GPU smuggling. Baker says he has known Jensen for nearly 30 years and sees him as patriotic and committed to keeping America ahead of China.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "basis": "宏觀",
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "利淡"
+    },
+    "2129079484443951506": {
+      "zh_summary": "Tesla 招聘帖說，公司正朝德州的 1 TW 算力、50 GWh 清潔能源儲存、100 GW 太陽能容量，以及數以百萬計的機械人與車輛推進，並附上招聘連結招人加入。",
+      "en_summary": "A Tesla Recruiting post says the company is building toward 1 TW of compute, 50 GWh of clean energy storage, 100 GW of solar capacity, and millions of bots and vehicles in Texas, and links to careers for people to join.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "macro": false
+    },
+    "2129078594102042846": {
+      "zh_summary": "Ben Carlson 說自己不知道比特幣是否真的完了，也沒有能力判斷密碼學或人工智能模型的能力。但如果足夠多科技圈的人相信比特幣會因人工智能黑客風險而出事，它或許就會出事。他又說加密貨幣一直不是非常有活力，就是非常接近死亡。",
+      "en_summary": "Ben Carlson says he does not know whether Bitcoin is really finished, and that he is not able to judge cryptography or AI model capabilities. But if enough tech people believe Bitcoin is in trouble because of AI hacking, it might be. He adds that crypto is constantly either very alive or very dead.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "basis": "情緒",
+      "macro": false
+    },
+    "2129076785207717905": {
+      "zh_summary": "作者說自該帖以來比特幣已下跌 20%。他認為持有者無法接受自己買的是螢幕上的數字，靠理解不足的數學來保障。上升期的回報大多來自 Michael Saylor 不計價格掃貨、把市場壟斷，這種現象會停止並逆轉，一旦 Saylor 開始賣出就會血流成河。ECC 現被視為已被破解，轉到新算法也不保證仍然安全，人工智能或會一個接一個擊破。他說比特幣不再是嚴肅資產，真正用途一直是短暫消費，從暗網市場到賭博，並非價值儲存，並勸人趁還有東西時離場。",
+      "en_summary": "The author says Bitcoin is down 20% since that tweet. He argues holders cannot accept that they bought numbers on a screen secured by poorly understood math, and that most of the run-up came from Michael Saylor buying indiscriminately and cornering the market, a pattern that will stop and reverse into a bloodbath if Saylor starts selling. With ECC now treated as broken, he says there is no guarantee any new math stays secure as AI breaks algorithms one after another. He calls Bitcoin no longer a serious asset, saying its real use was always short-lived spending, from dark-web markets to gambling, not a store of value, and tells people to get out while something is left.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "basis": "基本面",
+      "macro": false
+    },
+    "2129076000567017569": {
+      "zh_summary": "帖文只說 Bill Gates 不是一個好人。",
+      "en_summary": "The post says only that Bill Gates is not a good guy.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "macro": false
+    },
+    "2129075392090927485": {
+      "zh_summary": "作者回應反駁時說，電動車和太陽能板已經見過同樣情況。中國政治上是共產主義，做法上卻極度資本主義。全面禁止 Nvidia 其實是北京自己的政策，這會給中國晶片商一個受保護的市場和真實世界的測試，讓他們有條件取代美國。",
+      "en_summary": "Replying to pushback, the author says the same pattern has already been seen in EVs and solar panels. China is politically communist but brutally capitalist. Banning Nvidia entirely is actually Beijing's own policy, and it gives Chinese chipmakers the captive market and real-world testing they need to replace the United States.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "basis": "宏觀",
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "利淡"
+    },
+    "2129075275791020314": {
+      "zh_summary": "作者說休眠不等於放棄。僅本季就有約 7,050 枚在 Patoshi 窗口及 2010 年末挖出的 BTC 首次被移動。不活動並不取消財產權。若這場辯論早十年發生，這些幣有多少會被當成已遺失，時間界線又由誰決定。區塊鏈只能證明休眠，不能證明放棄，也分不出是 合法擁有人在花費，還是他人未經授權取得。他引 Strive 近日概述的原則：網絡只核對交易是否符合規則，不核對幣屬於誰。凍結、限制或附加條件地讓現有幣可以花費，無論即時還是設寬限期，都會損害協議中立，並立下危險先例。這些提議本意是保護持有人，但諷刺的是，一個為跨世代保存財富而設的貨幣網絡，卻可能懲罰那些正是長期坐著不動的人。",
+      "en_summary": "The author says dormant does not mean abandoned. This quarter alone, about 7,050 BTC mined in the Patoshi window and late 2010 moved for the first time. Inactivity does not erase property rights. He asks how many of those coins would have been treated as lost had the debate happened a decade earlier, and who would set the cutoff. The blockchain can prove dormancy but not abandonment, and it cannot tell a rightful owner's spend from unauthorized access. Citing a first-principles view recently outlined at Strive, he says the network checks whether transactions follow the rules, not whose coins they are. Freezing, throttling or conditioning the spendability of existing coins, immediately or after a grace period, would compromise protocol neutrality and set a dangerous precedent. The proposals are meant to protect holders, but a monetary network built to preserve wealth across generations could end up penalizing people who simply sit tight.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "macro": false
+    },
+    "2129075160040829167": {
+      "zh_summary": "作者說自己並非指他們在乎。比特幣對流動性高度敏感，可以作為風險胃納、投機需求和金融狀況轉差的早期指標。聯儲局不必關心比特幣，其價格走勢仍可揭示貨幣政策可能帶來的經濟後果。",
+      "en_summary": "The author says they are not claiming that they do. Bitcoin is highly sensitive to liquidity and can be an early indicator of deteriorating risk appetite, speculative demand and financial conditions. The Fed does not have to care about Bitcoin for its price action to reveal the possible economic consequences of monetary policy.",
+      "tickers": [],
+      "stance_by_ticker": {},
+      "stance": null,
+      "basis": "宏觀",
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "中性"
+    }
+  }
+}
