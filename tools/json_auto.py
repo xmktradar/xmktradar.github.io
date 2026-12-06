@@ -88,6 +88,37 @@ def prune_applied(applied, files, analysis_path=None):
     return removed, rewritten, kept
 
 
+def refresh_waiting():
+    """Publish the queue size merge_posts just wrote, without a full Update site.
+
+    Site Check reads data/site-status.json. inbox-lite does not run write_status.py
+    (that would blank writeup-input when stats.js is skipped). Only the two waiting
+    counts and the 未分析 warning change.
+    """
+    from merge_posts import has_stock
+    from sitedata import now_hk
+
+    path = 'data/site-status.json'
+    st = read_json(path, {}) or {}
+    if not isinstance(st, dict):
+        return
+    pending = read_json('data/pending-posts.json', {'posts': []}) or {}
+    posts = pending.get('posts') if isinstance(pending, dict) else []
+    if not isinstance(posts, list):
+        posts = []
+    n = len(posts)
+    ns = sum(1 for x in posts if isinstance(x, dict) and has_stock(x))
+    st['waiting_for_summary'] = n
+    st['waiting_with_stock'] = ns
+    st['checked_hkt'] = now_hk().strftime('%Y-%m-%d %H:%M')
+    warns = [w for w in (st.get('warnings') or []) if not str(w).startswith('未分析')]
+    if n:
+        warns.append(f'未分析：{n} 則新帖等待 Grok 分析')
+    st['warnings'] = warns
+    write_json(path, st, indent=1)
+    notice(f'站況：等待分析 {n} 則，其中有股票代號 {ns} 則')
+
+
 def main():
     d = load()
     inbox = load_inbox()
@@ -96,6 +127,7 @@ def main():
         save(d)
     removed, rewritten, kept = prune_applied(applied, inbox_files(), INBOX)
     notice(f'JSON 自動套用 {changed} 則；刪走 {removed} 個 inbox 檔，改寫 {rewritten} 個，仲留 {kept} 個（網站未有嗰啲帖）')
+    refresh_waiting()
 
 
 if __name__ == '__main__':

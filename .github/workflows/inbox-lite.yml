@@ -72,7 +72,7 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           ok=0
           for i in 1 2 3; do
-            git add -A index.html zh/ en/ data/pending-posts.json data/dash data/avatar-miss.json data/grok-inbox data/super-grok-analysis.json data/super-grok-writeups.json
+            git add -A index.html zh/ en/ data/pending-posts.json data/dash data/avatar-miss.json data/grok-inbox data/super-grok-analysis.json data/super-grok-writeups.json data/site-status.json
             if git diff --cached --quiet; then
               ok=1
               break
