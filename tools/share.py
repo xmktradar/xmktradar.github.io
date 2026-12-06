@@ -1873,6 +1873,57 @@ def write_feeds(sp):
         open(path, 'w', encoding='utf-8').write(xml)
 
 
+def write_weekend_feeds(sp):
+    """RSS item for a Saturday or Sunday, using weekend captions already written.
+
+    The weekday feed stops on Friday. Site Check wants the first guid to end on
+    the calendar day, including the weekend. Captions are the only source; this
+    does not compute new counts.
+    """
+    wknd = sp.get('weekend') if isinstance(sp, dict) else None
+    if not isinstance(wknd, dict):
+        return
+    day = _as_day(wknd.get('date'))
+    posts = [p for p in (wknd.get('posts') or []) if isinstance(p, dict)]
+    if not day or not posts:
+        return
+    when = now_hk()
+    for lang in LANGS:
+        chunks = []
+        for p in posts:
+            entry = (p.get('langs') or {}).get(lang) if isinstance(p.get('langs'), dict) else None
+            text = ''
+            if isinstance(entry, dict):
+                text = entry.get('threads') or entry.get('facebook') or entry.get('instagram') or ''
+            text = str(text).strip()
+            if text:
+                chunks.append(text)
+        if not chunks:
+            continue
+        title = chunks[0].split('\n', 1)[0].strip() or day
+        path = f'{lang}/feed.xml'
+        old = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+        items = [i for i in re.findall(r'<item>.*?</item>', old, re.S) if f'#{day}<' not in i]
+        paras = []
+        for block in '\n\n'.join(chunks).split('\n\n'):
+            block = html.escape(block.lstrip('> '))
+            paras.append('<p>' + block.replace('\n', '<br>') + '</p>')
+        body = ''.join(paras)
+        item = (f'<item><title>{html.escape(title)}</title><link>{SITE}{lang}/</link>'
+                f'<guid isPermaLink="false">{SITE}{lang}/#{day}</guid>'
+                f'<pubDate>{when.strftime("%a, %d %b %Y %H:%M:%S %z")}</pubDate>'
+                f'<description><![CDATA[{body}]]></description></item>')
+        title_m, code, desc = FEED_META[lang]
+        xml = (f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+               f'<title>{html.escape(title_m)}</title><link>{SITE}{lang}/</link><description>{html.escape(desc)}</description>'
+               f'<language>{code}</language><lastBuildDate>{when.strftime("%a, %d %b %Y %H:%M:%S %z")}</lastBuildDate>'
+               f'<atom:link href="{SITE}{lang}/feed.xml" rel="self" type="application/rss+xml"/>'
+               f'<image><url>{SITE}assets/icon-192.png</url><title>{html.escape(title_m)}</title><link>{SITE}{lang}/</link></image>\n'
+               + '\n'.join([item] + items[:FEED_KEEP - 1]) + '\n</channel></rss>\n')
+        os.makedirs(lang, exist_ok=True)
+        open(path, 'w', encoding='utf-8').write(xml)
+
+
 # Side labels and the main title use the real list length (5 kept when 5).
 TOP5_META = {
     'zh': {'bull_x': '看好帳號', 'bear_x': '看淡帳號', 'none': '今日暫無', 'win': '數據範圍'},
@@ -3863,10 +3914,14 @@ def main():
     sp = read_json('data/social-posts.json', {})
     prev_sp = sp if isinstance(sp, dict) else {}
     now = now_hk()
+    cal = now.strftime('%Y-%m-%d')
+    # Weekend captions and the RSS guid follow the calendar day, not the last
+    # trading day's stats date. Otherwise Sunday still shows Friday's feed.
+    social_day = cal if _is_weekend(cal) else day
     old = isinstance((sp.get('posts') or {}).get('zh'), str)  # written before the per-platform versions existed
     old = old or not os.path.exists('zh/feed.xml')  # first run with RSS feeds
     old = old or ('story' not in ((sp.get('posts') or {}).get('zh') or {'story': 1})) or 'stories' not in sp  # before Facebook, Story and hashtags on every version
-    actions = social_actions(day, sp, now.hour, bool(items), old, force=os.environ.get('SOCIAL_FORCE') == '1')
+    actions = social_actions(social_day, sp, now.hour, bool(items), old, force=os.environ.get('SOCIAL_FORCE') == '1')
     social = actions['weekday']
     if social:
         win = window(s)
@@ -3898,23 +3953,27 @@ def main():
     elif actions['weekend']:
         # Weekend slots only. Weekday posts, top5 and the Friday thread stay as they are.
         writeup = read_json('data/writeup-input.json', {}) or {}
-        attach_weekend_slots(sp, day, writeup if isinstance(writeup, dict) else {}, load_social_history(), save=True)
-        date_kst.apply_date_kst(sp, atomic_day=day)
+        attach_weekend_slots(sp, social_day, writeup if isinstance(writeup, dict) else {}, load_social_history(), save=True)
+        date_kst.apply_date_kst(sp, atomic_day=social_day)
         write_json('data/social-posts.json', sp, indent=1)
         normalize_file('data/social-posts.json')
         from ig_boost import apply_social_file
         apply_social_file('data/social-posts.json')
-        notice(f'週末社交槽已寫好：{day}')
-    elif _is_weekend(day) and isinstance(sp.get('weekend'), dict) and sp['weekend'].get('date') == day:
+        sp = read_json('data/social-posts.json')
+        write_weekend_feeds(sp)
+        notice(f'週末社交槽已寫好：{social_day}')
+    elif _is_weekend(social_day) and isinstance(sp.get('weekend'), dict) and sp['weekend'].get('date') == social_day:
         # Captions already written today: still refresh dedicated bulls card images so
         # weekend-sat-bulls does not keep falling back to og/social-*.png (daily snapshot).
         writeup = read_json('data/writeup-input.json', {}) or {}
-        if ensure_weekend_bulls_images(sp, (writeup if isinstance(writeup, dict) else {}).get('weekly') or {}, day):
+        if ensure_weekend_bulls_images(sp, (writeup if isinstance(writeup, dict) else {}).get('weekly') or {}, social_day):
             write_json('data/social-posts.json', sp, indent=1)
             normalize_file('data/social-posts.json')
             from ig_boost import apply_social_file
             apply_social_file('data/social-posts.json')
-            notice(f'週末看好圖已對齊 caption：{day}')
+            sp = read_json('data/social-posts.json')
+            notice(f'週末看好圖已對齊 caption：{social_day}')
+        write_weekend_feeds(sp)
     if draw or social:
         write_json(work('og.json'), {'date': day, 'hash': digest, 'social': social, 'langs': langs})
 

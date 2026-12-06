@@ -1,0 +1,306 @@
+{
+ "posts": {
+  "2129248215346319618": {
+   "zh_summary": "作者批評業內謊言嚴重：有人一邊聲稱內部算力不足要再租，一邊卻把算力租出，幕後是詐騙與收入分成，人工智能公司想榨取退休基金和銀行；這並無經濟道理，只是靠再借貸掩蓋更大虧損，並寄望龐氏失敗時獲紓困，因此應離場。引述指馬斯克稱大型集群AI晶片租金顯著上升、約5,000顆GPU以下較小集群價格下跌，SPCX急需再租算力跑Grok，以便Colossus 2全部用於訓練，SemiAnalysis稱輝達頂級晶片租金十一月跌10%。",
+   "en_summary": "The author says industry lies are severe: someone claims they must rent more compute because internal capacity is insufficient while leasing compute out, with fraud and revenue sharing as AI companies try to rip off retirement funds and banks; there is no economic reasoning, only larger losses hidden by more borrowing and hope of a bailout if the Ponzi fails, so investors should get out. The quoted post says Musk sees AI chip rental prices rising significantly for large clusters while prices fall for smaller ones under about 5,000 GPUs, that SPCX desperately wants more compute to run Grok so Colossus 2 can be used entirely for training, and that SemiAnalysis said Nvidia's top-chip rentals fell 10% in November.",
+   "tickers": [
+    "SPCX"
+   ],
+   "stance_by_ticker": {
+    "SPCX": "睇淡"
+   },
+   "stance": "睇淡",
+   "basis": "基本面",
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "ticker_notes": {
+    "SPCX": "算力又租出又再租，指為詐騙龐氏"
+   }
+  },
+  "2129248182064607357": {
+   "zh_summary": "帖文引述NVDA首席財務官稱，數據中心電力供應在2027年看來已大致確保，2028年仍需繼續推進。",
+   "en_summary": "The post quotes the NVDA CFO saying data center power availability appears largely secured for 2027, with further work still needed for 2028.",
+   "tickers": [
+    "NVDA"
+   ],
+   "stance_by_ticker": {
+    "NVDA": "未表態"
+   },
+   "stance": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null
+  },
+  "2129246005527015769": {
+   "zh_summary": "帖文稱量子股正在翻倍、比特幣則在失血，並轉述SlopeOfHope並不接受這波炒作，他留意QUBT的36.35美元，視該價位為升勢耗盡、做空開始值得考慮的位置。",
+   "en_summary": "The post says quantum stocks are doubling while Bitcoin bleeds, and relays that SlopeOfHope is not buying the hype and is watching 36.35 on QUBT as the spot where the rally runs out of steam and a short starts to look interesting.",
+   "tickers": [
+    "QUBT"
+   ],
+   "stance_by_ticker": {
+    "QUBT": "未表態"
+   },
+   "stance": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null
+  },
+  "2129243151793787110": {
+   "zh_summary": "帖文以本週視覺整理列出Marvell、Salesforce、Snowflake、Veeva、Okta、Samsara、MongoDB、Rubrik、DocuSign、SentinelOne、GitLab、UiPath、C3.ai與NIO，並未給出方向看法。",
+   "en_summary": "The post's this-week visuals list Marvell, Salesforce, Snowflake, Veeva, Okta, Samsara, MongoDB, Rubrik, DocuSign, SentinelOne, GitLab, UiPath, C3.ai and NIO, without a directional view.",
+   "tickers": [
+    "MRVL",
+    "CRM",
+    "SNOW",
+    "VEEV",
+    "OKTA",
+    "IOT",
+    "MDB",
+    "RBRK",
+    "DOCU",
+    "S",
+    "GTLB",
+    "PATH",
+    "AI",
+    "NIO"
+   ],
+   "stance_by_ticker": {
+    "MRVL": "未表態",
+    "CRM": "未表態",
+    "SNOW": "未表態",
+    "VEEV": "未表態",
+    "OKTA": "未表態",
+    "IOT": "未表態",
+    "MDB": "未表態",
+    "RBRK": "未表態",
+    "DOCU": "未表態",
+    "S": "未表態",
+    "GTLB": "未表態",
+    "PATH": "未表態",
+    "AI": "未表態",
+    "NIO": "未表態"
+   },
+   "stance": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null
+  },
+  "2129242335410364500": {
+   "zh_summary": "作者表示看好FSLR至2027年，認為這會是特朗普最容易與民主黨妥協的事。引述First Solar行政總裁感謝特朗普與Lutnick首次真正承認太陽能供應鏈是國家安全問題，並指妥善執行的多晶矽232將創造美國職位。",
+   "en_summary": "The author loves FSLR for 2027 and says it should be the easiest thing for Trump to compromise on with Democrats. The quoted First Solar CEO thanks President Trump and Secretary Lutnick for the first true acknowledgment that the solar supply chain is a national security issue, and says a properly enforced Section 232 on polysilicon will create American jobs.",
+   "tickers": [
+    "FSLR"
+   ],
+   "stance_by_ticker": {
+    "FSLR": "睇好"
+   },
+   "stance": "睇好",
+   "horizon": "中線",
+   "basis": "催化劑",
+   "specific": false,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "bullish",
+   "ticker_notes": {
+    "FSLR": "看好至2027，易與民主黨妥協"
+   }
+  },
+  "2129242192447447412": {
+   "zh_summary": "帖文引馬斯克稱，SPCX見到配備高質素網絡的大型集群，其NVDA GPU租金顯著上升，約5K顆以下較小集群的價格則在回落。作者認為把數以千計GPU連接起來的能力，正變得與擁有多少GPU同樣重要，並點名ALAB、AVGO、COHR、CRDO、MRVL、SITM及ANET。",
+   "en_summary": "The post cites Musk saying SPCX is seeing NVDA GPU rental prices increase significantly for large clusters with high-quality networking, while prices for smaller clusters below about 5K GPUs are declining. The author says how well thousands of GPUs can be connected is becoming as important as how many you own, and names ALAB, AVGO, COHR, CRDO, MRVL, SITM and ANET.",
+   "tickers": [
+    "SPCX",
+    "NVDA",
+    "ALAB",
+    "AVGO",
+    "COHR",
+    "CRDO",
+    "MRVL",
+    "SITM",
+    "ANET"
+   ],
+   "stance_by_ticker": {
+    "SPCX": "未表態",
+    "NVDA": "未表態",
+    "ALAB": "睇好",
+    "AVGO": "睇好",
+    "COHR": "睇好",
+    "CRDO": "睇好",
+    "MRVL": "睇好",
+    "SITM": "睇好",
+    "ANET": "睇好"
+   },
+   "stance": "睇好",
+   "basis": "催化劑",
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "ticker_notes": {
+    "ALAB": "集群互連重要性上升",
+    "AVGO": "集群互連重要性上升",
+    "COHR": "集群互連重要性上升",
+    "CRDO": "集群互連重要性上升",
+    "MRVL": "集群互連重要性上升",
+    "SITM": "集群互連重要性上升",
+    "ANET": "集群互連重要性上升"
+   }
+  },
+  "2129242102995325128": {
+   "zh_summary": "帖文引述馬斯克稱，SpaceX見到大型集群AI晶片租金顯著上升，約5,000顆GPU以下較小集群的價格則下跌。他說SPCX急需再租算力以運行Grok，從而把Colossus 2全部用於訓練，並請有剩餘產能的人聯絡；SemiAnalysis稱輝達頂級晶片租金十一月跌10%，為許多合約的首次按月下跌。",
+   "en_summary": "The post says Elon Musk sees SpaceX AI chip rental prices rising significantly for large clusters even as prices fall for smaller ones under about 5,000 GPUs. He said SPCX desperately wants to rent more compute to run Grok so all of Colossus 2 can be used for training, and asked anyone with spare capacity to reach out; SemiAnalysis said rental prices for Nvidia's top chips fell 10% in November, the first monthly drop for many contracts.",
+   "tickers": [
+    "SPCX"
+   ],
+   "stance_by_ticker": {
+    "SPCX": "未表態"
+   },
+   "stance": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null
+  },
+  "2129241614459814370": {
+   "zh_summary": "Chanos指出UBER有200M活躍用戶，市值130B卻只以2倍收入交易，而Waymo最近估值亦約為130B，並標上TSLA。",
+   "en_summary": "Chanos says UBER has 200M active users and trades at only 2x revenues, a 130B market value, while Waymo's last valuation was also about 130B, and he tags TSLA.",
+   "tickers": [
+    "UBER",
+    "TSLA"
+   ],
+   "stance_by_ticker": {
+    "UBER": "睇好",
+    "TSLA": "未表態"
+   },
+   "stance": "睇好",
+   "basis": "估值",
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "ticker_notes": {
+    "UBER": "200M用戶，市值130B只值2倍收入"
+   }
+  },
+  "2129240883463651591": {
+   "zh_summary": "帖文指BUG在巨大成交量下走成拋物線，若這隻ETF繼續這樣攀升，大家都慘了。",
+   "en_summary": "The post says BUG is going parabolic on massive volume, and that if this ETF keeps climbing like this, everyone is in trouble.",
+   "tickers": [
+    "BUG"
+   ],
+   "stance_by_ticker": {
+    "BUG": "中性"
+   },
+   "stance": "中性",
+   "basis": "技術面",
+   "specific": false,
+   "macro": false,
+   "macro_theme": null
+  },
+  "2129240391954080022": {
+   "zh_summary": "作者認為華盛頓一直避開關於輝達與黃仁勳的誠實對話：出口管制的設計是領先晶片不給中國、過時晶片可以，當時商務部長Raimondo曾說輝達可以、將會也應該向中國出售AI晶片，因為多數屬商用。帖文稱晶片走私是真問題，若黃仁勳或輝達違法就應究責；部分聽證是真正監督，部分是表演，並引Ravin說輝達若除掉黃仁勳是重大錯誤，間諜指控仍要等事實，呼籲在沒有政治表演的情況下就晶片政策作真正辯論。",
+   "en_summary": "The author says Washington keeps skipping an honest conversation about Nvidia and Jensen: export controls were designed so leading-edge chips would not go to China while deprecated chips were allowed, and then-Commerce Secretary Raimondo said Nvidia can, will and should sell AI chips to China because most are for commercial use. The post says chip smuggling is a real problem and Huang or Nvidia should be held accountable if they broke the law, that some of the hearing was real oversight and some was a show, quotes Ravin calling it a profound error for Nvidia to get rid of Jensen while the spy claims still await the facts, and calls for a real debate on chip policy without the political show.",
+   "tickers": [
+    "NVDA"
+   ],
+   "stance_by_ticker": {
+    "NVDA": "未表態"
+   },
+   "stance": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral"
+  },
+  "2129239120320827695": {
+   "zh_summary": "帖文指Sagicor Financial的估值約為同業的一半：MFC.TO與SLF.TO的遠期市盈率為12倍，IAG.TO為14倍，GWO.TO為15倍，SFC.TO則為6倍。其股息高得多，收益率5.1%，同業則為2-3%。",
+   "en_summary": "The post says Sagicor Financial trades for about half the valuation of its peers: MFC.TO and SLF.TO at 12x forward earnings, IAG.TO at 14x, GWO.TO at 15x, and SFC.TO at 6x. It also pays a much higher dividend, a 5.1% yield versus 2-3%.",
+   "tickers": [
+    "MFC.TO",
+    "SLF.TO",
+    "IAG.TO",
+    "GWO.TO",
+    "SFC.TO"
+   ],
+   "stance_by_ticker": {
+    "MFC.TO": "未表態",
+    "SLF.TO": "未表態",
+    "IAG.TO": "未表態",
+    "GWO.TO": "未表態",
+    "SFC.TO": "睇好"
+   },
+   "stance": "睇好",
+   "basis": "估值",
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "ticker_notes": {
+    "SFC.TO": "估值約同業一半，息率5.1%更高"
+   }
+  },
+  "2129238262380142934": {
+   "zh_summary": "作者說DIS周線走勢正如教科書所畫，並引自己早前的帖文，指周線下降擴散楔形已突破。",
+   "en_summary": "The author says the DIS weekly chart is just as drawn up in the textbook, quoting their own earlier post on a weekly descending broadening wedge breakout.",
+   "tickers": [
+    "DIS"
+   ],
+   "stance_by_ticker": {
+    "DIS": "睇好"
+   },
+   "stance": "睇好",
+   "basis": "技術面",
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "ticker_notes": {
+    "DIS": "周線下降擴散楔形突破"
+   }
+  },
+  "2129238128561144071": {
+   "zh_summary": "瑞銀估計TSLA製造一輛robotaxi約需30K美元，GOOGL旗下Waymo約需75K美元，但特斯拉每英里現金成本只低約14%。作者指出，若特斯拉能證明只靠鏡頭的方案安全到足以規模化，就有望在消費者主要按價格作決定的市場裡，持續以更低價格壓過Waymo。",
+   "en_summary": "UBS estimates TSLA can build a robotaxi for about 30K dollars versus about 75K for GOOGL's Waymo, yet Tesla's cash cost per mile is only about 14% lower. The author says if Tesla can prove its camera-only approach is safe enough to scale, it could consistently undercut Waymo where consumers largely decide on price.",
+   "tickers": [
+    "TSLA",
+    "GOOGL"
+   ],
+   "stance_by_ticker": {
+    "TSLA": "睇好",
+    "GOOGL": "中性"
+   },
+   "stance": "睇好",
+   "basis": "基本面",
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "ticker_notes": {
+    "TSLA": "若鏡頭方案可擴張，或以價壓過Waymo"
+   }
+  },
+  "2129235919165419765": {
+   "zh_summary": "帖文只寫出ORKA，沒有進一步說明。",
+   "en_summary": "The post only tags ORKA and gives no further comment.",
+   "tickers": [
+    "ORKA"
+   ],
+   "stance_by_ticker": {
+    "ORKA": "未表態"
+   },
+   "stance": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null
+  },
+  "2129235778249089214": {
+   "zh_summary": "帖文只寫出SYRE，沒有進一步說明。",
+   "en_summary": "The post only tags SYRE and gives no further comment.",
+   "tickers": [
+    "SYRE"
+   ],
+   "stance_by_ticker": {
+    "SYRE": "未表態"
+   },
+   "stance": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null
+  }
+ }
+}
