@@ -1,41 +1,6 @@
 {
  "queue": [
   {
-   "t": "AFL",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-06 02:55",
-   "backlog": true
-  },
-  {
-   "t": "CMI",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-06 02:55",
-   "backlog": true
-  },
-  {
-   "t": "NTRA",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-06 08:21",
-   "backlog": true
-  },
-  {
-   "t": "SRE",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-06 08:21",
-   "backlog": true
-  },
-  {
-   "t": "MET",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-07 02:11",
-   "backlog": true
-  },
-  {
    "t": "HUM",
    "end": "2026-09-30",
    "label": "FY2026 Q3",
@@ -54,13 +19,6 @@
    "end": "2026-09-30",
    "label": "FY2026 Q3",
    "found_hkt": "2026-11-12 00:00",
-   "backlog": true
-  },
-  {
-   "t": "NTES",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-19 00:00",
    "backlog": true
   },
   {
@@ -96,13 +54,6 @@
    "end": "2026-07-31",
    "label": "FY2026 Q2",
    "found_hkt": "2026-11-18 00:00",
-   "backlog": true
-  },
-  {
-   "t": "ROST",
-   "end": "2026-08-01",
-   "label": "FY2026 Q2",
-   "found_hkt": "2026-11-19 00:00",
    "backlog": true
   },
   {
@@ -2580,6 +2531,65 @@
    "backlog": true,
    "posted": "2026-12-06",
    "slot": "1000"
+  },
+  {
+   "t": "AFL",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-06 02:55",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "CMI",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-06 02:55",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "NTRA",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-06 08:21",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "SRE",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-06 08:21",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "NTES",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-19 00:00",
+   "backlog": true,
+   "posted": "2026-12-07",
+   "slot": "1000"
+  },
+  {
+   "t": "ROST",
+   "end": "2026-08-01",
+   "label": "FY2026 Q2",
+   "found_hkt": "2026-11-19 00:00",
+   "backlog": true,
+   "posted": "2026-12-07",
+   "slot": "1000"
+  },
+  {
+   "t": "MET",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-07 02:11",
+   "backlog": true,
+   "posted": "2026-12-07",
+   "slot": "1000"
   }
  ],
  "slots": {
@@ -2596,9 +2606,9 @@
    "items": []
   },
   "1000": {
-   "day": "2026-12-06",
+   "day": "2026-12-07",
    "post_at": "10:00",
-   "made_hkt": "2026-12-06 06:43",
+   "made_hkt": "2026-12-07 06:45",
    "platforms": [
     "x",
     "threads",
@@ -2607,212 +2617,220 @@
    ],
    "items": [
     {
-     "t": "CI",
-     "name": "The Cigna Group",
+     "t": "NTES",
+     "name": "NetEase, Inc.",
      "label": "FY2026 Q3",
      "end": "2026-09-30",
-     "mcap": 72152276992,
+     "mcap": 66769494016,
      "backlog": true,
      "tag": "補發",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-4.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-4.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-zh-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-zh-4-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-CI-en-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-NTES-en-4-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$CI 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$737 億，按年 +5.6%，優於市場預期 1.7%\n・經調整 EPS $7.98，預期 $7.51 ✅\n・毛利率 20.5%｜淨利率 2.0%\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #CI",
-       "threads": "$CI 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$737 億，按年 +5.6%，優於市場預期 1.7%\n・經調整 EPS $7.98，預期 $7.51 ✅\n・毛利率 20.5%｜淨利率 2.0%\n・最大收入線：Product 佔 80%（按年 +5.2%）\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CI",
-       "instagram": "$CI 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$737 億，按年 +5.6%，優於市場預期 1.7%\n・經調整 EPS $7.98，預期 $7.51 ✅\n・毛利率 20.5%｜淨利率 2.0%\n・最大收入線：Product 佔 80%（按年 +5.2%）\n\n看完 $CI 這份成績單，你最在意哪個數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CI",
-       "facebook": "$CI 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$737 億，按年 +5.6%，優於市場預期 1.7%\n・經調整 EPS $7.98，預期 $7.51 ✅\n・毛利率 20.5%｜淨利率 2.0%\n・最大收入線：Product 佔 80%（按年 +5.2%）\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CI"
+       "x": "$NTES 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$41.9 億，按年 -1.8%\n・經調整 EPS $14.21，預期 $16.07 ❌\n・毛利率 68.4%｜淨利率 30.2%\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #NTES",
+       "threads": "$NTES 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$41.9 億，按年 -1.8%\n・經調整 EPS $14.21，預期 $16.07 ❌\n・毛利率 68.4%｜淨利率 30.2%\n・自由現金流（過去 4 季）US$71.9 億\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NTES",
+       "instagram": "$NTES 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$41.9 億，按年 -1.8%\n・經調整 EPS $14.21，預期 $16.07 ❌\n・毛利率 68.4%｜淨利率 30.2%\n・自由現金流（過去 4 季）US$71.9 億\n\n看完 $NTES 這份成績單，你最在意哪個數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NTES",
+       "facebook": "$NTES 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$41.9 億，按年 -1.8%\n・經調整 EPS $14.21，預期 $16.07 ❌\n・毛利率 68.4%｜淨利率 30.2%\n・自由現金流（過去 4 季）US$71.9 億\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NTES"
       },
       "en": {
-       "x": "$CI just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $73.68B, +5.6% YoY, beat estimates by 1.7%\n・Adjusted EPS $7.98 vs $7.51 expected ✅\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #CI",
+       "x": "$NTES just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $4.19B, -1.8% YoY\n・Adjusted EPS $14.21 vs $16.07 expected ❌\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #NTES",
        "threads": "",
        "instagram": "",
-       "facebook": "$CI just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $73.68B, +5.6% YoY, beat estimates by 1.7%\n・Adjusted EPS $7.98 vs $7.51 expected ✅\n・Gross margin 20.5% | Net margin 2.0%\n・Biggest line: Product, 80% of revenue (+5.2% YoY)\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #CI"
+       "facebook": "$NTES just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $4.19B, -1.8% YoY\n・Adjusted EPS $14.21 vs $16.07 expected ❌\n・Gross margin 68.4% | Net margin 30.2%\n・Free cash flow (last 4 quarters) $7.19B\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #NTES"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/CI/",
-      "en": "https://thecrowdtape.com/en/earnings/CI/"
+      "zh": "https://thecrowdtape.com/zh/earnings/NTES/",
+      "en": "https://thecrowdtape.com/en/earnings/NTES/"
      },
      "ig": true
     },
     {
-     "t": "KMB",
-     "name": "Kimberly-Clark Corporation",
-     "label": "FY2026 Q3",
-     "end": "2026-09-30",
-     "mcap": 67363139584,
+     "t": "ROST",
+     "name": "Ross Stores, Inc.",
+     "label": "FY2026 Q2",
+     "end": "2026-08-01",
+     "mcap": 65497473024,
      "backlog": true,
      "tag": "補發",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-5.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-5.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-zh-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-zh-5-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-KMB-en-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-ROST-en-5-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$KMB 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$41.3 億，按年 -0.4%，與市場預期差不多\n・經調整 EPS $1.70，預期 $1.66 ✅\n\n只是整理公開財報數字\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #KMB",
-       "threads": "$KMB 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$41.3 億，按年 -0.4%，與市場預期差不多\n・經調整 EPS $1.70，預期 $1.66 ✅\n・毛利率 34.9%｜淨利率 43.4%\n・最大收入線：Baby and Child Care 佔 39%（按年 -5.1%）\n・自由現金流（過去 4 季）US$19.4 億\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #KMB",
-       "instagram": "$KMB 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$41.3 億，按年 -0.4%，與市場預期差不多\n・經調整 EPS $1.70，預期 $1.66 ✅\n・毛利率 34.9%｜淨利率 43.4%\n・最大收入線：Baby and Child Care 佔 39%（按年 -5.1%）\n・自由現金流（過去 4 季）US$19.4 億\n\n你覺得 $KMB 這次財報是好是壞？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #KMB",
-       "facebook": "$KMB 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$41.3 億，按年 -0.4%，與市場預期差不多\n・經調整 EPS $1.70，預期 $1.66 ✅\n・毛利率 34.9%｜淨利率 43.4%\n・最大收入線：Baby and Child Care 佔 39%（按年 -5.1%）\n・自由現金流（過去 4 季）US$19.4 億\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #KMB"
+       "x": "$ROST 剛公布 FY2026 Q2 財報，重點數字整理如下。\n\n・收入 US$62.6 億，按年 +13.3%\n・經調整 EPS $2.66，預期 $1.95 ✅\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #ROST",
+       "threads": "$ROST 剛公布 FY2026 Q2 財報，重點數字整理如下。\n\n・收入 US$62.6 億，按年 +13.3%\n・經調整 EPS $2.66，預期 $1.95 ✅\n・毛利率 33.8%｜淨利率 13.6%\n・自由現金流（過去 4 季）US$27.9 億\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n看空 @schaeffers：$ROST 報告了令人失望的當季展望\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ROST",
+       "instagram": "$ROST 剛公布 FY2026 Q2 財報，重點數字整理如下。\n\n・收入 US$62.6 億，按年 +13.3%\n・經調整 EPS $2.66，預期 $1.95 ✅\n・毛利率 33.8%｜淨利率 13.6%\n・自由現金流（過去 4 季）US$27.9 億\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n看空 @schaeffers：$ROST 報告了令人失望的當季展望\n\n你覺得 $ROST 這次財報是好是壞？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ROST",
+       "facebook": "$ROST 剛公布 FY2026 Q2 財報，重點數字整理如下。\n\n・收入 US$62.6 億，按年 +13.3%\n・經調整 EPS $2.66，預期 $1.95 ✅\n・毛利率 33.8%｜淨利率 13.6%\n・自由現金流（過去 4 季）US$27.9 億\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n看空 @schaeffers：$ROST 報告了令人失望的當季展望\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ROST"
       },
       "en": {
-       "x": "$KMB just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $4.13B, -0.4% YoY, in line with estimates\n\nWhat X accounts say\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #KMB",
+       "x": "$ROST just reported FY2026 Q2. Here are the numbers that matter.\n\n・Revenue $6.26B, +13.3% YoY\n\nWhat X accounts say (28 days): 0 bullish, 1 bearish\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #ROST",
        "threads": "",
        "instagram": "",
-       "facebook": "$KMB just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $4.13B, -0.4% YoY, in line with estimates\n・Adjusted EPS $1.70 vs $1.66 expected ✅\n・Gross margin 34.9% | Net margin 43.4%\n・Biggest line: Baby and Child Care, 39% of revenue (-5.1% YoY)\n・Free cash flow (last 4 quarters) $1.94B\n\nWhat X accounts say\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #KMB"
+       "facebook": "$ROST just reported FY2026 Q2. Here are the numbers that matter.\n\n・Revenue $6.26B, +13.3% YoY\n・Adjusted EPS $2.66 vs $1.95 expected ✅\n・Gross margin 33.8% | Net margin 13.6%\n・Free cash flow (last 4 quarters) $2.79B\n\nWhat X accounts say (28 days): 0 bullish, 1 bearish\nBear @schaeffers: $ROST Reported a disappointing current-quarter outlook\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #ROST"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/KMB/",
-      "en": "https://thecrowdtape.com/en/earnings/KMB/"
+      "zh": "https://thecrowdtape.com/zh/earnings/ROST/",
+      "en": "https://thecrowdtape.com/en/earnings/ROST/"
      },
      "ig": true
     },
     {
-     "t": "TRGP",
-     "name": "Targa Resources Corp.",
+     "t": "MET",
+     "name": "MetLife, Inc.",
      "label": "FY2026 Q3",
      "end": "2026-09-30",
-     "mcap": 66932199424,
+     "mcap": 62548844544,
      "backlog": true,
      "tag": "補發",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-5.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-4.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-5.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-zh-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-zh-5-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-06-1000-TRGP-en-4-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-07-1000-MET-en-5-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$TRGP 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$56.0 億，按年 +34.9%，優於市場預期 17.4%\n・經調整 EPS $2.96，預期 $2.86 ✅\n・毛利率 36.1%｜淨利率 11.8%\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #TRGP",
-       "threads": "$TRGP 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$56.0 億，按年 +34.9%，優於市場預期 17.4%\n・經調整 EPS $2.96，預期 $2.86 ✅\n・毛利率 36.1%｜淨利率 11.8%\n・最大收入線：Product 佔 84%（按年 +36.1%）\n・自由現金流（過去 4 季）US$9.3 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TRGP",
-       "instagram": "$TRGP 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$56.0 億，按年 +34.9%，優於市場預期 17.4%\n・經調整 EPS $2.96，預期 $2.86 ✅\n・毛利率 36.1%｜淨利率 11.8%\n・最大收入線：Product 佔 84%（按年 +36.1%）\n・自由現金流（過去 4 季）US$9.3 億\n\n你覺得 $TRGP 這次財報是好是壞？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TRGP",
-       "facebook": "$TRGP 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$56.0 億，按年 +34.9%，優於市場預期 17.4%\n・經調整 EPS $2.96，預期 $2.86 ✅\n・毛利率 36.1%｜淨利率 11.8%\n・最大收入線：Product 佔 84%（按年 +36.1%）\n・自由現金流（過去 4 季）US$9.3 億\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TRGP"
+       "x": "$MET 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$205 億，按年 +18.2%，優於市場預期 2.8%\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n\n只是整理公開財報數字\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #MET",
+       "threads": "$MET 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$205 億，按年 +18.2%，優於市場預期 2.8%\n・經調整 EPS $2.78，預期 $2.77 ➖\n・淨利率 11.7%\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MET",
+       "instagram": "$MET 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$205 億，按年 +18.2%，優於市場預期 2.8%\n・經調整 EPS $2.78，預期 $2.77 ➖\n・淨利率 11.7%\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n\n你覺得 $MET 這次財報是好是壞？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MET",
+       "facebook": "$MET 剛公布 FY2026 Q3 財報，重點數字整理如下。\n\n・收入 US$205 億，按年 +18.2%，優於市場預期 2.8%\n・經調整 EPS $2.78，預期 $2.77 ➖\n・淨利率 11.7%\n\nX 大神怎麼看（近 28 天）：0 個看多、1 個看空\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MET"
       },
       "en": {
-       "x": "$TRGP just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $5.60B, +34.9% YoY, beat estimates by 17.4%\n・Adjusted EPS $2.96 vs $2.86 expected ✅\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #TRGP",
+       "x": "$MET just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $20.52B, +18.2% YoY, beat estimates by 2.8%\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #MET",
        "threads": "",
        "instagram": "",
-       "facebook": "$TRGP just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $5.60B, +34.9% YoY, beat estimates by 17.4%\n・Adjusted EPS $2.96 vs $2.86 expected ✅\n・Gross margin 36.1% | Net margin 11.8%\n・Biggest line: Product, 84% of revenue (+36.1% YoY)\n・Free cash flow (last 4 quarters) $934M\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #TRGP"
+       "facebook": "$MET just reported FY2026 Q3. Here are the numbers that matter.\n\n・Revenue $20.52B, +18.2% YoY, beat estimates by 2.8%\n・Adjusted EPS $2.78 vs $2.77 expected ➖\n・Net margin 11.7%\n\nWhat X accounts say (28 days): 0 bullish, 1 bearish\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #MET"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/TRGP/",
-      "en": "https://thecrowdtape.com/en/earnings/TRGP/"
+      "zh": "https://thecrowdtape.com/zh/earnings/MET/",
+      "en": "https://thecrowdtape.com/en/earnings/MET/"
      },
      "ig": false
     }
