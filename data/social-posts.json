@@ -2573,18 +2573,18 @@
   "generated_hkt": "2026-12-05 05:30"
  },
  "weekend": {
-  "date": "2026-12-05",
-  "date_kst": "2026-12-05",
+  "date": "2026-12-06",
+  "date_kst": "2026-12-06",
   "source": "data/writeup-input.json weekly",
   "posts": [
    {
-    "id": "weekend-sat-bulls",
-    "format": "image_card",
+    "id": "weekend-sun-bears",
+    "format": "carousel",
     "langs": {
      "zh": {
-      "threads": "本週最看好\n\n$NBIS 13 個帳號看好\n$SNDK 10 個帳號看好\n$PLTR 8 個帳號看好\n$COHR 7 個帳號看好\n$SNOW 6 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NBIS #SNDK",
-      "facebook": "本週最看好\n\n$NBIS 13 個帳號看好\n$SNDK 10 個帳號看好\n$PLTR 8 個帳號看好\n$COHR 7 個帳號看好\n$SNOW 6 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NBIS #SNDK",
-      "instagram": "本週最看好\n\n$NBIS 13 個帳號看好\n$SNDK 10 個帳號看好\n$PLTR 8 個帳號看好\n$COHR 7 個帳號看好\n$SNOW 6 個帳號看好\n\n你覺得今天市場的情緒是偏多還是偏空？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NBIS #SNDK",
+      "threads": "本週最看空\n\n$ORCL 7 個帳號看空\n$BABA 3 個帳號看空\n$YOU 3 個帳號看空\n$AI 3 個帳號看空\n$IBIT 2 個帳號看空\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ORCL #BABA",
+      "facebook": "本週最看空\n\n$ORCL 7 個帳號看空\n$BABA 3 個帳號看空\n$YOU 3 個帳號看空\n$AI 3 個帳號看空\n$IBIT 2 個帳號看空\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ORCL #BABA",
+      "instagram": "本週最看空\n\n$ORCL 7 個帳號看空\n$BABA 3 個帳號看空\n$YOU 3 個帳號看空\n$AI 3 個帳號看空\n$IBIT 2 個帳號看空\n\n今天這些股票裡，你最留意哪一檔？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ORCL #BABA",
       "has_link": {
        "threads": false,
        "facebook": false,
@@ -2596,7 +2596,7 @@
      },
      "en": {
       "threads": "",
-      "facebook": "Most bullish this week\n\n$NBIS 13 bullish accounts\n$SNDK 10 bullish accounts\n$PLTR 8 bullish accounts\n$COHR 7 bullish accounts\n$SNOW 6 bullish accounts\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #NBIS #SNDK",
+      "facebook": "Most bearish this week\n\n$ORCL 7 bearish accounts\n$BABA 3 bearish accounts\n$YOU 3 bearish accounts\n$AI 3 bearish accounts\n$IBIT 2 bearish accounts\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #ORCL #BABA",
       "instagram": "",
       "has_link": {
        "threads": false,
@@ -2608,52 +2608,16 @@
       }
      }
     },
-    "ticker": "NBIS",
-    "bull": [
-     {
-      "t": "NBIS",
-      "n": 13
-     },
-     {
-      "t": "SNDK",
-      "n": 11
-     },
-     {
-      "t": "PLTR",
-      "n": 8
-     },
-     {
-      "t": "COHR",
-      "n": 7
-     },
-     {
-      "t": "SNOW",
-      "n": 6
-     }
-    ],
-    "range": {
-     "from": "2026-11-29",
-     "to": "2026-12-05"
-    },
-    "images": {
-     "zh": {
-      "portrait": "https://thecrowdtape.com/og/weekend-bulls-zh.png?v=2026-12-05",
-      "square": "https://thecrowdtape.com/og/weekend-bulls-zh-sq.png?v=2026-12-05"
-     },
-     "en": {
-      "portrait": "https://thecrowdtape.com/og/weekend-bulls-en.png?v=2026-12-05",
-      "square": "https://thecrowdtape.com/og/weekend-bulls-en-sq.png?v=2026-12-05"
-     }
-    }
+    "ticker": "ORCL"
    },
    {
-    "id": "weekend-sat-totals",
-    "format": "text_question",
+    "id": "weekend-sun-split_poll",
+    "format": "poll",
     "langs": {
      "zh": {
-      "threads": "本週共識數字\n\n看好標的 59 · 看空標的 9\n\n你怎麼看這組數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
-      "facebook": "本週共識數字\n\n看好標的 59 · 看空標的 9\n\n你怎麼看這組數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
-      "instagram": "本週共識數字\n\n看好標的 59 · 看空標的 9\n\n你怎麼看這組數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+      "threads": "你怎麼看本週分歧 $NVDA？\n\n15 個帳號看好 · 21 個帳號看空\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NVDA",
+      "facebook": "你怎麼看本週分歧 $NVDA？\n\n15 個帳號看好 · 21 個帳號看空\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NVDA",
+      "instagram": "你怎麼看本週分歧 $NVDA？\n\n15 個帳號看好 · 21 個帳號看空\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NVDA",
       "has_link": {
        "threads": false,
        "facebook": false,
@@ -2661,11 +2625,19 @@
       },
       "first_comment": {
        "threads": ""
+      },
+      "poll": {
+       "question": "你怎麼看本週分歧 $NVDA？",
+       "options": [
+        "看好",
+        "看空",
+        "中性"
+       ]
       }
      },
      "en": {
       "threads": "",
-      "facebook": "This week's consensus counts\n\nBullish names 59 · Bearish names 9\n\nWhat do you make of these counts?\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket",
+      "facebook": "What do you think of this week's split, $NVDA?\n\n15 bullish accounts · 21 bearish accounts\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #NVDA",
       "instagram": "",
       "has_link": {
        "threads": false,
@@ -2674,9 +2646,36 @@
       },
       "first_comment": {
        "threads": ""
+      },
+      "poll": {
+       "question": "What do you think of this week's split, $NVDA?",
+       "options": [
+        "Bullish",
+        "Bearish",
+        "Neutral"
+       ]
       }
      }
-    }
+    },
+    "poll": {
+     "zh": {
+      "question": "你怎麼看本週分歧 $NVDA？",
+      "options": [
+       "看好",
+       "看空",
+       "中性"
+      ]
+     },
+     "en": {
+      "question": "What do you think of this week's split, $NVDA?",
+      "options": [
+       "Bullish",
+       "Bearish",
+       "Neutral"
+      ]
+     }
+    },
+    "ticker": "NVDA"
    }
   ]
  },
@@ -2685,11 +2684,11 @@
    "id": "zh-number-daily-posts",
    "lang": "zh",
    "slot_kst": "09:00",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "text_question",
    "point_type": "number",
-   "hook": "今天帖文數 1345",
-   "text": "今天帖文數 1345\n\n你怎麼看這個數？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hook": "今天帖文數 1225",
+   "text": "今天帖文數 1225\n\n你怎麼看這個數？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
    "hashtags": "#美股",
    "has_link": false,
    "first_comment": ""
@@ -2698,38 +2697,38 @@
    "id": "zh-stock-AMZN",
    "lang": "zh",
    "slot_kst": "11:30",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "image_card",
    "point_type": "stock",
-   "hook": "$AMZN 20 個帳號看好",
-   "text": "$AMZN 20 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AMZN",
+   "hook": "$AMZN 17 個帳號看好",
+   "text": "$AMZN 17 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AMZN",
    "hashtags": "#美股 #AMZN",
    "has_link": false,
    "ticker": "AMZN"
   },
   {
-   "id": "zh-expert-SPCX",
+   "id": "zh-expert-BE",
    "lang": "zh",
    "slot_kst": "14:00",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "carousel",
    "point_type": "expert_view",
-   "hook": "@Ross__Hendricks 提到 $SPCX",
-   "text": "@Ross__Hendricks 提到 $SPCX\n\n17 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SPCX",
-   "hashtags": "#美股 #SPCX",
+   "hook": "@InvestmentGuru_ 提到 $BE",
+   "text": "@InvestmentGuru_ 提到 $BE\n\n18 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #BE",
+   "hashtags": "#美股 #BE",
    "has_link": false,
-   "ticker": "SPCX",
+   "ticker": "BE",
    "first_comment": ""
   },
   {
    "id": "zh-number-daily-accounts",
    "lang": "zh",
    "slot_kst": "17:00",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "text_question",
    "point_type": "number",
-   "hook": "今天帳號數 270",
-   "text": "今天帳號數 270\n\n你怎麼看這個數？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hook": "今天帳號數 252",
+   "text": "今天帳號數 252\n\n你怎麼看這個數？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
    "hashtags": "#美股",
    "has_link": false
   },
@@ -2737,11 +2736,11 @@
    "id": "zh-number-daily-originals",
    "lang": "zh",
    "slot_kst": "20:00",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "text_question",
    "point_type": "number",
-   "hook": "今天原創帖 1167",
-   "text": "今天原創帖 1167\n\n你怎麼看這個數？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hook": "今天原創帖 1067",
+   "text": "今天原創帖 1067\n\n你怎麼看這個數？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
    "hashtags": "#美股",
    "has_link": false,
    "first_comment": ""
@@ -2750,11 +2749,11 @@
    "id": "en-number-daily-posts",
    "lang": "en",
    "slot_kst": "09:00",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "text_question",
    "point_type": "number",
-   "hook": "Posts today 1345",
-   "text": "Posts today 1345\n\nWhat do you make of this number?\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hook": "Posts today 1225",
+   "text": "Posts today 1225\n\nWhat do you make of this number?\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket",
    "hashtags": "#StockMarket",
    "has_link": false
   },
@@ -2762,38 +2761,38 @@
    "id": "en-stock-AMZN",
    "lang": "en",
    "slot_kst": "11:30",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "image_card",
    "point_type": "stock",
-   "hook": "$AMZN 20 bullish accounts",
-   "text": "$AMZN 20 bullish accounts\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #AMZN",
+   "hook": "$AMZN 17 bullish accounts",
+   "text": "$AMZN 17 bullish accounts\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #AMZN",
    "hashtags": "#StockMarket #AMZN",
    "has_link": false,
    "ticker": "AMZN",
    "first_comment": ""
   },
   {
-   "id": "en-expert-SPCX",
+   "id": "en-expert-BE",
    "lang": "en",
    "slot_kst": "14:00",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "carousel",
    "point_type": "expert_view",
-   "hook": "@Ross__Hendricks on $SPCX",
-   "text": "@Ross__Hendricks on $SPCX\n\n17 bullish accounts\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SPCX",
-   "hashtags": "#StockMarket #SPCX",
+   "hook": "@InvestmentGuru_ on $BE",
+   "text": "@InvestmentGuru_ on $BE\n\n18 bullish accounts\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #BE",
+   "hashtags": "#StockMarket #BE",
    "has_link": false,
-   "ticker": "SPCX"
+   "ticker": "BE"
   },
   {
    "id": "en-number-daily-accounts",
    "lang": "en",
    "slot_kst": "17:00",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "text_question",
    "point_type": "number",
-   "hook": "Accounts today 270",
-   "text": "Accounts today 270\n\nWhat do you make of this number?\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hook": "Accounts today 252",
+   "text": "Accounts today 252\n\nWhat do you make of this number?\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
    "hashtags": "#StockMarket",
    "has_link": false,
    "first_comment": ""
@@ -2802,11 +2801,11 @@
    "id": "en-number-daily-originals",
    "lang": "en",
    "slot_kst": "20:00",
-   "date_kst": "2026-12-05",
+   "date_kst": "2026-12-06",
    "format": "text_question",
    "point_type": "number",
-   "hook": "Original posts today 1167",
-   "text": "Original posts today 1167\n\nWhat do you make of this number?\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hook": "Original posts today 1067",
+   "text": "Original posts today 1067\n\nWhat do you make of this number?\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
    "hashtags": "#StockMarket",
    "has_link": false
   }
