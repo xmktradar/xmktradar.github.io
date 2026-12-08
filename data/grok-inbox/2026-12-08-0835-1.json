@@ -1,1 +1,176 @@
-PLACEHOLDER1
+{
+  "posts": {
+    "2129858675833536914": {
+      "en_summary": "BoJ Yen Index Dec-7: 73.22 (prev 73.10).",
+      "zh_summary": "日本銀行日圓指數十二月7日：73.22（前值73.10）。",
+      "tickers": [],
+      "stance": null,
+      "macro": true,
+      "macro_theme": "fx",
+      "macro_impact": "中性"
+    },
+    "2129860175633043552": {
+      "en_summary": "Samsung raises DRAM prices by 20% in Q4, matching the Q3 increase. Previously raised by approximately 100% in Q1, 30% in Q2, and 20% in Q3.",
+      "zh_summary": "三星第四季DRAM價格上調20%，與第三季增幅相同。此前第一季約上調100%，第二季30%，第三季20%。",
+      "tickers": [],
+      "stance": null
+    },
+    "2129864724909089265": {
+      "en_summary": "Update on developments around bitcoin.",
+      "zh_summary": "有關比特幣發展的更新。",
+      "tickers": [],
+      "stance": null
+    },
+    "2129865054723920146": {
+      "en_summary": "EU Commission adopts new merger rules to take into account geopolitics and trade. Rules give guidance on which scaled-up mergers may be considered pro-competitive, focus on innovation, investment, sustainability and resilience benefits, and provide Innovation Shield for small mergers involving R&D projects deemed not problematic.",
+      "zh_summary": "歐盟委員會通過新併購規則以考慮地緣政治與貿易。規則就哪些規模化併購可被視為促進競爭提供指引，聚焦創新、投資、永續與韌性效益，並為涉及研發專案且被視為無問題的小型併購提供創新盾牌。",
+      "tickers": [],
+      "stance": null,
+      "macro": true,
+      "macro_theme": "policy",
+      "macro_impact": "中性"
+    },
+    "2129866263820136620": {
+      "en_summary": "Taiwan is working with US authorities to investigate suspected illegal shipments of AI servers to China via third countries. The news comes as Nvidia $NVDA investigates possible export control violations. Taiwan is also exploring tighter export restrictions.",
+      "zh_summary": "台灣正與美國當局合作調查疑似經第三國非法運送AI伺服器至中國的案件。此消息傳出之際Nvidia $NVDA正在調查可能的出口管制違規。台灣亦在探討更嚴格的出口限制。",
+      "tickers": [
+        "NVDA"
+      ],
+      "stance": null,
+      "stance_by_ticker": {
+        "NVDA": "未表態"
+      }
+    },
+    "2129868115995500732": {
+      "en_summary": "(Reposted by @ftr_investors) The Future Investors Awards 2026 #4 Best Semiconductor company. Nominees include $AMD, $AVGO, $MU, $NVDA, $TSM. Winner with 63% of the votes is Nvidia. 2026 Winner: Nvidia 63%, Runner-Up TSMC 17%. Previous years also Nvidia. Congrats @nvidia.",
+      "zh_summary": "（由@ftr_investors轉推）2026未來投資者獎項第4名最佳半導體公司。提名包括$AMD、$AVGO、$MU、$NVDA、$TSM。以63%票數獲勝為Nvidia。2026優勝Nvidia 63%，亞軍TSMC 17%。前幾年亦為Nvidia。恭喜@nvidia。",
+      "tickers": [
+        "AMD",
+        "AVGO",
+        "MU",
+        "NVDA",
+        "TSM"
+      ],
+      "stance": null,
+      "stance_by_ticker": {
+        "AMD": "未表態",
+        "AVGO": "未表態",
+        "MU": "未表態",
+        "NVDA": "未表態",
+        "TSM": "未表態"
+      }
+    },
+    "2129869662640894421": {
+      "en_summary": "Bitcoin’s sharp price decline has raised questions about implications of AI and quantum computing for the network's security. No practical attack has been demonstrated against the digital signatures that authorize bitcoin transactions. Developers are targeting the end of January for concrete proposals on new cryptographic standards.",
+      "zh_summary": "比特幣價格大幅下跌引發對AI與量子計算對網絡安全影響的疑問。目前未見針對授權比特幣交易的數位簽名的實際攻擊。開發者目標於一月底提出新加密標準的具體方案。",
+      "tickers": [],
+      "stance": null
+    },
+    "2129871838083789074": {
+      "en_summary": "(Reposted by @ftr_investors) The Future Investors Awards 2026 #5 Best Space company. Nominees include $ASTS, $LUNR, $PL, $RKLB, $SPCX. Winner with 71% of the votes is SpaceX. 2026 Winner: SpaceX 71%, Runner-Up Rocket Lab 13%. Congrats @SpaceX.",
+      "zh_summary": "（由@ftr_investors轉推）2026未來投資者獎項第5名最佳太空公司。提名包括$ASTS、$LUNR、$PL、$RKLB、$SPCX。以71%票數獲勝為SpaceX。2026優勝SpaceX 71%，亞軍Rocket Lab 13%。恭喜@SpaceX。",
+      "tickers": [
+        "ASTS",
+        "LUNR",
+        "PL",
+        "RKLB",
+        "SPCX"
+      ],
+      "stance": null,
+      "stance_by_ticker": {
+        "ASTS": "未表態",
+        "LUNR": "未表態",
+        "PL": "未表態",
+        "RKLB": "未表態",
+        "SPCX": "未表態"
+      }
+    },
+    "2129872313906549106": {
+      "en_summary": "XRP Ledger Foundation moves all six $XRP Alphanet validators to quantum-resistant signatures without a chain reset. Falcon testing is next, with no change to mainnet yet.",
+      "zh_summary": "XRP Ledger基金會將全部六個$XRP Alphanet驗證器移至量子抗性簽名，無需鏈重置。下一步為Falcon測試，主網尚未變更。",
+      "tickers": [
+        "XRP"
+      ],
+      "stance": null,
+      "stance_by_ticker": {
+        "XRP": "未表態"
+      }
+    },
+    "2129873043006652727": {
+      "en_summary": "Middle East oil flows November data final edition. Despite Iranian attacks, Nov proved resilient for Middle East oil flows (ex Iran), with surging refined petroleum product exports making up for a small drop in crude flows. Total oil flows in Nov slightly higher than Oct, combined exports at ~93% of 2025 average.",
+      "zh_summary": "中東石油流量十一月數據最終版。儘管伊朗攻擊，十一月中東石油流量（不含伊朗）表現韌性，精煉石油產品出口激增彌補原油流量小幅下降。十一月總石油流量略高於十月，合計出口約為2025年平均的93%。",
+      "tickers": [],
+      "stance": null,
+      "macro": true,
+      "macro_theme": "energy",
+      "macro_impact": "中性"
+    },
+    "2129874602709119120": {
+      "en_summary": "$META LFG. $META's Muse AI agent is now available in the European Union.",
+      "zh_summary": "$META 衝。$META的Muse AI代理現已在歐盟可用。",
+      "tickers": [
+        "META"
+      ],
+      "stance": "睇好",
+      "stance_by_ticker": {
+        "META": "睇好"
+      }
+    },
+    "2129874815301320753": {
+      "en_summary": "The emphasis on boosting refined petroleum product exports even at the cost of lower crude flows was deliberate and has worked rather well for the US.",
+      "zh_summary": "強調提升精煉石油產品出口（即使以降低原油流量為代價）是刻意的，且對美國而言效果相當不錯。",
+      "tickers": [],
+      "stance": null,
+      "macro": true,
+      "macro_theme": "energy",
+      "macro_impact": "利好"
+    },
+    "2129877214351028593": {
+      "en_summary": "U.S. equities mixed pre-market Monday (SPX +0.2%, NDX -0.1%) amid negative $NVDA headlines and risk reduction ahead of Fed rate hike. $NVDA fell 2.7% to $135. Bitcoin rebounded 11.3% to $48.6K. Brent rose 1.9% to $93/bbl, 10-year yield to 5.03%. S&P 2027 EPS estimates $425 (+15% YoY) imply 17.2x P/E.",
+      "zh_summary": "美國股市週一盤前表現不一（SPX +0.2%，NDX -0.1%），因負面$NVDA標題及本週聯準會加息前風險降低。$NVDA下跌2.7%至$135。比特幣反彈11.3%至$48.6K。布倫特上漲1.9%至$93/桶，10年期收益率至5.03%。標普2027年EPS估計$425（年增15%）意味17.2倍本益比。",
+      "tickers": [
+        "NVDA",
+        "SPY",
+        "QQQ"
+      ],
+      "stance": null,
+      "stance_by_ticker": {
+        "NVDA": "未表態",
+        "SPY": "未表態",
+        "QQQ": "未表態"
+      },
+      "macro": true,
+      "macro_theme": "rates",
+      "macro_impact": "中性"
+    },
+    "2129877388884410427": {
+      "en_summary": "Monday Morning Brief Dec 7 2026. Futures ~4:45am ET: S&P 500 −0.3%, Nasdaq-100 −0.6%. Friday close S&P 7,297.07 −1.47%, Nasdaq 24,186.78 −2.37%. NVDA closed Friday $138.81 −7.81%. 10-year ~5.03%. Brent ~$92-93, WTI ~$84. Bitcoin ~$48,300. FOMC Wed Dec 9, 25bps hike to 4.00-4.25% ~95% priced.",
+      "zh_summary": "週一晨報2026年十二月7日。美東約4:45am期貨：標普500 −0.3%，納斯達克100 −0.6%。週五收盤標普7,297.07 −1.47%，納斯達克24,186.78 −2.37%。NVDA週五收於$138.81 −7.81%。10年期約5.03%。布倫特約$92-93，WTI約$84。比特幣約$48,300。聯準會週三十二月9日，加息25bps至4.00-4.25%，約95%已定價。",
+      "tickers": [
+        "NVDA",
+        "SPY",
+        "QQQ"
+      ],
+      "stance": null,
+      "stance_by_ticker": {
+        "NVDA": "未表態",
+        "SPY": "未表態",
+        "QQQ": "未表態"
+      },
+      "macro": true,
+      "macro_theme": "rates",
+      "macro_impact": "中性"
+    },
+    "2129878134895849865": {
+      "en_summary": "SpaceX plus Anthropic plus OpenAI will be worth more than all other tech IPOs combined. Ever. Nobody cares if it's a thin wrapper or a thick wrapper. Nobody cares about your 160% NRR pitch. Just show me the growth.",
+      "zh_summary": "SpaceX加上Anthropic加上OpenAI的價值將超過所有其他科技IPO的總和。永遠。沒有人在乎它是薄包裝還是厚包裝。沒有人在乎你的160% NRR提案。只要給我看增長。",
+      "tickers": [
+        "SPCX"
+      ],
+      "stance": "睇好",
+      "stance_by_ticker": {
+        "SPCX": "睇好"
+      }
+    }
+  }
+}
