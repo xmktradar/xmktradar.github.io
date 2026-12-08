@@ -1211,9 +1211,161 @@
       "KRE"
      ]
     }
+   },
+   "intraday_1": {
+    "post_et": "11:00",
+    "post_hkt": "00:00",
+    "generated_at": "2026-12-07T21:53:07-05:00",
+    "date": "2026-12-07",
+    "date_kst": "2026-12-08",
+    "quotes": {
+     "SPY": {
+      "price": 721.14,
+      "prev_close": 728.08,
+      "chg_pct": -0.95,
+      "time": "2026-12-07T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 644.16,
+      "prev_close": 654.41,
+      "chg_pct": -1.57,
+      "time": "2026-12-07T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 504.42,
+      "prev_close": 507.56,
+      "chg_pct": -0.62,
+      "time": "2026-12-07T16:00:00-05:00"
+     },
+     "NOMD": {
+      "price": 12.37,
+      "prev_close": 12.02,
+      "chg_pct": 2.91,
+      "time": "2026-12-07T16:00:02-05:00"
+     },
+     "PANW": {
+      "price": 455.14,
+      "prev_close": 466.61,
+      "chg_pct": -2.46,
+      "time": "2026-12-07T16:00:00-05:00"
+     },
+     "RKLB": {
+      "price": 54.49,
+      "prev_close": 55.93,
+      "chg_pct": -2.57,
+      "time": "2026-12-07T16:00:00-05:00"
+     },
+     "RBLX": {
+      "price": 64.5,
+      "prev_close": 59.74,
+      "chg_pct": 7.97,
+      "time": "2026-12-07T16:02:36-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-07T16:02:36-05:00",
+     "hkt": "2026-12-08 05:02"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "NOMD",
+      "chg_pct": 2.91,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "cobraalerts",
+       "vulturetrades"
+      ]
+     },
+     {
+      "ticker": "PANW",
+      "chg_pct": -2.46,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "Frenchie_",
+       "wliang",
+       "RedDogT3",
+       "InvestorsLive"
+      ]
+     },
+     {
+      "ticker": "RKLB",
+      "chg_pct": -2.57,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "BlackPantherCap",
+       "wliang",
+       "tenet_research",
+       "ftr_investors"
+      ]
+     },
+     {
+      "ticker": "RBLX",
+      "chg_pct": 7.97,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "TrendSpider",
+       "TSOH_Investing",
+       "tenet_research"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Late morning · As of 16:02 ET (05:02 HKT)\n\n$SPY -0.9% · $QQQ -1.6% · $DIA -0.6%\n\n$NOMD +2.9%, 2 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #NOMD #PANW",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "早盤觀察 · 截至 16:02 ET（05:02 HKT）\n\n$SPY -0.9% · $QQQ -1.6% · $DIA -0.6%\n\n$NOMD +2.9%，網站 2 個帳號看好\n$PANW -2.5%，網站 2 個帳號看好\n$RKLB -2.6%，網站 2 個帳號看好\n$RBLX +8.0%，網站 2 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NOMD #PANW",
+      "url": ""
+     },
+     "en": {
+      "text": "Late morning · As of 16:02 ET (05:02 HKT)\n\n$SPY -0.9% · $QQQ -1.6% · $DIA -0.6%\n\n$NOMD +2.9%, 2 accounts bullish on site\n$PANW -2.5%, 2 accounts bullish on site\n$RKLB -2.6%, 2 accounts bullish on site\n$RBLX +8.0%, 2 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #NOMD #PANW",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "META",
+      "AMZN",
+      "BE",
+      "CRWD",
+      "NOMD",
+      "PANW",
+      "RKLB",
+      "RBLX",
+      "GLD",
+      "BUG",
+      "DIS",
+      "SHOP",
+      "CIBR",
+      "MCD"
+     ],
+     "bear": [
+      "SPY",
+      "SPX",
+      "SMCI",
+      "KRE"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-07T21:52:59-05:00",
-  "generated_hkt": "2026-12-08 10:52"
+  "generated_at": "2026-12-07T21:53:07-05:00",
+  "generated_hkt": "2026-12-08 10:53"
  }
 }
