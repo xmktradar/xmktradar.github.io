@@ -1679,9 +1679,161 @@
       "KRE"
      ]
     }
+   },
+   "intraday_4": {
+    "post_et": "14:45",
+    "post_hkt": "03:45",
+    "generated_at": "2026-12-07T21:53:20-05:00",
+    "date": "2026-12-07",
+    "date_kst": "2026-12-08",
+    "quotes": {
+     "SPY": {
+      "price": 721.14,
+      "prev_close": 728.08,
+      "chg_pct": -0.95,
+      "time": "2026-12-07T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 644.16,
+      "prev_close": 654.41,
+      "chg_pct": -1.57,
+      "time": "2026-12-07T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 504.42,
+      "prev_close": 507.56,
+      "chg_pct": -0.62,
+      "time": "2026-12-07T16:00:00-05:00"
+     },
+     "GLD": {
+      "price": 346.38,
+      "prev_close": 346.91,
+      "chg_pct": -0.15,
+      "time": "2026-12-07T16:00:00-05:00"
+     },
+     "BUG": {
+      "price": 55.49,
+      "prev_close": 57.93,
+      "chg_pct": -4.21,
+      "time": "2026-12-07T16:00:01-05:00"
+     },
+     "DIS": {
+      "price": 132.94,
+      "prev_close": 130.03,
+      "chg_pct": 2.24,
+      "time": "2026-12-07T16:02:26-05:00"
+     },
+     "SHOP": {
+      "price": 147.02,
+      "prev_close": 141.67,
+      "chg_pct": 3.78,
+      "time": "2026-12-07T16:00:00-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-07T16:02:26-05:00",
+     "hkt": "2026-12-08 05:02"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "GLD",
+      "chg_pct": -0.15,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "Mr_Derivatives",
+       "TedHZhang",
+       "leadlagreport",
+       "MikeZaccardi"
+      ]
+     },
+     {
+      "ticker": "BUG",
+      "chg_pct": -4.21,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "RedDogT3",
+       "TedHZhang",
+       "ivanhoff"
+      ]
+     },
+     {
+      "ticker": "DIS",
+      "chg_pct": 2.24,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "KeithMcCullough",
+       "Mr_Derivatives",
+       "MikeZaccardi"
+      ]
+     },
+     {
+      "ticker": "SHOP",
+      "chg_pct": 3.78,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "StockSavvyShay",
+       "TrendSpider",
+       "FromValue"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Afternoon tape · As of 16:02 ET (05:02 HKT)\n\n$SPY -0.9% · $QQQ -1.6% · $DIA -0.6%\n\n$GLD -0.1%, 2 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #GLD #BUG",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "尾盤前 · 截至 16:02 ET（05:02 HKT）\n\n$SPY -0.9% · $QQQ -1.6% · $DIA -0.6%\n\n$GLD -0.1%，網站 2 個帳號看好\n$BUG -4.2%，網站 2 個帳號看好\n$DIS +2.2%，網站 2 個帳號看好\n$SHOP +3.8%，網站 2 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #GLD #BUG",
+      "url": null
+     },
+     "en": {
+      "text": "Afternoon tape · As of 16:02 ET (05:02 HKT)\n\n$SPY -0.9% · $QQQ -1.6% · $DIA -0.6%\n\n$GLD -0.1%, 2 accounts bullish on site\n$BUG -4.2%, 2 accounts bullish on site\n$DIS +2.2%, 2 accounts bullish on site\n$SHOP +3.8%, 2 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #GLD #BUG",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "META",
+      "AMZN",
+      "BE",
+      "CRWD",
+      "NOMD",
+      "PANW",
+      "RKLB",
+      "RBLX",
+      "GLD",
+      "BUG",
+      "DIS",
+      "SHOP",
+      "CIBR",
+      "MCD"
+     ],
+     "bear": [
+      "SPY",
+      "SPX",
+      "SMCI",
+      "KRE"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-07T21:53:15-05:00",
+  "generated_at": "2026-12-07T21:53:20-05:00",
   "generated_hkt": "2026-12-08 10:53"
  }
 }
