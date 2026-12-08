@@ -1,2 +1,6 @@
-SuperGrok 每批摘要寫一個新檔入呢個資料夾，例如 `2026-10-11-0435-1.json`，格式 `{"posts": {"<帖文 id>": {...}}}`，每檔最多 15 則。
-網站每次更新會讀晒呢度嘅檔，用完自動刪走。唔好改其他人寫嘅檔。
+Optional inbox for pre-written post summaries. Each batch file is e.g. `2026-10-11-0435-1.json`,
+format `{"posts": {"<post id>": {...}}}`, at most 15 posts per file.
+
+Update site / JSON auto apply these first via `tools/analyse_posts.py`, then call xAI for any
+remaining stock/macro pending posts (Tim 2026-12-08: SuperGrok Post Summary removed). Used files
+are removed after publish. Do not edit other writers' files.
