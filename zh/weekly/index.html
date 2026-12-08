@@ -91,6 +91,14 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wk-row a.btn{grid-column:1 / -1;width:auto;margin-top:6px;padding:8px 14px;font-size:14px}
 .wk-up{color:#127a3a;font-weight:700}.wk-dn{color:#c2410c;font-weight:700}
 @media (prefers-color-scheme: dark){.wk-up{color:#3dd68c}.wk-dn{color:#ff7a59}}
+.ct-news{position:relative;overflow-x:clip;box-sizing:border-box;width:100%;max-width:100%;margin:18px 0 0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ct-news .cf-turnstile{flex:1 0 100%}
+.ct-news-t{flex:1 0 100%;margin:0;font-weight:700;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.ct-news input[type=email]{flex:1 1 140px;min-width:0;max-width:100%;box-sizing:border-box;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.ct-news button[type=submit]{flex:0 1 auto;max-width:100%;box-sizing:border-box;margin:0;padding:8px 16px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.ct-news small{flex:1 0 100%;margin:0;color:var(--muted);font-size:12.5px;line-height:1.4}
+.ct-news-msg{flex:1 0 100%;margin:0;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.ct-news input[name=website]{position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;border:0!important;white-space:nowrap}
 /* Apple-style look (2026-10-27): same colours, font and cards as the homepage; dark mode follows the device */
 :root{--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e3e3e8;--accent:#0071e3;--accent-soft:#e8f1fb;--link:#0066cc;--hero:#fff;--grad:linear-gradient(90deg,#0071e3,#9f5afd 52%,#e3366e);color-scheme:light dark}
 @media (prefers-color-scheme: dark){:root{--bg:#000;--surface:#1c1c1e;--ink:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--accent:#0a84ff;--accent-soft:#0a2540;--link:#2997ff;--hero:#000}}
@@ -105,11 +113,13 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 .site-nav a.nav-donate,.tool-btn,.ct-news button[type=submit],.btn{background:var(--accent)!important;color:#fff!important;border:0!important}
 .lang a[aria-current]{color:var(--ink)!important;background:var(--accent-soft)!important}
 .aff-tag{background:transparent!important}
+.ct-news input[type=email]{background:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important}
 .site-foot{border-top-color:var(--line)!important}
 .book-mail{margin:12px 0 18px}
 .book-mail input{display:block;width:100%;max-width:420px;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
 .book-mail button{min-height:44px}
 </style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -137,6 +147,44 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     </ul>
   </section>
   <p class="lead-cta"><a class="btn" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">訂週報・潛力觀察，每月 USD 5（隨時可取消）</a></p>
+  <form class="ct-news" id="ct-news-weekly" data-lang="zh" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
+    <label for="ct-email-weekly" class="ct-news-t">免費睇群眾好淡 · 開市前盤勢訊號</label>
+    <input id="ct-email-weekly" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+    <input type="hidden" name="lang" value="zh">
+    <input type="hidden" name="src" value="weekly">
+    <input type="hidden" name="utm_source" value="site">
+    <input type="hidden" name="utm_medium" value="cta">
+    <input type="hidden" name="utm_campaign" value="newsletter">
+    <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAF1CD19oqPdgLqWt"></div>
+    <button type="submit">電郵領取</button>
+    <small>免費 · 唔會 spam · 隨時取消</small>
+    <p class="ct-news-msg" role="status" hidden></p>
+  </form>
+  <script>
+  (function(){
+    var M={en:["Thanks! Check your inbox to confirm. Opening your free earnings checklist…","Please check the email address and try again.","Please complete the captcha and try again."],
+           zh:["多謝！請去收件匣確認電郵。正在開啟免費財報清單…","電郵地址有誤，請再試。","請完成驗證後再試。"]};
+    document.querySelectorAll('form.ct-news').forEach(function(f){
+      f.addEventListener('submit',function(e){
+        e.preventDefault();
+        var l=f.dataset.lang||'en',m=f.querySelector('.ct-news-msg'),d=Object.fromEntries(new FormData(f));
+        var tok=d['cf-turnstile-response']||'';
+        if(!tok){m.hidden=false;m.textContent=M[l][2];return;}
+        fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+          .then(function(r){return r.json()}).then(function(j){
+            m.hidden=false;m.textContent=M[l][(j&&j.ok)?0:1];
+            if(j&&j.ok){f.reset();if(window.gtag)gtag('event','newsletter_signup',{lang:l});if(j.token){location.assign('/'+(l==='zh'?'zh':'en')+'/checklist/earnings/?t='+encodeURIComponent(j.token));}}
+          }).catch(function(){m.hidden=false;m.textContent=M[l][1];});
+      });
+    });
+    var sub=new URLSearchParams(location.search).get('subscribed');
+    if(sub==='1'||sub==='0') document.querySelectorAll('form.ct-news').forEach(function(f){
+      var l=f.dataset.lang||'en',m=f.querySelector('.ct-news-msg');
+      m.hidden=false;m.textContent=M[l][sub==='1'?0:1];
+    });
+  })();
+  </script>
   <section class="wk-summary" id="settled-summary"><h2>已結算成績（目前只有一週公開）</h2><div class="wk-sum-wrap"><table class="wk-sum"><thead><tr><th>期間</th><th>列入次數</th><th>相對 QQQ</th><th>相對 SPY</th><th>同時跑贏兩個指數</th></tr></thead><tbody><tr><td>11月16日至22日</td><td>40 次</td><td>平均 +2.5%</td><td>平均 +2.3%</td><td>58%</td></tr></tbody></table></div><p class="wk-sum-note">列入唔等於下次會再升。完整規則同細則見<a href="/zh/weekly/">每週頁</a>。</p></section>
   <form class="book-mail" id="book-mail" data-saved="已儲存。下星期一另有一封寫這八隻。週報仍會寄出。" data-fail="未能儲存。請用付款同一個電郵再試一次。" data-later="未能儲存。請稍後再試。">
     <p>請用付款時的電郵，填最多八隻持倉。填了的話，星期一另寄一封，只寫這八隻。沒填的話，週報仍會寄出。</p>
