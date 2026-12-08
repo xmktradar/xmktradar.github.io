@@ -5,6 +5,7 @@ name: JSON auto
 # Does not join concurrency group site-update and does not cancel an in-progress Update site.
 # The publish commit is by github-actions[bot]; that commit uses its own group so it cannot cancel this run.
 # Heavy steps stay on the Update site schedule: Playwright, prices, earnings, consensus.
+# analyse_posts may also call xAI for leftover stock/macro pending when XAI_API_KEY is set (Tim 2026-12-08).
 on:
   workflow_dispatch:
   push:
@@ -26,6 +27,8 @@ jobs:
     env:
       WORK_DIR: /tmp/site-work
       TZ: Asia/Hong_Kong
+      XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+      XAI_MODEL: ${{ vars.XAI_MODEL }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,8 +46,8 @@ jobs:
           echo "Publishing JSON at $(git rev-parse --short HEAD)"
       - name: Restore full page data
         run: python3 tools/slim_pages.py --restore
-      - name: Analyse posts with Grok
-        # Applies inbox JSON into pending analysis; usually no API when batches are pre-analysed.
+      - name: Analyse posts (inbox + xAI)
+        # Applies inbox JSON first; leftover stock/macro pending can use XAI_API_KEY.
         continue-on-error: true
         run: python3 tools/analyse_posts.py
       - name: Add posts to the site
