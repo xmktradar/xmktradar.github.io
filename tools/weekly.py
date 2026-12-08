@@ -376,6 +376,10 @@ ZH = {
     'get2': '最多八隻做多的名字：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。',
     'get3': '週報本身：本週一句話、方向最齊的一隻、意見最分裂的一隻、跟上期的變化，以及整體好淡有沒有跟上 QQQ 和 SPY。收市價未核對就寫「未核」，不報勝率。',
     'cta': '訂週報・潛力觀察，每月 USD 5（隨時可取消）',
+    'form_lang': 'zh',
+    'news_label': '免費睇群眾好淡 · 開市前盤勢訊號',
+    'news_btn': '電郵領取',
+    'news_note': '免費 · 唔會 spam · 隨時取消',
     'form_lead': '請用付款時的電郵，填最多八隻持倉。填了的話，星期一另寄一封，只寫這八隻。沒填的話，週報仍會寄出。',
     'email_label': '付款電郵', 'hold_label': '持倉，最多八隻', 'save_btn': '儲存持倉',
     'saved': '已儲存。下星期一另有一封寫這八隻。週報仍會寄出。',
@@ -432,6 +436,10 @@ EN = {
     'get2': 'Up to eight bullish names: newly listed as jointly bullish last week, and the previous bullish call beat QQQ and also beat SPY over ten sessions. For comparing with what you hold, not a buy list.',
     'get3': 'The brief itself: one line on the week, the most agreed name, the most divided name, the change from last issue, and whether the crowd\'s direction matched QQQ and SPY. If a close was not checked, it says so and gives no win rate.',
     'cta': 'Get the Monday brief, USD 5 a month (cancel any time)',
+    'form_lang': 'en',
+    'news_label': 'Get the crowd\'s bull vs bear · tape tells before the open',
+    'news_btn': 'Email me the notes',
+    'news_note': 'No spam. Unsubscribe anytime.',
     'form_lead': 'Use the email you paid with. Enter up to eight holdings. If you do, Monday also sends a separate note on just these eight. If you leave this blank, the brief still goes out.',
     'email_label': 'Payment email', 'hold_label': 'Holdings, up to eight', 'save_btn': 'Save holdings',
     'saved': 'Saved. Next Monday also sends a note on these eight. The brief still goes out.',
@@ -577,6 +585,19 @@ def check(html, root_html, en_html, accounts):
         for bad in FORBIDDEN:
             if bad in doc:
                 raise SystemExit('weekly page must not contain ' + bad)
+        if 'action="https://crowdtape-newsletter.vercel.app/api/subscribe"' not in doc:
+            raise SystemExit('weekly page is missing the free newsletter subscribe form')
+        if 'challenges.cloudflare.com/turnstile/v0/api.js' not in doc:
+            raise SystemExit('weekly page is missing Turnstile')
+        if 'data-sitekey="0x4AAAAAAF1CD19oqPdgLqWt"' not in doc:
+            raise SystemExit('weekly page is missing the Turnstile sitekey')
+        if 'name="src" value="weekly"' not in doc:
+            raise SystemExit('weekly subscribe form must set src=weekly')
+        form_at = doc.find('class="ct-news"')
+        cta_at = doc.find('class="lead-cta"')
+        mail_at = doc.find('id="book-mail"')
+        if not (0 <= cta_at < form_at < mail_at):
+            raise SystemExit('free newsletter form must sit after the paid CTA and before the holdings form')
     if f'{accounts} 個' not in html:
         raise SystemExit('Chinese weekly page is missing the tracked account count')
     if f'{accounts} accounts' not in en_html:
