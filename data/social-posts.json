@@ -2074,9 +2074,157 @@
       "ANT"
      ]
     }
+   },
+   "intraday_close": {
+    "post_et": "15:40",
+    "post_hkt": "04:40",
+    "generated_at": "2026-12-08T19:02:05-05:00",
+    "date": "2026-12-08",
+    "date_kst": "2026-12-09",
+    "quotes": {
+     "SPY": {
+      "price": 724.36,
+      "prev_close": 721.14,
+      "chg_pct": 0.45,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 649.73,
+      "prev_close": 644.16,
+      "chg_pct": 0.86,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 507.52,
+      "prev_close": 504.42,
+      "chg_pct": 0.61,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "IREN": {
+      "price": 13.35,
+      "prev_close": 13.27,
+      "chg_pct": 0.6,
+      "time": "2026-12-08T16:00:01-05:00"
+     },
+     "DRAM": {
+      "price": 39.82,
+      "prev_close": 39.56,
+      "chg_pct": 0.66,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "XLP": {
+      "price": 91.98,
+      "prev_close": 92.45,
+      "chg_pct": -0.51,
+      "time": "2026-12-08T16:00:00-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-08T16:00:01-05:00",
+     "hkt": "2026-12-09 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "SPX",
+      "chg_pct": null,
+      "bull": 1,
+      "bear": 2,
+      "accounts": [
+       "Jake__Wujastyk",
+       "EliteOptions2",
+       "Bluekurtic",
+       "Mr_Derivatives",
+       "SunriseTrader",
+       "DougKass",
+       "tastyliveshow",
+       "Couzin_Vinny"
+      ]
+     },
+     {
+      "ticker": "IREN",
+      "chg_pct": 0.6,
+      "bull": 1,
+      "bear": 2,
+      "accounts": [
+       "Sandeman52",
+       "gnoble79",
+       "carlquintanilla",
+       "BlackPantherCap",
+       "StockSavvyShay",
+       "LeopoldTracker_",
+       "capitalflows",
+       "InvestmentGuru_"
+      ]
+     },
+     {
+      "ticker": "DRAM",
+      "chg_pct": 0.66,
+      "bull": 1,
+      "bear": 1,
+      "accounts": [
+       "Couzin_Vinny",
+       "KeithMcCullough",
+       "LeopoldTracker_",
+       "SamanthaLaDuc"
+      ]
+     },
+     {
+      "ticker": "XLP",
+      "chg_pct": -0.51,
+      "bull": 1,
+      "bear": 1,
+      "accounts": [
+       "KeithMcCullough",
+       "Micro2Macr0",
+       "Hedgeye"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Into the close · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$SPX, 2 accounts bearish on site\n$IREN +0.6%, 2 accounts bearish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SPX #IREN",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "收市前回顧 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$SPX，網站 2 個帳號看空\n$IREN +0.6%，網站 2 個帳號看空\n$DRAM +0.7%，網站 1 個帳號看好\n$XLP -0.5%，網站 1 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SPX #IREN",
+      "url": null
+     },
+     "en": {
+      "text": "Into the close · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$SPX, 2 accounts bearish on site\n$IREN +0.6%, 2 accounts bearish on site\n$DRAM +0.7%, 1 account bullish on site\n$XLP -0.5%, 1 account bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SPX #IREN",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "MSFT",
+      "GOOGL",
+      "LLY",
+      "AMZN",
+      "NOMD",
+      "RBLX",
+      "DIS",
+      "GOOG",
+      "SHOP"
+     ],
+     "bear": [
+      "ANT"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-08T19:02:00-05:00",
+  "generated_at": "2026-12-08T19:02:05-05:00",
   "generated_hkt": "2026-12-09 08:02"
  }
 }
