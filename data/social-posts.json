@@ -1766,9 +1766,160 @@
       "ANT"
      ]
     }
+   },
+   "intraday_3": {
+    "post_et": "13:30",
+    "post_hkt": "02:30",
+    "generated_at": "2026-12-08T19:01:56-05:00",
+    "date": "2026-12-08",
+    "date_kst": "2026-12-09",
+    "quotes": {
+     "SPY": {
+      "price": 724.36,
+      "prev_close": 721.14,
+      "chg_pct": 0.45,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 649.73,
+      "prev_close": 644.16,
+      "chg_pct": 0.86,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 507.52,
+      "prev_close": 504.42,
+      "chg_pct": 0.61,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "TSLA": {
+      "price": 364.7,
+      "prev_close": 368.12,
+      "chg_pct": -0.93,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "CRWV": {
+      "price": 44.87,
+      "prev_close": 45.23,
+      "chg_pct": -0.8,
+      "time": "2026-12-08T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-08T16:00:01-05:00",
+     "hkt": "2026-12-09 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "TSLA",
+      "chg_pct": -0.93,
+      "bull": 4,
+      "bear": 8,
+      "accounts": [
+       "michaelsikand",
+       "Couzin_Vinny",
+       "JasonL_Capital",
+       "munster_gene",
+       "MishGEA",
+       "zeroshorts",
+       "CyclesFan",
+       "garyblack00"
+      ]
+     },
+     {
+      "ticker": "QQQ",
+      "chg_pct": 0.86,
+      "bull": 3,
+      "bear": 5,
+      "accounts": [
+       "WheelieInvestor",
+       "Mr_Derivatives",
+       "Jake__Wujastyk",
+       "CyclesFan",
+       "TheProfInvestor",
+       "TrendSpider",
+       "johnscharts",
+       "EliteOptions2"
+      ]
+     },
+     {
+      "ticker": "CRWV",
+      "chg_pct": -0.8,
+      "bull": 2,
+      "bear": 3,
+      "accounts": [
+       "Sandeman52",
+       "michaelsikand",
+       "dampedspring",
+       "gnoble79",
+       "carlquintanilla",
+       "StockSavvyShay",
+       "BarbarianCap",
+       "sonusvarghese"
+      ]
+     },
+     {
+      "ticker": "SPY",
+      "chg_pct": 0.45,
+      "bull": 2,
+      "bear": 4,
+      "accounts": [
+       "Jake__Wujastyk",
+       "JohnSpall247",
+       "TheProfInvestor",
+       "RedDogT3",
+       "johnscharts",
+       "BennettWoodman",
+       "TradingThomas3",
+       "bespokeinvest"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Early afternoon · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$TSLA -0.9%, 8 accounts bearish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #TSLA #QQQ",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "午后觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$TSLA -0.9%，網站 8 個帳號看空\n$QQQ +0.9%，網站 5 個帳號看空\n$CRWV -0.8%，網站 3 個帳號看空\n$SPY +0.5%，網站 4 個帳號看空\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TSLA #QQQ",
+      "url": null
+     },
+     "en": {
+      "text": "Early afternoon · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$TSLA -0.9%, 8 accounts bearish on site\n$QQQ +0.9%, 5 accounts bearish on site\n$CRWV -0.8%, 3 accounts bearish on site\n$SPY +0.5%, 4 accounts bearish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #TSLA #QQQ",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "MSFT",
+      "GOOGL",
+      "LLY",
+      "AMZN",
+      "NOMD",
+      "RBLX",
+      "DIS",
+      "GOOG",
+      "SHOP"
+     ],
+     "bear": [
+      "ANT"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-08T19:01:52-05:00",
+  "generated_at": "2026-12-08T19:01:56-05:00",
   "generated_hkt": "2026-12-09 08:01"
  }
 }
