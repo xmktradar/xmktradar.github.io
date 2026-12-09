@@ -1603,9 +1603,172 @@
       "ANT"
      ]
     }
+   },
+   "intraday_2": {
+    "post_et": "12:15",
+    "post_hkt": "01:15",
+    "generated_at": "2026-12-08T19:01:52-05:00",
+    "date": "2026-12-08",
+    "date_kst": "2026-12-09",
+    "quotes": {
+     "SPY": {
+      "price": 724.36,
+      "prev_close": 721.14,
+      "chg_pct": 0.45,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 649.73,
+      "prev_close": 644.16,
+      "chg_pct": 0.86,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 507.52,
+      "prev_close": 504.42,
+      "chg_pct": 0.61,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "ANT": {
+      "price": 116.8,
+      "prev_close": 115.68,
+      "chg_pct": 0.97,
+      "time": "2026-12-08T16:00:01-05:00"
+     },
+     "SPCX": {
+      "price": 135.125,
+      "prev_close": 128.2,
+      "chg_pct": 5.4,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "NVDA": {
+      "price": 129.86,
+      "prev_close": 130.87,
+      "chg_pct": -0.77,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "META": {
+      "price": 660.62,
+      "prev_close": 650.6,
+      "chg_pct": 1.54,
+      "time": "2026-12-08T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-08T16:00:01-05:00",
+     "hkt": "2026-12-09 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "ANT",
+      "chg_pct": 0.97,
+      "bull": 0,
+      "bear": 2,
+      "accounts": [
+       "michaelsikand",
+       "Mr_Derivatives",
+       "tastyliveshow",
+       "CheddarFlow",
+       "jasonlk",
+       "PhotonBull",
+       "alphatrends",
+       "TheStalwart"
+      ]
+     },
+     {
+      "ticker": "SPCX",
+      "chg_pct": 5.4,
+      "bull": 8,
+      "bear": 4,
+      "accounts": [
+       "KawzInvests",
+       "rubicon59",
+       "michaelsikand",
+       "BlackPantherCap",
+       "saxena_puru",
+       "munster_gene",
+       "TheProfInvestor",
+       "jasonlk"
+      ]
+     },
+     {
+      "ticker": "NVDA",
+      "chg_pct": -0.77,
+      "bull": 5,
+      "bear": 13,
+      "accounts": [
+       "alphaticaio",
+       "saxena_puru",
+       "munster_gene",
+       "Couzin_Vinny",
+       "JasonL_Capital",
+       "TradingThomas3",
+       "Jake__Wujastyk",
+       "Mr_Derivatives"
+      ]
+     },
+     {
+      "ticker": "META",
+      "chg_pct": 1.54,
+      "bull": 5,
+      "bear": 1,
+      "accounts": [
+       "Mr_Derivatives",
+       "michaelsikand",
+       "StockSavvyShay",
+       "StockMarketNerd",
+       "wolfofharcourt",
+       "RagingVentures",
+       "Jake__Wujastyk",
+       "tastyliveshow"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Midday · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$ANT +1.0%, 2 accounts bearish on site\n$SPCX +5.4%, 8 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #ANT #SPCX",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "午市觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$ANT +1.0%，網站 2 個帳號看空\n$SPCX +5.4%，網站 8 個帳號看好\n$NVDA -0.8%，網站 13 個帳號看空\n$META +1.5%，網站 5 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ANT #SPCX",
+      "url": ""
+     },
+     "en": {
+      "text": "Midday · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$ANT +1.0%, 2 accounts bearish on site\n$SPCX +5.4%, 8 accounts bullish on site\n$NVDA -0.8%, 13 accounts bearish on site\n$META +1.5%, 5 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #ANT #SPCX",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "MSFT",
+      "GOOGL",
+      "LLY",
+      "AMZN",
+      "NOMD",
+      "RBLX",
+      "DIS",
+      "GOOG",
+      "SHOP"
+     ],
+     "bear": [
+      "ANT"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-08T19:01:47-05:00",
+  "generated_at": "2026-12-08T19:01:52-05:00",
   "generated_hkt": "2026-12-09 08:01"
  }
 }
