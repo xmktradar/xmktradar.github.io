@@ -1917,9 +1917,166 @@
       "ANT"
      ]
     }
+   },
+   "intraday_4": {
+    "post_et": "14:45",
+    "post_hkt": "03:45",
+    "generated_at": "2026-12-08T19:02:00-05:00",
+    "date": "2026-12-08",
+    "date_kst": "2026-12-09",
+    "quotes": {
+     "SPY": {
+      "price": 724.36,
+      "prev_close": 721.14,
+      "chg_pct": 0.45,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 649.73,
+      "prev_close": 644.16,
+      "chg_pct": 0.86,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 507.52,
+      "prev_close": 504.42,
+      "chg_pct": 0.61,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "SHOP": {
+      "price": 150.85,
+      "prev_close": 147.02,
+      "chg_pct": 2.61,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "SNDK": {
+      "price": 89.6,
+      "prev_close": 90.83,
+      "chg_pct": -1.35,
+      "time": "2026-12-08T16:00:00-05:00"
+     },
+     "MU": {
+      "price": 665.15,
+      "prev_close": 678.12,
+      "chg_pct": -1.91,
+      "time": "2026-12-08T16:00:01-05:00"
+     },
+     "NBIS": {
+      "price": 92.535,
+      "prev_close": 93.71,
+      "chg_pct": -1.25,
+      "time": "2026-12-08T16:00:00-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-08T16:00:01-05:00",
+     "hkt": "2026-12-09 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "SHOP",
+      "chg_pct": 2.61,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "StockSavvyShay",
+       "TrendSpider"
+      ]
+     },
+     {
+      "ticker": "SNDK",
+      "chg_pct": -1.35,
+      "bull": 2,
+      "bear": 3,
+      "accounts": [
+       "TrendSpider",
+       "JackFarley96",
+       "KeithMcCullough",
+       "DougKass",
+       "EliteOptions2",
+       "alphatrends",
+       "tastyliveshow",
+       "LeopoldTracker_"
+      ]
+     },
+     {
+      "ticker": "MU",
+      "chg_pct": -1.91,
+      "bull": 1,
+      "bear": 2,
+      "accounts": [
+       "JackFarley96",
+       "DougKass",
+       "EliteOptions2",
+       "tastyliveshow",
+       "aleabitoreddit",
+       "Brian_Stoffel_",
+       "CheddarFlow",
+       "tenet_research"
+      ]
+     },
+     {
+      "ticker": "NBIS",
+      "chg_pct": -1.25,
+      "bull": 1,
+      "bear": 1,
+      "accounts": [
+       "Sandeman52",
+       "carlquintanilla",
+       "BlackPantherCap",
+       "StockSavvyShay",
+       "PhotonBull",
+       "SamanthaLaDuc",
+       "CheddarFlow",
+       "LeopoldTracker_"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Afternoon tape · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$SHOP +2.6%, 2 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SHOP #SNDK",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "尾盤前 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$SHOP +2.6%，網站 2 個帳號看好\n$SNDK -1.4%，網站 3 個帳號看空\n$MU -1.9%，網站 2 個帳號看空\n$NBIS -1.2%，網站 1 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SHOP #SNDK",
+      "url": ""
+     },
+     "en": {
+      "text": "Afternoon tape · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.5% · $QQQ +0.9% · $DIA +0.6%\n\n$SHOP +2.6%, 2 accounts bullish on site\n$SNDK -1.4%, 3 accounts bearish on site\n$MU -1.9%, 2 accounts bearish on site\n$NBIS -1.2%, 1 account bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SHOP #SNDK",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "MSFT",
+      "GOOGL",
+      "LLY",
+      "AMZN",
+      "NOMD",
+      "RBLX",
+      "DIS",
+      "GOOG",
+      "SHOP"
+     ],
+     "bear": [
+      "ANT"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-08T19:01:56-05:00",
-  "generated_hkt": "2026-12-09 08:01"
+  "generated_at": "2026-12-08T19:02:00-05:00",
+  "generated_hkt": "2026-12-09 08:02"
  }
 }
