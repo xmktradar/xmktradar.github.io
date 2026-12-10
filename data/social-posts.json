@@ -2135,9 +2135,189 @@
       "XLK"
      ]
     }
+   },
+   "intraday_3": {
+    "post_et": "13:30",
+    "post_hkt": "02:30",
+    "generated_at": "2026-12-09T23:02:42-05:00",
+    "date": "2026-12-09",
+    "date_kst": "2026-12-10",
+    "quotes": {
+     "SPY": {
+      "price": 724.75,
+      "prev_close": 724.36,
+      "chg_pct": 0.05,
+      "time": "2026-12-09T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 653.69,
+      "prev_close": 649.73,
+      "chg_pct": 0.61,
+      "time": "2026-12-09T16:00:01-05:00"
+     },
+     "DIA": {
+      "price": 507.6,
+      "prev_close": 507.52,
+      "chg_pct": 0.02,
+      "time": "2026-12-09T16:00:00-05:00"
+     },
+     "NVDA": {
+      "price": 132.82,
+      "prev_close": 129.86,
+      "chg_pct": 2.28,
+      "time": "2026-12-09T16:00:01-05:00"
+     },
+     "MSFT": {
+      "price": 457.89,
+      "prev_close": 476.88,
+      "chg_pct": -3.98,
+      "time": "2026-12-09T16:00:01-05:00"
+     },
+     "MU": {
+      "price": 739.08,
+      "prev_close": 665.055,
+      "chg_pct": 11.13,
+      "time": "2026-12-09T16:00:01-05:00"
+     },
+     "NBIS": {
+      "price": 100.11,
+      "prev_close": 92.535,
+      "chg_pct": 8.19,
+      "time": "2026-12-09T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-09T16:00:01-05:00",
+     "hkt": "2026-12-10 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "NVDA",
+      "chg_pct": 2.28,
+      "bull": 9,
+      "bear": 8,
+      "accounts": [
+       "alphaticaio",
+       "PhotonBull",
+       "Ross__Hendricks",
+       "themissinglinks",
+       "danielnewmanUV",
+       "ACInvestorBlog",
+       "midascabal",
+       "JerryCap"
+      ]
+     },
+     {
+      "ticker": "MSFT",
+      "chg_pct": -3.98,
+      "bull": 7,
+      "bear": 1,
+      "accounts": [
+       "DKellerCMT",
+       "OptionsMike",
+       "Couzin_Vinny",
+       "ripster47",
+       "3PeaksTrading",
+       "CyclesFan",
+       "Mr_Derivatives",
+       "SamanthaLaDuc"
+      ]
+     },
+     {
+      "ticker": "MU",
+      "chg_pct": 11.13,
+      "bull": 5,
+      "bear": 3,
+      "accounts": [
+       "josenajarro",
+       "firstadopter",
+       "StockSavvyShay",
+       "ripster47",
+       "petenajarian",
+       "Hedgeye",
+       "SamanthaLaDuc",
+       "WheelieInvestor"
+      ]
+     },
+     {
+      "ticker": "NBIS",
+      "chg_pct": 8.19,
+      "bull": 5,
+      "bear": 1,
+      "accounts": [
+       "PhotonBull",
+       "WheelieInvestor",
+       "midascabal",
+       "ACInvestorBlog",
+       "StockSavvyShay",
+       "BlackPantherCap",
+       "CKCapitalxx",
+       "JonahLupton"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Early afternoon · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.1% · $QQQ +0.6% · $DIA +0.0%\n\n$NVDA +2.3%, 9 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #NVDA #MSFT",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "午后觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.1% · $QQQ +0.6% · $DIA +0.0%\n\n$NVDA +2.3%，網站 9 個帳號看好\n$MSFT -4.0%，網站 7 個帳號看好\n$MU +11.1%，網站 5 個帳號看好\n$NBIS +8.2%，網站 5 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NVDA #MSFT",
+      "url": ""
+     },
+     "en": {
+      "text": "Early afternoon · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.1% · $QQQ +0.6% · $DIA +0.0%\n\n$NVDA +2.3%, 9 accounts bullish on site\n$MSFT -4.0%, 7 accounts bullish on site\n$MU +11.1%, 5 accounts bullish on site\n$NBIS +8.2%, 5 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #NVDA #MSFT",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "NET",
+      "META",
+      "RKLB",
+      "SNPS",
+      "OKTA",
+      "SAIL",
+      "NU",
+      "PLTR",
+      "AMZN",
+      "INTC",
+      "ASTS",
+      "MOD",
+      "PUBM",
+      "GLD",
+      "BB",
+      "CIFR",
+      "BE",
+      "COHR",
+      "HACK",
+      "AAOI",
+      "IGV",
+      "NEM"
+     ],
+     "bear": [
+      "LULU",
+      "SMCI",
+      "SPX",
+      "SMH",
+      "XLK"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-09T23:02:37-05:00",
+  "generated_at": "2026-12-09T23:02:42-05:00",
   "generated_hkt": "2026-12-10 12:02"
  }
 }
