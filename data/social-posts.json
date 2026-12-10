@@ -1963,9 +1963,181 @@
       "XLK"
      ]
     }
+   },
+   "intraday_2": {
+    "post_et": "12:15",
+    "post_hkt": "01:15",
+    "generated_at": "2026-12-09T23:02:37-05:00",
+    "date": "2026-12-09",
+    "date_kst": "2026-12-10",
+    "quotes": {
+     "SPY": {
+      "price": 724.75,
+      "prev_close": 724.36,
+      "chg_pct": 0.05,
+      "time": "2026-12-09T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 653.69,
+      "prev_close": 649.73,
+      "chg_pct": 0.61,
+      "time": "2026-12-09T16:00:01-05:00"
+     },
+     "DIA": {
+      "price": 507.6,
+      "prev_close": 507.52,
+      "chg_pct": 0.02,
+      "time": "2026-12-09T16:00:00-05:00"
+     },
+     "LULU": {
+      "price": 99.64,
+      "prev_close": 96.12,
+      "chg_pct": 3.66,
+      "time": "2026-12-09T16:00:01-05:00"
+     },
+     "SMCI": {
+      "price": 23.87,
+      "prev_close": 22.34,
+      "chg_pct": 6.85,
+      "time": "2026-12-09T16:00:01-05:00"
+     },
+     "SMH": {
+      "price": 435.76,
+      "prev_close": 422.91,
+      "chg_pct": 3.04,
+      "time": "2026-12-09T16:00:00-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-09T16:00:01-05:00",
+     "hkt": "2026-12-10 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "LULU",
+      "chg_pct": 3.66,
+      "bull": 0,
+      "bear": 6,
+      "accounts": [
+       "JonahLupton",
+       "StockMarketNerd",
+       "Mr_Derivatives",
+       "CKCapitalxx",
+       "Kaizen_Investor",
+       "bespokeinvest",
+       "MrZackMorris",
+       "schaeffers"
+      ]
+     },
+     {
+      "ticker": "SMCI",
+      "chg_pct": 6.85,
+      "bull": 0,
+      "bear": 3,
+      "accounts": [
+       "AlderLaneEggs",
+       "CKCapitalxx",
+       "sunchartist",
+       "ripster47",
+       "josenajarro",
+       "SamanthaLaDuc",
+       "ACInvestorBlog",
+       "firesidealpha"
+      ]
+     },
+     {
+      "ticker": "SPX",
+      "chg_pct": null,
+      "bull": 0,
+      "bear": 3,
+      "accounts": [
+       "Bluekurtic",
+       "SamanthaLaDuc",
+       "CyclesFan",
+       "EliteOptions2",
+       "DKellerCMT",
+       "3PeaksTrading",
+       "TradingThomas3",
+       "RedDogT3"
+      ]
+     },
+     {
+      "ticker": "SMH",
+      "chg_pct": 3.04,
+      "bull": 0,
+      "bear": 2,
+      "accounts": [
+       "Hedgeye",
+       "OptionsMike",
+       "EliteOptions2",
+       "RedDogT3",
+       "Mr_Derivatives",
+       "CapitalObserver"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Midday · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.1% · $QQQ +0.6% · $DIA +0.0%\n\n$LULU +3.7%, 6 accounts bearish on site\n$SMCI +6.8%, 3 accounts bearish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #LULU #SMCI",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "午市觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.1% · $QQQ +0.6% · $DIA +0.0%\n\n$LULU +3.7%，網站 6 個帳號看空\n$SMCI +6.8%，網站 3 個帳號看空\n$SPX，網站 3 個帳號看空\n$SMH +3.0%，網站 2 個帳號看空\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #LULU #SMCI",
+      "url": null
+     },
+     "en": {
+      "text": "Midday · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.1% · $QQQ +0.6% · $DIA +0.0%\n\n$LULU +3.7%, 6 accounts bearish on site\n$SMCI +6.8%, 3 accounts bearish on site\n$SPX, 3 accounts bearish on site\n$SMH +3.0%, 2 accounts bearish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #LULU #SMCI",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "NET",
+      "META",
+      "RKLB",
+      "SNPS",
+      "OKTA",
+      "SAIL",
+      "NU",
+      "PLTR",
+      "AMZN",
+      "INTC",
+      "ASTS",
+      "MOD",
+      "PUBM",
+      "GLD",
+      "BB",
+      "CIFR",
+      "BE",
+      "COHR",
+      "HACK",
+      "AAOI",
+      "IGV",
+      "NEM"
+     ],
+     "bear": [
+      "LULU",
+      "SMCI",
+      "SPX",
+      "SMH",
+      "XLK"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-09T23:02:32-05:00",
+  "generated_at": "2026-12-09T23:02:37-05:00",
   "generated_hkt": "2026-12-10 12:02"
  }
 }
