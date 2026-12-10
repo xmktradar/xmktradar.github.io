@@ -1,13 +1,6 @@
 {
  "queue": [
   {
-   "t": "FERG",
-   "end": "2026-09-30",
-   "label": "FY2026 Q3",
-   "found_hkt": "2026-11-09 00:00",
-   "backlog": true
-  },
-  {
    "t": "ADSK",
    "end": "2026-07-31",
    "label": "FY2027 Q2",
@@ -33,6 +26,19 @@
    "end": "2026-07-31",
    "label": "FY2026 Q3",
    "found_hkt": "2026-12-08 00:00",
+   "backlog": true
+  },
+  {
+   "t": "NVDA",
+   "end": "2026-10-25",
+   "label": "FY2027 Q3",
+   "found_hkt": "2026-12-10 12:09"
+  },
+  {
+   "t": "ADBE",
+   "end": "2026-08-28",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-12-09 00:00",
    "backlog": true
   }
  ],
@@ -2626,6 +2632,14 @@
    "backlog": true,
    "posted": "2026-12-09",
    "slot": "1000"
+  },
+  {
+   "t": "FERG",
+   "end": "2026-09-30",
+   "label": "FY2026 Q3",
+   "found_hkt": "2026-11-09 00:00",
+   "backlog": true,
+   "dropped": true
   }
  ],
  "slots": {
