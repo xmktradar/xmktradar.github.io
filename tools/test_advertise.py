@@ -40,7 +40,7 @@ ROW = {
         'followers': '<span>X 追蹤人數</span><b>50</b>',
         'impress': '<span>X 近 7 日曝光（截至 2026-10-20）</span><b>~5.6K</b>',
         'countries': '中國、美國、台灣、香港',
-        'daily': '每日以中英雙語喺 X、Instagram、Threads 同 Facebook 發佈（每種語言各自翻譯）',
+        'daily': '每日以中英雙語喺 X、Instagram、<a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a> 同 Facebook 發佈（每種語言各自翻譯）',
         'pay': '付款用 PayPal 發票。',
         'note': '頁面瀏覽按網站語言。',
         'zh': '<span>中文</span><b>81%</b>',
@@ -53,7 +53,7 @@ ROW = {
         'followers': '<span>X followers</span><b>50</b>',
         'impress': '<span>X impressions, past 7 days (as of 2026-10-20)</span><b>~5.6K</b>',
         'countries': 'China, United States, Taiwan, Hong Kong',
-        'daily': 'Published daily in Chinese and English on X, Instagram, Threads and Facebook (each language translated separately).',
+        'daily': 'Published daily in Chinese and English on X, Instagram, <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a> and Facebook (each language translated separately).',
         'pay': 'Payment is by PayPal invoice.',
         'note': 'Page views by site language.',
         'zh': '<span>Chinese</span><b>81%</b>',
@@ -150,7 +150,7 @@ def test_missing_keys_render_nothing():
     for bad in HIDDEN:
         assert bad not in html, bad
     # The publishing line still names the channels. Follower rows stay hidden.
-    assert 'Instagram, Threads and Facebook' in html
+    assert 'Instagram, <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a> and Facebook' in html
     assert 'Language split' not in html
     assert 'Top countries' not in html
     assert '81%' not in html

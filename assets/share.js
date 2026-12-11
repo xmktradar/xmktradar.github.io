@@ -2148,6 +2148,7 @@ window.CT_SHARE_OG_THEME = {
     if (kind === 'wa') popup('https://wa.me/?text=' + encodeURIComponent(text));
     else if (kind === 'x') popup('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text));
     else if (kind === 'fb') popup('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(data.url));
+    else if (kind === 'threads') popup('https://www.threads.com/intent/post?text=' + encodeURIComponent(text));
   }
 
   var busy = false;
@@ -2159,7 +2160,7 @@ window.CT_SHARE_OG_THEME = {
       applyHeading(data);
       if (act === 'ig') await shareIG();
       else if (act === 'system') await shareSystem();
-      else if (act === 'wa' || act === 'x' || act === 'fb') openLink(act, data);
+      else if (act === 'wa' || act === 'x' || act === 'fb' || act === 'threads') openLink(act, data);
       else if (act === 'copy') {
         say((await copyText(data.url)) ? copiedMsg() : copyFailMsg());
       } else if (act === 'dl') {
@@ -2250,6 +2251,13 @@ window.CT_SHARE_OG_THEME = {
     if (!els.btn || !els.panel || els.btn.dataset.ctShare) return;
     els.btn.dataset.ctShare = '1';
     if (els.panel.parentNode !== document.body) document.body.appendChild(els.panel);
+    var fbBtn = els.panel.querySelector('[data-act="fb"]');
+    if (fbBtn && !els.panel.querySelector('[data-act="threads"]')) {
+      var threadsBtn = fbBtn.cloneNode(true);
+      threadsBtn.setAttribute('data-act', 'threads');
+      threadsBtn.textContent = 'Threads';
+      fbBtn.insertAdjacentElement('afterend', threadsBtn);
+    }
     els.btn.addEventListener('pointerdown', function () {
       if (!els.panel.hidden) return;
       focus = null;
