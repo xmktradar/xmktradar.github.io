@@ -3231,8 +3231,75 @@
    ],
    "src": "live",
    "updated_hkt": "2026-12-11 04:34"
+  },
+  "2026-12-11": {
+   "bull": [
+    "SPCX",
+    "GOOGL",
+    "IBM",
+    "PLTR",
+    "COHR",
+    "TSLA",
+    "AMZN",
+    "IREN",
+    "AMD",
+    "INTC",
+    "SOFI",
+    "SILC",
+    "VKTX",
+    "ASML",
+    "NG",
+    "QCOM",
+    "SPOT",
+    "U"
+   ],
+   "bear": [
+    "ADBE",
+    "SMCI",
+    "ORCL",
+    "SMH",
+    "XLP",
+    "FRHC"
+   ],
+   "split": [
+    "AVGO",
+    "NVDA",
+    "SPY",
+    "ANT",
+    "QQQ",
+    "META",
+    "SPX",
+    "CRWV",
+    "VIX",
+    "CRWD",
+    "MSFT",
+    "MU",
+    "AAPL",
+    "TSM",
+    "IWM",
+    "PL",
+    "UNG"
+   ],
+   "window": [
+    "2026-12-10T03:30",
+    "2026-12-11T04:33"
+   ],
+   "top": [
+    "NVDA",
+    "SPY",
+    "QQQ",
+    "AVGO",
+    "SPCX",
+    "ANT",
+    "META",
+    "MSFT",
+    "GOOGL",
+    "SPX"
+   ],
+   "src": "live",
+   "updated_hkt": "2026-12-11 12:16"
   }
  },
- "updated_hkt": "2026-12-11 04:34",
+ "updated_hkt": "2026-12-11 12:16",
  "note": "consensus tickers per HKT day (bull/bear = 2+ accounts' latest stance in that day's window; split = both sides)"
 }

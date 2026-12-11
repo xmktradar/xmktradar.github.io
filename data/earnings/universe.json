@@ -1,5 +1,5 @@
 {
- "day": "2026-12-10",
+ "day": "2026-12-11",
  "companies": {
   "AAPL": {
    "cik": 320193,
@@ -34,7 +34,7 @@
   "TSM": {
    "cik": 1046179,
    "name": "Taiwan Semiconductor Manufacturing Company Limited",
-   "mcap": 1681823236096
+   "mcap": 1681765826560
   },
   "META": {
    "cik": 1326801,
@@ -59,12 +59,12 @@
   "LLY": {
    "cik": 59478,
    "name": "Eli Lilly and Company",
-   "mcap": 1220124737536
+   "mcap": 1220302864384
   },
-  "BRK-A": {
+  "BRK-B": {
    "cik": 1067983,
    "name": "Berkshire Hathaway Inc.",
-   "mcap": 1197030637568
+   "mcap": 1197272858624
   },
   "WMT": {
    "cik": 104169,
@@ -84,12 +84,12 @@
   "JPM": {
    "cik": 19617,
    "name": "JPMorgan Chase & Co.",
-   "mcap": 805074632704
+   "mcap": 805127716864
   },
   "V": {
    "cik": 1403161,
    "name": "Visa Inc.",
-   "mcap": 802107228160
+   "mcap": 802599469056
   },
   "AMD": {
    "cik": 2488,
@@ -104,17 +104,17 @@
   "JNJ": {
    "cik": 200406,
    "name": "Johnson & Johnson",
-   "mcap": 619027759104
+   "mcap": 619136155648
   },
   "MA": {
    "cik": 1141391,
    "name": "Mastercard Incorporated",
-   "mcap": 577981841408
+   "mcap": 577886027776
   },
   "ABBV": {
    "cik": 1551152,
    "name": "AbbVie Inc.",
-   "mcap": 517805506560
+   "mcap": 517982289920
   },
   "ASML": {
    "cik": 937966,
@@ -139,17 +139,17 @@
   "CVX": {
    "cik": 93410,
    "name": "Chevron Corporation",
-   "mcap": 409860833280
+   "mcap": 409919356928
   },
   "KO": {
    "cik": 21344,
    "name": "The Coca-Cola Company",
-   "mcap": 409412042752
+   "mcap": 409455067136
   },
   "PG": {
    "cik": 80424,
    "name": "The Procter & Gamble Company",
-   "mcap": 402645286912
+   "mcap": 402668453888
   },
   "PANW": {
    "cik": 1327567,
@@ -159,137 +159,132 @@
   "GE": {
    "cik": 40545,
    "name": "GE Aerospace",
-   "mcap": 346277281792
+   "mcap": 346172882944
   },
   "HD": {
    "cik": 354950,
    "name": "The Home Depot, Inc.",
-   "mcap": 344458592256
+   "mcap": 344408686592
   },
   "MRK": {
    "cik": 310158,
    "name": "Merck & Co., Inc.",
-   "mcap": 343827808256
-  },
-  "UNH": {
-   "cik": 731766,
-   "name": "UnitedHealth Group Incorporated",
-   "mcap": 309992456192
+   "mcap": 343852449792
   },
   "BAC": {
    "cik": 70858,
    "name": "Bank of America Corporation",
-   "mcap": 312579457024
+   "mcap": 312717475840
+  },
+  "UNH": {
+   "cik": 731766,
+   "name": "UnitedHealth Group Incorporated",
+   "mcap": 310041739264
   },
   "ORCL": {
    "cik": 1341439,
    "name": "Oracle Corporation",
-   "mcap": 301887684608
+   "mcap": 301669449728
+  },
+  "NVS": {
+   "cik": 1114448,
+   "name": "Novartis AG",
+   "mcap": 287240749056
+  },
+  "AZN": {
+   "cik": 901832,
+   "name": "AstraZeneca PLC",
+   "mcap": 285246062592
+  },
+  "PM": {
+   "cik": 1413329,
+   "name": "Philip Morris International Inc.",
+   "mcap": 283535048704
   },
   "INTC": {
    "cik": 50863,
    "name": "Intel Corporation",
    "mcap": 283183185920
   },
-  "NVS": {
-   "cik": 1114448,
-   "name": "Novartis AG",
-   "mcap": 287278530560
-  },
-  "AZN": {
-   "cik": 901832,
-   "name": "AstraZeneca PLC",
-   "mcap": 285339123712
-  },
-  "PM": {
-   "cik": 1413329,
-   "name": "Philip Morris International Inc.",
-   "mcap": 283472691200
+  "RTX": {
+   "cik": 101829,
+   "name": "RTX Corporation",
+   "mcap": 276257472512
   },
   "SHEL": {
    "cik": 1306965,
    "name": "Shell plc",
-   "mcap": 274907299840
+   "mcap": 274893275136
   },
   "HSBC": {
    "cik": 1089113,
    "name": "HSBC Holdings plc",
-   "mcap": 271845408768
-  },
-  "RTX": {
-   "cik": 101829,
-   "name": "RTX Corporation",
-   "mcap": 276230471680
+   "mcap": 271777103872
   },
   "IBM": {
    "cik": 51143,
    "name": "International Business Machines Corporation",
-   "mcap": 263046037504
-  },
-  "MS": {
-   "cik": 895421,
-   "name": "Morgan Stanley",
-   "mcap": 253760176128
-  },
-  "CAT": {
-   "cik": 18230,
-   "name": "Caterpillar Inc.",
-   "mcap": 242481463296
+   "mcap": 263102742528
   },
   "AMGN": {
    "cik": 318154,
    "name": "Amgen Inc.",
    "mcap": 255131729920
   },
-  "TXN": {
-   "cik": 97476,
-   "name": "Texas Instruments Incorporated",
-   "mcap": 246526099456
-  },
-  "AMAT": {
-   "cik": 6951,
-   "name": "Applied Materials, Inc.",
-   "mcap": 235619074048
+  "MS": {
+   "cik": 895421,
+   "name": "Morgan Stanley",
+   "mcap": 253791420416
   },
   "TMO": {
    "cik": 97745,
    "name": "Thermo Fisher Scientific Inc.",
-   "mcap": 249649889280
+   "mcap": 249683230720
   },
   "RY": {
    "cik": 1000275,
    "name": "Royal Bank of Canada",
-   "mcap": 249331302400
+   "mcap": 249269387264
   },
-  "CRWD": {
-   "cik": 1535527,
-   "name": "CrowdStrike Holdings, Inc.",
-   "mcap": 241747034112
-  },
-  "ANET": {
-   "cik": 1596532,
-   "name": "Arista Networks, Inc.",
-   "mcap": 237519650816
+  "TXN": {
+   "cik": 97476,
+   "name": "Texas Instruments Incorporated",
+   "mcap": 246526099456
   },
   "NFLX": {
    "cik": 1065280,
    "name": "Netflix, Inc.",
    "mcap": 246338502656
   },
+  "CAT": {
+   "cik": 18230,
+   "name": "Caterpillar Inc.",
+   "mcap": 242616434688
+  },
   "TM": {
    "cik": 1094517,
    "name": "Toyota Motor Corporation",
-   "mcap": 242525437952
+   "mcap": 242455019520
   },
-  "SAP": {
-   "cik": 1000184,
-   "name": "SAP SE",
-   "mcap": 230079086592
+  "CRWD": {
+   "cik": 1535527,
+   "name": "CrowdStrike Holdings, Inc.",
+   "mcap": 241747034112
   },
-  "LRCX": {
-   "cik": 707549,
-   "name": "Lam Research Corporation",
-   "mcap": 222190026752
+  "DELL": {
+   "cik": 1571996,
+   "name": "Dell Technologies Inc.",
+   "mcap": 240057384960
+  },
+  "ANET": {
+   "cik": 1596532,
+   "name": "Arista Networks, Inc.",
+   "mcap": 237608091648
+  },
+  "AMAT": {
+   "cik": 6951,
+   "name": "Applied Materials, Inc.",
+   "mcap": 235619074048
   },
   "LIN": {
    "cik": 1707925,
@@ -299,32 +294,37 @@
   "WFC": {
    "cik": 72971,
    "name": "Wells Fargo & Company",
-   "mcap": 230602145792
+   "mcap": 230572113920
+  },
+  "SAP": {
+   "cik": 1000184,
+   "name": "SAP SE",
+   "mcap": 230009831424
   },
   "GS": {
    "cik": 886982,
    "name": "The Goldman Sachs Group, Inc.",
-   "mcap": 227933995008
+   "mcap": 228047929344
   },
   "DIS": {
    "cik": 1744489,
    "name": "The Walt Disney Company",
-   "mcap": 226177286144
+   "mcap": 226160214016
   },
-  "DELL": {
-   "cik": 1571996,
-   "name": "Dell Technologies Inc.",
-   "mcap": 239875506176
+  "LRCX": {
+   "cik": 707549,
+   "name": "Lam Research Corporation",
+   "mcap": 222190026752
   },
   "MUFG": {
    "cik": 67088,
    "name": "Mitsubishi UFJ Financial Group, Inc.",
-   "mcap": 216950194176
+   "mcap": 216978292736
   },
   "BABA": {
    "cik": 1577552,
    "name": "Alibaba Group Holding Limited",
-   "mcap": 212293828608
+   "mcap": 212331167744
   },
   "GILD": {
    "cik": 882095,
@@ -334,17 +334,17 @@
   "AXP": {
    "cik": 4962,
    "name": "American Express Company",
-   "mcap": 202654220288
-  },
-  "VZ": {
-   "cik": 732712,
-   "name": "Verizon Communications Inc.",
-   "mcap": 199023607808
+   "mcap": 202627399680
   },
   "MCD": {
    "cik": 63908,
    "name": "McDonald's Corporation",
-   "mcap": 199948812288
+   "mcap": 199962951680
+  },
+  "VZ": {
+   "cik": 732712,
+   "name": "Verizon Communications Inc.",
+   "mcap": 198982156288
   },
   "SHOP": {
    "cik": 1594805,
@@ -356,80 +356,80 @@
    "name": "BHP Group Limited",
    "mcap": 187662647296
   },
-  "GEV": {
-   "cik": 1996810,
-   "name": "GE Vernova Inc.",
-   "mcap": 183138009088
-  },
   "TTE": {
    "cik": 879764,
    "name": "TotalEnergies SE",
-   "mcap": 187631861760
+   "mcap": 187577221120
   },
-  "APH": {
-   "cik": 820313,
-   "name": "Amphenol Corporation",
-   "mcap": 180774617088
+  "WELL": {
+   "cik": 766704,
+   "name": "Welltower Inc.",
+   "mcap": 183960010752
   },
-  "KLAC": {
-   "cik": 319201,
-   "name": "KLA Corporation",
-   "mcap": 177528635392
-  },
-  "C": {
-   "cik": 831001,
-   "name": "Citigroup Inc.",
-   "mcap": 180392460288
+  "GEV": {
+   "cik": 1996810,
+   "name": "GE Vernova Inc.",
+   "mcap": 183093018624
   },
   "PEP": {
    "cik": 77476,
    "name": "PepsiCo, Inc.",
    "mcap": 182838968320
   },
-  "WELL": {
-   "cik": 766704,
-   "name": "Welltower Inc.",
-   "mcap": 184033361920
+  "APH": {
+   "cik": 820313,
+   "name": "Amphenol Corporation",
+   "mcap": 180898086912
   },
-  "NVO": {
-   "cik": 353278,
-   "name": "Novo Nordisk A/S",
-   "mcap": 178649939968
+  "C": {
+   "cik": 831001,
+   "name": "Citigroup Inc.",
+   "mcap": 180400734208
   },
   "TD": {
    "cik": 947263,
    "name": "The Toronto-Dominion Bank",
-   "mcap": 179704954880
+   "mcap": 179672498176
   },
   "ABT": {
    "cik": 1800,
    "name": "Abbott Laboratories",
-   "mcap": 178745032704
+   "mcap": 178701746176
   },
-  "DE": {
-   "cik": 315189,
-   "name": "Deere & Company",
-   "mcap": 171105632256
+  "NVO": {
+   "cik": 353278,
+   "name": "Novo Nordisk A/S",
+   "mcap": 178671976448
+  },
+  "KLAC": {
+   "cik": 319201,
+   "name": "KLA Corporation",
+   "mcap": 177528635392
   },
   "NEE": {
    "cik": 753308,
    "name": "NextEra Energy, Inc.",
    "mcap": 172880936960
   },
-  "BLK": {
-   "cik": 2012383,
-   "name": "BlackRock, Inc.",
-   "mcap": 168417280000
-  },
-  "UNP": {
-   "cik": 100885,
-   "name": "Union Pacific Corporation",
-   "mcap": 169159327744
+  "DE": {
+   "cik": 315189,
+   "name": "Deere & Company",
+   "mcap": 171082711040
   },
   "TMUS": {
    "cik": 1283699,
    "name": "T-Mobile US, Inc.",
    "mcap": 170998366208
+  },
+  "UNP": {
+   "cik": 100885,
+   "name": "Union Pacific Corporation",
+   "mcap": 169111781376
+  },
+  "BLK": {
+   "cik": 2012383,
+   "name": "BlackRock, Inc.",
+   "mcap": 168485224448
   },
   "ARM": {
    "cik": 1973239,
@@ -444,7 +444,22 @@
   "SAN": {
    "cik": 891478,
    "name": "Banco Santander, S.A.",
-   "mcap": 160769703936
+   "mcap": 160913768448
+  },
+  "PFE": {
+   "cik": 78003,
+   "name": "Pfizer Inc.",
+   "mcap": 159880888320
+  },
+  "COP": {
+   "cik": 1163165,
+   "name": "ConocoPhillips",
+   "mcap": 159851708416
+  },
+  "SCHW": {
+   "cik": 316709,
+   "name": "The Charles Schwab Corporation",
+   "mcap": 159586664448
   },
   "ADI": {
    "cik": 6281,
@@ -454,62 +469,42 @@
   "DHR": {
    "cik": 313616,
    "name": "Danaher Corporation",
-   "mcap": 156338618368
-  },
-  "PFE": {
-   "cik": 78003,
-   "name": "Pfizer Inc.",
-   "mcap": 159909396480
-  },
-  "SCHW": {
-   "cik": 316709,
-   "name": "The Charles Schwab Corporation",
-   "mcap": 159569412096
-  },
-  "COP": {
-   "cik": 1163165,
-   "name": "ConocoPhillips",
-   "mcap": 159851708416
+   "mcap": 156289368064
   },
   "BUD": {
    "cik": 1668717,
    "name": "Anheuser-Busch InBev SA/NV",
-   "mcap": 151445716992
-  },
-  "SONY": {
-   "cik": 313838,
-   "name": "Sony Group Corporation",
-   "mcap": 147412516864
-  },
-  "TJX": {
-   "cik": 109198,
-   "name": "The TJX Companies, Inc.",
-   "mcap": 145510105088
+   "mcap": 151426023424
   },
   "T": {
    "cik": 732717,
    "name": "AT&T Inc.",
-   "mcap": 151301193728
+   "mcap": 151368564736
   },
-  "BX": {
-   "cik": 1393818,
-   "name": "Blackstone Inc.",
-   "mcap": 138805297152
+  "SONY": {
+   "cik": 313838,
+   "name": "Sony Group Corporation",
+   "mcap": 147354353664
   },
-  "HDB": {
-   "cik": 1144967,
-   "name": "HDFC Bank Limited",
-   "mcap": 142721368064
+  "TJX": {
+   "cik": 109198,
+   "name": "The TJX Companies, Inc.",
+   "mcap": 145531961344
   },
   "APP": {
    "cik": 1751008,
    "name": "AppLovin Corporation",
    "mcap": 145241653248
   },
-  "SMFG": {
-   "cik": 1022837,
-   "name": "Sumitomo Mitsui Financial Group, Inc.",
-   "mcap": 139720507392
+  "LMT": {
+   "cik": 936468,
+   "name": "Lockheed Martin Corporation",
+   "mcap": 142841708544
+  },
+  "HDB": {
+   "cik": 1144967,
+   "name": "HDFC Bank Limited",
+   "mcap": 142721368064
   },
   "ACN": {
    "cik": 1467373,
@@ -519,37 +514,42 @@
   "UL": {
    "cik": 217410,
    "name": "Unilever PLC",
-   "mcap": 140431867904
+   "mcap": 140399575040
   },
-  "LMT": {
-   "cik": 936468,
-   "name": "Lockheed Martin Corporation",
-   "mcap": 142853275648
+  "CB": {
+   "cik": 896159,
+   "name": "Chubb Limited",
+   "mcap": 139970904064
+  },
+  "SMFG": {
+   "cik": 1022837,
+   "name": "Sumitomo Mitsui Financial Group, Inc.",
+   "mcap": 139657478144
+  },
+  "BX": {
+   "cik": 1393818,
+   "name": "Blackstone Inc.",
+   "mcap": 138792960000
   },
   "ISRG": {
    "cik": 1035267,
    "name": "Intuitive Surgical, Inc.",
    "mcap": 137146122240
   },
-  "CB": {
-   "cik": 896159,
-   "name": "Chubb Limited",
-   "mcap": 139986190336
-  },
   "CRM": {
    "cik": 1108524,
    "name": "Salesforce, Inc.",
-   "mcap": 134874243072
-  },
-  "MRVL": {
-   "cik": 1835632,
-   "name": "Marvell Technology, Inc.",
-   "mcap": 130649800704
+   "mcap": 134858317824
   },
   "SPGI": {
    "cik": 64040,
    "name": "S&P Global Inc.",
-   "mcap": 133575778304
+   "mcap": 133530836992
+  },
+  "IBN": {
+   "cik": 1103838,
+   "name": "ICICI Bank Limited",
+   "mcap": 133062942720
   },
   "VRTX": {
    "cik": 875320,
@@ -561,165 +561,165 @@
    "name": "Interactive Brokers Group, Inc.",
    "mcap": 131758039040
   },
-  "UBS": {
-   "cik": 1610520,
-   "name": "UBS Group AG",
-   "mcap": 130285846528
-  },
-  "IBN": {
-   "cik": 1103838,
-   "name": "ICICI Bank Limited",
-   "mcap": 133062942720
-  },
   "PGR": {
    "cik": 80661,
    "name": "The Progressive Corporation",
-   "mcap": 131340091392
+   "mcap": 131328532480
   },
   "SPOT": {
    "cik": 1639920,
    "name": "Spotify Technology S.A.",
-   "mcap": 130675138560
+   "mcap": 130666921984
   },
-  "RIO": {
-   "cik": 863064,
-   "name": "Rio Tinto Group",
-   "mcap": 127346630656
+  "MRVL": {
+   "cik": 1835632,
+   "name": "Marvell Technology, Inc.",
+   "mcap": 130649800704
   },
-  "BBVA": {
-   "cik": 842180,
-   "name": "Banco Bilbao Vizcaya Argentaria, S.A.",
-   "mcap": 125899907072
-  },
-  "LOW": {
-   "cik": 60667,
-   "name": "Lowe's Companies, Inc.",
-   "mcap": 128123715584
-  },
-  "ETN": {
-   "cik": 1551182,
-   "name": "Eaton Corporation plc",
-   "mcap": 124273385472
+  "UBS": {
+   "cik": 1610520,
+   "name": "UBS Group AG",
+   "mcap": 130270707712
   },
   "MO": {
    "cik": 764180,
    "name": "Altria Group, Inc.",
-   "mcap": 128600301568
+   "mcap": 128616939520
   },
-  "SCCO": {
-   "cik": 1001838,
-   "name": "Southern Copper Corporation",
-   "mcap": 123053432832
+  "LOW": {
+   "cik": 60667,
+   "name": "Lowe's Companies, Inc.",
+   "mcap": 128137740288
   },
-  "SNY": {
-   "cik": 1121404,
-   "name": "Sanofi",
-   "mcap": 125391331328
+  "RIO": {
+   "cik": 863064,
+   "name": "Rio Tinto Group",
+   "mcap": 127371026432
+  },
+  "BBVA": {
+   "cik": 842180,
+   "name": "Banco Bilbao Vizcaya Argentaria, S.A.",
+   "mcap": 125954408448
   },
   "FTNT": {
    "cik": 1262039,
    "name": "Fortinet, Inc.",
    "mcap": 125921902592
   },
+  "SNY": {
+   "cik": 1121404,
+   "name": "Sanofi",
+   "mcap": 125391331328
+  },
   "BA": {
    "cik": 12927,
    "name": "The Boeing Company",
-   "mcap": 125211123712
+   "mcap": 125238779904
   },
   "BTI": {
    "cik": 1303523,
    "name": "British American Tobacco p.l.c.",
-   "mcap": 125168451584
-  },
-  "BMY": {
-   "cik": 14272,
-   "name": "Bristol-Myers Squibb Company",
-   "mcap": 124699459584
+   "mcap": 125189906432
   },
   "ADP": {
    "cik": 8670,
    "name": "Automatic Data Processing, Inc.",
    "mcap": 124893986816
   },
+  "MCK": {
+   "cik": 927653,
+   "name": "McKesson Corporation",
+   "mcap": 124883705856
+  },
+  "BMY": {
+   "cik": 14272,
+   "name": "Bristol-Myers Squibb Company",
+   "mcap": 124689235968
+  },
   "PDD": {
    "cik": 1737806,
    "name": "PDD Holdings Inc.",
    "mcap": 124490252288
   },
+  "ETN": {
+   "cik": 1551182,
+   "name": "Eaton Corporation plc",
+   "mcap": 124292800512
+  },
   "UBER": {
    "cik": 1543151,
    "name": "Uber Technologies, Inc.",
-   "mcap": 123616509952
+   "mcap": 123636932608
   },
-  "NET": {
-   "cik": 1477333,
-   "name": "Cloudflare, Inc.",
-   "mcap": 118516736000
-  },
-  "MCK": {
-   "cik": 927653,
-   "name": "McKesson Corporation",
-   "mcap": 124901605376
+  "SCCO": {
+   "cik": 1001838,
+   "name": "Southern Copper Corporation",
+   "mcap": 123087560704
   },
   "PLD": {
    "cik": 1045609,
    "name": "Prologis, Inc.",
-   "mcap": 121076899840
-  },
-  "STX": {
-   "cik": 1137789,
-   "name": "Seagate Technology Holdings plc",
-   "mcap": 115829645312
+   "mcap": 121086631936
   },
   "SBUX": {
    "cik": 829224,
    "name": "Starbucks Corporation",
    "mcap": 118787014656
   },
+  "NET": {
+   "cik": 1477333,
+   "name": "Cloudflare, Inc.",
+   "mcap": 118581248000
+  },
   "PH": {
    "cik": 76334,
    "name": "Parker-Hannifin Corporation",
-   "mcap": 116522262528
+   "mcap": 116541169664
   },
-  "NEM": {
-   "cik": 1164727,
-   "name": "Newmont Corporation",
-   "mcap": 111734054912
-  },
-  "WDC": {
-   "cik": 106040,
-   "name": "Western Digital Corporation",
-   "mcap": 111076679680
-  },
-  "SYK": {
-   "cik": 310764,
-   "name": "Stryker Corporation",
-   "mcap": 112322879488
-  },
-  "MFG": {
-   "cik": 1335730,
-   "name": "Mizuho Financial Group, Inc.",
-   "mcap": 112066527232
+  "STX": {
+   "cik": 1137789,
+   "name": "Seagate Technology Holdings plc",
+   "mcap": 115829645312
   },
   "CME": {
    "cik": 1156375,
    "name": "CME Group Inc.",
    "mcap": 114692751360
   },
-  "BKNG": {
-   "cik": 1075531,
-   "name": "Booking Holdings Inc.",
-   "mcap": 112730234880
-  },
   "BP": {
    "cik": 313807,
    "name": "BP p.l.c.",
    "mcap": 113923760128
   },
+  "BKNG": {
+   "cik": 1075531,
+   "name": "Booking Holdings Inc.",
+   "mcap": 112730234880
+  },
+  "SYK": {
+   "cik": 310764,
+   "name": "Stryker Corporation",
+   "mcap": 112292429824
+  },
+  "MFG": {
+   "cik": 1335730,
+   "name": "Mizuho Financial Group, Inc.",
+   "mcap": 112066527232
+  },
+  "NEM": {
+   "cik": 1164727,
+   "name": "Newmont Corporation",
+   "mcap": 111744442368
+  },
+  "WDC": {
+   "cik": 106040,
+   "name": "Western Digital Corporation",
+   "mcap": 111076679680
+  },
   "MDT": {
    "cik": 1613103,
    "name": "Medtronic plc",
-   "mcap": 110216159232
+   "mcap": 110203887616
   },
   "ABNB": {
    "cik": 1559720,
@@ -729,17 +729,12 @@
   "SO": {
    "cik": 92122,
    "name": "The Southern Company",
-   "mcap": 109382320128
+   "mcap": 109359038464
   },
   "MAR": {
    "cik": 1048286,
    "name": "Marriott International, Inc.",
    "mcap": 108484034560
-  },
-  "BMO": {
-   "cik": 927971,
-   "name": "Bank of Montreal",
-   "mcap": 105573785600
   },
   "REGN": {
    "cik": 872589,
@@ -749,32 +744,32 @@
   "ENB": {
    "cik": 895728,
    "name": "Enbridge Inc.",
-   "mcap": 106675265536
+   "mcap": 106664116224
+  },
+  "BMO": {
+   "cik": 927971,
+   "name": "Bank of Montreal",
+   "mcap": 105601384448
   },
   "CVS": {
    "cik": 64803,
    "name": "CVS Health Corporation",
    "mcap": 104980856832
   },
-  "SNDK": {
-   "cik": 2023554,
-   "name": "Sandisk Corporation",
-   "mcap": 97246240768
-  },
   "PBR": {
    "cik": 1119639,
    "name": "Petróleo Brasileiro S.A. - Petrobras",
-   "mcap": 104688738304
+   "mcap": 104656510976
   },
   "COF": {
    "cik": 927628,
    "name": "Capital One Financial Corporation",
-   "mcap": 102218530816
+   "mcap": 102260637696
   },
-  "SNOW": {
-   "cik": 1640147,
-   "name": "Snowflake Inc.",
-   "mcap": 99522281472
+  "GD": {
+   "cik": 40533,
+   "name": "General Dynamics Corporation",
+   "mcap": 101895954432
   },
   "GSK": {
    "cik": 1131399,
@@ -784,167 +779,162 @@
   "ICE": {
    "cik": 1571949,
    "name": "Intercontinental Exchange, Inc.",
-   "mcap": 101192499200
-  },
-  "GD": {
-   "cik": 40533,
-   "name": "General Dynamics Corporation",
-   "mcap": 101887844352
-  },
-  "MRSH": {
-   "cik": 62709,
-   "name": "Marsh & McLennan Companies, Inc.",
-   "mcap": 99282632704
-  },
-  "MRNA": {
-   "cik": 1682852,
-   "name": "Moderna, Inc.",
-   "mcap": 96583024640
+   "mcap": 101209268224
   },
   "DUK": {
    "cik": 1326160,
    "name": "Duke Energy Corporation",
-   "mcap": 100636950528
+   "mcap": 100652539904
+  },
+  "HCA": {
+   "cik": 860730,
+   "name": "HCA Healthcare, Inc.",
+   "mcap": 99668877312
+  },
+  "SNOW": {
+   "cik": 1640147,
+   "name": "Snowflake Inc.",
+   "mcap": 99518726144
+  },
+  "MRSH": {
+   "cik": 62709,
+   "name": "Marsh & McLennan Companies, Inc.",
+   "mcap": 99263619072
+  },
+  "MPC": {
+   "cik": 1510295,
+   "name": "Marathon Petroleum Corporation",
+   "mcap": 97539678208
+  },
+  "SNDK": {
+   "cik": 2023554,
+   "name": "Sandisk Corporation",
+   "mcap": 97246240768
+  },
+  "BNS": {
+   "cik": 9631,
+   "name": "The Bank of Nova Scotia",
+   "mcap": 97180024832
   },
   "EQIX": {
    "cik": 1101239,
    "name": "Equinix, Inc.",
    "mcap": 96848191488
   },
-  "BNS": {
-   "cik": 9631,
-   "name": "The Bank of Nova Scotia",
-   "mcap": 97192116224
+  "MRNA": {
+   "cik": 1682852,
+   "name": "Moderna, Inc.",
+   "mcap": 96583024640
   },
-  "MPC": {
-   "cik": 1510295,
-   "name": "Marathon Petroleum Corporation",
-   "mcap": 97528791040
+  "WM": {
+   "cik": 823768,
+   "name": "Waste Management, Inc.",
+   "mcap": 96406585344
   },
-  "MMM": {
-   "cik": 66740,
-   "name": "3M Company",
-   "mcap": 95331442688
-  },
-  "HCA": {
-   "cik": 860730,
-   "name": "HCA Healthcare, Inc.",
-   "mcap": 99701252096
+  "VLO": {
+   "cik": 1035002,
+   "name": "Valero Energy Corporation",
+   "mcap": 96229064704
   },
   "PSX": {
    "cik": 1534701,
    "name": "Phillips 66",
-   "mcap": 95967551488
+   "mcap": 95969501184
   },
-  "CM": {
-   "cik": 1045520,
-   "name": "Canadian Imperial Bank of Commerce",
-   "mcap": 93653245952
+  "MMM": {
+   "cik": 66740,
+   "name": "3M Company",
+   "mcap": 95315943424
   },
   "CNQ": {
    "cik": 1017413,
    "name": "Canadian Natural Resources Limited",
    "mcap": 94918459392
   },
-  "WM": {
-   "cik": 823768,
-   "name": "Waste Management, Inc.",
-   "mcap": 96386703360
+  "BNY": {
+   "cik": 1390777,
+   "name": "The Bank of New York Mellon Corporation",
+   "mcap": 94104862720
   },
-  "VLO": {
-   "cik": 1035002,
-   "name": "Valero Energy Corporation",
-   "mcap": 96254173184
-  },
-  "UPS": {
-   "cik": 1090727,
-   "name": "United Parcel Service, Inc.",
-   "mcap": 93048569856
+  "CM": {
+   "cik": 1045520,
+   "name": "Canadian Imperial Bank of Commerce",
+   "mcap": 93671219200
   },
   "CMCSA": {
    "cik": 1166691,
    "name": "Comcast Corporation",
    "mcap": 93320445952
   },
-  "PWR": {
-   "cik": 1050915,
-   "name": "Quanta Services, Inc.",
-   "mcap": 90169729024
-  },
-  "BNY": {
-   "cik": 1390777,
-   "name": "The Bank of New York Mellon Corporation",
-   "mcap": 94158684160
-  },
-  "BN": {
-   "cik": 2161815,
-   "name": "Brookfield Corporation",
-   "mcap": 90673438720
-  },
   "EQNR": {
    "cik": 1140625,
    "name": "Equinor ASA",
    "mcap": 93126410240
   },
-  "AEM": {
-   "cik": 2809,
-   "name": "Agnico Eagle Mines Limited",
-   "mcap": 87146110976
+  "UPS": {
+   "cik": 1090727,
+   "name": "United Parcel Service, Inc.",
+   "mcap": 93006004224
   },
-  "GLW": {
-   "cik": 24741,
-   "name": "Corning Incorporated",
-   "mcap": 87001513984
+  "BN": {
+   "cik": 2161815,
+   "name": "Brookfield Corporation Ltd.",
+   "mcap": 90684571648
   },
-  "WAT": {
-   "cik": 1000697,
-   "name": "Waters Corporation",
-   "mcap": 44850679808
+  "PWR": {
+   "cik": 1050915,
+   "name": "Quanta Services, Inc.",
+   "mcap": 90190823424
   },
-  "HWM": {
-   "cik": 4281,
-   "name": "Howmet Aerospace Inc.",
-   "mcap": 88252784640
+  "MSI": {
+   "cik": 68505,
+   "name": "Motorola Solutions, Inc.",
+   "mcap": 90050781184
   },
   "WMB": {
    "cik": 107263,
    "name": "The Williams Companies, Inc.",
-   "mcap": 88983166976
+   "mcap": 88989417472
   },
   "CSX": {
    "cik": 277948,
    "name": "CSX Corporation",
    "mcap": 88870232064
   },
-  "MSI": {
-   "cik": 68505,
-   "name": "Motorola Solutions, Inc.",
-   "mcap": 90064003072
-  },
-  "TT": {
-   "cik": 1466258,
-   "name": "Trane Technologies plc",
-   "mcap": 86413312000
-  },
-  "RCL": {
-   "cik": 884887,
-   "name": "Royal Caribbean Cruises Ltd.",
-   "mcap": 87339958272
+  "HWM": {
+   "cik": 4281,
+   "name": "Howmet Aerospace Inc.",
+   "mcap": 88284602368
   },
   "CTAS": {
    "cik": 723254,
    "name": "Cintas Corporation",
    "mcap": 87475650560
   },
-  "EMR": {
-   "cik": 32604,
-   "name": "Emerson Electric Co.",
-   "mcap": 83831562240
+  "RCL": {
+   "cik": 884887,
+   "name": "Royal Caribbean Cruises Ltd.",
+   "mcap": 87321231360
   },
   "AMT": {
    "cik": 1053507,
    "name": "American Tower Corporation",
-   "mcap": 87222329344
+   "mcap": 87196827648
+  },
+  "AEM": {
+   "cik": 2809,
+   "name": "Agnico Eagle Mines Limited",
+   "mcap": 87191601152
+  },
+  "GLW": {
+   "cik": 24741,
+   "name": "Corning Incorporated",
+   "mcap": 87035969536
+  },
+  "TT": {
+   "cik": 1466258,
+   "name": "Trane Technologies plc",
+   "mcap": 86448332800
   },
   "SPG": {
    "cik": 1063761,
@@ -956,75 +946,95 @@
    "name": "Synopsys, Inc.",
    "mcap": 84282540032
   },
-  "NOW": {
-   "cik": 1373715,
-   "name": "ServiceNow, Inc.",
-   "mcap": 82960703488
-  },
   "ECL": {
    "cik": 31462,
    "name": "Ecolab Inc.",
-   "mcap": 84147339264
+   "mcap": 84140335104
   },
-  "SHW": {
-   "cik": 89800,
-   "name": "The Sherwin-Williams Company",
-   "mcap": 83270574080
+  "EMR": {
+   "cik": 32604,
+   "name": "Emerson Electric Co.",
+   "mcap": 83848019968
   },
   "MNST": {
    "cik": 865752,
    "name": "Monster Beverage Corporation",
    "mcap": 83820658688
   },
+  "SHW": {
+   "cik": 89800,
+   "name": "The Sherwin-Williams Company",
+   "mcap": 83275407360
+  },
   "USB": {
    "cik": 36104,
    "name": "U.S. Bancorp",
-   "mcap": 83223928832
+   "mcap": 83239510016
   },
-  "MCO": {
-   "cik": 1059556,
-   "name": "Moody's Corporation",
-   "mcap": 82110070784
-  },
-  "CDNS": {
-   "cik": 813672,
-   "name": "Cadence Design Systems, Inc.",
-   "mcap": 81581105152
-  },
-  "ING": {
-   "cik": 1039765,
-   "name": "ING Groep N.V.",
-   "mcap": 82598928384
-  },
-  "BAM": {
-   "cik": 1937926,
-   "name": "Brookfield Asset Management Ltd.",
-   "mcap": 81475805184
-  },
-  "KKR": {
-   "cik": 1404912,
-   "name": "KKR & Co. Inc.",
-   "mcap": 80764772352
-  },
-  "CEG": {
-   "cik": 1868275,
-   "name": "Constellation Energy Corporation",
-   "mcap": 81981038592
+  "NOW": {
+   "cik": 1373715,
+   "name": "ServiceNow, Inc.",
+   "mcap": 82981462016
   },
   "MDLZ": {
    "cik": 1103982,
    "name": "Mondelez International, Inc.",
    "mcap": 82709872640
   },
+  "ING": {
+   "cik": 1039765,
+   "name": "ING Groep N.V.",
+   "mcap": 82598928384
+  },
+  "MCO": {
+   "cik": 1059556,
+   "name": "Moody's Corporation",
+   "mcap": 82096275456
+  },
+  "CEG": {
+   "cik": 1868275,
+   "name": "Constellation Energy Corporation",
+   "mcap": 81981038592
+  },
   "CVNA": {
    "cik": 1690820,
    "name": "Carvana Co.",
    "mcap": 81939193856
   },
+  "NGG": {
+   "cik": 1004315,
+   "name": "National Grid plc",
+   "mcap": 81608032256
+  },
   "ELV": {
    "cik": 1156039,
    "name": "Elevance Health, Inc.",
-   "mcap": 81606467584
+   "mcap": 81589182464
+  },
+  "CDNS": {
+   "cik": 813672,
+   "name": "Cadence Design Systems, Inc.",
+   "mcap": 81581105152
+  },
+  "NOC": {
+   "cik": 1133421,
+   "name": "Northrop Grumman Corporation",
+   "mcap": 81540751360
+  },
+  "BAM": {
+   "cik": 1937926,
+   "name": "Brookfield Asset Management Ltd.",
+   "mcap": 81459830784
+  },
+  "HLT": {
+   "cik": 1585689,
+   "name": "Hilton Worldwide Holdings Inc.",
+   "mcap": 81356496896
+  },
+  "KKR": {
+   "cik": 1404912,
+   "name": "KKR & Co. Inc.",
+   "mcap": 80773955584
   },
   "JCI": {
    "cik": 833444,
@@ -1034,62 +1044,57 @@
   "TRV": {
    "cik": 86312,
    "name": "The Travelers Companies, Inc.",
-   "mcap": 80115580928
-  },
-  "HLT": {
-   "cik": 1585689,
-   "name": "Hilton Worldwide Holdings Inc.",
-   "mcap": 81356496896
-  },
-  "NGG": {
-   "cik": 1004315,
-   "name": "National Grid plc",
-   "mcap": 81628151808
+   "mcap": 80093028352
   },
   "PNC": {
    "cik": 713676,
    "name": "The PNC Financial Services Group, Inc.",
-   "mcap": 79645245440
+   "mcap": 79653183488
   },
-  "NOC": {
-   "cik": 1133421,
-   "name": "Northrop Grumman Corporation",
-   "mcap": 81547157504
-  },
-  "ITW": {
-   "cik": 49826,
-   "name": "Illinois Tool Works Inc.",
-   "mcap": 78433517568
+  "EPD": {
+   "cik": 1061219,
+   "name": "Enterprise Products Partners L.P.",
+   "mcap": 79643418624
   },
   "ADBE": {
    "cik": 796343,
    "name": "Adobe Inc.",
    "mcap": 79402639360
   },
-  "CP": {
-   "cik": 16875,
-   "name": "Canadian Pacific Kansas City Limited",
-   "mcap": 77977206784
-  },
-  "SU": {
-   "cik": 311337,
-   "name": "Suncor Energy Inc.",
-   "mcap": 77880320000
-  },
-  "EPD": {
-   "cik": 1061219,
-   "name": "Enterprise Products Partners L.P.",
-   "mcap": 79664979968
+  "ITW": {
+   "cik": 49826,
+   "name": "Illinois Tool Works Inc.",
+   "mcap": 78427832320
   },
   "CL": {
    "cik": 21665,
    "name": "Colgate-Palmolive Company",
    "mcap": 78045298688
   },
+  "CP": {
+   "cik": 16875,
+   "name": "Canadian Pacific Kansas City Limited",
+   "mcap": 77985914880
+  },
+  "SU": {
+   "cik": 311337,
+   "name": "Suncor Energy Inc.",
+   "mcap": 77891829760
+  },
   "EOG": {
    "cik": 821189,
    "name": "EOG Resources, Inc.",
-   "mcap": 76704555008
+   "mcap": 76699369472
+  },
+  "E": {
+   "cik": 1002242,
+   "name": "Eni S.p.A.",
+   "mcap": 75245846528
+  },
+  "RSG": {
+   "cik": 1060391,
+   "name": "Republic Services, Inc.",
+   "mcap": 75118043136
   },
   "TGT": {
    "cik": 27419,
@@ -1099,197 +1104,202 @@
   "FCX": {
    "cik": 831259,
    "name": "Freeport-McMoRan Inc.",
-   "mcap": 73712664576
-  },
-  "E": {
-   "cik": 1002242,
-   "name": "Eni S.p.A.",
-   "mcap": 75181940736
-  },
-  "RSG": {
-   "cik": 1060391,
-   "name": "Republic Services, Inc.",
-   "mcap": 75093671936
-  },
-  "AMX": {
-   "cik": 1129137,
-   "name": "América Móvil, S.A.B. de C.V.",
-   "mcap": 72898854912
-  },
-  "DASH": {
-   "cik": 1792789,
-   "name": "DoorDash, Inc.",
-   "mcap": 72537743360
-  },
-  "ITUB": {
-   "cik": 1132597,
-   "name": "Itaú Unibanco Holding S.A.",
-   "mcap": 73351585792
-  },
-  "CNI": {
-   "cik": 16868,
-   "name": "Canadian National Railway Company",
-   "mcap": 72977489920
+   "mcap": 73698320384
   },
   "INTU": {
    "cik": 896878,
    "name": "Intuit Inc.",
    "mcap": 73589628928
   },
-  "ARGX": {
-   "cik": 1697862,
-   "name": "argenx SE",
-   "mcap": 72034107392
+  "ITUB": {
+   "cik": 1132597,
+   "name": "Itaú Unibanco Holding S.A.",
+   "mcap": 73406693376
   },
   "RELX": {
    "cik": 929869,
    "name": "RELX PLC",
-   "mcap": 73148882944
+   "mcap": 73157550080
   },
-  "HON": {
-   "cik": 773840,
-   "name": "Honeywell International Inc.",
-   "mcap": 72091164672
-  },
-  "MELI": {
-   "cik": 1099590,
-   "name": "MercadoLibre, Inc.",
-   "mcap": 71989452800
-  },
-  "NSC": {
-   "cik": 702165,
-   "name": "Norfolk Southern Corporation",
-   "mcap": 72203255808
-  },
-  "KMI": {
-   "cik": 1506307,
-   "name": "Kinder Morgan, Inc.",
-   "mcap": 71353720832
+  "CNI": {
+   "cik": 16868,
+   "name": "Canadian National Railway Company",
+   "mcap": 72959500288
   },
   "ORLY": {
    "cik": 898173,
    "name": "O'Reilly Automotive, Inc.",
    "mcap": 72946327552
   },
-  "ASX": {
-   "cik": 1122411,
-   "name": "ASE Technology Holding Co., Ltd.",
-   "mcap": 68920451072
+  "AMX": {
+   "cik": 1129137,
+   "name": "América Móvil, S.A.B. de C.V.",
+   "mcap": 72943624192
+  },
+  "DASH": {
+   "cik": 1792789,
+   "name": "DoorDash, Inc.",
+   "mcap": 72537743360
+  },
+  "NSC": {
+   "cik": 702165,
+   "name": "Norfolk Southern Corporation",
+   "mcap": 72171585536
+  },
+  "HON": {
+   "cik": 773840,
+   "name": "Honeywell International Inc.",
+   "mcap": 72091164672
+  },
+  "ARGX": {
+   "cik": 1697862,
+   "name": "argenx SE",
+   "mcap": 72034107392
+  },
+  "MELI": {
+   "cik": 1099590,
+   "name": "MercadoLibre, Inc.",
+   "mcap": 71989452800
   },
   "AJG": {
    "cik": 354190,
    "name": "Arthur J. Gallagher & Co.",
-   "mcap": 71446200320
+   "mcap": 71450042368
+  },
+  "KMI": {
+   "cik": 1506307,
+   "name": "Kinder Morgan, Inc.",
+   "mcap": 71353720832
+  },
+  "TAK": {
+   "cik": 1395064,
+   "name": "Takeda Pharmaceutical Company Limited",
+   "mcap": 70575292416
+  },
+  "FDX": {
+   "cik": 1048911,
+   "name": "FedEx Corporation",
+   "mcap": 70264487936
   },
   "RACE": {
    "cik": 1648416,
    "name": "Ferrari N.V.",
    "mcap": 70002081792
   },
-  "URI": {
-   "cik": 1067701,
-   "name": "United Rentals, Inc.",
-   "mcap": 64898494464
-  },
-  "BCS": {
-   "cik": 312069,
-   "name": "Barclays PLC",
-   "mcap": 68827889664
-  },
-  "FDX": {
-   "cik": 1048911,
-   "name": "FedEx Corporation",
-   "mcap": 70259810304
-  },
-  "SLB": {
-   "cik": 87347,
-   "name": "SLB N.V.",
-   "mcap": 68753457152
-  },
-  "VRT": {
-   "cik": 1674101,
-   "name": "Vertiv Holdings Co",
-   "mcap": 65645096960
-  },
-  "TAK": {
-   "cik": 1395064,
-   "name": "Takeda Pharmaceutical Company Limited",
-   "mcap": 70543343616
-  },
   "CI": {
    "cik": 1739940,
    "name": "The Cigna Group",
-   "mcap": 69912502272
-  },
-  "AON": {
-   "cik": 315293,
-   "name": "Aon plc",
-   "mcap": 68204294144
-  },
-  "APO": {
-   "cik": 1858681,
-   "name": "Apollo Global Management, Inc.",
-   "mcap": 66270150656
-  },
-  "LYG": {
-   "cik": 1160106,
-   "name": "Lloyds Banking Group plc",
-   "mcap": 66790727680
+   "mcap": 69904596992
   },
   "GM": {
    "cik": 1467858,
    "name": "General Motors Company",
    "mcap": 68943298560
   },
-  "MFC": {
-   "cik": 1086888,
-   "name": "Manulife Financial Corporation",
-   "mcap": 66183028736
+  "TRP": {
+   "cik": 1232384,
+   "name": "TC Energy Corporation",
+   "mcap": 68923301888
+  },
+  "ASX": {
+   "cik": 1122411,
+   "name": "ASE Technology Holding Co., Ltd.",
+   "mcap": 68920451072
   },
   "TDG": {
    "cik": 1260221,
    "name": "TransDigm Group Incorporated",
-   "mcap": 68841062400
+   "mcap": 68877082624
   },
-  "TRP": {
-   "cik": 1232384,
-   "name": "TC Energy Corporation",
-   "mcap": 68954554368
+  "BCS": {
+   "cik": 312069,
+   "name": "Barclays PLC",
+   "mcap": 68811341824
   },
-  "AEP": {
-   "cik": 4904,
-   "name": "American Electric Power Company, Inc.",
-   "mcap": 67559383040
-  },
-  "APD": {
-   "cik": 2969,
-   "name": "Air Products and Chemicals, Inc.",
-   "mcap": 66325889024
-  },
-  "COR": {
-   "cik": 1140859,
-   "name": "Cencora, Inc.",
-   "mcap": 68313026560
-  },
-  "GWW": {
-   "cik": 277135,
-   "name": "W.W. Grainger, Inc.",
-   "mcap": 66866987008
+  "SLB": {
+   "cik": 87347,
+   "name": "SLB N.V.",
+   "mcap": 68753457152
   },
   "NTES": {
    "cik": 1110646,
    "name": "NetEase, Inc.",
    "mcap": 68474064896
   },
+  "COR": {
+   "cik": 1140859,
+   "name": "Cencora, Inc.",
+   "mcap": 68291129344
+  },
+  "AON": {
+   "cik": 315293,
+   "name": "Aon plc",
+   "mcap": 68208533504
+  },
+  "AEP": {
+   "cik": 4904,
+   "name": "American Electric Power Company, Inc.",
+   "mcap": 67559383040
+  },
+  "LYG": {
+   "cik": 1160106,
+   "name": "Lloyds Banking Group plc",
+   "mcap": 66932531200
+  },
+  "GWW": {
+   "cik": 277135,
+   "name": "W.W. Grainger, Inc.",
+   "mcap": 66881032192
+  },
+  "APD": {
+   "cik": 2969,
+   "name": "Air Products and Chemicals, Inc.",
+   "mcap": 66324774912
+  },
+  "APO": {
+   "cik": 1858681,
+   "name": "Apollo Global Management, Inc.",
+   "mcap": 66270150656
+  },
+  "MFC": {
+   "cik": 1086888,
+   "name": "Manulife Financial Corporation",
+   "mcap": 66174787584
+  },
   "TRGP": {
    "cik": 1389170,
    "name": "Targa Resources Corp.",
-   "mcap": 65956388864
+   "mcap": 65969254400
   },
-  "HOOD": {
-   "cik": 1783879,
-   "name": "Robinhood Markets, Inc.",
-   "mcap": 62313992192
+  "VRT": {
+   "cik": 1674101,
+   "name": "Vertiv Holdings Co",
+   "mcap": 65637400576
+  },
+  "LNG": {
+   "cik": 3570,
+   "name": "Cheniere Energy, Inc.",
+   "mcap": 65516785664
+  },
+  "URI": {
+   "cik": 1067701,
+   "name": "United Rentals, Inc.",
+   "mcap": 64939352064
+  },
+  "ALL": {
+   "cik": 899051,
+   "name": "The Allstate Corporation",
+   "mcap": 64468017152
+  },
+  "KMB": {
+   "cik": 55785,
+   "name": "Kimberly-Clark Corporation",
+   "mcap": 63681085440
+  },
+  "NXPI": {
+   "cik": 1413447,
+   "name": "NXP Semiconductors N.V.",
+   "mcap": 63330832384
   },
   "DDOG": {
    "cik": 1561550,
@@ -1301,310 +1311,260 @@
    "name": "Monolithic Power Systems, Inc.",
    "mcap": 62884384768
   },
-  "NXPI": {
-   "cik": 1413447,
-   "name": "NXP Semiconductors N.V.",
-   "mcap": 63330832384
-  },
-  "LNG": {
-   "cik": 3570,
-   "name": "Cheniere Energy, Inc.",
-   "mcap": 65516785664
+  "HOOD": {
+   "cik": 1783879,
+   "name": "Robinhood Markets, Inc.",
+   "mcap": 62313992192
   },
   "DLR": {
    "cik": 1297996,
    "name": "Digital Realty Trust, Inc.",
-   "mcap": 62308847616
-  },
-  "KMB": {
-   "cik": 55785,
-   "name": "Kimberly-Clark Corporation",
-   "mcap": 63681085440
-  },
-  "ALL": {
-   "cik": 899051,
-   "name": "The Allstate Corporation",
-   "mcap": 64443273216
-  },
-  "WPM": {
-   "cik": 1323404,
-   "name": "Wheaton Precious Metals Corp.",
-   "mcap": 60311748608
+   "mcap": 62291525632
   },
   "NDAQ": {
    "cik": 1120193,
    "name": "Nasdaq, Inc.",
    "mcap": 62250172416
   },
-  "CRH": {
-   "cik": 849395,
-   "name": "CRH plc",
-   "mcap": 59551522816
-  },
   "BSX": {
    "cik": 885725,
    "name": "Boston Scientific Corporation",
    "mcap": 61921501184
   },
-  "NU": {
-   "cik": 1691493,
-   "name": "Nu Holdings Ltd.",
-   "mcap": 59199463424
+  "CAH": {
+   "cik": 721371,
+   "name": "Cardinal Health, Inc.",
+   "mcap": 61905326080
   },
   "PSA": {
    "cik": 1393311,
    "name": "Public Storage",
-   "mcap": 61749891072
-  },
-  "MET": {
-   "cik": 1099219,
-   "name": "MetLife, Inc.",
-   "mcap": 57559011328
-  },
-  "HPE": {
-   "cik": 1645590,
-   "name": "Hewlett Packard Enterprise Company",
-   "mcap": 57548681216
+   "mcap": 61757366272
   },
   "ROST": {
    "cik": 745732,
    "name": "Ross Stores, Inc.",
    "mcap": 60415225856
   },
-  "CAH": {
-   "cik": 721371,
-   "name": "Cardinal Health, Inc.",
-   "mcap": 61897244672
+  "EW": {
+   "cik": 1099800,
+   "name": "Edwards Lifesciences Corporation",
+   "mcap": 60409499648
   },
-  "AFL": {
-   "cik": 4977,
-   "name": "Aflac Incorporated",
-   "mcap": 59244036096
+  "WPM": {
+   "cik": 1323404,
+   "name": "Wheaton Precious Metals Corp.",
+   "mcap": 60339007488
+  },
+  "MPLX": {
+   "cik": 1552000,
+   "name": "MPLX LP",
+   "mcap": 59606507520
+  },
+  "CRH": {
+   "cik": 849395,
+   "name": "CRH plc",
+   "mcap": 59551453184
   },
   "FAST": {
    "cik": 815556,
    "name": "Fastenal Company",
    "mcap": 59304013824
   },
+  "AFL": {
+   "cik": 4977,
+   "name": "Aflac Incorporated",
+   "mcap": 59239088128
+  },
+  "NU": {
+   "cik": 1691493,
+   "name": "Nu Holdings Ltd.",
+   "mcap": 59175268352
+  },
   "NWG": {
    "cik": 844150,
    "name": "NatWest Group plc",
-   "mcap": 58866298880
-  },
-  "EW": {
-   "cik": 1099800,
-   "name": "Edwards Lifesciences Corporation",
-   "mcap": 60398002176
+   "mcap": 58826842112
   },
   "DB": {
    "cik": 1159508,
    "name": "Deutsche Bank Aktiengesellschaft",
    "mcap": 58387570688
   },
+  "OKE": {
+   "cik": 1039684,
+   "name": "ONEOK, Inc.",
+   "mcap": 58096009216
+  },
   "CMI": {
    "cik": 26172,
    "name": "Cummins Inc.",
-   "mcap": 57887981568
+   "mcap": 57898938368
+  },
+  "D": {
+   "cik": 715957,
+   "name": "Dominion Energy, Inc.",
+   "mcap": 57761103872
+  },
+  "HPE": {
+   "cik": 1645590,
+   "name": "Hewlett Packard Enterprise Company",
+   "mcap": 57588158464
+  },
+  "MET": {
+   "cik": 1099219,
+   "name": "MetLife, Inc.",
+   "mcap": 57540157440
   },
   "TEL": {
    "cik": 1385157,
    "name": "TE Connectivity plc",
    "mcap": 57043726336
   },
-  "B": {
-   "cik": 756894,
-   "name": "Barrick Mining Corporation",
-   "mcap": 56790429696
+  "IMO": {
+   "cik": 49938,
+   "name": "Imperial Oil Limited",
+   "mcap": 56990703616
   },
   "NUE": {
    "cik": 73309,
    "name": "Nucor Corporation",
-   "mcap": 56881631232
+   "mcap": 56895127552
   },
-  "MPLX": {
-   "cik": 1552000,
-   "name": "MPLX LP",
-   "mcap": 59596382208
+  "DEO": {
+   "cik": 835403,
+   "name": "Diageo plc",
+   "mcap": 56828375040
   },
-  "D": {
-   "cik": 715957,
-   "name": "Dominion Energy, Inc.",
-   "mcap": 57765502976
-  },
-  "OKE": {
-   "cik": 1039684,
-   "name": "ONEOK, Inc.",
-   "mcap": 58102312960
-  },
-  "IMO": {
-   "cik": 49938,
-   "name": "Imperial Oil Limited",
-   "mcap": 57000144896
+  "B": {
+   "cik": 756894,
+   "name": "Barrick Mining Corporation",
+   "mcap": 56790429696
   },
   "PCAR": {
    "cik": 75362,
    "name": "PACCAR Inc",
    "mcap": 56204443648
   },
-  "DEO": {
-   "cik": 835403,
-   "name": "Diageo plc",
-   "mcap": 56811692032
-  },
-  "BDX": {
-   "cik": 10795,
-   "name": "Becton, Dickinson and Company",
-   "mcap": 55687237632
-  },
-  "BE": {
-   "cik": 1664703,
-   "name": "Bloom Energy Corporation",
-   "mcap": 53324644352
+  "O": {
+   "cik": 726728,
+   "name": "Realty Income Corporation",
+   "mcap": 55876042752
   },
   "IDXX": {
    "cik": 874716,
    "name": "IDEXX Laboratories, Inc.",
    "mcap": 55748374528
   },
-  "O": {
-   "cik": 726728,
-   "name": "Realty Income Corporation",
-   "mcap": 55876042752
+  "BDX": {
+   "cik": 10795,
+   "name": "Becton, Dickinson and Company",
+   "mcap": 55657414656
   },
   "GRMN": {
    "cik": 1121788,
    "name": "Garmin Ltd.",
-   "mcap": 53577003008
+   "mcap": 53553881088
+  },
+  "BIP": {
+   "cik": 2155396,
+   "name": "Brookfield Infrastructure Partners Inc.",
+   "mcap": 53440151552
+  },
+  "BE": {
+   "cik": 1664703,
+   "name": "Bloom Energy Corporation",
+   "mcap": 53309857792
+  },
+  "INFY": {
+   "cik": 1067491,
+   "name": "Infosys Limited",
+   "mcap": 52739596288
+  },
+  "DAL": {
+   "cik": 27904,
+   "name": "Delta Air Lines, Inc.",
+   "mcap": 52738260992
   },
   "OXY": {
    "cik": 797468,
    "name": "Occidental Petroleum Corporation",
    "mcap": 52574466048
   },
-  "HONA": {
-   "cik": 2089271,
-   "name": "Honeywell Aerospace Inc.",
-   "mcap": 51872747520
-  },
-  "AME": {
-   "cik": 1037868,
-   "name": "AMETEK, Inc.",
-   "mcap": 51463544832
-  },
-  "INFY": {
-   "cik": 1067491,
-   "name": "Infosys Limited",
-   "mcap": 52780101632
-  },
-  "DAL": {
-   "cik": 27904,
-   "name": "Delta Air Lines, Inc.",
-   "mcap": 52744835072
-  },
-  "SRE": {
-   "cik": 1032208,
-   "name": "Sempra",
-   "mcap": 51610038272
+  "CCEP": {
+   "cik": 1650107,
+   "name": "Coca-Cola Europacific Partners PLC",
+   "mcap": 52296757248
   },
   "MDLN": {
    "cik": 2046386,
    "name": "Medline Inc.",
    "mcap": 52096536576
   },
-  "CCEP": {
-   "cik": 1650107,
-   "name": "Coca-Cola Europacific Partners PLC",
-   "mcap": 52296757248
+  "HONA": {
+   "cik": 2089271,
+   "name": "Honeywell Aerospace Inc.",
+   "mcap": 51872747520
+  },
+  "SRE": {
+   "cik": 1032208,
+   "name": "Sempra",
+   "mcap": 51603496960
+  },
+  "AME": {
+   "cik": 1037868,
+   "name": "AMETEK, Inc.",
+   "mcap": 51463544832
   },
   "TFC": {
    "cik": 92230,
    "name": "Truist Financial Corporation",
-   "mcap": 51475079168
-  },
-  "LITE": {
-   "cik": 1633978,
-   "name": "Lumentum Holdings Inc.",
-   "mcap": 50112479232
-  },
-  "BIP": {
-   "cik": 2155396,
-   "name": "Brookfield Infrastructure Partners Inc.",
-   "mcap": 53451386880
-  },
-  "FNV": {
-   "cik": 1456346,
-   "name": "Franco-Nevada Corporation",
-   "mcap": 49637535744
-  },
-  "NKE": {
-   "cik": 320187,
-   "name": "NIKE, Inc.",
-   "mcap": 50641604608
-  },
-  "CVE": {
-   "cik": 1475260,
-   "name": "Cenovus Energy Inc.",
-   "mcap": 50499547136
-  },
-  "CMG": {
-   "cik": 1058090,
-   "name": "Chipotle Mexican Grill, Inc.",
-   "mcap": 49852661760
-  },
-  "A": {
-   "cik": 1090872,
-   "name": "Agilent Technologies, Inc.",
-   "mcap": 49791516672
-  },
-  "ONC": {
-   "cik": 1651308,
-   "name": "BeOne Medicines AG",
-   "mcap": 50235490304
-  },
-  "ETR": {
-   "cik": 65984,
-   "name": "Entergy Corporation",
-   "mcap": 49928155136
-  },
-  "KEYS": {
-   "cik": 1601046,
-   "name": "Keysight Technologies, Inc.",
-   "mcap": 48900620288
+   "mcap": 51451109376
   },
   "HUM": {
    "cik": 49071,
    "name": "Humana Inc.",
-   "mcap": 51037876224
+   "mcap": 51073904640
   },
-  "XEL": {
-   "cik": 72903,
-   "name": "Xcel Energy Inc.",
-   "mcap": 50002018304
+  "VMRK": {
+   "cik": 906107,
+   "name": "AvalonBay Communities, Inc.",
+   "mcap": 50950754304
+  },
+  "NKE": {
+   "cik": 320187,
+   "name": "NIKE, Inc.",
+   "mcap": 50634178560
+  },
+  "CVE": {
+   "cik": 1475260,
+   "name": "Cenovus Energy Inc.",
+   "mcap": 50481160192
   },
   "FANG": {
    "cik": 1539838,
    "name": "Diamondback Energy, Inc.",
    "mcap": 50389794816
   },
-  "VMRK": {
-   "cik": 906107,
-   "name": "AvalonBay Communities, Inc.",
-   "mcap": 50958495744
+  "AZO": {
+   "cik": 866787,
+   "name": "AutoZone, Inc.",
+   "mcap": 50384105472
   },
-  "FERG": {
-   "cik": 2011641,
-   "name": "Ferguson Enterprises Inc.",
-   "mcap": 47302545408
+  "ONC": {
+   "cik": 1651308,
+   "name": "BeOne Medicines AG",
+   "mcap": 50235490304
   },
-  "HEI": {
-   "cik": 46619,
-   "name": "HEICO Corporation",
-   "mcap": 49437786112
+  "LITE": {
+   "cik": 1633978,
+   "name": "Lumentum Holdings Inc.",
+   "mcap": 50112479232
   },
-  "RBLX": {
-   "cik": 1315098,
-   "name": "Roblox Corporation",
-   "mcap": 49931739136
+  "XEL": {
+   "cik": 72903,
+   "name": "Xcel Energy Inc.",
+   "mcap": 50002018304
   }
  }
 }
