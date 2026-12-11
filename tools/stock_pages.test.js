@@ -159,3 +159,47 @@ test('EN stock title and meta stay within SERP length', () => {
     assert.match(desc, new RegExp('\\$' + x.t.replace('.', '\\.')));
   }
 });
+
+const { settledHistory, historyMarkup, ledgerMarkup } = require('./stock_pages.js');
+
+const FT = {
+  from: '2026-10-06', horizon: 10,
+  rows: [
+    { ticker: 'NVDA', side: 'bull', signal: '2026-10-06', entry: '2026-10-07', exit: '2026-10-21', ret: 0.05, qqq: 0.01, spy: 0.008, xs: 0.04, xs_spy: 0.042 },
+    { ticker: 'NVDA', side: 'bear', signal: '2026-11-02', entry: '2026-11-03', exit: '2026-11-17', ret: -0.03, qqq: 0.005, spy: 0.004, xs: 0.035, xs_spy: 0.034 },
+    { ticker: 'NVDA', side: 'bull', signal: '2026-11-25', entry: '2026-11-25', exit: '2026-12-10', ret: -0.02, qqq: 0.01, spy: 0.01, xs: -0.03, xs_spy: -0.03 },
+    { ticker: 'AMD', side: 'bull', signal: '2026-11-25', entry: '2026-11-25', exit: '2026-12-10', ret: 0.1, qqq: 0.01, spy: 0.01, xs: 0.09, xs_spy: 0.09 },
+    { ticker: 'NVDA', side: 'bull', signal: 'bad', xs: null },
+  ],
+};
+
+test('settledHistory: only this ticker, settled rows, newest first', () => {
+  const rows = settledHistory(FT, 'NVDA');
+  assert.deepEqual(rows.map(r => r.signal), ['2026-11-25', '2026-11-02', '2026-10-06']);
+  assert.deepEqual(settledHistory(FT, 'ZZZZ'), []);
+  assert.deepEqual(settledHistory(null, 'NVDA'), []);
+});
+
+test('historyMarkup: zh table with summary, direction and QQQ/SPY excess', () => {
+  const html = historyMarkup('zh', 'NVDA', FT);
+  assert.match(html, /\$NVDA 共同看好／看淡歷史成績/);
+  assert.match(html, /共 3 次/);
+  assert.match(html, /共同看好 2 次、共同看淡 1 次/);
+  assert.match(html, /跑贏 2\/3 次/);
+  assert.match(html, /2026-11-25/);
+  assert.match(html, /-3\.0%/);
+  assert.match(html, /相對 QQQ/);
+  assert.match(html, /相對 SPY/);
+  assert.match(html, /不構成投資建議/);
+  assert.equal(historyMarkup('zh', 'ZZZZ', FT), '');
+});
+
+test('historyMarkup: en table; ledger embeds history before the pay CTA', () => {
+  const html = historyMarkup('en', 'NVDA', FT);
+  assert.match(html, /consensus history and follow-through/);
+  assert.match(html, /Consensus bearish/);
+  assert.match(html, /vs QQQ/);
+  const ledger = ledgerMarkup('zh', 'NVDA', FT);
+  assert.ok(ledger.indexOf('class="ct-history"') > -1);
+  assert.ok(ledger.indexOf('class="ct-history"') < ledger.indexOf('class="ct-ledger-btn"'));
+});
