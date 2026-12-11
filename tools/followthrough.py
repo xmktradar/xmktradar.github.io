@@ -186,7 +186,9 @@ def main():
         "updated_hkt": now,
         "bull": bull,
         "bear": block("bear"),
-        "rows": [{k: r[k] for k in ("ticker", "side", "signal", "entry", "exit", "ret", "qqq", "spy", "xs", "xs_spy") if k in r} for r in show[:40]],
+        # All settled episodes, newest first: stock pages render each ticker's
+        # full consensus history from these rows (tools/stock_pages.js).
+        "rows": [{k: r[k] for k in ("ticker", "side", "signal", "entry", "exit", "ret", "qqq", "spy", "xs", "xs_spy") if k in r} for r in show],
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("follow-through", out["as_of"], "bull", bull["settled"], "bear", out["bear"]["settled"])
