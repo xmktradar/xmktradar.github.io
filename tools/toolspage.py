@@ -80,8 +80,8 @@ def with_utm(url, campaign):
     return f"{url}{join}utm_source=thecrowdtape&utm_medium=tools&utm_campaign={campaign}"
 
 def stockrover(html, url):
-    """Fill Stock Rover placeholders; hide the card when the URL is empty."""
-    url = with_utm((url or '').strip(), 'stockrover')
+    """Fill Stock Rover placeholders. Use the affiliate tracking URL exactly as stored."""
+    url = (url or '').strip()
     if url:
         return html.replace('{{sr_hidden}}', '').replace('{{sr_href}}', html_lib.escape(url, quote=True))
     return html.replace('{{sr_hidden}}', ' hidden').replace('{{sr_href}}', '')
