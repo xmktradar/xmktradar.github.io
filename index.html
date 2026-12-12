@@ -1090,7 +1090,7 @@ const D=JSON.parse(document.getElementById('dash-data').textContent);
 if(!D.prices)D.prices={};if(!D.accounts)D.accounts={};if(!D.posts)D.posts=[];if(!D.intraday)D.intraday={};if(!D.avmini)D.avmini={};if(!D.quotes)D.quotes={};
 const DAY=864e5, MIN_POSTS=D.meta.min_daily_posts||8, HANDLES=D.meta.handles||[];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const S_OF={'看好':'bull','看淡':'bear','中性':'neu'};
+const S_OF={'睇好':'bull','睇淡':'bear','看好':'bull','看淡':'bear','中性':'neu'}; // keys are stored data values, not display labels
 const SLABEL={bull:'看好',bear:'看淡',neu:'中性',none:'未表態'};
 const SCHAR={bull:'多',bear:'空',neu:'中',none:'?'};
 const TRADE_RE=/買進|買入|賣出|加倉|減倉|持倉|持有|建倉|平倉|清倉|資金|流入|流出|部位|倉位|增發/;
@@ -1996,7 +1996,7 @@ function macroHtml(){if(!MAC)return `<section class="c12 mk live-only" aria-labe
  return `<section class="c12 mk live-only" aria-label="大市背景"><div class="mk-top"><b>大市背景</b></div>${MAC.rows.length?`<div class="mk-row">${MAC.rows.map(cell).join('')}</div>`:''}${tapeHtml()}${ev?`<div class="mk-ev">${ev}</div>`:''}</section>`}
 
 // ---------- 今日重點卡（design/highlights-cards 結構）：文字逐字照錄，數字自動加粗 ----------
-const toneCls=t=>{t=t||'';const k=/^(看好|看好|看好|偏多|Bullish)/i.test(t)?'bull':/^(看淡|看淡|看淡|偏空|Bearish)/i.test(t)?'bear':'neu';return k+(k!=='neu'&&/條件|conditional/i.test(t)?' cond':'')};
+const toneCls=t=>{t=t||'';const k=/^(看好|睇好|看多|偏多|Bullish)/i.test(t)?'bull':/^(看淡|睇淡|看空|偏空|Bearish)/i.test(t)?'bear':'neu';return k+(k!=='neu'&&/條件|conditional/i.test(t)?' cond':'')};
 
 function hlTicker(t){const c=UNC(t)?null:closes(t);const loading=pxLoading(t);let svg='<svg class="empty" viewBox="0 0 120 28" aria-hidden="true"></svg>',chg=`<span class="nopx">${UNC(t)?'代號未確認':loading?uiText('載入中…','Loading…'):pxFailed(t)?uiText('股價載入失敗，請重新整理頁面。','Prices failed to load. Please refresh the page.'):'無股價資料'}</span>`;
  if(c){const lim=new Date(Date.parse(c[c.length-1][0])-28*DAY).toISOString().slice(0,10);const r=c.filter(x=>x[0]>=lim);const v=r.map(x=>x[1]);
