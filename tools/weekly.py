@@ -498,7 +498,7 @@ ZH = {
     'zh_current': 'aria-current="page"', 'en_current': '',
     'title': '週報・潛力觀察｜The Crowd Tape',
     'desc': '星期一電郵有週報，另加最多八隻做多的名字。上週新列入看好，上一次看好之後跑贏 QQQ，也跑贏 SPY。名稱只寫在電郵。每月 USD 5。不是投資建議。',
-    'nav_label': '網站', 'lang_label': '語言', 'nav_tools': '工具', 'nav_support': '支持我們', 'nav_news': '電子報', 'aff_tag': '推廣',
+    'nav_label': '網站', 'lang_label': '語言', 'nav_home': '今日共識', 'nav_weekly': '週報', 'nav_about': '關於', 'nav_privacy': '私隱政策', 'nav_terms': '使用條款', 'nav_tools': '工具', 'nav_support': '支持我們', 'nav_news': '電子報', 'aff_tag': '推廣',
     'futu_link': ' · <a href="https://invest.futuhk.com/invite-centre_share?lang=zh-hk&invite_code=MMKAXKFN&inviter=15056112&channel=1287&subchannel=1&global_content=%7B%22promote_content%22%3A%2230%22%2C%22promote_id%22%3A16069%2C%22promote_type%22%3A1%2C%22sub_promote_id%22%3A14%2C%22invite%22%3A15056112%7D" rel="sponsored nofollow noopener" target="_blank" data-tool="futu">富途牛牛 <span class="aff-tag">推廣</span></a>',
     'h1': '週報・潛力觀察',
     'checkout_ok': '訂閱已完成。下星期一早上開始收到週報，以及最多八隻潛力觀察。',
@@ -510,6 +510,12 @@ ZH = {
     'cta': '訂週報・潛力觀察，首 14 日免費試用，其後每月 USD 5（隨時可取消）',
     'pricing_note': '月費 USD 5，或年費 USD 50（年費付款連結準備中，現時先以月費訂閱）。首 14 日免費試用，試用期內取消不收費。',
     'trust_line': '首 14 日免費試用・Stripe 安全付款・隨時取消・取消後用到期日',
+    'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">常見問題</h2>'
+    '<h3>共識係咩？</h3><p>網站追蹤 500 個美股相關帳號，統計佢哋共同看好／看淡邊啲股票。共識係群眾意見統計，唔係買賣訊號。</p>'
+    '<h3>幾耐更新一次？</h3><p>網站每 8 小時重建一次，香港時間約 03:00、11:00、19:00 更新。</p>'
+    '<h3>試用同取消點運作？</h3><p>首 14 日免費試用，試用期內取消不收費；其後每月 USD 5，隨時取消，取消後用到期日。付款由 Stripe 處理。</p>'
+    '<h3>持倉資料點用？</h3><p>只用嚟寄持倉對照電郵，唔會出售；想刪除可電郵 grokbottimli@gmail.com。</p>'
+    '<h3>係投資建議嗎？</h3><p>唔係。所有內容只供參考，唔構成投資建議，買賣決定同風險由你自己承擔。</p></section>',
     'cmp_h': '免費同付費有咩分別',
     'cmp_free_h': '免費', 'cmp_paid_h': '付費週報（每月 USD 5／每年 USD 50）',
     'cmp_r1': '今日共同看好／看淡名單', 'cmp_r1f': '✓', 'cmp_r1p': '✓',
@@ -579,7 +585,7 @@ EN = {
     'zh_current': '', 'en_current': 'aria-current="page"',
     'title': 'Weekly brief and names to watch | The Crowd Tape',
     'desc': 'Monday\'s email is a written brief plus at most eight bullish names. Newly listed as bullish last week, after the previous bullish call beat QQQ and also beat SPY. Tickers are only in the email. USD 5 a month. Not investment advice.',
-    'nav_label': 'Site', 'lang_label': 'Language', 'nav_tools': 'Tools', 'nav_support': 'Support', 'nav_news': 'Newsletter', 'aff_tag': 'Affiliate',
+    'nav_label': 'Site', 'lang_label': 'Language', 'nav_home': 'Today', 'nav_weekly': 'Weekly', 'nav_about': 'About', 'nav_privacy': 'Privacy', 'nav_terms': 'Terms', 'nav_tools': 'Tools', 'nav_support': 'Support', 'nav_news': 'Newsletter', 'aff_tag': 'Affiliate',
     'futu_link': '',
     'h1': 'Weekly brief and names to watch',
     'checkout_ok': 'You are subscribed. From next Monday morning you get the brief, plus at most eight names to watch.',
@@ -591,6 +597,12 @@ EN = {
     'cta': 'Get the Monday brief — 14-day free trial, then USD 5 a month (cancel any time)',
     'pricing_note': 'USD 5/month, or USD 50/year (annual checkout link coming soon; subscribe monthly for now). 14-day free trial — cancel during the trial and pay nothing.',
     'trust_line': '14-day free trial · Secure payment by Stripe · Cancel any time · Access runs to the end of the paid period',
+    'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2>'
+    '<h3>What is the consensus?</h3><p>We track 500 US-stock accounts and count which stocks they jointly favour or oppose. It is a crowd-opinion statistic, not a buy or sell signal.</p>'
+    '<h3>How often is it updated?</h3><p>The site rebuilds every 8 hours, at about 03:00, 11:00 and 19:00 Hong Kong time.</p>'
+    '<h3>How do the trial and cancellation work?</h3><p>14-day free trial; cancel during the trial and pay nothing. Then USD 5 a month, cancel any time, access runs to the end of the paid period. Payments are handled by Stripe.</p>'
+    '<h3>How are my holdings used?</h3><p>Only to send your holdings comparison email. Never sold. Email grokbottimli@gmail.com to have them deleted.</p>'
+    '<h3>Is this investment advice?</h3><p>No. Everything here is for reference only and is not investment advice. Your decisions and risks are your own.</p></section>',
     'cmp_h': 'Free vs paid',
     'cmp_free_h': 'Free', 'cmp_paid_h': 'Paid brief (USD 5/month or USD 50/year)',
     'cmp_r1': "Today's jointly bullish / bearish list", 'cmp_r1f': '✓', 'cmp_r1p': '✓',

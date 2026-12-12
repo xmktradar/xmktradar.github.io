@@ -1100,6 +1100,11 @@
     "分析師為每則貼文的每隻股票標示四種立場之一：看好、看淡、中性、未表態，頁面上顯示為看好、看淡、中性、未表態。頁面按個股讀取這個逐股立場，不用整篇貼文的單一立場。若貼文沒有逐股立場、只有整篇的看好、看淡或中性，才把整篇立場套用到文內每隻股票，並以星號標明。共同看好是指在當日資料窗內，至少 2 個帳號對該已確認美股的最新立場是看好，而且沒有帳號看淡；共同看淡則相反。若同時有帳號看好、有帳號看淡，就列為分歧，不算共同看好或共同看淡。某個帳號類別若標成不計入共識，該類不參與；目前 6 類都計入。中性與未表態不會單獨構成共同看好或共同看淡。": "The analyst labels each ticker in a post as one of four stances: bullish, bearish, neutral or no stance. The page reads that per-ticker stance and does not use one stance for the whole post. Only when a post has no per-ticker stance, and the whole post is bullish, bearish or neutral, is that whole-post stance applied to each ticker in the post and marked with a star. Joint bullish means that, inside the day's data window, at least 2 accounts' latest stance on that confirmed US stock is bullish and no account is bearish. Joint bearish is the reverse. If some accounts are bullish and some are bearish, the ticker is a split and is not a joint call. A category marked as excluded from consensus does not take part; all 6 categories currently take part. Neutral and no-stance do not by themselves make a joint call."
   },
   "support": {
+    "關於": "About",
+    "週報": "Weekly",
+    "今日共識": "Today",
+    "使用條款": "Terms",
+    "私隱政策": "Privacy",
     "工具": "Tools",
     "網站": "Site",
     "推廣": "Promotion",
@@ -1130,6 +1135,8 @@
     "請完成驗證後再試。": "Please complete the captcha and try again."
   },
   "advertise": {
+    "使用條款": "Terms",
+    "私隱政策": "Privacy",
     "工具": "Tools",
     "網站": "Site",
     "推廣": "Promotion",
@@ -1198,6 +1205,11 @@
     "以下數字係 {updated} 嘅快照，唔係即時流量；未有新數字前，唔好當今日表現。": "The figures below are a snapshot from {updated}, not live traffic; until newer figures are published, do not treat them as today's performance."
   },
   "toolspage": {
+    "關於": "About",
+    "週報": "Weekly",
+    "今日共識": "Today",
+    "使用條款": "Terms",
+    "私隱政策": "Privacy",
     "工具": "Tools",
     "網站": "Site",
     "推廣": "Promotion",
@@ -1270,6 +1282,8 @@
     "請完成驗證後再試。": "Please complete the captcha and try again."
   },
   "about": {
+    "使用條款": "Terms",
+    "私隱政策": "Privacy",
     "工具": "Tools",
     "網站": "Site",
     "推廣": "Promotion",
@@ -1298,6 +1312,11 @@
     "我係 Tim，喺香港整緊 The Crowd Tape。網站追蹤 500 個帳號，每 8 小時更新；已結算成績會照公開，跑輸都唔收埋，等你自己判斷值唔值得跟進。": "I'm Tim, building The Crowd Tape in Hong Kong. The site tracks 500 accounts and updates every 8 hours; settled results are published as they are, including the losing ones, so you can judge for yourself whether it is worth following."
   },
   "newsletter": {
+    "關於": "About",
+    "週報": "Weekly",
+    "今日共識": "Today",
+    "使用條款": "Terms",
+    "私隱政策": "Privacy",
     "工具": "Tools",
     "網站": "Site",
     "推廣": "Promotion",

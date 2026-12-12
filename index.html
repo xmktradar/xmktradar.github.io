@@ -1517,7 +1517,7 @@ function ruxTk(t){const bits=[esc(t)].concat((FLAGS[t]||[]).map(flagText).filter
 /*RUX-END*/
 function stanceList(w,tks,accs){const SHOW=10,K=['bull','bear','neu','none'];
  const rows=tks.map(t=>{const g={bull:[],bear:[],neu:[],none:[]};accs.forEach(a=>{const x=latest(a,t,w.from,w.to);if(x)g[x.s].push({a,x})});return {t,g,n:K.reduce((s,k)=>s+g[k].length,0)}}).filter(r=>r.n).sort((x,y)=>y.n-x.n||(y.g.bull.length+y.g.bear.length)-(x.g.bull.length+x.g.bear.length)||x.t.localeCompare(y.t));
- const av=h=>avImg(h,'sx-av').replace('<img ',`<img loading="lazy" title="@${esc(h)}" `);
+ const av=h=>avImg(h,'sx-av').replace('<img ',`<img loading="lazy" alt="" title="@${esc(h)}" `);
  const why=(a,x)=>esc(x.why.replace(new RegExp('^\\s*@?'+a.replace(/[^A-Za-z0-9_]/g,'')+'\\s*[:\\uFF1A]\\s*','i'),''));
  const whyLine=r=>{const rs=ruxReasonOf(K.flatMap(k=>r.g[k]).map(({x})=>({s:x.s,why:x.why})),r.t);const one=(side,c)=>rs[side]?`<span><b class="${c}">${SLABEL[side]}理由</b>：${rs[side].label}（${rs[side].n} 則）「${esc(rs[side].ex)}」</span>`:'';const h=[one('bull','up'),one('bear','dn')].filter(Boolean);return h.length?`<div class="sx-r1">${h.join('<i>｜</i>')}</div>`:''};
  const row=(r,i)=>{const {g,n}=r,b=g.bull.length,e=g.bear.length;const cls=[i>=SHOW?'x':'',b&&e?'split':'',b>=2?'mbull':'',e>=2?'mbear':''].filter(Boolean).join(' ');
@@ -1926,7 +1926,7 @@ function openDive(t){
  <div class="grid">
   <section class="c4 panel"><h2>追蹤帳號的觀點分布 <span class="sub">${cards.length} 個帳號提及過・以最新一則計</span></h2>${distBar(cnt)}<div style="margin-top:10px">${legend}</div>
    <div class="kpis k4" style="margin-top:12px"><div class="kpi"><div class="l">看好</div><div class="v up">${cnt.bull}</div></div><div class="kpi"><div class="l">中性</div><div class="v">${cnt.neu}</div></div><div class="kpi"><div class="l">未表態</div><div class="v">${cnt.none}</div></div><div class="kpi"><div class="l">看淡</div><div class="v dn">${cnt.bear}</div></div></div>
-   ${cards.length?`<div class="sx-avs sd-avs">${['bull','bear','neu','none'].map(k=>{const g=recent.filter(y=>y.x.s===k);return g.length?`<span class="g"><span class="lb ${k==='bull'?'b':k==='bear'?'r':''}">${SLABEL[k]} ${g.length}</span>${g.map(y=>`<a href="#sv-${esc(y.a)}" onclick="var c=document.getElementById('sv-${esc(y.a)}');if(c){var d=c.closest('details');if(d)d.open=true}">${avImg(y.a,'sx-av').replace('<img ',`<img loading="lazy" title="@${esc(y.a)}" `)}</a>`).join('')}</span>`:''}).join('')}</div><p class="note" style="margin-bottom:0">點頭像查看該帳號的最新觀點</p>`:''}</section>
+   ${cards.length?`<div class="sx-avs sd-avs">${['bull','bear','neu','none'].map(k=>{const g=recent.filter(y=>y.x.s===k);return g.length?`<span class="g"><span class="lb ${k==='bull'?'b':k==='bear'?'r':''}">${SLABEL[k]} ${g.length}</span>${g.map(y=>`<a href="#sv-${esc(y.a)}" onclick="var c=document.getElementById('sv-${esc(y.a)}');if(c){var d=c.closest('details');if(d)d.open=true}">${avImg(y.a,'sx-av').replace('<img ',`<img loading="lazy" alt="" title="@${esc(y.a)}" `)}</a>`).join('')}</span>`:''}).join('')}</div><p class="note" style="margin-bottom:0">點頭像查看該帳號的最新觀點</p>`:''}</section>
   <section class="c8 panel"><h2>共識與分歧 <span class="sub">近 14 天的推論依據（分析師標示）與觀點</span></h2><div class="grid" style="gap:12px">
    <div class="c6"><div class="mod">看好理由</div><ul class="list" style="margin-top:8px">${whyList('bull')}</ul></div>
    <div class="c6"><div class="mod">看淡理由</div><ul class="list" style="margin-top:8px">${whyList('bear')}</ul></div></div>
