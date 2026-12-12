@@ -1,3 +1,4 @@
+# TODO: restore 14-day free-trial copy once Stripe trial is confirmed enabled on the payment link.
 """Write the weekly sales page in Chinese and English.
 
 Writes zh/weekly/index.html and en/weekly/index.html. /weekly/ redirects to
@@ -507,13 +508,13 @@ ZH = {
     'get1': '你自己的持倉，最多八隻，對照這一期群眾怎麼講。沒有填的話，週報仍會寄出，只是沒有那封持倉對照。',
     'get2': '最多八隻做多的名字：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。',
     'get3': '週報本身：本週一句話、方向最齊的一隻、意見最分裂的一隻、跟上期的變化，以及整體好淡有沒有跟上 QQQ 和 SPY。收市價未核對就寫「未核」，不報勝率。',
-    'cta': '訂週報・潛力觀察，首 14 日免費試用，其後每月 USD 5（隨時可取消）',
-    'pricing_note': '月費 USD 5，或年費 USD 50（年費付款連結準備中，現時先以月費訂閱）。首 14 日免費試用，試用期內取消不收費。',
-    'trust_line': '首 14 日免費試用・Stripe 安全付款・隨時取消・取消後用到期日',
+    'cta': '訂週報・潛力觀察，每月 USD 5（隨時可取消）',
+    'pricing_note': '月費 USD 5，或年費 USD 50（年費付款連結準備中，現時先以月費訂閱）。',
+    'trust_line': 'Stripe 安全付款・隨時取消・取消後用到期日',
     'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">常見問題</h2>'
     '<h3>共識係咩？</h3><p>網站追蹤 500 個美股相關帳號，統計佢哋共同看好／看淡邊啲股票。共識係群眾意見統計，唔係買賣訊號。</p>'
     '<h3>幾耐更新一次？</h3><p>網站每 8 小時重建一次，香港時間約 03:00、11:00、19:00 更新。</p>'
-    '<h3>試用同取消點運作？</h3><p>首 14 日免費試用，試用期內取消不收費；其後每月 USD 5，隨時取消，取消後用到期日。付款由 Stripe 處理。</p>'
+    '<h3>取消點運作？</h3><p>每月 USD 5，隨時取消，取消後用到期日。付款由 Stripe 處理。</p>'
     '<h3>持倉資料點用？</h3><p>只用嚟寄持倉對照電郵，唔會出售；想刪除可電郵 grokbottimli@gmail.com。</p>'
     '<h3>係投資建議嗎？</h3><p>唔係。所有內容只供參考，唔構成投資建議，買賣決定同風險由你自己承擔。</p></section>',
     'cmp_h': '免費同付費有咩分別',
@@ -594,13 +595,13 @@ EN = {
     'get1': 'Your own holdings, up to eight, set against what the crowd said that week. If you leave them blank, the brief still goes out. You just do not get the separate holdings note.',
     'get2': 'Up to eight bullish names: newly listed as jointly bullish last week, and the previous bullish call beat QQQ and also beat SPY over ten sessions. For comparing with what you hold, not a buy list.',
     'get3': 'The brief itself: one line on the week, the most agreed name, the most divided name, the change from last issue, and whether the crowd\'s direction matched QQQ and SPY. If a close was not checked, it says so and gives no win rate.',
-    'cta': 'Get the Monday brief — 14-day free trial, then USD 5 a month (cancel any time)',
-    'pricing_note': 'USD 5/month, or USD 50/year (annual checkout link coming soon; subscribe monthly for now). 14-day free trial — cancel during the trial and pay nothing.',
-    'trust_line': '14-day free trial · Secure payment by Stripe · Cancel any time · Access runs to the end of the paid period',
+    'cta': 'Get the Monday brief — USD 5 a month (cancel any time)',
+    'pricing_note': 'USD 5/month, or USD 50/year (annual checkout link coming soon; subscribe monthly for now).',
+    'trust_line': 'Secure payment by Stripe · Cancel any time · Access runs to the end of the paid period',
     'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2>'
     '<h3>What is the consensus?</h3><p>We track 500 US-stock accounts and count which stocks they jointly favour or oppose. It is a crowd-opinion statistic, not a buy or sell signal.</p>'
     '<h3>How often is it updated?</h3><p>The site rebuilds every 8 hours, at about 03:00, 11:00 and 19:00 Hong Kong time.</p>'
-    '<h3>How do the trial and cancellation work?</h3><p>14-day free trial; cancel during the trial and pay nothing. Then USD 5 a month, cancel any time, access runs to the end of the paid period. Payments are handled by Stripe.</p>'
+    '<h3>How does cancellation work?</h3><p>USD 5 a month, cancel any time, access runs to the end of the paid period. Payments are handled by Stripe.</p>'
     '<h3>How are my holdings used?</h3><p>Only to send your holdings comparison email. Never sold. Email grokbottimli@gmail.com to have them deleted.</p>'
     '<h3>Is this investment advice?</h3><p>No. Everything here is for reference only and is not investment advice. Your decisions and risks are your own.</p></section>',
     'cmp_h': 'Free vs paid',
