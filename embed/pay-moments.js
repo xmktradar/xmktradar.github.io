@@ -14,7 +14,7 @@
   };
   var zh = (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0;
   var weeklyHref = zh ? '/zh/weekly/' : '/en/weekly/';
-  var weeklyCta = t('訂週報・潛力觀察（每月 USD 5）', 'Weekly brief and names to watch (USD 5/month)');
+  var weeklyCta = t('訂週報・潛力觀察（首 14 日免費試用，其後每月 USD 5）', 'Weekly brief and names to watch (14-day free trial, then USD 5/month)');
 
   function t(zhText, enText) { return zh ? zhText : enText; }
   function read(key, fallback) {
@@ -110,6 +110,7 @@
       + '#ct-pay .ct-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}'
       + '#ct-pay .ct-bull{color:#127a3a;font-weight:700}#ct-pay .ct-bear{color:#c2410c;font-weight:700}'
       + '#ct-pay #ct-book-out a,#ct-pay #ct-weight a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}'
+      + '#ct-pay .ct-alert-ex{border:1px solid var(--line,#e3e3e8);border-radius:12px;padding:10px 12px}'
       + '#ct-pay a.ct-pay-btn{display:inline-flex;box-sizing:border-box;margin-top:8px;padding:10px 16px;border-radius:999px;background:#0071e3;color:#fff;font-family:inherit;font-weight:700;text-decoration:none}';
     document.head.appendChild(s);
   }
@@ -182,6 +183,7 @@
       + '<h2>' + t('關注', 'Watchlist') + '</h2>'
       + '<p>' + t('股票新列入共同看好、共同看淡或分歧時，通知這部裝置。不會寄電郵。',
         'This device is notified when a watched stock is newly listed as bullish, bearish, or split. No email.') + '</p>'
+      + '<p class="ct-alert-ex"><span class="wk-ex-label">' + t('範例', 'Example') + '</span> ' + t('關注股票：你關注的 NVDA 新列入共同看淡（看淡由 18 個帳號增至 32 個）。這是範例通知，數字不是即時數據。先加入股票，再開啟通知也可以。', 'Watched stock: NVDA, which you watch, is newly listed as consensus bearish (bearish accounts up from 18 to 32). This is an example alert, not live data. You can add stocks first and turn on alerts later.') + '</p>'
       + '<div class="ct-row"><input id="ct-watch-in" inputmode="latin" autocapitalize="characters" maxlength="12" placeholder="' + t('代號，例如 NVDA', 'Ticker, e.g. NVDA') + '" aria-label="' + t('股票代號', 'Ticker') + '">'
       + '<button type="button" class="ct-add" id="ct-watch-add">' + t('加入', 'Add') + '</button>'
       + '<button type="button" id="ct-notify">' + t('開啟裝置通知', 'Turn on device alerts') + '</button></div>'
