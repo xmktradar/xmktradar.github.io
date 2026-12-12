@@ -1,30 +1,24 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-12 09:14",
- "generated_hkt": "2026-12-12 03:04",
- "cutoff_hkt": "2026-12-11T12:08:31+08:00",
- "posts_on_site": 14655,
+ "checked_hkt": "2026-12-12 10:50",
+ "generated_hkt": "2026-12-12 10:08",
+ "cutoff_hkt": "2026-12-12T03:00:02+08:00",
+ "posts_on_site": 15390,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 0,
- "waiting_with_stock": 0,
+ "waiting_for_summary": 164,
+ "waiting_with_stock": 37,
  "expired_unsummarised_this_run": 0,
- "chitchat_skipped_this_run": 741,
- "pruned_this_run": 42,
- "fetch_failed": [],
- "warnings": [],
- "writeups_applied": [
-  "zh/daily 2026-12-11",
-  "zh/weekly 2026-12-11",
-  "zh/monthly 2026-12-11",
-  "zh/highlights 2026-12-11",
-  "zh/briefing 2026-12-11",
-  "en/daily 2026-12-11",
-  "en/weekly 2026-12-11",
-  "en/monthly 2026-12-11",
-  "en/highlights 2026-12-11",
-  "en/briefing 2026-12-11"
+ "chitchat_skipped_this_run": 320,
+ "pruned_this_run": 26,
+ "fetch_failed": [
+  "saylor（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/saylor/statuses?count=100&with_replies=1&since=1797015602）"
  ],
+ "warnings": [
+  "攞帖失敗：saylor",
+  "未分析：164 則新帖等待 Grok 分析"
+ ],
+ "writeups_applied": [],
  "writeups_rejected": [],
  "latest_writeups": {
   "zh": {
@@ -42,6 +36,11 @@
    "briefing": "2026-12-11"
   }
  },
- "layout_warnings": [],
- "layout_checked_hkt": "2026-12-12 04:08"
+ "layout_warnings": [
+  "zh 1280px：今日重點卡有 0 張（應該 3 張）",
+  "zh 390px：今日重點卡有 0 張（應該 3 張）",
+  "en 1280px：今日重點卡有 0 張（應該 3 張）",
+  "en 390px：今日重點卡有 0 張（應該 3 張）"
+ ],
+ "layout_checked_hkt": "2026-12-12 10:58"
 }

@@ -1220,58 +1220,6 @@
    "suggested_kst": "17:00"
   }
  ],
- "atomic_posts": [
-  {
-   "id": "zh-number-daily-posts",
-   "lang": "zh",
-   "slot_kst": "20:00",
-   "date_kst": "2026-12-11",
-   "format": "text_question",
-   "point_type": "number",
-   "hook": "今天帖文數 1527",
-   "text": "今天帖文數 1527\n\n你怎麼看這個數？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
-   "hashtags": "#美股",
-   "has_link": false,
-   "first_comment": ""
-  },
-  {
-   "id": "zh-number-daily-accounts",
-   "lang": "zh",
-   "slot_kst": "22:30",
-   "date_kst": "2026-12-11",
-   "format": "text_question",
-   "point_type": "number",
-   "hook": "今天帳號數 251",
-   "text": "今天帳號數 251\n\n你怎麼看這個數？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
-   "hashtags": "#美股",
-   "has_link": false
-  },
-  {
-   "id": "en-number-daily-posts",
-   "lang": "en",
-   "slot_kst": "20:00",
-   "date_kst": "2026-12-11",
-   "format": "text_question",
-   "point_type": "number",
-   "hook": "Posts today 1527",
-   "text": "Posts today 1527\n\nWhat do you make of this number?\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket",
-   "hashtags": "#StockMarket",
-   "has_link": false,
-   "first_comment": ""
-  },
-  {
-   "id": "en-number-daily-accounts",
-   "lang": "en",
-   "slot_kst": "22:30",
-   "date_kst": "2026-12-11",
-   "format": "text_question",
-   "point_type": "number",
-   "hook": "Accounts today 251",
-   "text": "Accounts today 251\n\nWhat do you make of this number?\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
-   "hashtags": "#StockMarket",
-   "has_link": false
-  }
- ],
  "ig_reel": {
   "date_kst": "2026-12-11",
   "slot": "daily",
@@ -1446,5 +1394,244 @@
  ],
  "threads_langs": [
   "zh"
+ ],
+ "weekend": {
+  "date": "2026-12-12",
+  "date_kst": "2026-12-12",
+  "source": "data/writeup-input.json weekly",
+  "posts": [
+   {
+    "id": "weekend-sat-bulls",
+    "format": "image_card",
+    "langs": {
+     "zh": {
+      "threads": "本週最看好\n\n$AMZN 5 個帳號看好\n$MRVL 5 個帳號看好\n$ASML 5 個帳號看好\n$COHR 5 個帳號看好\n$AAOI 4 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AMZN #MRVL",
+      "facebook": "本週最看好\n\n$AMZN 5 個帳號看好\n$MRVL 5 個帳號看好\n$ASML 5 個帳號看好\n$COHR 5 個帳號看好\n$AAOI 4 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AMZN #MRVL",
+      "instagram": "本週最看好\n\n$AMZN 5 個帳號看好\n$MRVL 5 個帳號看好\n$ASML 5 個帳號看好\n$COHR 5 個帳號看好\n$AAOI 4 個帳號看好\n\n今天這些股票裡，你最留意哪一檔？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AMZN #MRVL",
+      "has_link": {
+       "threads": false,
+       "facebook": false,
+       "instagram": false
+      },
+      "first_comment": {
+       "threads": ""
+      }
+     },
+     "en": {
+      "threads": "",
+      "facebook": "Most bullish this week\n\n$AMZN 5 bullish accounts\n$MRVL 5 bullish accounts\n$ASML 5 bullish accounts\n$COHR 5 bullish accounts\n$AAOI 4 bullish accounts\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #AMZN #MRVL",
+      "instagram": "",
+      "has_link": {
+       "threads": false,
+       "facebook": false,
+       "instagram": false
+      },
+      "first_comment": {
+       "threads": ""
+      }
+     }
+    },
+    "ticker": "AMZN",
+    "bull": [
+     {
+      "t": "AMZN",
+      "n": 5
+     },
+     {
+      "t": "MRVL",
+      "n": 5
+     },
+     {
+      "t": "ASML",
+      "n": 5
+     },
+     {
+      "t": "COHR",
+      "n": 5
+     },
+     {
+      "t": "AAOI",
+      "n": 4
+     }
+    ],
+    "range": {
+     "from": "2026-12-06",
+     "to": "2026-12-12"
+    },
+    "images": {
+     "zh": {
+      "portrait": "https://thecrowdtape.com/og/weekend-bulls-zh.png?v=2026-12-12",
+      "square": "https://thecrowdtape.com/og/weekend-bulls-zh-sq.png?v=2026-12-12"
+     },
+     "en": {
+      "portrait": "https://thecrowdtape.com/og/weekend-bulls-en.png?v=2026-12-12",
+      "square": "https://thecrowdtape.com/og/weekend-bulls-en-sq.png?v=2026-12-12"
+     }
+    }
+   },
+   {
+    "id": "weekend-sat-totals",
+    "format": "text_question",
+    "langs": {
+     "zh": {
+      "threads": "本週共識數字\n\n看好標的 50 · 看空標的 12\n\n你怎麼看這組數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+      "facebook": "本週共識數字\n\n看好標的 50 · 看空標的 12\n\n你怎麼看這組數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+      "instagram": "本週共識數字\n\n看好標的 50 · 看空標的 12\n\n你怎麼看這組數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+      "has_link": {
+       "threads": false,
+       "facebook": false,
+       "instagram": false
+      },
+      "first_comment": {
+       "threads": ""
+      }
+     },
+     "en": {
+      "threads": "",
+      "facebook": "This week's consensus counts\n\nBullish names 50 · Bearish names 12\n\nWhat do you make of these counts?\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket",
+      "instagram": "",
+      "has_link": {
+       "threads": false,
+       "facebook": false,
+       "instagram": false
+      },
+      "first_comment": {
+       "threads": ""
+      }
+     }
+    }
+   }
+  ]
+ },
+ "atomic_posts": [
+  {
+   "id": "zh-stock-GOOG",
+   "lang": "zh",
+   "slot_kst": "09:00",
+   "date_kst": "2026-12-12",
+   "format": "image_card",
+   "point_type": "stock",
+   "hook": "$GOOG 0 個帳號看空",
+   "text": "$GOOG 0 個帳號看空\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #GOOG",
+   "hashtags": "#美股 #GOOG",
+   "has_link": false,
+   "ticker": "GOOG",
+   "first_comment": ""
+  },
+  {
+   "id": "zh-expert-MU",
+   "lang": "zh",
+   "slot_kst": "11:30",
+   "date_kst": "2026-12-12",
+   "format": "carousel",
+   "point_type": "expert_view",
+   "hook": "@JonahLupton 提到 $MU",
+   "text": "@JonahLupton 提到 $MU\n\n15 個帳號看好\n\n@JonahLupton：作者回覆稱MU圖表開始看起來好一點。\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU",
+   "hashtags": "#美股 #MU",
+   "has_link": false,
+   "ticker": "MU"
+  },
+  {
+   "id": "zh-number-daily-accounts",
+   "lang": "zh",
+   "slot_kst": "14:00",
+   "date_kst": "2026-12-12",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "今天帳號數 294",
+   "text": "今天帳號數 294\n\n你怎麼看這個數？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hashtags": "#美股",
+   "has_link": false,
+   "first_comment": ""
+  },
+  {
+   "id": "zh-number-daily-originals",
+   "lang": "zh",
+   "slot_kst": "17:00",
+   "date_kst": "2026-12-12",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "今天原創帖 1762",
+   "text": "今天原創帖 1762\n\n你怎麼看這個數？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hashtags": "#美股",
+   "has_link": false
+  },
+  {
+   "id": "zh-number-daily-reposts",
+   "lang": "zh",
+   "slot_kst": "20:00",
+   "date_kst": "2026-12-12",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "今天轉帖 249",
+   "text": "今天轉帖 249\n\n你怎麼看這個數？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hashtags": "#美股",
+   "has_link": false,
+   "first_comment": ""
+  },
+  {
+   "id": "en-stock-GOOG",
+   "lang": "en",
+   "slot_kst": "09:00",
+   "date_kst": "2026-12-12",
+   "format": "image_card",
+   "point_type": "stock",
+   "hook": "$GOOG 0 bearish accounts",
+   "text": "$GOOG 0 bearish accounts\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #GOOG",
+   "hashtags": "#StockMarket #GOOG",
+   "has_link": false,
+   "ticker": "GOOG"
+  },
+  {
+   "id": "en-expert-MU",
+   "lang": "en",
+   "slot_kst": "11:30",
+   "date_kst": "2026-12-12",
+   "format": "carousel",
+   "point_type": "expert_view",
+   "hook": "@JonahLupton on $MU",
+   "text": "@JonahLupton on $MU\n\n15 bullish accounts\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #MU",
+   "hashtags": "#StockMarket #MU",
+   "has_link": false,
+   "ticker": "MU",
+   "first_comment": ""
+  },
+  {
+   "id": "en-number-daily-accounts",
+   "lang": "en",
+   "slot_kst": "14:00",
+   "date_kst": "2026-12-12",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "Accounts today 294",
+   "text": "Accounts today 294\n\nWhat do you make of this number?\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hashtags": "#StockMarket",
+   "has_link": false
+  },
+  {
+   "id": "en-number-daily-originals",
+   "lang": "en",
+   "slot_kst": "17:00",
+   "date_kst": "2026-12-12",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "Original posts today 1762",
+   "text": "Original posts today 1762\n\nWhat do you make of this number?\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hashtags": "#StockMarket",
+   "has_link": false,
+   "first_comment": ""
+  },
+  {
+   "id": "en-number-daily-reposts",
+   "lang": "en",
+   "slot_kst": "20:00",
+   "date_kst": "2026-12-12",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "Reposts today 249",
+   "text": "Reposts today 249\n\nWhat do you make of this number?\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hashtags": "#StockMarket",
+   "has_link": false
+  }
  ]
 }
