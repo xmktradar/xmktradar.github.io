@@ -70,6 +70,7 @@ main ul{margin:0 0 14px;padding-left:1.2em}
 main li{margin:4px 0}
 a.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;margin-top:4px;padding:14px 28px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:18px;line-height:1.25;text-align:center;text-decoration:none;overflow-wrap:anywhere}
 .lead-cta a.btn{width:100%;margin-top:0;padding:16px 24px}
+.trust-line{margin:-8px 0 18px;text-align:center;color:var(--muted);font-size:13.5px}
 a.btn:hover{filter:brightness(1.06);color:#fff}
 .note{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--accent-soft)}
 .note b{display:block;margin-bottom:4px}
@@ -127,7 +128,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
   <a class="brand" href="{{home}}">The Crowd Tape</a>
   <nav class="site-nav" aria-label="{{nav_label}}">
     <a href="{{home}}tools/">{{nav_tools}}</a>
-    <a class="nav-donate" href="{{home}}support/">{{nav_support}}</a>
+    <a href="{{home}}support/">{{nav_support}}</a>
   </nav>
   <nav class="lang" aria-label="{{lang_label}}">
     <a href="/zh/weekly/" hreflang="zh-Hant" {{zh_current}}>中</a>
@@ -147,6 +148,20 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     </ul>
   </section>
   <p class="lead-cta"><a class="btn" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">{{cta}}</a></p>
+  <p class="trust-line">{{trust_line}}</p>
+  <section class="wk-get">
+    <h2>{{cmp_h}}</h2>
+    <div class="wk-sum-wrap"><table class="wk-sum"><thead><tr><th></th><th>{{cmp_free_h}}</th><th>{{cmp_paid_h}}</th></tr></thead><tbody>
+    <tr><td>{{cmp_r1}}</td><td>{{cmp_r1f}}</td><td>{{cmp_r1p}}</td></tr>
+    <tr><td>{{cmp_r2}}</td><td>{{cmp_r2f}}</td><td>{{cmp_r2p}}</td></tr>
+    <tr><td>{{cmp_r3}}</td><td>{{cmp_r3f}}</td><td>{{cmp_r3p}}</td></tr>
+    <tr><td>{{cmp_r4}}</td><td>{{cmp_r4f}}</td><td>{{cmp_r4p}}</td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="wk-get">
+    <h2>{{explain_h}}</h2>
+    <p>{{explain_p}}</p>
+  </section>
   <form class="ct-news" id="ct-news-weekly" data-lang="{{form_lang}}" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
     <label for="ct-email-weekly" class="ct-news-t">{{news_label}}</label>
     <input id="ct-email-weekly" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
