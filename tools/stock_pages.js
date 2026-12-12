@@ -10,9 +10,6 @@
 //   A button at the bottom opens the interactive page (/<lang>/#stock/<TICKER>).
 //   Readable without JS. One inline script runs the newsletter A/B test; the box stays hidden for variant A
 //   and when JS is off.
-// - Each page also carries the ticker's full settled consensus history
-//   (data/followthrough.json rows: signal date, direction, 10-session return
-//   and excess vs QQQ/SPY) as a static table for search engines.
 // - Avatars are written once to av/<hash>.<ext> and shared by every page.
 // - Each language page gets one hot-stocks row (top 30 by distinct valid posts in the 7*24h
 //   before the data cutoff) and a "stock pages" link row just above the footer. The root Chinese
@@ -236,53 +233,6 @@ function latestSettled(ft, ticker) {
   }
   return out;
 }
-// Every settled consensus episode for one ticker, newest first.
-// Rows come from data/followthrough.json (tools/followthrough.py): an episode
-// opens when a name newly joins the joint-bull/joint-bear list and settles
-// after 10 sessions. xs is excess vs QQQ (bear side counted as a short, i.e.
-// index minus stock); xs_spy is the same versus SPY.
-function settledHistory(ft, ticker) {
-  return ((ft && ft.rows) || [])
-    .filter(row => row.ticker === ticker && (row.side === 'bull' || row.side === 'bear')
-      && typeof row.xs === 'number' && isFinite(row.xs)
-      && String(row.signal || '').slice(0, 10).length === 10)
-    .slice()
-    .sort((a, b) => String(b.signal).localeCompare(String(a.signal)));
-}
-function historyMarkup(lang, ticker, ft) {
-  const rows = settledHistory(ft, ticker);
-  if (!rows.length) return '';
-  const bull = rows.filter(r => r.side === 'bull').length;
-  const bear = rows.length - bull;
-  const avgXs = rows.reduce((s, r) => s + r.xs, 0) / rows.length;
-  const hits = rows.filter(r => r.xs > 0).length;
-  const horizon = (ft && ft.horizon) || 10;
-  const zh = lang === 'zh';
-  const head = zh
-    ? `<h2>$${esc(ticker)} 共同看好／看淡歷史成績</h2>`
-      + `<p>自 ${esc(String(ft.from || rows[rows.length - 1].signal).slice(0, 10))} 起，$${esc(ticker)} 共 ${rows.length} 次新列入共同名單並已結算（共同看好 ${bull} 次、共同看淡 ${bear} 次）。`
-      + `每次以列入後 ${horizon} 個交易日計，平均相對 QQQ ${ledgerPct(avgXs)}，跑贏 ${hits}/${rows.length} 次。</p>`
-    : `<h2>$${esc(ticker)} consensus history and follow-through</h2>`
-      + `<p>Since ${esc(String(ft.from || rows[rows.length - 1].signal).slice(0, 10))}, $${esc(ticker)} has newly joined a consensus list ${rows.length} times with a settled result (${bull} bullish, ${bear} bearish). `
-      + `Over the ${horizon} sessions after each signal it averaged ${ledgerPct(avgXs)} versus QQQ, ahead ${hits}/${rows.length} times.</p>`;
-  const cols = zh
-    ? ['訊號日期', '方向', `${horizon} 日股價`, '相對 QQQ', '相對 SPY']
-    : ['Signal date', 'Direction', `${horizon}-session price`, 'vs QQQ', 'vs SPY'];
-  const trs = rows.map(row => {
-    const word = zh
-      ? (row.side === 'bull' ? '共同看好' : '共同看淡')
-      : (row.side === 'bull' ? 'Consensus bullish' : 'Consensus bearish');
-    const cls = row.side === 'bull' ? 'up' : 'dn';
-    return `<tr><td>${esc(String(row.signal).slice(0, 10))}</td><td class="${cls}">${word}</td>`
-      + `<td>${ledgerPct(row.ret)}</td><td>${ledgerPct(row.xs)}</td><td>${ledgerPct(row.xs_spy)}</td></tr>`;
-  }).join('');
-  const note = zh
-    ? `計法：新列入共同名單當日為訊號日，以之後首個未收市交易日收市價入場，持有 ${horizon} 個交易日；相對表現為股價減指數，共同看淡以沽空計（指數減股價）。只記錄群眾共識之後的表現，不構成投資建議。`
-    : `Method: the signal date is the day the name newly joined the consensus list; entry is that session's close (or the next unfinished session), held ${horizon} sessions. Excess is stock minus index, with bearish episodes counted as a short (index minus stock). This records what followed crowd consensus — not investment advice.`;
-  return `<section class="ct-history">${head}<div class="ct-history-wrap"><table><thead><tr>`
-    + cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')
-    + `</tr></thead><tbody>${trs}</tbody></table></div><p>${note}</p></section>`;
-}
 function ledgerMarkup(lang, ticker, ft) {
   const found = latestSettled(ft, ticker);
   const lines = [];
@@ -333,8 +283,7 @@ function ledgerMarkup(lang, ticker, ft) {
   const label = lang === 'zh' ? '已結算成績' : 'Settled result';
   const empty = lang === 'zh' ? '未有已結算紀錄。' : 'No settled 10-session result yet.';
   const body = lines.length ? lines.join('') : `<p>${empty}</p>`;
-  const history = historyMarkup(lang, ticker, ft);
-  return `<aside class="ct-ledger" aria-label="${label}"><style>.ct-ledger{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);font-size:14px;line-height:1.55}.ct-ledger p{margin:0 0 6px}.ct-ledger p:last-child{margin:0}.ct-ledger .up{color:#127a3a;font-weight:700}.ct-ledger .dn{color:#c2410c;font-weight:700}.ct-ledger a.ct-ledger-btn{display:inline-flex;box-sizing:border-box;margin:6px 0 0;padding:8px 12px;border-radius:999px;background:#0071e3;color:#fff;font-weight:700;text-decoration:none}.ct-history h2{font-size:16px;margin:14px 0 6px}.ct-history-wrap{overflow-x:auto}.ct-history table{border-collapse:collapse;width:100%;font-size:13px}.ct-history th,.ct-history td{padding:4px 8px 4px 0;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line,#e5e0d5)}@media (prefers-color-scheme:dark){.ct-ledger .up{color:#3dd68c}.ct-ledger .dn{color:#ff7a59}}</style>${body}${history}${pay}<p>${note}</p></aside>`;
+  return `<aside class="ct-ledger" aria-label="${label}"><style>.ct-ledger{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);font-size:14px;line-height:1.55}.ct-ledger p{margin:0 0 6px}.ct-ledger p:last-child{margin:0}.ct-ledger .up{color:#127a3a;font-weight:700}.ct-ledger .dn{color:#c2410c;font-weight:700}.ct-ledger a.ct-ledger-btn{display:inline-flex;box-sizing:border-box;margin:6px 0 0;padding:8px 12px;border-radius:999px;background:#0071e3;color:#fff;font-weight:700;text-decoration:none}@media (prefers-color-scheme:dark){.ct-ledger .up{color:#3dd68c}.ct-ledger .dn{color:#ff7a59}}</style>${body}${pay}<p>${note}</p></aside>`;
 }
 function checklistGo(lang, campaign, token) {
   var u = 'https://thecrowdtape.com/' + lang + '/checklist/earnings/?utm_source=site&utm_medium=cta&utm_campaign=' + campaign;
@@ -830,6 +779,7 @@ if (require.main === module) {
   let list = null;
   let sitemapCounts = null;
   let tvSymbols = null;
+  let todayData = null;
   const fallbackTickers = [];
   let fallbackPages = 0;
   const urls = [];
@@ -853,6 +803,12 @@ if (require.main === module) {
       if (window.__postsFailed) throw new Error('older posts failed to load');
     });
     if (!tvSymbols) tvSymbols = await p.evaluate(() => D.tv_symbols || {});
+    if (!todayData) todayData = await p.evaluate(() => {
+      const ch = D.cons_hist || {};
+      const day = Object.keys(ch).sort().pop() || '';
+      const v = ch[day] || {};
+      return { day, generated: (D.meta && D.meta.generated_hkt) || '', bull: v.bull || [], bear: v.bear || [] };
+    });
     if (!list) {
       // Facts only: distinct valid POSTS rows for tickers that have a page. rankHot applies the window.
       const packed = await p.evaluate(([min, promoSrc]) => {
@@ -957,8 +913,12 @@ if (require.main === module) {
       // GitHub 管理員 should keep running this stock_pages step so rootStub() is rewritten and not deleted.
       fs.mkdirSync('embed', { recursive: true });
       fs.writeFileSync(path.join('embed', 'index.html'), EMBED.rootStub());
+      if (todayData) {
+        fs.writeFileSync(path.join('embed', 'today.html'), EMBED.today('zh', todayData));
+        fs.writeFileSync(path.join('embed', 'today-en.html'), EMBED.today('en', todayData));
+      }
       for (const f of fs.readdirSync('embed')) {
-        if (f === 'index.html') continue;
+        if (f === 'index.html' || f === 'today.html' || f === 'today-en.html') continue;
         if (f.endsWith('.html') && !have.has(f.slice(0, -5))) fs.rmSync(path.join('embed', f));
       }
     }
@@ -1045,4 +1005,4 @@ if (require.main === module) {
 })();
 }
 
-module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T, settledHistory, historyMarkup, ledgerMarkup };
+module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };
