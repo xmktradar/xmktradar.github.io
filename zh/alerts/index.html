@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免費共識警報｜The Crowd Tape</title>
+<meta name="description" content="揀最多 3 隻你持有嘅美股，500 個美股帳號對佢哋嘅共同看好／看淡有變化，每日電郵通知你。免費。">
+<link rel="canonical" href="https://thecrowdtape.com/zh/alerts/">
+<style>
+body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px 16px;line-height:1.6}
+main{max-width:640px;margin:0 auto}
+.ct-news{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #ccc;border-radius:14px;padding:16px}
+.ct-news-t{flex:1 0 100%;font-weight:700}
+.ct-news input{flex:1 1 160px;padding:10px 14px;border:1px solid #bbb;border-radius:999px;font:inherit;font-size:16px}
+.ct-news button{padding:10px 20px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+small{flex:1 0 100%;color:#666}
+</style>
+</head>
+<body>
+<main>
+<h1>免費共識警報</h1>
+<p>我哋追蹤 500 個美股帳號。揀最多 3 隻你持有或者關注嘅股票，佢哋出現共同看好／看淡（至少 2 個帳號同方向、零反對），或者共識反轉，每日開市前電郵通知你。數字行先，唔俾買賣建議。</p>
+<form class="ct-news" id="ct-alerts" data-lang="zh" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
+  <label class="ct-news-t" for="ct-alert-email">免費登記警報（最多 3 隻股）</label>
+  <input id="ct-alert-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+  <input id="ct-alert-tickers" type="text" name="tickers" required maxlength="32" placeholder="例如 NVDA, MU, AVGO" aria-label="股票代號，最多 3 隻">
+  <input type="hidden" name="lang" value="zh">
+  <input type="hidden" name="src" value="alerts">
+  <input type="hidden" name="utm_source" value="site"><input type="hidden" name="utm_medium" value="cta"><input type="hidden" name="utm_campaign" value="alerts">
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAF1CD19oqPdgLqWt"></div>
+  <button type="submit">免費開啟警報</button>
+  <small>每日一封彙總，隨時退訂。付費版即時通知、無限股票，稍後推出。</small>
+</form>
+<p><a href="/zh/#daily">返今日共識</a></p>
+</main>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</body>
+</html>
