@@ -2,6 +2,8 @@
 //  - /embed/<TICKER>.html: 320x120 card, no JavaScript, noindex; English (one file per stock).
 //    Type comes from the Google Fonts stylesheet (the same families as the site).
 //    Counts = the stock page's stance mix (each account's latest view in the 28-day window, same rule as the site).
+//  - /embed/today.html + /embed/today-en.html: 360x300 "today's consensus" list card
+//    (latest cons_hist day: collectively bullish / bearish tickers), no JavaScript, noindex.
 //  - /<lang>/embed/: how-to page with the copy-paste <iframe> code, fully in that language.
 //  - /embed/ (embed/index.html): thin stub to /zh/embed/, from rootStub(). Not a ticker card.
 //    stock_pages.js writes it on the embed pass and must not delete it. GitHub 管理員 should
@@ -46,15 +48,16 @@ a.c{box-sizing:border-box;display:flex;flex-direction:column;justify-content:spa
 const COPY = {
   zh: { lang: 'zh-Hant', title: '把好淡卡片嵌入你的網站', desc: '免費把任何美股的 X 大神好淡統計卡片嵌入你的網站或部落格：複製一行 iframe 代碼即可，每 8 小時自動更新。',
     h: '嵌入好淡卡片', p1: '把下面一行代碼貼到你的網站、部落格或論壇文章，就會顯示該股票最新的看多／看空帳號數（每個帳號只計最近一則觀點，每 8 小時更新）。',
-    p2: '把網址中的 NVDA 換成你想要的股票代號（大寫），例如 TSLA、AAPL。卡片大小 320×120，不含任何 JavaScript。', ex: '預覽', back: '返回首頁', note: '卡片內容只整理公開貼文，不構成投資建議。' },
+    p2: '把網址中的 NVDA 換成你想要的股票代號（大寫），例如 TSLA、AAPL。卡片大小 320×120，不含任何 JavaScript。', todayH: '今日共識名單卡', todayP: '把今日 500 個美股帳號共同看好／看淡名單嵌入你的網站、部落格或社群頁面，卡片 360×300，每 8 小時自動更新。', ex: '預覽', back: '返回首頁', note: '卡片內容只整理公開貼文，不構成投資建議。' },
   en: { lang: 'en', title: 'Embed a crowd sentiment card on your site', desc: 'Free embeddable card showing how tracked X accounts lean on any US stock. Copy one line of iframe code; it updates every 8 hours.',
     h: 'Embed a sentiment card', p1: 'Paste this one line into your site, blog or forum post to show the latest count of bullish and bearish accounts on a stock (each account counted once, by its latest view; updated every 8 hours).',
-    p2: 'Replace NVDA in the URL with any ticker (upper case), e.g. TSLA or AAPL. The card is 320×120 and contains no JavaScript.', ex: 'Preview', back: 'Back to the dashboard', note: 'The card summarises public posts only. Not investment advice.' },
+    p2: 'Replace NVDA in the URL with any ticker (upper case), e.g. TSLA or AAPL. The card is 320×120 and contains no JavaScript.', todayH: "Today's consensus list card", todayP: 'Embed today\'s collectively bullish / bearish list from 500 tracked US-stock accounts on your site, blog or community page. 360×300, updated every 8 hours.', ex: 'Preview', back: 'Back to the dashboard', note: 'The card summarises public posts only. Not investment advice.' },
 };
 
 function howto(lang, ga, sample) {
   const L = COPY[lang];
   const code = `<iframe src="${SITE}embed/${sample}.html" width="320" height="120" loading="lazy"></iframe>`;
+  const todayCode = `<iframe src="${SITE}embed/today${lang === 'en' ? '-en' : ''}.html" width="360" height="300" loading="lazy"></iframe>`;
   const alt = Object.entries(COPY).map(([k, v]) => `<link rel="alternate" hreflang="${v.lang}" href="${SITE}${k}/embed/">`).join('');
   const sw = Object.entries({ zh: '中', en: 'EN' }).map(([k, n]) => `<a href="/${k}/embed/" hreflang="${COPY[k].lang}"${k === lang ? ' aria-current="page"' : ''}>${n}</a>`).join(' ');
   return `<!doctype html>
@@ -83,9 +86,55 @@ pre{white-space:pre-wrap;word-break:break-all;background:var(--surface);border:0
 <p>${esc(L.p2)}</p>
 <h2>${esc(L.ex)}</h2>
 ${code}
+<h2>${esc(L.todayH)}</h2>
+<p>${esc(L.todayP)}</p>
+<pre><code>${esc(todayCode)}</code></pre>
+${todayCode}
 <p class="note">${esc(L.note)}</p>
 <p><a href="/${lang}/">${esc(L.back)}</a></p>
 </div></body></html>
+`;
+}
+
+const TODAY_COPY = {
+  zh: { lang: 'zh-Hant', title: '今日共同看好／看淡', bull: '共同看好', bear: '共同看淡', none: '暫無', foot: '500 個美股帳號 · 更新', href: 'zh/#daily' },
+  en: { lang: 'en', title: "Today's crowd consensus", bull: 'Collectively bullish', bear: 'Collectively bearish', none: 'None yet', foot: '500 tracked accounts · Updated', href: 'en/#daily' },
+};
+
+// data: { day, generated, bull: [tickers], bear: [tickers] } from dash-data cons_hist + meta.
+function today(lang, data) {
+  const L = TODAY_COPY[lang] || TODAY_COPY.zh;
+  const utm = 'utm_source=embed&utm_medium=widget&utm_campaign=today';
+  const chips = list => (list && list.length)
+    ? list.slice(0, 10).map(t => `<span>$${esc(t)}</span>`).join('')
+    : `<span class="none">${esc(L.none)}</span>`;
+  const more = n => n > 10 ? ` +${n - 10}` : '';
+  return `<!doctype html>
+<html lang="${L.lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow">
+<meta name="viewport" content="width=360">
+<title>${esc(L.title)} · The Crowd Tape</title>
+<link rel="canonical" href="${SITE}${L.href.split('#')[0]}">
+${FONTS}
+<style>
+${FONT_VARS}
+html,body{margin:0;padding:0;background:transparent}
+a.c{box-sizing:border-box;display:flex;flex-direction:column;gap:8px;width:360px;height:300px;padding:14px 16px;border:1px solid #d2d2d7;border-radius:18px;background:#fff;color:#1d1d1f;text-decoration:none;font:14px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text",var(--f-body);-webkit-font-smoothing:antialiased;overflow:hidden}
+.h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.h b{font-size:16px;letter-spacing:-.02em}.h span{color:#6e6e73;font-size:12px;font-variant-numeric:tabular-nums}
+.lab{font-weight:600;font-size:13px}.g{color:#248a3d}.b{color:#d70015}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{padding:2px 8px;border-radius:980px;background:#f5f5f7;font-family:var(--f-data);font-size:12.5px;font-weight:600}
+.chips span.none{font-family:inherit;font-weight:400;color:#6e6e73}
+.f{margin-top:auto;display:flex;justify-content:space-between;color:#6e6e73;font-size:11px}.f b{color:#1d1d1f}
+</style></head>
+<body><a class="c" href="${SITE}${L.href}?${utm}" target="_blank" rel="noopener">
+<div class="h"><b>${esc(L.title)}</b><span>${esc(data.day || '')}</span></div>
+<div class="lab g">${esc(L.bull)} ${data.bull.length}${more(data.bull.length)}</div>
+<div class="chips">${chips(data.bull)}</div>
+<div class="lab b">${esc(L.bear)} ${data.bear.length}${more(data.bear.length)}</div>
+<div class="chips">${chips(data.bear)}</div>
+<div class="f"><span>${esc(L.foot)} ${esc(data.generated || '')} HKT</span><span>via <b>The Crowd Tape</b></span></div>
+</a></body></html>
 `;
 }
 
@@ -106,4 +155,4 @@ function rootStub() {
     + `<body><p><a href="${target}">The Crowd Tape</a></p></body></html>\n`;
 }
 
-module.exports = { card, howto, rootStub, UTM };
+module.exports = { card, howto, rootStub, today, UTM };
