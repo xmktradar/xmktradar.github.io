@@ -44,7 +44,10 @@ L = {
         meta=lambda n, e, f: f'{n}｜季度截至 {e}｜{f} 向 SEC 提交',
         mcap='市值', next='下次財報', us_time='（美國日期，Yahoo Finance）',
         pending=lambda q, a, s: f'⏳ 截至 {q} 嘅一季已經公布：經調整 EPS {a}' + (f'（市場預期 {s}）' if s else '') + '。完整數字要等公司向 SEC 提交 10-Q／10-K，之後自動更新。',
-        c1='結果 vs 預期', c2='成長率表現', c3='收入線拆解', c4='利潤率分析', c5='現金流：撐得幾耐',
+        c1='結果 vs 預期', c2='成長率表現', c3='收入線拆解', c4='利潤率分析', c5='現金流：撐得幾耐', c6='500 個帳號點睇',
+        cons_bull='共同看好', cons_bear='共同看淡', cons_split='有分歧', cons_none='未上共識名單', th_cons='500 帳號共識',
+        cons_note=lambda d: f'我哋追蹤 500 個美股帳號：至少 2 個帳號最新立場同方向、零個反對，先叫共同看好／看淡。最新名單日期 {d}。',
+        cons_days=lambda n: f'過去 14 日有 {n} 日上共識名單', cons_settled=lambda n,w,a: f'已結算共識 {n} 次，{w} 次跑贏 QQQ，平均相對 QQQ {a}', cons_no_settled='未有已結算共識紀錄。',
         actual='實際', est='市場預期', diff='差距', beat='好過預期', miss='差過預期', inline='符合預期',
         rev='收入', eps_adj='EPS（經調整）', eps_gaap='GAAP 攤薄 EPS', no_est='冇預期數據',
         est_note=lambda s: f'收入預期係 {s} 喺 Yahoo Finance 記錄嘅分析師平均；EPS 實際同預期來自 Yahoo Finance（經調整口徑，同公司 GAAP 數字可能唔同）。',
@@ -81,7 +84,10 @@ L = {
         meta=lambda n, e, f: f'{n} | quarter ended {e} | filed with the SEC on {f}',
         mcap='Market cap', next='Next results', us_time=' (US date, Yahoo Finance)',
         pending=lambda q, a, s: f'⏳ The quarter ended {q} is out: adjusted EPS {a}' + (f' (estimate {s})' if s else '') + '. The full numbers follow once the company files its 10-Q/10-K with the SEC.',
-        c1='Results vs estimates', c2='Growth', c3='Revenue lines', c4='Margins', c5='Cash flow: how long it lasts',
+        c1='Results vs estimates', c2='Growth', c3='Revenue lines', c4='Margins', c5='Cash flow: how long it lasts', c6='What the 500 accounts say',
+        cons_bull='Collectively bullish', cons_bear='Collectively bearish', cons_split='Split', cons_none='Not on the consensus list', th_cons='500-account consensus',
+        cons_note=lambda d: f'We track 500 US-stock accounts: at least 2 accounts with the same latest stance and none against counts as collectively bullish/bearish. Latest list: {d}.',
+        cons_days=lambda n: f'On the consensus list {n} of the last 14 days', cons_settled=lambda n,w,a: f'{n} settled consensus episodes, {w} beat QQQ, average vs QQQ {a}', cons_no_settled='No settled consensus episodes yet.',
         actual='Actual', est='Estimate', diff='Difference', beat='Beat', miss='Miss', inline='In line',
         rev='Revenue', eps_adj='EPS (adjusted)', eps_gaap='GAAP diluted EPS', no_est='no estimate',
         est_note=lambda s: f'The revenue estimate is the analyst average Yahoo Finance showed on {s}. EPS actual and estimate are from Yahoo Finance (adjusted basis; may differ from GAAP).',
@@ -538,6 +544,58 @@ def chap5(co, lang):
     return ch(5, t['c5'], table(['', ''], rows) + f'<p class="note" style="margin-bottom:0">{E(msg)}</p>')
 
 
+_CONS = None
+
+
+def consensus():
+    """Latest 500-account consensus by ticker, from data/consensus-history.json + followthrough.json."""
+    global _CONS
+    if _CONS is not None:
+        return _CONS
+    hist = read_json('data/consensus-history.json', {}) or {}
+    days = hist.get('days') or {}
+    dates = sorted(days)
+    latest = dates[-1] if dates else None
+    stance, recent = {}, {}
+    if latest:
+        d = days[latest]
+        for side in ('bull', 'bear', 'split'):
+            for tk in d.get(side) or []:
+                stance[tk] = side
+        for day in dates[-14:]:
+            for side in ('bull', 'bear'):
+                for tk in days[day].get(side) or []:
+                    recent[tk] = recent.get(tk, 0) + 1
+    settled = {}
+    ft = read_json('data/followthrough.json', {}) or {}
+    for r in ft.get('rows') or []:
+        if r.get('xs') is None:
+            continue
+        e = settled.setdefault(r['ticker'], [0, 0, 0.0])
+        e[0] += 1
+        e[1] += 1 if r['xs'] > 0 else 0
+        e[2] += r['xs']
+    _CONS = {'latest': latest, 'stance': stance, 'recent': recent, 'settled': settled}
+    return _CONS
+
+
+def cons_label(tk, lang):
+    t = L[lang]
+    side = consensus()['stance'].get(tk)
+    return {'bull': t['cons_bull'], 'bear': t['cons_bear'], 'split': t['cons_split']}.get(side, t['cons_none'])
+
+
+def chap6(co, lang):
+    t, tk = L[lang], co['t']
+    c = consensus()
+    if not c['latest']:
+        return ''
+    rows = [[cons_label(tk, lang), t['cons_days'](c['recent'].get(tk, 0))]]
+    e = c['settled'].get(tk)
+    rows.append([t['cons_settled'](e[0], e[1], spct(e[2] / e[0] * 100)) if e else t['cons_no_settled'], ''])
+    return ch(6, t['c6'], table(['', ''], rows) + f'<p class="small">{E(t["cons_note"](c["latest"]))}</p>')
+
+
 def headline(co, lang):
     q = co['q'][-1]
     ya = year_ago(co, q['end'])
@@ -564,7 +622,7 @@ def brief_page(co, lang, stamp, has_stock):
     p = co.get('pending')
     if p:
         parts.append(f'<p class="note">{E(t["pending"](p["q"], eps_s(p["eps_act"]), eps_s(p["eps_est"]) if p.get("eps_est") is not None else ""))}</p>')
-    parts += [chap1(co, lang), chap2(co, lang), chap3(co, lang), chap4(co, lang), chap5(co, lang)]
+    parts += [chap1(co, lang), chap2(co, lang), chap3(co, lang), chap4(co, lang), chap5(co, lang), chap6(co, lang)]
     parts.append(news_cta(lang, f'earnings-{tk}'))
     parts.append(aff_cards(lang))
     if co.get('latest', {}).get('form') == 'Yahoo':
@@ -657,11 +715,11 @@ def list_page(cos, lang, stamp):
     up = sorted(((co['next'], co) for co in cos if co.get('next') and 0 <= (date.fromisoformat(co['next']) - today).days <= 14),
                 key=lambda x: (x[0], -(x[1].get('mcap') or 0)))
     up_rows = [[f'<a href="/{lang}/earnings/{co["t"]}/"><b>{co["t"]}</b></a> <small>{E(co["name"])}</small>',
-                f'<span class="n">{nd[5:]}</span>', f'<span class="n">{money(co.get("mcap"), lang)}</span>'] for nd, co in up]
+                f'<span class="n">{nd[5:]}</span>', f'<span class="n">{money(co.get("mcap"), lang)}</span>', E(cons_label(co['t'], lang))] for nd, co in up]
     alpha = ''.join(preview(co, lang) for co in sorted(cos, key=lambda c: c['t']))
     body = [f'<h1>{E(t["list_h1"])}</h1>', f'<p class="lead">{E(t["list_lead"])}</p>',
             ch(1, t['recent'], f'<div class="pv-grid">{rows}</div>' if rows else f'<p class="small">{t["none"]}</p>'),
-            ch(2, t['upcoming'], table([t['th_co'], t['th_date'], t['mcap']], up_rows) + f'<p class="small">{E(t["us_time"].strip(" （）()"))}</p>'
+            ch(2, t['upcoming'], table([t['th_co'], t['th_date'], t['mcap'], t['th_cons']], up_rows) + f'<p class="small">{E(t["us_time"].strip(" （）()"))}</p>'
                if up_rows else f'<p class="small">{t["none"]}</p>'),
             ch(3, f'{t["all"]}（{len(cos)}）' if lang == 'zh' else f'{t["all"]} ({len(cos)})', f'<input id="pv-find" class="pv-find" type="search" placeholder="{E(t["find"])}" aria-label="{E(t["find"])}">'
                f'<div class="pv-grid" id="pv-all">{alpha}</div><p class="small" id="pv-none" hidden>{E(t["no_match"])}</p>' + FIND_JS),
