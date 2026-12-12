@@ -35,7 +35,7 @@ HIDDEN = (
 )
 ROW = {
     'zh': {
-        'updated': '更新日期：2026-10-21',
+        'updated': '以下數字係 2026-10-21 嘅快照，唔係即時流量；未有新數字前，唔好當今日表現。',
         'monthly': '<span>每月訪客（近 30 日）</span><b>761 人，1349 次瀏覽</b>',
         'followers': '<span>X 追蹤人數</span><b>50</b>',
         'impress': '<span>X 近 7 日曝光（截至 2026-10-20）</span><b>~5.6K</b>',
@@ -48,7 +48,7 @@ ROW = {
         'subject': '廣告合作查詢',
     },
     'en': {
-        'updated': 'Last updated: 2026-10-21',
+        'updated': 'The figures below are a snapshot from 2026-10-21, not live traffic; until newer figures are published, do not treat them as today\'s performance.',
         'monthly': '<span>Monthly visitors (last 30 days)</span><b>761 users, 1349 page views</b>',
         'followers': '<span>X followers</span><b>50</b>',
         'impress': '<span>X impressions, past 7 days (as of 2026-10-20)</span><b>~5.6K</b>',
@@ -145,7 +145,7 @@ def test_missing_keys_render_nothing():
     template = advertise.load_template()
     stats = {'updated': '2026-10-21', 'x_followers': 50}
     html = advertise.page(template, 'en', stats)
-    assert 'Last updated: 2026-10-21' in html
+    assert 'snapshot from 2026-10-21, not live traffic' in html
     assert '<span>X followers</span><b>50</b>' in html
     for bad in HIDDEN:
         assert bad not in html, bad

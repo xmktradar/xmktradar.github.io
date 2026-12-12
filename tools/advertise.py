@@ -15,7 +15,7 @@ JSON keys that become a row or block when present:
   facebook_followers
   lang_views_pct                 language-split block
   top_countries                  country line, names translated per language
-  updated                        更新日期：{updated}
+  updated                        以下數字係 {updated} 嘅快照，唔係即時流量。
 
 Writes advertise/index.html (thin redirect to /zh/advertise/) and zh|en/advertise/index.html, and
 lists the three language URLs in sitemap.xml.
@@ -170,7 +170,7 @@ def stats_block(stats):
 def updated_html(stats):
     if not present(stats, 'updated') or stats.get('updated') == '':
         return ''
-    return '  <p class="asof">更新日期：{updated}</p>\n'
+    return '  <p class="asof">以下數字係 {updated} 嘅快照，唔係即時流量；未有新數字前，唔好當今日表現。</p>\n'
 
 
 def lang_block(stats):
