@@ -36,8 +36,17 @@ def fail(msgs):
     sys.exit(1)
 
 
+def page_exists(href):
+    path = href.split('#')[0].split('?')[0].lstrip('/')
+    if not path:
+        return True
+    return os.path.exists(os.path.join(ROOT, path + 'index.html' if path.endswith('/') else path))
+
+
 def main():
     errs = []
+    shard_posts = {}
+    shard_cutoff = {}
     for rel in PAGES:
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
@@ -77,10 +86,51 @@ def main():
                 if (latest.get('bull') or latest.get('bear')) and any(pairs.get(k) != v for k, v in STORED_STANCE.items()):
                     errs.append(rel + ': cons_hist latest day is non-empty but S_OF cannot read stored stances; '
                                       'frontend consensus would show empty')
+        # Shard atomicity: every _ext reference must exist on disk, and the three
+        # homepages must carry the same post count / cutoff. A partial publish
+        # (page updated, shards not, or one language left behind) breaks the app
+        # silently, so fail here instead.
+        ext = data.get('_ext') if isinstance(data, dict) else None
+        if isinstance(ext, dict):
+            refs = []
+            for k, v in ext.items():
+                if k == 'order':
+                    continue
+                refs += v if isinstance(v, list) else [v]
+            for ref in refs:
+                if isinstance(ref, str) and not page_exists(ref):
+                    errs.append('%s: _ext reference missing on disk: %s' % (rel, ref))
+            total = 0
+            for ref in ext.get('posts') or []:
+                fp = os.path.join(ROOT, str(ref).lstrip('/'))
+                if not os.path.exists(fp):
+                    continue
+                try:
+                    x = json.load(open(fp, encoding='utf-8'))
+                except ValueError as e:
+                    errs.append('%s: post shard %s is not valid JSON (%s)' % (rel, ref, e))
+                    continue
+                total += len(x if isinstance(x, list) else (x.get('posts') or []))
+            shard_posts[rel] = total
+            shard_cutoff[rel] = (data.get('meta') or {}).get('cutoff_hkt')
+        # Stock-index rows must only link pages that exist.
+        for href in re.findall(r'href="(/[^"]+/stock/[^"/]+/)"', s):
+            if not page_exists(href):
+                errs.append('%s: stock-index links a missing page: %s' % (rel, href))
         for name in GLOBALS:
             if not re.search(r'(^|\n)\s*(async\s+)?function\s+%s\s*\(|(^|\n)\s*(const|let|var)\s+%s\s*=' % (name, name), s):
                 errs.append('%s: top-level %s() not found; the app must be inline top-level code, not wrapped in a function' % (rel, name))
                 break
+    if len(set(shard_posts.values())) > 1:
+        errs.append('post shard counts differ across homepages (partial publish?): %r' % shard_posts)
+    if len(set(shard_cutoff.values())) > 1:
+        errs.append('data cutoff differs across homepages (partial publish?): %r' % shard_cutoff)
+    sm_path = os.path.join(ROOT, 'sitemap.xml')
+    if os.path.exists(sm_path):
+        sm = open(sm_path, encoding='utf-8').read()
+        for loc in re.findall(r'<loc>https://thecrowdtape\.com(/[^<]*)</loc>', sm):
+            if loc != '/' and not page_exists(loc):
+                errs.append('sitemap.xml lists a missing page: %s' % loc)
     if errs:
         fail(errs)
     print('page structure ok: ' + ', '.join(PAGES))

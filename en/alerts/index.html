@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42CSNJ8DF9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-42CSNJ8DF9');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free consensus alerts | The Crowd Tape</title>
+<meta name="description" content="Pick up to 3 US stocks and register for consensus alerts. Alert emails are rolling out; once live they will cover the tickers you picked. Registration also starts the free newsletter.">
+<link rel="canonical" href="https://thecrowdtape.com/en/alerts/">
+<link rel="alternate" hreflang="zh-Hant" href="https://thecrowdtape.com/zh/alerts/">
+<link rel="alternate" hreflang="en" href="https://thecrowdtape.com/en/alerts/">
+<link rel="alternate" hreflang="x-default" href="https://thecrowdtape.com/zh/alerts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Crowd Tape">
+<meta property="og:title" content="Free consensus alerts | The Crowd Tape">
+<meta property="og:description" content="Pick up to 3 US stocks and register for consensus alerts. Alert emails are rolling out; once live they will cover the tickers you picked. Registration also starts the free newsletter.">
+<meta property="og:url" content="https://thecrowdtape.com/en/alerts/">
+<meta property="og:image" content="https://thecrowdtape.com/og/latest-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px 16px;line-height:1.6}
+main{max-width:640px;margin:0 auto}nav.site{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+nav.site a{font-size:13px;font-weight:700;padding:5px 10px;border:1px solid #ccc;border-radius:999px;color:inherit;text-decoration:none}
+.ct-news{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #ccc;border-radius:14px;padding:16px}
+.ct-news-t{flex:1 0 100%;font-weight:700}
+.ct-news input{flex:1 1 160px;padding:10px 14px;border:1px solid #bbb;border-radius:999px;font:inherit;font-size:16px}
+.ct-news button{padding:10px 20px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+small,.ct-news-msg,.ct-tickers-hint{flex:1 0 100%;color:#666;margin:0}
+.ct-news-msg{color:inherit}</style>
+</head>
+<body>
+<main>
+<nav class="site" aria-label="Site">
+<a href="/en/">Today</a><a href="/en/weekly/">Weekly</a><a href="/en/tools/">Tools</a><a href="/zh/alerts/" hreflang="zh-Hant">中</a>
+</nav>
+<h1>Free consensus alerts</h1>
+<p>We track 500 US-stock accounts. Pick up to 3 stocks you hold or follow and register: alert emails are rolling out, and once live they will tell you when your tickers reach joint bullish/bearish consensus (at least 2 accounts one way, none against) or flip. Registration also starts the free newsletter; unsubscribe any time. Numbers first, no buy/sell advice.</p>
+<form class="ct-news" id="ct-alerts" data-lang="en" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
+  <label class="ct-news-t" for="ct-alert-email">Register free (up to 3 tickers)</label>
+  <input id="ct-alert-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+  <input id="ct-alert-tickers" type="text" name="tickers" required maxlength="32" placeholder="e.g. NVDA, MU, AVGO" aria-label="Ticker symbols, up to 3" autocomplete="off" autocapitalize="characters">
+  <p class="ct-tickers-hint" role="status" hidden></p>
+  <input type="hidden" name="lang" value="en">
+  <input type="hidden" name="src" value="alerts">
+  <input type="hidden" name="utm_source" value="site"><input type="hidden" name="utm_medium" value="cta"><input type="hidden" name="utm_campaign" value="alerts">
+  <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAF1CD19oqPdgLqWt"></div>
+  <button type="submit">Turn on free alerts</button>
+  <small>Alerts are rolling out; meanwhile you get the free newsletter. Unsubscribe any time. A paid tier with instant alerts and unlimited tickers comes later.</small>
+  <p class="ct-news-msg" role="status" hidden></p>
+</form>
+<p><a href="/en/#daily">Back to today's consensus</a></p>
+</main>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>(function(){
+var ok='Registration received ({tickers}). Alerts will email you once live; meanwhile the free newsletter is on its way. Unsubscribe any time.',bad='Registration failed. Please check the email and tickers and try again.',cap='Please complete the captcha and try again.',too='Pick at most 3 tickers.',invalid='Ticker format looks off: use symbols like NVDA, MU.',hint='Will register: {tickers}';
+var f=document.getElementById('ct-alerts'),inp=document.getElementById('ct-alert-tickers'),
+    msg=f.querySelector('.ct-news-msg'),hintEl=f.querySelector('.ct-tickers-hint');
+function norm(v){var seen={},out=[];
+  String(v||'').split(/[\s,;，；]+/).forEach(function(x){x=x.replace(/^\$+/,'').toUpperCase();
+    if(x&&!seen[x]){seen[x]=1;out.push(x)}});
+  return out}
+function check(){var list=norm(inp.value);
+  if(!list.length){hintEl.hidden=true;return {list:list,err:invalid}}
+  if(list.length>3)return {list:list,err:too};
+  if(list.some(function(x){return !/^[A-Z][A-Z0-9.\-]{0,9}$/.test(x)}))return {list:list,err:invalid};
+  hintEl.hidden=false;hintEl.textContent=hint.replace('{tickers}',list.join(', '));
+  return {list:list,err:''}}
+inp.addEventListener('input',function(){var c=check();if(c.err){hintEl.hidden=false;hintEl.textContent=c.err}});
+inp.addEventListener('blur',function(){var c=check();if(!c.err)inp.value=c.list.join(', ')});
+f.addEventListener('submit',function(e){e.preventDefault();
+  var c=check();
+  if(c.err){msg.hidden=false;msg.textContent=c.err;inp.focus();return}
+  inp.value=c.list.join(', ');
+  var d=Object.fromEntries(new FormData(f));
+  if(!(d['cf-turnstile-response']||'')){msg.hidden=false;msg.textContent=cap;return}
+  fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+  .then(function(r){return r.json()}).then(function(j){msg.hidden=false;
+    msg.textContent=(j&&j.ok)?ok.replace('{tickers}',c.list.join(', ')):bad;
+    if(j&&j.ok){f.reset();hintEl.hidden=true;
+      if(window.gtag)gtag('event','alerts_signup',{lang:f.dataset.lang||'',src:'alerts'})}})
+  .catch(function(){msg.hidden=false;msg.textContent=bad})});
+})();</script>
+</body>
+</html>

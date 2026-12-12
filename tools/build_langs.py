@@ -509,14 +509,95 @@ def kept_slim(prev, master_data):
     return m.group(2)
 
 
+SETTLED_HOME = re.compile(r'<!-- settled-home -->.*?<!-- /settled-home -->', re.S)
+
+
+def _page_exists(href):
+    path = href.split('#')[0].split('?')[0].lstrip('/')
+    if not path:
+        return True
+    return os.path.exists(path + 'index.html' if path.endswith('/') else path)
+
+
+def prune_index_blocks(stock, lang, master):
+    """Preserved stock/account index rows go stale when a rebuild runs without
+    stock_pages.js/account_pages.js (e.g. inbox-lite): pages deleted on disk
+    stayed linked (16 dead tickers) and newer pages never appeared (27 missing).
+    Drop links whose page is gone, append existing stock pages the row missed
+    (master row order first), and fix the counts."""
+    master_order = re.findall(r'href="/zh/stock/([^/"]+)/"', master)
+    out = []
+    for m in STOCK_INDEX.finditer(stock):
+        block, kind = m.group(0), m.group(1)
+        kept = []
+        def _keep(a):
+            href = a.group(1)
+            if _page_exists(href):
+                kept.append(href)
+                return a.group(0)
+            return ''
+        block = re.sub(r'<a href="(/[^"]+/)">[^<]*</a> ?', _keep, block)
+        if kind == 'stock':
+            have = {h.rstrip('/').rsplit('/', 1)[-1] for h in kept}
+            on_disk = set()
+            base = os.path.join(lang, 'stock')
+            if os.path.isdir(base):
+                on_disk = {d for d in os.listdir(base)
+                           if os.path.exists(os.path.join(base, d, 'index.html'))}
+            missing = [t for t in master_order if t in on_disk and t not in have]
+            missing += sorted(on_disk - have - set(missing))
+            if missing:
+                links = ' '.join(f'<a href="/{lang}/stock/{t}/">{t}</a>' for t in missing)
+                block = block.replace('</details>', ' ' + links + '</details>', 1)
+                kept += [f'/{lang}/stock/{t}/' for t in missing]
+        n = len(kept)
+        block = re.sub(r'(<summary><b>[^<]*</b>)(?:（\d+）| \(\d+\))',
+                       lambda mm: mm.group(1) + (f'（{n}）' if lang == 'zh' else f' ({n})'),
+                       block, count=1)
+        out.append(block)
+    return ''.join(out)
+
+
+def prune_hot(hot):
+    return re.sub(r'<a href="(/[^"]+/)">.*?</a>', lambda a: a.group(0) if _page_exists(a.group(1)) else '', hot)
+
+
+def prune_sitemap_dead(sm):
+    """Drop sitemap rows whose page is not on disk (deleted stock/earnings
+    pages lingered when their generator step failed or did not run)."""
+    def _keep(m):
+        loc = re.search(r'<loc>' + re.escape(SITE) + r'([^<]*)</loc>', m.group())
+        if not loc or not loc.group(1):
+            return m.group(0)
+        return m.group(0) if _page_exists('/' + loc.group(1)) else ''
+    return re.sub(r'\s*<url>.*?</url>', _keep, sm, flags=re.S)
+
+
+def ensure_sitemap_rows(sm, gen):
+    """Static pages no generator lists: alerts + tools compare (both languages)."""
+    for sub in ('alerts/', 'tools/compare/stock-analysis-vs-simply-wall-st-vs-tipranks/'):
+        if not all(os.path.exists(f'{k}/{sub}index.html') for k in LANGS):
+            continue
+        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[k][0]}" href="{SITE}{k}/{sub}"/>' for k in LANGS)
+        for k in LANGS:
+            if f'<loc>{SITE}{k}/{sub}</loc>' not in sm:
+                row = f'\n  <url><loc>{SITE}{k}/{sub}</loc><lastmod>{gen}</lastmod><changefreq>monthly</changefreq>{alt}</url>'
+                sm = sm.replace('</urlset>', row + '\n</urlset>', 1)
+    return sm
+
+
 def build(lang, master):
     dest = f'{lang}/index.html'
     prev = open(dest, encoding='utf-8').read() if os.path.exists(dest) else ''
-    stock = ''.join(m.group(0) for m in STOCK_INDEX.finditer(prev))
+    stock = prune_index_blocks(''.join(m.group(0) for m in STOCK_INDEX.finditer(prev)), lang, master)
     master = STOCK_INDEX.sub('', master)
     hot = HOT_TOP.search(prev)
-    hot = hot.group(0) if hot else ''
+    hot = prune_hot(hot.group(0)) if hot else ''
     master = HOT_TOP.sub('', master)
+    # weekly.py fills settled-home on zh/en only; a rebuild without it (inbox-lite)
+    # must keep the filled table instead of reverting to the master's empty markers.
+    settled = SETTLED_HOME.search(prev)
+    settled = settled.group(0) if settled and '<!-- /settled-home -->' not in settled.group(0).split('-->', 1)[1].lstrip()[:24] else ''
     if lang != 'zh':
         master = ZH_ONLY.sub('', master)
     # one tagline per language (avoid near-duplicates)
@@ -564,6 +645,15 @@ def build(lang, master):
         s = s.replace(needle, stock + needle, 1) if needle in s else s.replace('</body>', stock + '</body>', 1)
     if hot and '<!-- hot-top -->' not in s:
         s = s.replace('<nav class="wrap ap-promo"', hot + '<nav class="wrap ap-promo"', 1)
+    if settled:
+        s = SETTLED_HOME.sub(lambda _: settled, s, count=1)
+    # Stance guard after translation: S_OF keys are stored data values, never display
+    # labels; a wording pass renaming them emptied every consensus section (2026-12-12).
+    m_s = re.search(r'const S_OF=(\{[^}]*\});', s)
+    pairs = dict(re.findall(r"'([^']+)'\s*:\s*'([^']+)'", m_s.group(1))) if m_s else {}
+    for k, v in {'睇好': 'bull', '睇淡': 'bear', '中性': 'neu'}.items():
+        if pairs.get(k) != v:
+            raise SystemExit(f'{lang}/index.html: S_OF must map stored stance {k!r} to {v!r} after build_langs (found {pairs.get(k)!r})')
     os.makedirs(lang, exist_ok=True)
     open(f'{lang}/index.html', 'w', encoding='utf-8').write(s)
     if lang == 'zh':
@@ -625,6 +715,7 @@ def sitemap(gen):
     alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[k][0]}" href="{SITE}{k}/"/>' for k in LANGS)
     rows = ''.join(f'\n  <url><loc>{SITE}{k}/</loc><lastmod>{gen}</lastmod><changefreq>hourly</changefreq>{alt}</url>' for k in LANGS)
     sm = sm.replace('</urlset>', rows[1:] + '\n</urlset>')
+    sm = ensure_sitemap_rows(prune_sitemap_dead(sm), gen)
     open('sitemap.xml', 'w', encoding='utf-8').write(dedupe_sitemap(sm))
 
 

@@ -233,6 +233,32 @@ function latestSettled(ft, ticker) {
   }
   return out;
 }
+function settledHistory(ft, ticker) {
+  return ((ft && ft.rows) || [])
+    .filter(row => row.ticker === ticker && (row.side === 'bull' || row.side === 'bear')
+      && typeof row.xs === 'number' && String(row.signal || '').slice(0, 10).length === 10
+      && /^\d{4}-\d{2}-\d{2}$/.test(String(row.signal).slice(0, 10)))
+    .slice()
+    .sort((a, b) => String(b.signal).localeCompare(String(a.signal)));
+}
+function historyMarkup(lang, ticker, ft) {
+  const rows = settledHistory(ft, ticker);
+  if (!rows.length) return '';
+  const bulls = rows.filter(r => r.side === 'bull').length;
+  const bears = rows.length - bulls;
+  const wins = rows.filter(r => r.xs > 0).length;
+  const zh = lang === 'zh';
+  const head = zh
+    ? `<h3>$${esc(ticker)} 共同看好／看淡歷史成績</h3><p>已結算共 ${rows.length} 次：共同看好 ${bulls} 次、共同看淡 ${bears} 次；10 個交易日相對 QQQ 跑贏 ${wins}/${rows.length} 次。</p>`
+    : `<h3>$${esc(ticker)} consensus history and follow-through</h3><p>${rows.length} settled episodes: ${bulls} consensus bullish, ${bears} consensus bearish; beat QQQ over 10 sessions ${wins}/${rows.length} times.</p>`;
+  const cols = zh ? ['日期', '方向', '10 日股價', '相對 QQQ', '相對 SPY'] : ['Date', 'Direction', '10-session price', 'vs QQQ', 'vs SPY'];
+  const body = rows.map(r => {
+    const dir = zh ? (r.side === 'bull' ? '共同看好' : '共同看淡') : (r.side === 'bull' ? 'Consensus bullish' : 'Consensus bearish');
+    return `<tr><td>${esc(String(r.signal).slice(0, 10))}</td><td>${dir}</td><td>${ledgerPct(r.ret)}</td><td>${ledgerPct(r.xs)}</td><td>${ledgerPct(r.xs_spy)}</td></tr>`;
+  }).join('');
+  const note = zh ? '不構成投資建議。' : 'Not investment advice.';
+  return `<div class="ct-history">${head}<div class="tablewrap"><table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div><p>${note}</p></div>`;
+}
 function ledgerMarkup(lang, ticker, ft) {
   const found = latestSettled(ft, ticker);
   const lines = [];
@@ -283,7 +309,7 @@ function ledgerMarkup(lang, ticker, ft) {
   const label = lang === 'zh' ? '已結算成績' : 'Settled result';
   const empty = lang === 'zh' ? '未有已結算紀錄。' : 'No settled 10-session result yet.';
   const body = lines.length ? lines.join('') : `<p>${empty}</p>`;
-  return `<aside class="ct-ledger" aria-label="${label}"><style>.ct-ledger{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);font-size:14px;line-height:1.55}.ct-ledger p{margin:0 0 6px}.ct-ledger p:last-child{margin:0}.ct-ledger .up{color:#127a3a;font-weight:700}.ct-ledger .dn{color:#c2410c;font-weight:700}.ct-ledger a.ct-ledger-btn{display:inline-flex;box-sizing:border-box;margin:6px 0 0;padding:8px 12px;border-radius:999px;background:#0071e3;color:#fff;font-weight:700;text-decoration:none}@media (prefers-color-scheme:dark){.ct-ledger .up{color:#3dd68c}.ct-ledger .dn{color:#ff7a59}}</style>${body}${pay}<p>${note}</p></aside>`;
+  return `<aside class="ct-ledger" aria-label="${label}"><style>.ct-ledger{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);font-size:14px;line-height:1.55}.ct-ledger p{margin:0 0 6px}.ct-ledger p:last-child{margin:0}.ct-ledger .up{color:#127a3a;font-weight:700}.ct-ledger .dn{color:#c2410c;font-weight:700}.ct-ledger a.ct-ledger-btn{display:inline-flex;box-sizing:border-box;margin:6px 0 0;padding:8px 12px;border-radius:999px;background:#0071e3;color:#fff;font-weight:700;text-decoration:none}@media (prefers-color-scheme:dark){.ct-ledger .up{color:#3dd68c}.ct-ledger .dn{color:#ff7a59}}</style>${body}${historyMarkup(lang, ticker, ft)}${pay}<p>${note}</p></aside>`;
 }
 // One-minute conclusion at the top of every stock page: verdict + counts from the
 // same stats the title/meta use, so it refreshes on every rebuild. No new numbers.
@@ -737,7 +763,7 @@ let HOT = [];
 
 function hotBlock(lang) {
   if (!HOT.length) return '';
-  const links = HOT.map(x => `<a href="/${lang}/stock/${slug(x.t)}/">${esc(x.t)} ${x.n}</a>`).join(' ');
+  const links = HOT.filter(x => pageExists(lang, x.t)).map(x => `<a href="/${lang}/stock/${slug(x.t)}/">${esc(x.t)} ${x.n}</a>`).join(' ');
   return `<nav id="hot-stocks" class="wrap hot-stocks" aria-label="${esc(T[lang].hot)}" style="font-size:13px;line-height:1.8;padding:10px 16px 4px"><b>${esc(T[lang].hot)}</b> <small style="font-size:11px;font-weight:400;color:var(--muted)">${esc(T[lang].hotNote)}</small> · ${links}</nav>`;
 }
 
@@ -747,9 +773,11 @@ const FOOT = '<footer class="wrap foot" id="foot">';
 const HOT_MARK = '<!-- hot-top -->';
 const PROMO = '<nav class="wrap ap-promo"';
 
+function pageExists(lang, t) { return fs.existsSync(path.join(lang, 'stock', slug(t), 'index.html')); }
+
 function hotTop(lang) {
   if (!HOT.length) return '';
-  const links = HOT.map(x => `<a href="/${lang}/stock/${slug(x.t)}/">${esc(x.t)} <span>${x.n}</span></a>`).join('');
+  const links = HOT.filter(x => pageExists(lang, x.t)).map(x => `<a href="/${lang}/stock/${slug(x.t)}/">${esc(x.t)} <span>${x.n}</span></a>`).join('');
   return `<nav id="hot-stocks" class="wrap hot-top" aria-label="${esc(T[lang].hot)}"><p class="ht-h"><b>${esc(T[lang].hot)}</b> <small>${esc(T[lang].hotNote)}</small></p><div class="ht-row">${links}</div></nav>`;
 }
 
@@ -765,7 +793,8 @@ function withStockIndex(html, lang, list) {
 }
 
 function indexRow(lang, list, noHot) {
-  const tickers = list.map(x => Array.isArray(x) ? x[0] : x);
+  // Only link pages that exist on disk for this language.
+  const tickers = list.map(x => Array.isArray(x) ? x[0] : x).filter(t => pageExists(lang, t));
   const links = tickers.map(t => `<a href="/${lang}/stock/${slug(t)}/">${esc(t)}</a>`).join(' ');
   return (noHot ? '' : hotBlock(lang))
     + `<nav id="stock-index" class="wrap stock-index" aria-label="${esc(T[lang].index)}" style="font-size:12.5px;line-height:2;color:var(--muted);padding:12px 16px 28px">`
@@ -975,7 +1004,7 @@ if (require.main === module) {
     || (sm.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1]
     || new Date().toLocaleString('sv-SE', {timeZone: 'Asia/Hong_Kong'}).replace(' ', 'T') + '+08:00';
   const keep = new Set(sitemapTickers(sitemapCounts, 2));
-  const smList = list.filter(([t]) => keep.has(t));
+  const smList = list.filter(([t]) => keep.has(t) && Object.keys(LANGS).every(k => pageExists(k, t)));
   console.log(`sitemap: ${smList.length} stock tickers kept, ${list.length - smList.length} left out (<2 mentions / 30d)`);
   const rows = smList.map(([t]) => {
     const alt = Object.entries(LANGS).map(([k, h]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${k}/stock/${slug(t)}/"/>`).join('');
@@ -1040,4 +1069,4 @@ if (require.main === module) {
 })();
 }
 
-module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, conclusionMarkup, tickerSearchMarkup, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };
+module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, settledHistory, historyMarkup, ledgerMarkup, conclusionMarkup, tickerSearchMarkup, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };

@@ -40,7 +40,7 @@ ROW = {
         'followers': '<span>X 追蹤人數</span><b>50</b>',
         'impress': '<span>X 近 7 日曝光（截至 2026-10-20）</span><b>~5.6K</b>',
         'countries': '中國、美國、台灣、香港',
-        'daily': '每日以中英雙語喺 X、Instagram、<a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a> 同 Facebook 發佈（每種語言各自翻譯）',
+        'daily': '每日以中英雙語喺 <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a>（中文）同 <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X @thecrowdtape</a>（英文）發佈，係我哋嘅主力渠道；<a href="https://www.facebook.com/people/The-Crowd-Tape/61595208727153/" rel="noopener" target="_blank">Facebook 專頁</a>亦已開通。',
         'pay': '付款用 PayPal 發票。',
         'note': '頁面瀏覽按網站語言。',
         'zh': '<span>中文</span><b>81%</b>',
@@ -53,7 +53,7 @@ ROW = {
         'followers': '<span>X followers</span><b>50</b>',
         'impress': '<span>X impressions, past 7 days (as of 2026-10-20)</span><b>~5.6K</b>',
         'countries': 'China, United States, Taiwan, Hong Kong',
-        'daily': 'Published daily in Chinese and English on X, Instagram, <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a> and Facebook (each language translated separately).',
+        'daily': 'Published daily in Chinese and English on <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a> (Chinese) and <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X @thecrowdtape</a> (English), our main channels; our <a href="https://www.facebook.com/people/The-Crowd-Tape/61595208727153/" rel="noopener" target="_blank">Facebook page</a> is also live.',
         'pay': 'Payment is by PayPal invoice.',
         'note': 'Page views by site language.',
         'zh': '<span>Chinese</span><b>81%</b>',
@@ -82,11 +82,11 @@ def assert_page(lang, html):
     assert want['zh'] in html and want['en'] in html
     assert '761' in html and '1349' in html and '~5.6K' in html
     assert '2026-10-21' in html and '2026-10-20' in html
-    assert '81%' in html and '15%' in html
+    assert '81%' in html and '15%' in html and '4%' in html
     blocks = re.findall(r'<ul class="stats">(.*?)</ul>', html, flags=re.S)
     assert len(blocks) == 2, (lang, len(blocks))
     assert blocks[0].count('<li>') == 3, (lang, blocks[0])
-    assert blocks[1].count('<li>') == 2, (lang, blocks[1])
+    assert blocks[1].count('<li>') == 3  # zh 81 + en 15 + other 4, (lang, blocks[1])
     assert 'href="#contact"' not in html
     hrefs = re.findall(r'href="(mailto:[^"]+)"', html)
     assert len(hrefs) >= 2, (lang, hrefs)
@@ -150,7 +150,7 @@ def test_missing_keys_render_nothing():
     for bad in HIDDEN:
         assert bad not in html, bad
     # The publishing line still names the channels. Follower rows stay hidden.
-    assert 'Instagram, Threads and Facebook' in html
+    assert 'our main channels' in html and 'facebook.com/people/The-Crowd-Tape/61595208727153/' in html
     assert 'Language split' not in html
     assert 'Top countries' not in html
     assert '81%' not in html

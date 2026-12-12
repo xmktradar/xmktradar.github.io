@@ -43,7 +43,7 @@ def exempt_blob(lang):
 def segments(page):
     s = re.sub(r'<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<!--.*?-->', ' ', page, flags=re.S)
     s = re.sub(r'<nav class="lang-sw"[^>]*>.*?</nav>', ' ', s, flags=re.S)
-    s = re.sub(r'<a [^>]*(?:hreflang|data-lang)="zh[^"]*"[^>]*>中</a>', ' ', s)  # link to the Chinese version
+    s = re.sub(r'<a [^>]*(?:hreflang|data-lang)="zh[^"]*"[^>]*>中文?</a>', ' ', s)  # link to the Chinese version
     for m in ATTR.finditer(s):
         if HAN.search(m.group(2)):
             yield html.unescape(m.group(2))

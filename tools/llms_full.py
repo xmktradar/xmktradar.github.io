@@ -18,7 +18,7 @@ from slim_pages import combine, is_slim
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HK = timezone(timedelta(hours=8))
 DAY = 86400000
-S_OF = {'睇好': 'bull', '睇淡': 'bear', '中性': 'neu'}
+S_OF = {'睇好': 'bull', '睇淡': 'bear', '看好': 'bull', '看淡': 'bear', '中性': 'neu'}
 US_EX = re.compile(r'^(NYSE|NASDAQ|AMEX|NYSEARCA|US)$', re.I)
 OUT = os.path.join(ROOT, 'llms-full.txt')
 

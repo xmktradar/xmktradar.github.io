@@ -93,7 +93,7 @@ _VIEWS = {}
 
 
 POSTS_GLOB = 'data/dash/master-posts-*.json'
-STANCE = {'睇好': 'bull', '睇淡': 'bear', '中性': 'neu'}
+STANCE = {'睇好': 'bull', '睇淡': 'bear', '看好': 'bull', '看淡': 'bear', '中性': 'neu'}
 
 
 def views(t):
