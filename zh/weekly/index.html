@@ -132,8 +132,10 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 <header>
   <a class="brand" href="/zh/">The Crowd Tape</a>
   <nav class="site-nav" aria-label="網站">
+    <a href="/zh/">今日共識</a>
+    <a href="/zh/weekly/" aria-current="page">週報</a>
     <a href="/zh/tools/">工具</a>
-    <a href="/zh/support/">支持我們</a>
+    <a href="/zh/about/">關於</a>
   </nav>
   <nav class="lang" aria-label="語言">
     <a href="/zh/weekly/" hreflang="zh-Hant" aria-current="page">中</a>
@@ -154,7 +156,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
       <li>週報本身：本週一句話、方向最齊的一隻、意見最分裂的一隻、跟上期的變化，以及整體好淡有沒有跟上 QQQ 和 SPY。收市價未核對就寫「未核」，不報勝率。</li>
     </ul>
   </section>
-  <p class="lead-cta"><a class="btn" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">訂週報・潛力觀察，首 14 日免費試用，其後每月 USD 5（隨時可取消）</a></p>
+  <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">訂週報・潛力觀察，首 14 日免費試用，其後每月 USD 5（隨時可取消）</a></p>
   <p class="trust-line">首 14 日免費試用・Stripe 安全付款・隨時取消・取消後用到期日</p>
   <p class="trust-line">月費 USD 5，或年費 USD 50（年費付款連結準備中，現時先以月費訂閱）。首 14 日免費試用，試用期內取消不收費。</p>
   <section class="wk-get">
@@ -234,10 +236,12 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     <b>聯盟推廣連結聲明</b>
     <p>本站部分連結屬聯盟推廣連結。你經由連結註冊或購買，我們可能獲得佣金，你無需多付。佣金不會影響好淡統計。本站內容不構成投資建議。</p>
   </aside>
+  <section aria-labelledby="faq-h"><h2 id="faq-h">常見問題</h2><h3>共識係咩？</h3><p>網站追蹤 500 個美股相關帳號，統計佢哋共同看好／看淡邊啲股票。共識係群眾意見統計，唔係買賣訊號。</p><h3>幾耐更新一次？</h3><p>網站每 8 小時重建一次，香港時間約 03:00、11:00、19:00 更新。</p><h3>試用同取消點運作？</h3><p>首 14 日免費試用，試用期內取消不收費；其後每月 USD 5，隨時取消，取消後用到期日。付款由 Stripe 處理。</p><h3>持倉資料點用？</h3><p>只用嚟寄持倉對照電郵，唔會出售；想刪除可電郵 grokbottimli@gmail.com。</p><h3>係投資建議嗎？</h3><p>唔係。所有內容只供參考，唔構成投資建議，買賣決定同風險由你自己承擔。</p></section>
   <p><a class="back" href="/zh/">返回首頁</a></p>
 </main>
 <footer class="site-foot">
   <p><a href="/zh/tools/">工具</a> · <a href="/zh/support/">支持我們</a> · <a href="/zh/newsletter/">電子報</a> · <a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview">TradingView <span class="aff-tag">推廣</span></a> · <a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover">Stock Rover <span class="aff-tag">推廣</span></a> · <a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat">OptionStrat <span class="aff-tag">推廣</span></a> · <a href="https://invest.futuhk.com/invite-centre_share?lang=zh-hk&invite_code=MMKAXKFN&inviter=15056112&channel=1287&subchannel=1&global_content=%7B%22promote_content%22%3A%2230%22%2C%22promote_id%22%3A16069%2C%22promote_type%22%3A1%2C%22sub_promote_id%22%3A14%2C%22invite%22%3A15056112%7D" rel="sponsored nofollow noopener" target="_blank" data-tool="futu">富途牛牛 <span class="aff-tag">推廣</span></a></p>
+  <p><a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads</a> · <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X</a> · <a href="/zh/privacy/">私隱政策</a> · <a href="/zh/terms/">使用條款</a></p>
 </footer>
 </div>
 <script>
@@ -274,6 +278,7 @@ document.addEventListener("click",function(e){
   if(!a||!window.gtag)return;
   var u=a.href,h="";
   try{h=new URL(u).hostname.toLowerCase()}catch(err){return}
+  if(a.getAttribute("data-cta"))gtag("event","subscribe_click",{cta:a.getAttribute("data-cta"),lang:document.documentElement.lang||"",transport_type:"beacon"});
   if(a.getAttribute("data-tool")||h==="tradingview.com"||h.endsWith(".tradingview.com"))gtag("event","affiliate_click",{tool:(a.getAttribute("data-tool")||"tradingview").toLowerCase(),lang:document.documentElement.lang||""});
   if(h==="x.com"||h.endsWith(".x.com")||h==="twitter.com"||h.endsWith(".twitter.com"))gtag("event","x_outbound",{link_url:u,page:"weekly",lang:document.documentElement.lang||"",transport_type:"beacon"});
 });

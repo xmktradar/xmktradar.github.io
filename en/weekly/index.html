@@ -132,8 +132,10 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 <header>
   <a class="brand" href="/en/">The Crowd Tape</a>
   <nav class="site-nav" aria-label="Site">
+    <a href="/en/">Today</a>
+    <a href="/en/weekly/" aria-current="page">Weekly</a>
     <a href="/en/tools/">Tools</a>
-    <a href="/en/support/">Support</a>
+    <a href="/en/about/">About</a>
   </nav>
   <nav class="lang" aria-label="Language">
     <a href="/zh/weekly/" hreflang="zh-Hant" >中</a>
@@ -154,7 +156,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
       <li>The brief itself: one line on the week, the most agreed name, the most divided name, the change from last issue, and whether the crowd's direction matched QQQ and SPY. If a close was not checked, it says so and gives no win rate.</li>
     </ul>
   </section>
-  <p class="lead-cta"><a class="btn" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">Get the Monday brief — 14-day free trial, then USD 5 a month (cancel any time)</a></p>
+  <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">Get the Monday brief — 14-day free trial, then USD 5 a month (cancel any time)</a></p>
   <p class="trust-line">14-day free trial · Secure payment by Stripe · Cancel any time · Access runs to the end of the paid period</p>
   <p class="trust-line">USD 5/month, or USD 50/year (annual checkout link coming soon; subscribe monthly for now). 14-day free trial — cancel during the trial and pay nothing.</p>
   <section class="wk-get">
@@ -234,10 +236,12 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     <b>Affiliate links</b>
     <p>Some links are affiliate links. If you sign up or buy through them, we may earn a commission at no extra cost to you. Commission does not change the bullish or bearish counts. This is not investment advice.</p>
   </aside>
+  <section aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2><h3>What is the consensus?</h3><p>We track 500 US-stock accounts and count which stocks they jointly favour or oppose. It is a crowd-opinion statistic, not a buy or sell signal.</p><h3>How often is it updated?</h3><p>The site rebuilds every 8 hours, at about 03:00, 11:00 and 19:00 Hong Kong time.</p><h3>How do the trial and cancellation work?</h3><p>14-day free trial; cancel during the trial and pay nothing. Then USD 5 a month, cancel any time, access runs to the end of the paid period. Payments are handled by Stripe.</p><h3>How are my holdings used?</h3><p>Only to send your holdings comparison email. Never sold. Email grokbottimli@gmail.com to have them deleted.</p><h3>Is this investment advice?</h3><p>No. Everything here is for reference only and is not investment advice. Your decisions and risks are your own.</p></section>
   <p><a class="back" href="/en/">Back to the homepage</a></p>
 </main>
 <footer class="site-foot">
   <p><a href="/en/tools/">Tools</a> · <a href="/en/support/">Support</a> · <a href="/en/newsletter/">Newsletter</a> · <a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview">TradingView <span class="aff-tag">Affiliate</span></a> · <a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover">Stock Rover <span class="aff-tag">Affiliate</span></a> · <a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat">OptionStrat <span class="aff-tag">Affiliate</span></a></p>
+  <p><a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads</a> · <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X</a> · <a href="/en/privacy/">Privacy</a> · <a href="/en/terms/">Terms</a></p>
 </footer>
 </div>
 <script>
@@ -274,6 +278,7 @@ document.addEventListener("click",function(e){
   if(!a||!window.gtag)return;
   var u=a.href,h="";
   try{h=new URL(u).hostname.toLowerCase()}catch(err){return}
+  if(a.getAttribute("data-cta"))gtag("event","subscribe_click",{cta:a.getAttribute("data-cta"),lang:document.documentElement.lang||"",transport_type:"beacon"});
   if(a.getAttribute("data-tool")||h==="tradingview.com"||h.endsWith(".tradingview.com"))gtag("event","affiliate_click",{tool:(a.getAttribute("data-tool")||"tradingview").toLowerCase(),lang:document.documentElement.lang||""});
   if(h==="x.com"||h.endsWith(".x.com")||h==="twitter.com"||h.endsWith(".twitter.com"))gtag("event","x_outbound",{link_url:u,page:"weekly",lang:document.documentElement.lang||"",transport_type:"beacon"});
 });

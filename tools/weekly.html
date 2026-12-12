@@ -132,8 +132,10 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 <header>
   <a class="brand" href="{{home}}">The Crowd Tape</a>
   <nav class="site-nav" aria-label="{{nav_label}}">
+    <a href="{{home}}">{{nav_home}}</a>
+    <a href="{{home}}weekly/" aria-current="page">{{nav_weekly}}</a>
     <a href="{{home}}tools/">{{nav_tools}}</a>
-    <a href="{{home}}support/">{{nav_support}}</a>
+    <a href="{{home}}about/">{{nav_about}}</a>
   </nav>
   <nav class="lang" aria-label="{{lang_label}}">
     <a href="/zh/weekly/" hreflang="zh-Hant" {{zh_current}}>中</a>
@@ -154,7 +156,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
       <li>{{get3}}</li>
     </ul>
   </section>
-  <p class="lead-cta"><a class="btn" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">{{cta}}</a></p>
+  <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">{{cta}}</a></p>
   <p class="trust-line">{{trust_line}}</p>
   <p class="trust-line">{{pricing_note}}</p>
   <section class="wk-get">
@@ -234,10 +236,12 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     <b>{{aff_title}}</b>
     <p>{{aff_body}}</p>
   </aside>
+  {{faq_section}}
   <p><a class="back" href="{{home}}">{{back}}</a></p>
 </main>
 <footer class="site-foot">
   <p><a href="{{home}}tools/">{{nav_tools}}</a> · <a href="{{home}}support/">{{nav_support}}</a> · <a href="{{home}}newsletter/">{{nav_news}}</a> · <a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview">TradingView <span class="aff-tag">{{aff_tag}}</span></a> · <a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover">Stock Rover <span class="aff-tag">{{aff_tag}}</span></a> · <a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat">OptionStrat <span class="aff-tag">{{aff_tag}}</span></a>{{futu_link}}</p>
+  <p><a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads</a> · <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X</a> · <a href="{{home}}privacy/">{{nav_privacy}}</a> · <a href="{{home}}terms/">{{nav_terms}}</a></p>
 </footer>
 </div>
 <script>
@@ -274,6 +278,7 @@ document.addEventListener("click",function(e){
   if(!a||!window.gtag)return;
   var u=a.href,h="";
   try{h=new URL(u).hostname.toLowerCase()}catch(err){return}
+  if(a.getAttribute("data-cta"))gtag("event","subscribe_click",{cta:a.getAttribute("data-cta"),lang:document.documentElement.lang||"",transport_type:"beacon"});
   if(a.getAttribute("data-tool")||h==="tradingview.com"||h.endsWith(".tradingview.com"))gtag("event","affiliate_click",{tool:(a.getAttribute("data-tool")||"tradingview").toLowerCase(),lang:document.documentElement.lang||""});
   if(h==="x.com"||h.endsWith(".x.com")||h==="twitter.com"||h.endsWith(".twitter.com"))gtag("event","x_outbound",{link_url:u,page:"weekly",lang:document.documentElement.lang||"",transport_type:"beacon"});
 });
