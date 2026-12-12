@@ -1002,7 +1002,8 @@ header.top .meta .social .social-row{flex-wrap:wrap;row-gap:6px}/* narrow phones
     <p class="ap-eyebrow">500 accounts · 6 categories · every 8 hours</p>
     <p class="ap-h"><span class="ap-h1">Today's consensus list is free.</span></p>
     <p class="ap-sub">Monday's email is a written brief plus at most eight names to watch. A name is included only if the last joint bullish call beat both QQQ and SPY over the following ten sessions. That is an inclusion filter, not a performance promise. Tickers are only in the email.</p>
-    <div class="ap-cta"><a class="ap-btn" href="#view">See today's highlights</a><a class="ap-btn" href="/en/weekly/">Get the Monday brief, USD 5 a month (cancel any time)</a></div>
+    <div class="ap-cta"><a class="ap-btn" href="#view">See today's highlights</a><a class="ap-btn ap-btn-ghost" href="/en/weekly/">Get the Monday brief, USD 5 a month (cancel any time)</a></div>
+    <div id="hero-live" class="ap-live" hidden></div>
 <!-- settled-home -->
 <!-- /settled-home -->
     <div class="meta ap-meta">
@@ -2226,8 +2227,25 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(b
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('dive').hidden){location.hash=current;return}const card=e.target.closest&&e.target.closest('.acc[data-href]');if(card&&e.key==='Enter'&&e.target===card)location.hash=card.dataset.href});
 window.addEventListener('hashchange',function(){render();if(!scrollTabs)return;scrollTabs=false;const h=decodeURIComponent((location.hash||'#daily').slice(1));if(h==='daily'||h==='weekly'||h==='monthly'||h==='macro'||h==='tracked')scrollTabPanel()});
 let rT=null;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{const m=decodeURIComponent(location.hash.slice(1)).match(/^stock[\/-](.+)$/);if(m)drawChart(m[1].toUpperCase())},150)});
+// Hero live examples: top 3 consensus names from the same daily window + consGroups()
+// the daily view uses, so every 8-hour rebuild (and chunk load) refreshes them. No rows -> honest empty note.
+let heroLiveKey='';
+function paintHeroLive(){const box=document.getElementById('hero-live');if(!box)return;
+ let rows=[],w=null;try{w=dailyWindow();const g=consGroups(w.from,w.to);
+  rows=[...g.bull,...g.bear,...g.split].sort((a,b)=>(b.nb+b.nr)-(a.nb+a.nr)||Math.abs(b.nb-b.nr)-Math.abs(a.nb-a.nr)||b.nPosts-a.nPosts||a.t.localeCompare(b.t)).slice(0,3)}catch(e){rows=[]}
+ const tCut=dataCutoffMs();const asof=tCut?hkDate(tCut)+' '+hm(tCut)+' HKT':'';
+ const key=(w?w.from+'|'+w.to:'')+'|'+asof+'|'+POSTS.length+'|'+rows.map(g=>g.t+':'+g.nb+'/'+g.nr).join(',');
+ if(key===heroLiveKey&&box.innerHTML)return;heroLiveKey=key;
+ const asofHtml=asof?` <span class="ap-live-asof">As of ${asof}</span>`:'';
+ if(!rows.length){
+  if(typeof postsReady==='function'&&!postsReady()&&!ALLP.length){box.hidden=true;box.innerHTML='';heroLiveKey='';return}
+  box.hidden=false;
+  box.innerHTML=`<h2>Today's consensus examples${asofHtml}</h2><p class="ap-live-empty">No jointly bullish or bearish stocks meet the threshold right now.</p>`;
+  return}
+ box.hidden=false;
+ box.innerHTML=`<h2>Today's consensus examples${asofHtml}</h2><ol>${rows.map(g=>{const side=g.nb>g.nr?'Consensus bullish':g.nr>g.nb?'Consensus bearish':'Mixed';return `<li><a class="ap-live-tk" href="#stock/${encodeURIComponent(g.t)}">$${esc(g.t)}</a><span class="ap-live-side">${side}</span><span class="ap-live-counts"><span class="up">${g.nb} accounts bullish</span> · <span class="dn">${g.nr} accounts bearish</span></span></li>`}).join('')}</ol>`}
 // 頁首
-function paintChrome(){const m=D.meta;const cut=document.getElementById('cutoff');const tCut=dataCutoffMs();cut.textContent=tCut?hkDate(tCut)+' '+hm(tCut)+' (HKT)':'Not enough data';if(m.generated_hkt)cut.title='Page rebuilt at '+m.generated_hkt+' HKT';
+function paintChrome(){try{paintHeroLive()}catch(e){}const m=D.meta;const cut=document.getElementById('cutoff');const tCut=dataCutoffMs();cut.textContent=tCut?hkDate(tCut)+' '+hm(tCut)+' (HKT)':'Not enough data';if(m.generated_hkt)cut.title='Page rebuilt at '+m.generated_hkt+' HKT';
  const rawSlots=(m.update_slots_hkt&&m.update_slots_hkt.length)?m.update_slots_hkt:['03:00','07:00','11:00','15:00','19:00','23:00'];
  const cronOf=s=>{const p=String(s).split(':'),hh=+p[0]||0,mm=+p[1]||0;if(mm>=35){const t=((hh*60+mm-35)%1440+1440)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}return (String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))};
  const crons=rawSlots.map(cronOf);const hourList=crons.join('/');
@@ -2482,6 +2500,18 @@ header.ap-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hd-t
 .ap-grad{background:linear-gradient(90deg,#0071e3,#9f5afd 52%,#e3366e);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ap-sub{margin:18px auto 0;max-width:640px;font:400 21px/1.45 var(--f-body);color:var(--mut)}
 .ap-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.ap-live{margin:22px auto 0;max-width:760px;text-align:left;background:var(--panel);border-radius:18px;padding:16px 18px}
+.ap-live h2{margin:0 0 8px;font:600 17px/1.3 var(--f-body);color:var(--tx-strong)}
+.ap-live-asof{font-size:12.5px;font-weight:500;color:var(--mut)}
+.ap-live ol{margin:0;padding:0;list-style:none}
+.ap-live li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.ap-live-tk{font-weight:700;color:var(--tx-strong);text-decoration:none}
+.ap-live-side{color:var(--mut);font-size:13.5px}
+.ap-live-counts{margin-left:auto;font-variant-numeric:tabular-nums}
+.ap-live-counts .up{color:var(--bull-ink,#0a7a3e);font-weight:600}
+.ap-live-counts .dn{color:var(--bear-ink,#c0392b);font-weight:600}
+.ap-live-empty{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:734px){.ap-live{padding:14px}.ap-live-counts{margin-left:0;flex-basis:100%}}
 .wk-summary{margin:22px auto 0;max-width:720px;text-align:left}
 .wk-summary h2{margin:0 0 10px;font:600 18px/1.3 var(--f-body);color:var(--tx-strong)}
 .wk-sum-wrap{overflow-x:auto}
@@ -2496,6 +2526,7 @@ header.ap-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hd-t
 .wk-summary .wk-up{color:var(--up,#0a7a3e)}
 .wk-summary .wk-dn{color:var(--dn,#c0392b)}
 .ap-btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff!important;border:1px solid var(--accent);border-radius:999px;padding:11px 22px;font:500 17px/1.2 var(--f-body);text-decoration:none}
+.ap-btn-ghost{background:transparent;color:var(--accent)!important}
 .ap-btn:hover{filter:brightness(1.08)}
 .ap-btn.ap-ghost{background:transparent;color:var(--link)!important}
 .ap-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

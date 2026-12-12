@@ -94,8 +94,10 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 <header>
   <a class="brand" href="{{home}}">The Crowd Tape</a>
   <nav class="site-nav" aria-label="網站">
+    <a href="{{home}}">今日共識</a>
+    <a href="{{home}}weekly/">週報</a>
     <a href="{{home}}tools/">工具</a>
-    <a class="nav-donate" href="{{home}}support/">支持我們</a>
+    <a href="{{home}}about/" aria-current="page">關於</a>
   </nav>
   <nav class="lang" aria-label="語言">
     <a href="/zh/about/" hreflang="zh-Hant"{{cur_zh}}>中</a>
@@ -105,6 +107,8 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 <main>
   <h1>關於本站及方法</h1>
   <p class="lead">本頁說明追蹤哪些帳號、看好和看淡怎樣判斷、網站多久更新，以及免責聲明。</p>
+  <h2>誰在營運</h2>
+  <p>我係 Tim，喺香港整緊 The Crowd Tape。網站追蹤 500 個帳號，每 8 小時更新；已結算成績會照公開，跑輸都唔收埋，等你自己判斷值唔值得跟進。</p>
   <h2>追蹤帳號</h2>
   {{accounts}}
   {{faq}}

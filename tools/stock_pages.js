@@ -285,6 +285,41 @@ function ledgerMarkup(lang, ticker, ft) {
   const body = lines.length ? lines.join('') : `<p>${empty}</p>`;
   return `<aside class="ct-ledger" aria-label="${label}"><style>.ct-ledger{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);font-size:14px;line-height:1.55}.ct-ledger p{margin:0 0 6px}.ct-ledger p:last-child{margin:0}.ct-ledger .up{color:#127a3a;font-weight:700}.ct-ledger .dn{color:#c2410c;font-weight:700}.ct-ledger a.ct-ledger-btn{display:inline-flex;box-sizing:border-box;margin:6px 0 0;padding:8px 12px;border-radius:999px;background:#0071e3;color:#fff;font-weight:700;text-decoration:none}@media (prefers-color-scheme:dark){.ct-ledger .up{color:#3dd68c}.ct-ledger .dn{color:#ff7a59}}</style>${body}${pay}<p>${note}</p></aside>`;
 }
+// One-minute conclusion at the top of every stock page: verdict + counts from the
+// same stats the title/meta use, so it refreshes on every rebuild. No new numbers.
+function conclusionMarkup(lang, ticker, stats) {
+  const s = stats || {};
+  const bull = s.bull || 0, bear = s.bear || 0, neu = s.neu || 0, none = s.none || 0;
+  const mentions = s.mentions != null ? s.mentions : bull + bear + neu + none;
+  const from = s.from || '', to = s.to || '';
+  let verdict, cls;
+  if (bull >= 2 && bull > bear) { verdict = lang === 'zh' ? '共同看多' : 'jointly bullish'; cls = 'up'; }
+  else if (bear >= 2 && bear > bull) { verdict = lang === 'zh' ? '共同看空' : 'jointly bearish'; cls = 'dn'; }
+  else if (bull && bear) { verdict = lang === 'zh' ? '好淡分歧' : 'split between bullish and bearish'; cls = ''; }
+  else { verdict = lang === 'zh' ? '樣本不足，未形成共識' : 'not enough stances for a consensus yet'; cls = ''; }
+  const t = esc(ticker);
+  const head = lang === 'zh' ? '一分鐘結論' : 'One-minute conclusion';
+  const line = lang === 'zh'
+    ? `$${t} 目前<span class="${cls}">${verdict}</span>：${bull} 個帳號看多、${bear} 個看空、${neu} 個中性、${none} 個未表態（共 ${mentions} 個帳號提及${from && to ? `，資料窗 ${esc(from)} 至 ${esc(to)} HKT` : ''}）。`
+    : `$${t} is currently <span class="${cls}">${verdict}</span>: ${bull} accounts bullish, ${bear} bearish, ${neu} neutral, ${none} with no stated stance (${mentions} accounts mentioning it${from && to ? `, data window ${esc(from)} to ${esc(to)} HKT` : ''}).`;
+  const note = lang === 'zh'
+    ? '每個帳號只計最新立場，約每 8 小時更新。呢個係群眾講緊咩，唔係買賣建議；向下睇每個帳號嘅理由同原帖。'
+    : 'Each account counts once, by its latest stance, refreshed about every 8 hours. This is what the crowd is saying, not a buy or sell signal; scroll down for each account\u2019s reasoning and original posts.';
+  return `<section class="ct-concl" aria-label="${head}"><style>.ct-concl{margin:8px 16px 0;padding:14px 16px;border-radius:16px;background:var(--panel,#fff);font-size:15px;line-height:1.55}.ct-concl h2{margin:0 0 6px;font-size:17px}.ct-concl p{margin:0 0 6px}.ct-concl p:last-child{margin:0;color:var(--mut);font-size:13.5px}.ct-concl .up{color:#127a3a;font-weight:700}.ct-concl .dn{color:#c2410c;font-weight:700}@media (prefers-color-scheme:dark){.ct-concl .up{color:#3dd68c}.ct-concl .dn{color:#ff7a59}}</style><h2>${head}</h2><p>${line}</p><p>${note}</p>${tickerSearchMarkup(lang)}</section>`;
+}
+
+// Ticker search: jump to that stock page when one exists, else the interactive
+// homepage view for the ticker. No ticker list is embedded (854 pages stay lean).
+function tickerSearchMarkup(lang) {
+  const label = lang === 'zh' ? '搜尋其他股票代號' : 'Search another ticker';
+  const ph = lang === 'zh' ? '輸入代號，例如 NVDA' : 'Ticker, e.g. NVDA';
+  const btn = lang === 'zh' ? '搜尋' : 'Search';
+  return `<form class="ct-tksearch" data-lang="${lang}" role="search" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">`
+    + `<label class="sr" for="ct-tk-q">${label}</label>`
+    + `<input id="ct-tk-q" type="search" placeholder="${ph}" aria-label="${label}" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" style="flex:1 1 160px;min-width:0;box-sizing:border-box;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg,#fff);color:inherit;font:inherit;font-size:16px">`
+    + `<button type="submit" style="padding:9px 18px;border:0;border-radius:999px;background:#0071e3;color:#fff;font:inherit;font-weight:700;cursor:pointer">${btn}</button></form>`
+    + `<script>(function(){var f=document.currentScript.previousElementSibling;if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var lang=f.getAttribute('data-lang')||'zh';var v=(f.querySelector('input').value||'').trim().toUpperCase().replace(/^\\$/,'');if(!/^[A-Z0-9.\\-]{1,12}$/.test(v))return;var page='/'+lang+'/stock/'+encodeURIComponent(v)+'/';var home='/'+lang+'/#stock/'+encodeURIComponent(v);if(window.fetch){fetch(page,{method:'HEAD'}).then(function(r){location.href=r.ok?page:home}).catch(function(){location.href=home})}else{location.href=page}})} )();</script>`;
+}
 function checklistGo(lang, campaign, token) {
   var u = 'https://thecrowdtape.com/' + lang + '/checklist/earnings/?utm_source=site&utm_medium=cta&utm_campaign=' + campaign;
   if (token) u += '&t=' + encodeURIComponent(token);
@@ -655,7 +690,7 @@ header.ap-top .site-nav a.nav-donate{background:var(--accent)!important;color:#f
 </head>
 <body>
 <header class="top ap-top"><div class="wrap ap-bar">${logo}<nav class="site-nav" aria-label="${esc(T[lang].promo)}"><a class="ap-tools" href="/${lang}/tools/">${esc(T[lang].tools)}</a><a class="nav-donate ap-don" href="/${lang}/support/">${esc(T[lang].support)}</a>${saveBtn}</nav><div class="ap-r"><nav class="lang-sw" aria-label="Language">${sw}</nav></div></div></header>
-<main class="stock-static"><nav class="money-bar" aria-label="${esc(T[lang].promo)}"><span class="pj-tag">${esc(T[lang].promo)}</span><a href="/${lang}/tools/">${esc(T[lang].tools)}</a><a href="/${lang}/support/">${esc(T[lang].support)}</a><a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview" data-placement="money-bar">TradingView</a><a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover" data-placement="money-bar">Stock Rover</a><a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat" data-placement="money-bar">OptionStrat</a>${futuLink(lang, 'money-bar', false)}</nav><p class="advice" role="note">${esc(T[lang].advice)}</p>${body}
+<main class="stock-static">${conclusionMarkup(lang, t, stats)}<nav class="money-bar" aria-label="${esc(T[lang].promo)}"><span class="pj-tag">${esc(T[lang].promo)}</span><a href="/${lang}/tools/">${esc(T[lang].tools)}</a><a href="/${lang}/support/">${esc(T[lang].support)}</a><a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview" data-placement="money-bar">TradingView</a><a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover" data-placement="money-bar">Stock Rover</a><a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat" data-placement="money-bar">OptionStrat</a>${futuLink(lang, 'money-bar', false)}</nav><p class="advice" role="note">${esc(T[lang].advice)}</p>${body}
 <p class="tv-line"><span class="pj-tag">${esc(T[lang].promo)}</span> <a href="${esc(tvHref)}" rel="sponsored noopener" target="_blank" data-tool="tradingview" data-ticker="${esc(t)}">${esc(T[lang].tv)}</a></p>
 ${stockFooterCta(lang, t)}
 <aside class="aff-article" data-tool="stockrover" style="margin:12px 16px 0;padding:14px 16px;border:1px dashed var(--line-strong);border-radius:14px;background:var(--panel)">
@@ -893,7 +928,7 @@ if (require.main === module) {
       }
       body = boxed + relatedBlock(lang, pg.t, list, sectors);
       const meta = { title: T[lang].title(pg.t, pg.name, pg.c), desc: T[lang].desc(pg.t, n[pg.t], pg.c) };
-      const stats = { bull: pg.c.bull, bear: pg.c.bear, mentions: pg.mentions, from: pg.from, to: pg.to, modified: pg.modified };
+      const stats = { bull: pg.c.bull, bear: pg.c.bear, neu: pg.c.neu, none: pg.c.none, mentions: pg.mentions, from: pg.from, to: pg.to, modified: pg.modified };
       const link = tvChartLink(pg.t, tvSymbols);
       if (link.fallback) {
         fallbackPages++;
@@ -1005,4 +1040,4 @@ if (require.main === module) {
 })();
 }
 
-module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };
+module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, conclusionMarkup, tickerSearchMarkup, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };
