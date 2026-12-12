@@ -244,6 +244,10 @@ def settled_sample_html(t):
             '<li>$SHOP 共同看好 股價 -11.7% · 相對 QQQ -7.5% 跑輸 · 相對 SPY -7.6% 跑輸</li>'
             '</ol>'
             '<p>共 5 次列入。相對 QQQ 平均 -4.0%，相對 SPY 平均 -4.1%。當中 0% 同時跑贏兩個指數。</p>'
+            '<h3>範例：一隻點入選、點結算 — $AMD</h3>'
+            '<p>入選原因：嗰期 $AMD 係方向最齊嘅共同看好，14 個帳號看好、0 個看淡，63 次提及；同時符合付費篩選規則——上一次共同看好其後十個交易日同時跑贏 QQQ 同 SPY（data/followthrough.json 記錄嗰次相對 QQQ +13.2%、相對 SPY +13.2%）。</p>'
+            '<p>風險提示：週報冇目標價、冇止蝕位，唔係叫你買。篩選只係揀「上次跑贏過」嘅名，唔保證今次再跑贏；入選之後十個交易日就係結算點。</p>'
+            '<p>結算結果：入選後十個交易日，$AMD 股價 -10.8%，相對 QQQ -6.7% 跑輸，相對 SPY -6.8% 跑輸。呢個範例特登揀輸嘅一次，等你俾錢之前睇清楚篩選唔係保證。</p>'
         )
     else:
         body = (
@@ -264,8 +268,131 @@ def settled_sample_html(t):
             '<li>$SHOP jointly bullish Price -11.7% · vs QQQ -7.5% behind · vs SPY -7.6% behind</li>'
             '</ol>'
             '<p>5 listings. Average versus QQQ -4.0%, average versus SPY -4.1%. 0% beat both indexes.</p>'
+            '<h3>Sample: how one name got in, and how it settled — $AMD</h3>'
+            '<p>Why it was picked: that issue $AMD was the most agreed jointly bullish name, 14 accounts bullish and 0 bearish across 63 mentions. It also passed the paid filter — the previous joint bullish call beat both QQQ and SPY over the following ten sessions (data/followthrough.json records +13.2% versus QQQ and +13.2% versus SPY for that earlier call).</p>'
+            '<p>Risk note: the brief sets no price target and no stop-loss, and does not say buy. The filter only selects names that beat the indexes last time; it does not promise they will again. Settlement is simply where the price stands ten sessions after listing.</p>'
+            '<p>Settlement: ten sessions after listing, $AMD was -10.8% in price, -6.7% versus QQQ and -6.8% versus SPY, behind both. This sample deliberately shows a losing case, so you can see before paying that the filter is not a guarantee.</p>'
         )
     return '<section class="wk" id="settled-sample">' + body + '</section>'
+
+
+def _load_json(rel):
+    path = os.path.join(ROOT, rel)
+    if not os.path.isfile(path):
+        return {}
+    try:
+        return json.load(open(path, encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+
+
+def holdings_preview_html(t):
+    """Example holdings note (NVDA/AAPL) built from the repo data files.
+
+    Direction comes from the latest day in data/consensus-history.json and the
+    last settled joint-bullish result from data/followthrough.json. These are
+    example holdings only; nothing here says they are in the paid list.
+    """
+    hist = (_load_json(os.path.join('data', 'consensus-history.json')).get('days') or {})
+    ft = _load_json(os.path.join('data', 'followthrough.json'))
+    rows = ft.get('rows') or []
+    latest = max(hist) if hist else None
+    snap = hist.get(latest) or {} if latest else {}
+    parts = [
+        '<section class="wk-get" id="holdings-preview">',
+        f'<h2>{t["preview_h"]} <span class="wk-ex-label">{t["preview_label"]}</span></h2>',
+        f'<p>{t["preview_p"].format(date=latest or t["unchecked"])}</p>',
+    ]
+    for ticker in ('NVDA', 'AAPL'):
+        if ticker in (snap.get('bull') or []):
+            direction = t['bull']
+        elif ticker in (snap.get('bear') or []):
+            direction = t['bear']
+        elif ticker in (snap.get('split') or []):
+            direction = t['split']
+        else:
+            direction = t['preview_none']
+        settled = [row for row in rows
+                   if row.get('ticker') == ticker and row.get('side') == 'bull'
+                   and isinstance(row.get('xs'), (int, float))]
+        if settled:
+            last = max(settled, key=lambda row: str(row.get('signal') or ''))
+            prior = t['preview_prior'].format(
+                date=str(last.get('signal') or '')[:10],
+                qqq=pct(last.get('xs')), spy=pct(last.get('xs_spy')))
+        else:
+            prior = t['preview_no_prior']
+        parts.append(
+            f'<div class="wk-row"><span class="wk-t">${ticker}</span>'
+            f'<span class="wk-side">{direction}</span>'
+            f'<span class="wk-meta">{prior}</span></div>'
+        )
+    parts.append(f'<p>{t["preview_note"]}</p>')
+    parts.append('</section>')
+    return ''.join(parts)
+
+
+def archive_html(t):
+    """Per-week settled record for the paid filter, rebuilt from repo data.
+
+    Same selection rule as the Monday email (pay_moments.email_rows): newly
+    listed jointly bullish names, at most eight, whose previous joint bullish
+    call beat both QQQ and SPY over ten sessions. Only weeks where every
+    selected name has a settled row in data/followthrough.json are shown, and
+    only aggregates — no tickers — so unsettled or current names never leak.
+    This is a reconstruction from the current data files, not the original
+    emails.
+    """
+    hist = (_load_json(os.path.join('data', 'consensus-history.json')).get('days') or {})
+    ft = _load_json(os.path.join('data', 'followthrough.json'))
+    settled = {}
+    for row in ft.get('rows') or []:
+        settled[(row.get('ticker'), row.get('side'), str(row.get('signal') or '')[:10])] = row
+    weeks = {}
+    for row in pay_moments.episodes(hist):
+        weeks.setdefault(pay_moments.monday(row['d']), []).append(row)
+    entries = []
+    for start in sorted(weeks):
+        chosen = pay_moments.email_rows(weeks[start], ft)
+        if not chosen:
+            continue
+        rows = [settled.get((row['t'], row['side'], row['d'])) for row in chosen]
+        if not all(rows):
+            continue
+        entries.append((start, rows))
+    parts = [
+        '<section class="wk-get" id="track-archive">',
+        f'<h2>{t["archive_h"]}</h2>',
+        f'<p>{t["archive_p"].format(asof=str(ft.get("as_of") or t["unchecked"]))}</p>',
+    ]
+    if not entries:
+        parts.append(f'<p>{t["no_settled"]}</p></section>')
+        return ''.join(parts)
+    total = [row for _, rows in entries for row in rows]
+    avg_qqq = sum(row['xs'] for row in total) / len(total)
+    avg_spy = sum(row['xs_spy'] for row in total) / len(total)
+    both = round(100 * sum(1 for row in total if row['xs'] > 0 and row['xs_spy'] > 0) / len(total))
+    parts.append('<p>' + t['archive_total'].format(
+        weeks=len(entries), n=len(total), qqq=pct(avg_qqq), spy=pct(avg_spy), both=f'{both}%') + '</p>')
+    parts.append('<div class="wk-sum-wrap"><table class="wk-sum"><thead><tr>')
+    for col in ('summary_col_period', 'summary_col_n', 'summary_col_qqq',
+                'summary_col_spy', 'summary_col_both'):
+        parts.append(f'<th>{t[col]}</th>')
+    parts.append('</tr></thead><tbody>')
+    for start, rows in reversed(entries):
+        span = span_for(t, start, pay_moments.plus_days(start, 6))
+        w_qqq = sum(row['xs'] for row in rows) / len(rows)
+        w_spy = sum(row['xs_spy'] for row in rows) / len(rows)
+        w_both = round(100 * sum(1 for row in rows if row['xs'] > 0 and row['xs_spy'] > 0) / len(rows))
+        parts.append(
+            f'<tr><td>{span}</td><td>{t["summary_n"].format(n=len(rows))}</td>'
+            f'<td>{t["summary_avg"].format(v=pct(w_qqq))}</td>'
+            f'<td>{t["summary_avg"].format(v=pct(w_spy))}</td><td>{w_both}%</td></tr>'
+        )
+    parts.append('</tbody></table></div>')
+    parts.append(f'<p>{t["archive_note"]}</p>')
+    parts.append('</section>')
+    return ''.join(parts)
 
 
 def scorecard_html(t, settled=None):
@@ -410,7 +537,7 @@ ZH = {
     'sample_meta': '上一次做多，十個交易日跑贏 QQQ 和 SPY。這一期新列入。',
     'no_hist': '共識紀錄暫時讀不到。',
     'settled_h': '已結算成績',
-    'summary_h': '已結算成績（目前只有一週公開）',
+    'summary_h': '已結算成績（最近一週）',
     'summary_col_period': '期間',
     'summary_col_n': '列入次數',
     'summary_col_qqq': '相對 QQQ',
@@ -426,6 +553,17 @@ ZH = {
     'no_settled': '暫時沒有已結算的星期。',
     'week_h': '今個星期',
     'week_p': '<p>截至 {today}，本週新列入<span class="wk-up">共同看好</span> {bulls} 隻、<span class="wk-dn">共同看淡</span> {bears} 隻。其中討論較集中的有 {focus} 隻。名稱只寫在星期一電郵，這不是即將爆發的名單。不是投資建議。</p>',
+    'anchor_holdings': '持倉對照預覽', 'anchor_sample': '範例週報', 'anchor_archive': '已結算存檔',
+    'preview_h': '你嘅持倉，逐隻對照群眾點講', 'preview_label': '範例持倉',
+    'preview_p': '呢個先係週報最值錢嘅部分：你填最多八隻自己嘅持倉，星期一另寄一封，逐隻講今期群眾係共同看好、共同看淡定分歧，上次同類已結算又點。以下用 NVDA 同 AAPL 做範例持倉，方向係 {date} 共識紀錄，唔代表佢哋喺付費名單入面。',
+    'preview_none': '今期未列入共同看好／看淡',
+    'preview_prior': '上次共同看好已結算（{date} 訊號，十個交易日）：相對 QQQ {qqq}，相對 SPY {spy}。星期一封信會講明你嘅持倉今期有冇新列入，冇就照直寫冇。',
+    'preview_no_prior': '上次共同看好未有已結算紀錄，星期一封信會照直寫明。',
+    'preview_note': '私隱：持倉資料只用來寄呢封對照電郵，不會出售；想刪除，電郵 grokbottimli@gmail.com 即可。填持倉嘅表格喺下面，唔填週報照寄。',
+    'archive_h': '長期已結算存檔（付費篩選規則）',
+    'archive_p': '以下每一週都用返星期一電郵同一條篩選規則重算：上週新列入共同看好、最多八隻，而且上一次共同看好其後十個交易日同時跑贏 QQQ 同 SPY；入選後十個交易日結算。只列全部入選名都已結算嘅星期，只出總數唔出名，未結算同今期嘅名唔會喺度出現。數據截至 {asof}，係按現有數據檔重算，唔係當時電郵原文。原始數據：<a href="/data/followthrough.json">followthrough.json</a>、<a href="/data/consensus-history.json">consensus-history.json</a>；過往期數見<a href="/zh/newsletter/">電子報存檔</a>。',
+    'archive_total': '合共 {weeks} 週、{n} 次列入：相對 QQQ 平均 {qqq}，相對 SPY 平均 {spy}，當中 {both} 同時跑贏兩個指數。',
+    'archive_note': '老實講樣本仲好細：只有幾週、每週最多八次列入，早期週追蹤帳號數同而家唔同（例如範例嗰期由 84 個增至 239 個），唔好將幾週數字當長期勝率。重算用現有數據檔：入選當時上一次紀錄未必已經結算，而家重算會用返結算後嘅數字，所以同當時電郵實際名單可能有出入。篩選唔保證之後跑贏，範例週報入面就有成週跑輸嘅紀錄。不是投資建議。',
     'count': '{n} 個帳號',
 }
 
@@ -479,7 +617,7 @@ EN = {
     'sample_meta': 'The last bullish call beat QQQ and SPY over ten sessions. Newly listed this issue.',
     'no_hist': 'The consensus record is not available.',
     'settled_h': 'Settled results',
-    'summary_h': 'Settled results (only one week is public so far)',
+    'summary_h': 'Settled results (latest week)',
     'summary_col_period': 'Period',
     'summary_col_n': 'Listings',
     'summary_col_qqq': 'vs QQQ',
@@ -495,11 +633,22 @@ EN = {
     'no_settled': 'No settled week yet.',
     'week_h': 'This week',
     'week_p': '<p>As of {today}, this week newly listed <span class="wk-up">jointly bullish</span> {bulls} and <span class="wk-dn">jointly bearish</span> {bears}. Discussion was more concentrated on {focus} of them. Names are only in Monday\'s email. This is not a list of stocks about to surge. Not investment advice.</p>',
+    'anchor_holdings': 'Holdings preview', 'anchor_sample': 'Sample report', 'anchor_archive': 'Settled archive',
+    'preview_h': 'Your holdings, checked name by name against the crowd', 'preview_label': 'Example holdings',
+    'preview_p': 'This is the part worth paying for: enter up to eight of your own holdings and Monday sends a separate note on just those names — jointly bullish, jointly bearish or split this issue, and how the last settled call went. NVDA and AAPL below are example holdings; the direction is the {date} consensus record, and it does not mean either name is in the paid list.',
+    'preview_none': 'Not listed as jointly bullish or bearish this issue',
+    'preview_prior': 'Last settled joint bullish call ({date} signal, ten sessions): {qqq} versus QQQ, {spy} versus SPY. Monday\'s note says plainly whether your holding was newly listed this issue, and says so when it was not.',
+    'preview_no_prior': 'No settled joint bullish call on record yet; Monday\'s note says so plainly.',
+    'preview_note': 'Privacy: holdings are only used to send that note and are never sold; email grokbottimli@gmail.com to have them deleted. The holdings form is below; leave it blank and the brief still goes out.',
+    'archive_h': 'Long-term settled archive (paid filter rule)',
+    'archive_p': 'Every week below is rebuilt with the same selection rule as the Monday email: newly listed as jointly bullish last week, at most eight names, and the previous joint bullish call beat both QQQ and SPY over the following ten sessions; settlement is ten sessions after listing. Only weeks where every selected name has settled are shown, as aggregates with no tickers, so unsettled and current names never appear here. Data as of {asof}, reconstructed from the current data files, not the original emails. Raw data: <a href="/data/followthrough.json">followthrough.json</a>, <a href="/data/consensus-history.json">consensus-history.json</a>; past issues are in the <a href="/en/newsletter/">newsletter archive</a>.',
+    'archive_total': 'Across {weeks} weeks and {n} listings: average {qqq} versus QQQ, average {spy} versus SPY, and {both} beat both indexes.',
+    'archive_note': 'Honestly, the sample is still small: a handful of weeks, at most eight listings each, and early weeks tracked fewer accounts than today (the sample issue alone grew from 84 to 239), so do not read a few weeks as a long-run win rate. The rebuild uses today's data files: a previous call that had not settled yet at listing time is counted with its settled result now, so the rebuilt list can differ from the email actually sent that week. The filter does not promise future outperformance — the sample report above includes a week that lagged across the board. Not investment advice.',
     'count': '{n} accounts',
 }
 
 
-def page(template, text, accounts, scorecard, summary_table=''):
+def page(template, text, accounts, scorecard, summary_table='', archive='', holdings_preview=''):
     html = template
     for key, value in text.items():
         if key in ('lang',):
@@ -509,6 +658,8 @@ def page(template, text, accounts, scorecard, summary_table=''):
     html = html.replace('{{accounts}}', str(accounts))
     html = html.replace('{{scorecard}}', scorecard)
     html = html.replace('{{summary_table}}', summary_table)
+    html = html.replace('{{archive}}', archive)
+    html = html.replace('{{holdings_preview}}', holdings_preview)
     return html
 
 
@@ -638,7 +789,7 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('weekly lead must use the approved hero copy')
     if '唔係業績承諾' not in html or 'not a performance promise' not in en_html:
         raise SystemExit('weekly lead must say the rule is not a performance promise')
-    if '已結算成績（目前只有一週公開）' not in html or 'Settled results (only one week is public so far)' not in en_html:
+    if '已結算成績（最近一週）' not in html or 'Settled results (latest week)' not in en_html:
         raise SystemExit('weekly page missing settled summary title')
     if '列入唔等於下次會再升' not in html or 'does not mean it will rise next time' not in en_html:
         raise SystemExit('weekly page missing settled summary footnote')
@@ -654,6 +805,24 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('settled summary must sit above the holdings form')
     if html.count('$____') != 8 or en_html.count('$____') != 8:
         raise SystemExit('weekly page must keep eight redacted name slots')
+    for doc in (html, en_html):
+        for anchor in ('href="#holdings-preview"', 'href="#settled-sample"', 'href="#track-archive"',
+                       'id="holdings-preview"', 'id="track-archive"',
+                       '/data/followthrough.json', '/data/consensus-history.json'):
+            if anchor not in doc:
+                raise SystemExit('weekly page missing ' + anchor)
+        if doc.find('id="holdings-preview"') > doc.find('class="lead-cta"'):
+            raise SystemExit('holdings preview must sit above the subscribe button and generic pitch')
+        if doc.find('href="#settled-sample"') > doc.find('class="lead-cta"'):
+            raise SystemExit('sample report link must sit near the top, above the subscribe button')
+    if '範例持倉' not in html or 'Example holdings' not in en_html:
+        raise SystemExit('holdings preview must be labelled as example holdings')
+    if '不會出售' not in html or 'never sold' not in en_html:
+        raise SystemExit('holdings privacy note missing')
+    if '範例：一隻點入選、點結算' not in html or 'Sample: how one name got in' not in en_html:
+        raise SystemExit('worked sample example missing')
+    if '冇目標價、冇止蝕位' not in html or 'no price target and no stop-loss' not in en_html:
+        raise SystemExit('worked example must say there is no target or stop-loss')
     if REDIRECT not in root_html:
         raise SystemExit('root weekly redirect missing')
 
@@ -663,8 +832,10 @@ def main():
     accounts = account_count()
     template = open(os.path.join(ROOT, 'tools', 'weekly.html'), encoding='utf-8').read()
     settled = public_settled()
-    zh = page(template, ZH, accounts, scorecard_html(ZH, settled), summary_table_html(ZH, settled))
-    en = page(template, EN, accounts, scorecard_html(EN, settled), summary_table_html(EN, settled))
+    zh = page(template, ZH, accounts, scorecard_html(ZH, settled), summary_table_html(ZH, settled),
+              archive_html(ZH), holdings_preview_html(ZH))
+    en = page(template, EN, accounts, scorecard_html(EN, settled), summary_table_html(EN, settled),
+              archive_html(EN), holdings_preview_html(EN))
     root_html = with_zh_redirect(zh)
     check(zh, root_html, en, accounts)
     write('zh/weekly/index.html', zh)
