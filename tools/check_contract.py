@@ -22,6 +22,11 @@ PAGES = ['index.html', 'zh/index.html', 'en/index.html']
 EXACT = '<script type="application/json" id="dash-data">'
 ANY_TAG = re.compile(r'<script\b[^>]*\bid="dash-data"[^>]*>')
 GLOBALS = ['consGroups', 'rawIn', 'postsIn', 'dailyWindow', 'render', 'paintChrome']
+# Stored stance values (tools/analyse_posts.py VALID) vs display labels: 2026-12-12 terminology
+# unification renamed S_OF keys 睇好/睇淡 -> 看好/看淡, every stance read as 未表態 and the
+# consensus sections went empty while cons_hist stayed correct. Display text may change;
+# S_OF keys must always cover the stored values. Never rename these keys in a wording pass.
+STORED_STANCE = {'睇好': 'bull', '睇淡': 'bear', '中性': 'neu'}
 
 
 def fail(msgs):
@@ -57,6 +62,21 @@ def main():
             errs.append(rel + ': dash-data has no meta; the data must stay inline')
         if re.search(r'assets/dash-app[^"\']*\.js', s):
             errs.append(rel + ': loads assets/dash-app-*.js; the app must stay inline in the page')
+        m = re.search(r'const S_OF=(\{[^}]*\});', s)
+        if not m:
+            errs.append(rel + ': S_OF lookup missing; stance sections would be empty')
+        else:
+            pairs = dict(re.findall(r"'([^']+)'\s*:\s*'([^']+)'", m.group(1)))
+            for k, v in STORED_STANCE.items():
+                if pairs.get(k) != v:
+                    errs.append("%s: S_OF must map stored stance %r to %r (found %r); "
+                                "display labels 看好/看淡 are not data values" % (rel, k, v, pairs.get(k)))
+            hist = data.get('cons_hist') or {}
+            if hist:
+                latest = hist[sorted(hist)[-1]] or {}
+                if (latest.get('bull') or latest.get('bear')) and any(pairs.get(k) != v for k, v in STORED_STANCE.items()):
+                    errs.append(rel + ': cons_hist latest day is non-empty but S_OF cannot read stored stances; '
+                                      'frontend consensus would show empty')
         for name in GLOBALS:
             if not re.search(r'(^|\n)\s*(async\s+)?function\s+%s\s*\(|(^|\n)\s*(const|let|var)\s+%s\s*=' % (name, name), s):
                 errs.append('%s: top-level %s() not found; the app must be inline top-level code, not wrapped in a function' % (rel, name))
