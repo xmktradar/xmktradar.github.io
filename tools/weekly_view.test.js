@@ -162,8 +162,8 @@ test('every homepage weekly view uses the mention index and keeps the USD 5 line
       assert.match(src, /This page only shows how many accounts\. Names newly listed last week, whose last bullish call beat QQQ and SPY, are only in the Monday email\.<a href=\"\/en\/weekly\/\">Get the Monday brief, USD 5 a month \(cancel any time\)<\/a>/);
       assert.match(src, /28 days only show mention counts and how many accounts are bullish or bearish\. To compare with what you hold, read the Monday email\. Names are not on this page\.<a href=\"\/en\/weekly\/\">Get the Monday brief, USD 5 a month \(cancel any time\)<\/a>/);
     } else {
-      assert.match(src, /這一頁只列人數。上週新列入、上一次做多又跑贏 QQQ 和 SPY 的名稱，只寫在星期一電郵。<a href="\/zh\/weekly\/">訂週報・潛力觀察（每月 USD 5）<\/a>/);
-      assert.match(src, /28 日只列提及次數與多空人數。若要對照自己的持倉，請看星期一電郵，名稱不在這一頁。<a href="\/zh\/weekly\/">訂週報・潛力觀察（每月 USD 5）<\/a>/);
+      assert.match(src, /這一頁只列人數。上週新列入、上一次做多又跑贏 QQQ 和 SPY 的名稱，只寫在星期一電郵。<a href="\/zh\/weekly\/">訂週報・潛力觀察（每月 USD 5，隨時取消）<\/a>/);
+      assert.match(src, /28 日只列提及次數與多空人數。若要對照自己的持倉，請看星期一電郵，名稱不在這一頁。<a href="\/zh\/weekly\/">訂週報・潛力觀察（每月 USD 5，隨時取消）<\/a>/);
     }
   }
 });

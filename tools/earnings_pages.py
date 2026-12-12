@@ -747,7 +747,7 @@ def add_stock_links(tickers):
         t = L[lang]
         for tk in tickers:
             path = f'{lang}/stock/{tk}/index.html'
-            if not os.path.exists(path):
+            if not os.path.exists(path) or not os.path.exists(f'{lang}/earnings/{tk}/index.html'):
                 continue
             s = open(path, encoding='utf-8').read()
             s = re.sub(re.escape(MARK) + r'.*?' + re.escape(MARK), '', s, flags=re.S)
@@ -771,6 +771,9 @@ def sitemap(tickers):
     sm = open(path, encoding='utf-8').read()
     sm = re.sub(r'\s*<url><loc>' + re.escape(SITE) + r'(?:zh|en|ko)/earnings/[^<]*</loc>.*?</url>', '', sm, flags=re.S)
     last = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    # Only list briefs that exist on disk in both languages.
+    tickers = [tk for tk in tickers
+               if all(os.path.exists(f'{k}/earnings/{tk}/index.html') for k in LANGS)]
     rows = []
     for sub in [''] + [f'{tk}/' for tk in tickers]:
         alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[k]}" href="{SITE}{k}/earnings/{sub}"/>' for k in LANGS)

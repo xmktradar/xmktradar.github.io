@@ -114,7 +114,7 @@ U = {
                views=lambda t: f'💬 What accounts say about ${t}', hot=lambda a, b: f'{a} accounts in 24h (was {b})',
                ask='💬 One view', d1='Today'),
 }
-STANCE = {'睇好': 'bull', '睇淡': 'bear'}
+STANCE = {'睇好': 'bull', '睇淡': 'bear', '看好': 'bull', '看淡': 'bear'}
 # Picture text (also shown inside the motion videos): zh in standard written Chinese, not Cantonese (Tim, 2026-10-28).
 # Captions keep using U.
 PIC = {'zh': dict(U['zh'], bull='看好', bear='看空', nb=lambda n: f'{n} 個看好', nr=lambda n: f'{n} 個看空',

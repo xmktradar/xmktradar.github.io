@@ -1,39 +1,87 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42CSNJ8DF9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-42CSNJ8DF9');</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>免費共識警報｜The Crowd Tape</title>
-<meta name="description" content="揀最多 3 隻你持有嘅美股，500 個美股帳號對佢哋嘅共同看好／看淡有變化，每日電郵通知你。免費。">
+<meta name="description" content="揀最多 3 隻你關注嘅美股，登記共識警報。警報電郵逐步開通中，開通後按你揀嘅股票通知你；登記同時收到免費電子報。">
 <link rel="canonical" href="https://thecrowdtape.com/zh/alerts/">
-<style>
-body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px 16px;line-height:1.6}
-main{max-width:640px;margin:0 auto}
+<link rel="alternate" hreflang="zh-Hant" href="https://thecrowdtape.com/zh/alerts/">
+<link rel="alternate" hreflang="en" href="https://thecrowdtape.com/en/alerts/">
+<link rel="alternate" hreflang="x-default" href="https://thecrowdtape.com/zh/alerts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Crowd Tape">
+<meta property="og:title" content="免費共識警報｜The Crowd Tape">
+<meta property="og:description" content="揀最多 3 隻你關注嘅美股，登記共識警報。警報電郵逐步開通中，開通後按你揀嘅股票通知你；登記同時收到免費電子報。">
+<meta property="og:url" content="https://thecrowdtape.com/zh/alerts/">
+<meta property="og:image" content="https://thecrowdtape.com/og/latest.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;padding:24px 16px;line-height:1.6}
+main{max-width:640px;margin:0 auto}nav.site{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+nav.site a{font-size:13px;font-weight:700;padding:5px 10px;border:1px solid #ccc;border-radius:999px;color:inherit;text-decoration:none}
 .ct-news{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #ccc;border-radius:14px;padding:16px}
 .ct-news-t{flex:1 0 100%;font-weight:700}
 .ct-news input{flex:1 1 160px;padding:10px 14px;border:1px solid #bbb;border-radius:999px;font:inherit;font-size:16px}
 .ct-news button{padding:10px 20px;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
-small{flex:1 0 100%;color:#666}
-</style>
+small,.ct-news-msg,.ct-tickers-hint{flex:1 0 100%;color:#666;margin:0}
+.ct-news-msg{color:inherit}</style>
 </head>
 <body>
 <main>
+<nav class="site" aria-label="Site">
+<a href="/zh/">今日共識</a><a href="/zh/weekly/">週報</a><a href="/zh/tools/">工具</a><a href="/en/alerts/" hreflang="en">EN</a>
+</nav>
 <h1>免費共識警報</h1>
-<p>我哋追蹤 500 個美股帳號。揀最多 3 隻你持有或者關注嘅股票，佢哋出現共同看好／看淡（至少 2 個帳號同方向、零反對），或者共識反轉，每日開市前電郵通知你。數字行先，唔俾買賣建議。</p>
+<p>我哋追蹤 500 個美股帳號。揀最多 3 隻你持有或者關注嘅股票登記：警報電郵逐步開通中，開通後，當佢哋出現共同看好／看淡（至少 2 個帳號同方向、零反對）或者共識反轉，會電郵通知你。登記同時會收到免費電子報，隨時退訂。數字行先，唔俾買賣建議。</p>
 <form class="ct-news" id="ct-alerts" data-lang="zh" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
   <label class="ct-news-t" for="ct-alert-email">免費登記警報（最多 3 隻股）</label>
   <input id="ct-alert-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-  <input id="ct-alert-tickers" type="text" name="tickers" required maxlength="32" placeholder="例如 NVDA, MU, AVGO" aria-label="股票代號，最多 3 隻">
+  <input id="ct-alert-tickers" type="text" name="tickers" required maxlength="32" placeholder="例如 NVDA, MU, AVGO" aria-label="股票代號，最多 3 隻" autocomplete="off" autocapitalize="characters">
+  <p class="ct-tickers-hint" role="status" hidden></p>
   <input type="hidden" name="lang" value="zh">
   <input type="hidden" name="src" value="alerts">
   <input type="hidden" name="utm_source" value="site"><input type="hidden" name="utm_medium" value="cta"><input type="hidden" name="utm_campaign" value="alerts">
   <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   <div class="cf-turnstile" data-sitekey="0x4AAAAAAF1CD19oqPdgLqWt"></div>
   <button type="submit">免費開啟警報</button>
-  <small>每日一封彙總，隨時退訂。付費版即時通知、無限股票，稍後推出。</small>
+  <small>警報逐步開通；期間先收到免費電子報。隨時退訂。付費版即時通知、無限股票，稍後推出。</small>
+  <p class="ct-news-msg" role="status" hidden></p>
 </form>
 <p><a href="/zh/#daily">返今日共識</a></p>
 </main>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>(function(){
+var ok='已收到登記（{tickers}）。警報開通後會寄到你電郵；期間先收到免費電子報，隨時退訂。',bad='未能登記，請檢查電郵同股票代號再試。',cap='請完成驗證後再試。',too='最多揀 3 隻股票。',invalid='代號格式唔啱：用英文代號，例如 NVDA, MU。',hint='會登記：{tickers}';
+var f=document.getElementById('ct-alerts'),inp=document.getElementById('ct-alert-tickers'),
+    msg=f.querySelector('.ct-news-msg'),hintEl=f.querySelector('.ct-tickers-hint');
+function norm(v){var seen={},out=[];
+  String(v||'').split(/[\s,;，；]+/).forEach(function(x){x=x.replace(/^\$+/,'').toUpperCase();
+    if(x&&!seen[x]){seen[x]=1;out.push(x)}});
+  return out}
+function check(){var list=norm(inp.value);
+  if(!list.length){hintEl.hidden=true;return {list:list,err:invalid}}
+  if(list.length>3)return {list:list,err:too};
+  if(list.some(function(x){return !/^[A-Z][A-Z0-9.\-]{0,9}$/.test(x)}))return {list:list,err:invalid};
+  hintEl.hidden=false;hintEl.textContent=hint.replace('{tickers}',list.join(', '));
+  return {list:list,err:''}}
+inp.addEventListener('input',function(){var c=check();if(c.err){hintEl.hidden=false;hintEl.textContent=c.err}});
+inp.addEventListener('blur',function(){var c=check();if(!c.err)inp.value=c.list.join(', ')});
+f.addEventListener('submit',function(e){e.preventDefault();
+  var c=check();
+  if(c.err){msg.hidden=false;msg.textContent=c.err;inp.focus();return}
+  inp.value=c.list.join(', ');
+  var d=Object.fromEntries(new FormData(f));
+  if(!(d['cf-turnstile-response']||'')){msg.hidden=false;msg.textContent=cap;return}
+  fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+  .then(function(r){return r.json()}).then(function(j){msg.hidden=false;
+    msg.textContent=(j&&j.ok)?ok.replace('{tickers}',c.list.join(', ')):bad;
+    if(j&&j.ok){f.reset();hintEl.hidden=true;
+      if(window.gtag)gtag('event','alerts_signup',{lang:f.dataset.lang||'',src:'alerts'})}})
+  .catch(function(){msg.hidden=false;msg.textContent=bad})});
+})();</script>
 </body>
 </html>

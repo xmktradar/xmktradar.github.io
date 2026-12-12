@@ -200,6 +200,6 @@ test('every homepage indexes the monthly heatmap and drops the nested day scan',
     assert.match(vm, /byA\[a\]\|\|\[\]/);
     assert.match(vm, /byTD\[r\.t\]&&byTD\[r\.t\]\[d\]/);
     if (rel === 'en/index.html') assert.match(vm, /posts, net bullish/);
-    else assert.match(vm, /則，淨看多/);
+    else assert.match(vm, /則，淨看好/);
   }
 });

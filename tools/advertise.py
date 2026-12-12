@@ -185,6 +185,15 @@ def lang_block(stats):
         if code in LANG_LABEL or val is None:
             continue
         rows.append(li(html_mod.escape(str(code)), html_mod.escape(pct_text(val))))
+    # Snapshot shares need not sum to 100 (zh 81 + en 15 = 96): name the remainder
+    # instead of leaving readers to wonder where the rest went.
+    try:
+        total = sum(float(str(v).rstrip('%')) for v in pct.values() if v is not None)
+    except (TypeError, ValueError):
+        total = 100
+    if 0 < total < 100:
+        rest = 100 - total
+        rows.append(li('其他', html_mod.escape(pct_text(int(rest) if rest == int(rest) else round(rest, 1)))))
     if not rows:
         return ''
     body = '\n'.join('    ' + row for row in rows)

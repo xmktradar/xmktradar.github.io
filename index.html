@@ -1964,9 +1964,9 @@ const MAC=D.macro||null;
 const FLAGS={};(MAC&&MAC.flags||[]).forEach(f=>{(FLAGS[f.t]=FLAGS[f.t]||[]).push(f)});
 const flagEst=f=>/估計|未正式|未確認|預計|estimate|expected|unconfirmed/i.test(f.note||'');
 // 事件標籤顯示名（資料入面保留中文類別，語言版本翻譯顯示名）
-const FLAGNAME={'負面新聞':'負面新聞'};
+const FLAGNAME={'負面新聞':'負面新聞','Negative news':'Negative news'};
 const flagText=f=>`${esc(FLAGNAME[f.type]||f.type||'')}${f.date?' '+f.date.slice(5,7)+'/'+f.date.slice(8,10):''}${flagEst(f)?'（估計）':''}`;
-const flagCls=f=>'flag'+(flagEst(f)?' est':'')+(f.type==='負面新聞'?' neg':'');
+const flagCls=f=>'flag'+(flagEst(f)?' est':'')+((f.type==='負面新聞'||f.type==='Negative news')?' neg':'');
 const flagSpan=f=>`<span class="${flagCls(f)}" title="${esc(f.note||'')}">${flagText(f)}</span>`;
 const flagLink=f=>f.url?`<a class="${flagCls(f)}" href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.note||'')}">${flagText(f)}</a>`:flagSpan(f);
 const MK_NAME={'VIX':'VIX 恐慌指數','US10Y':'美債 10 年息','10 年期債息':'美債 10 年息','WTI 原油':'WTI 期油','WTI':'WTI 期油'};
@@ -2276,7 +2276,7 @@ ${MAC&&MAC.rows.length?`<p>大市數據：${[...new Set(MAC.rows.map(r=>(r.src||
 <small>免費 · 唔會 spam · 隨時取消</small>
 <p class="ct-news-msg" role="status" hidden></p>
 </form>
-<p><a href="tools/">工具</a> · <a href="support/">支持我們</a> · <a href="newsletter/?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=newsletter">電子報</a> · <a href="checklist/earnings/">財報清單</a> · <a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank">TradingView <span class="pj-tag">推廣</span></a> · <a href="https://www.stockrover.com/thecrowdtape?utm_source=thecrowdtape&amp;utm_medium=tools&amp;utm_campaign=stockrover" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover">Stock Rover <span class="pj-tag">推廣</span></a> · <a href="https://optionstrat.com/thecrowdtape?utm_source=thecrowdtape&amp;utm_medium=tools&amp;utm_campaign=optionstrat" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat">OptionStrat <span class="pj-tag">推廣</span></a>${document.getElementById('futu-foot')?' · '+document.getElementById('futu-foot').innerHTML:''} · <a href="advertise/">廣告合作</a> · <a href="/${PAGE_LANG==='en'?'en':'zh'}/about/">關於本站及方法</a></p>`;linkHandles(document.getElementById('foot'))}
+<p><a href="tools/">工具</a> · <a href="support/">支持我們</a> · <a href="newsletter/?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=newsletter">電子報</a> · <a href="/${PAGE_LANG==='en'?'en':'zh'}/alerts/">共識警報</a> · <a href="checklist/earnings/">財報清單</a> · <a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank">TradingView <span class="pj-tag">推廣</span></a> · <a href="https://www.stockrover.com/thecrowdtape?utm_source=thecrowdtape&amp;utm_medium=tools&amp;utm_campaign=stockrover" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover">Stock Rover <span class="pj-tag">推廣</span></a> · <a href="https://optionstrat.com/thecrowdtape?utm_source=thecrowdtape&amp;utm_medium=tools&amp;utm_campaign=optionstrat" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat">OptionStrat <span class="pj-tag">推廣</span></a>${document.getElementById('futu-foot')?' · '+document.getElementById('futu-foot').innerHTML:''} · <a href="advertise/">廣告合作</a> · <a href="/${PAGE_LANG==='en'?'en':'zh'}/about/">關於本站及方法</a></p>`;linkHandles(document.getElementById('foot'))}
 document.addEventListener('dash-data',function(){try{paintChrome()}catch(e){}});
 paintChrome();
 render();

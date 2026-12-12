@@ -112,7 +112,7 @@ def backfill_tickers(d):
             continue
         sbt = p.get('stance_by_ticker') if isinstance(p.get('stance_by_ticker'), dict) else {}
         for t in add:
-            sbt[t] = p['stance'] if not have and len(add) == 1 and p.get('stance') in ('睇好', '睇淡') else '未表態'
+            sbt[t] = {'看好': '睇好', '看淡': '睇淡'}.get(p.get('stance'), p.get('stance')) if not have and len(add) == 1 and p.get('stance') in ('睇好', '睇淡', '看好', '看淡') else '未表態'
         p['tickers'] = have + add
         p['stance_by_ticker'] = sbt
         if 'specific' not in p:
