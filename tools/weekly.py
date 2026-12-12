@@ -353,7 +353,12 @@ def archive_html(t):
         weeks.setdefault(pay_moments.monday(row['d']), []).append(row)
     entries = []
     for start in sorted(weeks):
-        chosen = pay_moments.email_rows(weeks[start], ft)
+        seen, uniq = set(), []
+        for row in weeks[start]:
+            key = (row.get('t'), row.get('side'))
+            if key not in seen:
+                seen.add(key); uniq.append(row)
+        chosen = pay_moments.email_rows(uniq, ft)
         if not chosen:
             continue
         rows = [settled.get((row['t'], row['side'], row['d'])) for row in chosen]
@@ -643,7 +648,7 @@ EN = {
     'archive_h': 'Long-term settled archive (paid filter rule)',
     'archive_p': 'Every week below is rebuilt with the same selection rule as the Monday email: newly listed as jointly bullish last week, at most eight names, and the previous joint bullish call beat both QQQ and SPY over the following ten sessions; settlement is ten sessions after listing. Only weeks where every selected name has settled are shown, as aggregates with no tickers, so unsettled and current names never appear here. Data as of {asof}, reconstructed from the current data files, not the original emails. Raw data: <a href="/data/followthrough.json">followthrough.json</a>, <a href="/data/consensus-history.json">consensus-history.json</a>; past issues are in the <a href="/en/newsletter/">newsletter archive</a>.',
     'archive_total': 'Across {weeks} weeks and {n} listings: average {qqq} versus QQQ, average {spy} versus SPY, and {both} beat both indexes.',
-    'archive_note': 'Honestly, the sample is still small: a handful of weeks, at most eight listings each, and early weeks tracked fewer accounts than today (the sample issue alone grew from 84 to 239), so do not read a few weeks as a long-run win rate. The rebuild uses today's data files: a previous call that had not settled yet at listing time is counted with its settled result now, so the rebuilt list can differ from the email actually sent that week. The filter does not promise future outperformance — the sample report above includes a week that lagged across the board. Not investment advice.',
+    'archive_note': 'Honestly, the sample is still small: a handful of weeks, at most eight listings each, and early weeks tracked fewer accounts than today (the sample issue alone grew from 84 to 239), so do not read a few weeks as a long-run win rate. The rebuild uses today\'s data files: a previous call that had not settled yet at listing time is counted with its settled result now, so the rebuilt list can differ from the email actually sent that week. The filter does not promise future outperformance — the sample report above includes a week that lagged across the board. Not investment advice.',
     'count': '{n} accounts',
 }
 
