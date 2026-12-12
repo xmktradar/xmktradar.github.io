@@ -1,3 +1,4 @@
+/* TODO: restore 14-day free-trial copy once Stripe trial is confirmed enabled. */
 /* Category reweight, watch alerts, and the weekly teaser. Official consensus stays. */
 (function () {
   var KEY = 'ct_weights_off';
@@ -14,7 +15,7 @@
   };
   var zh = (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0;
   var weeklyHref = zh ? '/zh/weekly/' : '/en/weekly/';
-  var weeklyCta = t('訂週報・潛力觀察（首 14 日免費試用，其後每月 USD 5）', 'Weekly brief and names to watch (14-day free trial, then USD 5/month)');
+  var weeklyCta = t('訂週報・潛力觀察（每月 USD 5，隨時取消）', 'Weekly brief and names to watch (USD 5/month, cancel any time)');
 
   function t(zhText, enText) { return zh ? zhText : enText; }
   function read(key, fallback) {
