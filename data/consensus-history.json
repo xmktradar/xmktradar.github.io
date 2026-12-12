@@ -3296,82 +3296,74 @@
   },
   "2026-12-12": {
    "bull": [
-    "AVGO",
-    "SPCX",
+    "META",
+    "MU",
     "AMZN",
-    "SNDK",
-    "IBM",
     "GOOG",
-    "COHR",
-    "ASML",
-    "INTC",
+    "SNDK",
     "SKHY",
     "CSCO",
-    "MRVL",
-    "CRDO",
-    "LSCC",
-    "SOFI",
+    "ASML",
     "JETS",
     "UUP",
-    "NG",
-    "VKTX"
+    "GE"
    ],
    "bear": [
     "SPX",
+    "CRWV",
     "USO",
-    "SMCI",
+    "VIX",
+    "DELL",
     "GME",
+    "ORCL",
+    "AMD",
     "RH",
     "HBAN",
-    "FRHC"
+    "SFTBY",
+    "SMCI"
    ],
    "split": [
-    "SPY",
     "NVDA",
+    "SPY",
+    "SPCX",
     "QQQ",
-    "ANT",
-    "META",
-    "MU",
+    "AVGO",
     "GOOGL",
-    "SMH",
-    "VIX",
+    "ANT",
     "MSFT",
-    "AAPL",
-    "TSM",
-    "CRWV",
     "TSLA",
-    "AMD",
+    "AAPL",
     "NBIS",
-    "PL",
-    "XLP",
-    "CVX",
+    "SMH",
     "PLTR",
     "NET",
-    "DRAM",
+    "PL",
+    "IREN",
     "GLD",
+    "CVX",
     "SLV",
-    "XOM"
+    "SOXX"
    ],
    "window": [
-    "2026-12-10T19:30",
-    "2026-12-12T03:00"
+    "2026-12-11T03:30",
+    "2026-12-12T10:06"
    ],
    "top": [
     "NVDA",
     "SPY",
+    "SPCX",
     "QQQ",
     "ANT",
-    "SPCX",
-    "AVGO",
     "META",
+    "MSFT",
+    "AVGO",
     "GOOGL",
-    "MU",
-    "SPX"
+    "AMZN"
    ],
    "src": "live",
-   "updated_hkt": "2026-12-12 10:08"
+   "updated_hkt": "2026-12-13 02:29"
   }
  },
- "updated_hkt": "2026-12-12 10:08",
+ "updated_hkt": "2026-12-13 02:29",
  "note": "consensus tickers per HKT day (bull/bear = 2+ accounts' latest stance in that day's window; split = both sides)"
 }
