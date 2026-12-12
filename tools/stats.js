@@ -43,13 +43,23 @@ const path = require('path');
       };
     };
     const dw = wins.daily || (({ from, to }) => ({ from, to }))(dailyWindow());
+    const KNOWN = new Set(['睇好','睇淡','看好','看淡','中性','未表態', null, undefined, '']);
+    const unknown = [...new Set(ALLP.flatMap(x => [x.stance, ...Object.values(x.stance_by_ticker || {})]).filter(v => !KNOWN.has(v)))];
     return {
+      unknown_stances: unknown,
       today: TODAY,
       daily: stat(dw.from, dw.to),
       weekly: stat(addDays(TODAY, -6), TODAY),
       monthly: stat(addDays(TODAY, -27), TODAY)
     };
   }, wins);
+  // Integrity guard (2026-12-12 empty-consensus bug): fail the rebuild instead of publishing
+  // empty 共同看好/看淡/分歧 sections when data exists but stance lookup cannot read it.
+  const d = r.daily;
+  if (r.unknown_stances && r.unknown_stances.length)
+    errs.push('stance integrity: unknown stance values in data: ' + r.unknown_stances.join(','));
+  if (d.posts > 0 && d.bull_views + d.bear_views === 0)
+    errs.push(`stance integrity: ${d.posts} daily posts but 0 bull/bear views — S_OF keys likely renamed away from stored values 睇好/睇淡`);
   r.errors = errs;
   fs.writeFileSync(out, JSON.stringify(r, null, 1));
   const s = r.daily;
