@@ -55,18 +55,18 @@ test('unanalyzed count is parsed from the stored warning', () => {
 
 test('analysis tag names the writeup clock, coverage, and gap', () => {
   const api = load('zh-Hant', envFor(ZH));
-  assert.equal(api.analysisTag('10/26 06:54', 213, 106), '分析截至 10/26 06:54 HKT · 涵蓋 213 則 · 未分析 106 則');
-  assert.equal(load('en', envFor(EN)).analysisTag('10/26 06:54', 213, 106), 'Analysis as of 10/26 06:54 HKT · covers 213 posts · 106 not yet analyzed');
+  assert.equal(api.analysisTag('10/26 06:54', 213, 106), '分析截至 10/26 06:54 HKT · 涵蓋 213 則（寫作統計，非即時卡片總數） · 未分析 106 則');
+  assert.equal(load('en', envFor(EN)).analysisTag('10/26 06:54', 213, 106), 'Analysis as of 10/26 06:54 HKT · covers 213 posts (writeup count; not the live card total) · 106 not yet analyzed');
   assert.equal(api.analysisTag('10/26 06:54', null, 0), '分析截至 10/26 06:54 HKT');
   assert.equal(api.analysisTag('', 213, 106), '');
 });
 
 test('analysis lead uses the writer window end and today gap only', () => {
   const en = load('en', envFor(EN, '<p>213 posts from 62 accounts</p>', WARN, '2026-10-26T06:54'));
-  assert.equal(en.analysisLead('2026-10-26'), 'Analysis as of 10/26 06:54 HKT · covers 213 posts · 106 not yet analyzed');
-  assert.equal(en.analysisLead('2026-10-25'), 'Analysis as of 10/26 06:54 HKT · covers 213 posts');
+  assert.equal(en.analysisLead('2026-10-26'), 'Analysis as of 10/26 06:54 HKT · covers 213 posts (writeup count; not the live card total) · 106 not yet analyzed');
+  assert.equal(en.analysisLead('2026-10-25'), 'Analysis as of 10/26 06:54 HKT · covers 213 posts (writeup count; not the live card total)');
   const zh = load('zh-Hant', envFor(ZH, '', WARN, '2026-10-26T06:54'));
-  assert.equal(zh.analysisLead('2026-10-26'), '分析截至 10/26 06:54 HKT · 涵蓋 213 則 · 未分析 106 則');
+  assert.equal(zh.analysisLead('2026-10-26'), '分析截至 10/26 06:54 HKT · 涵蓋 213 則（寫作統計，非即時卡片總數） · 未分析 106 則');
   const late = envFor(EN, '', [], '2026-10-26T23:59');
   late.briefAsOf = () => '';
   assert.equal(load('en', late).analysisClock('2026-10-26'), '');

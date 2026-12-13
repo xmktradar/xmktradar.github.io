@@ -3,6 +3,9 @@
 Offline fixtures. At most five names a side, a shorter list stays short, n equals the
 input nb/nr, Threads stays within 500, X within 280, each language links to its own
 stock page with utm_campaign=top5, and the disclaimer, hashtags and image paths are set.
+Instagram captions pass through tools/humanize.py last (standard written Chinese for
+zh, one brand line, its own disclaimer), so IG expectations use that wording, as in
+tools/test_ig.py; the other platforms keep the raw share.py labels here.
 
 Run from the repo root: python3 tools/test_top5.py
 """
@@ -19,6 +22,7 @@ os.environ['WORK_DIR'] = tempfile.mkdtemp(prefix='top5-test-')
 os.environ.setdefault('UTM_PROMO', '0')  # assert plain utm; promo covered by test_utm_promo
 
 import share  # noqa: E402
+from humanize import BRAND, DISC, zh_written  # noqa: E402
 
 URL_RE = re.compile(r'https://thecrowdtape\.com[^\s)\]"\']*')
 TICK_RE = re.compile(r'\$([A-Z0-9.\-]+)')
@@ -34,8 +38,10 @@ WINDOW = '10/21 00:00 – 06:10 HKT'
 WIN_RE = re.compile(r'^\d\d/\d\d \d\d:\d\d – \d\d:\d\d HKT$')
 
 
-def _head(lang, n_bull, n_bear):
-    return share.top5_labels(lang, n_bull, n_bear)['heading']
+def _head(lang, n_bull, n_bear, platform=None):
+    heading = share.top5_labels(lang, n_bull, n_bear)['heading']
+    # Instagram zh is standard written Chinese after humanize (今日→今天, 看淡→看空, 隻→檔).
+    return zh_written(heading) if lang == 'zh' and platform == 'instagram' else heading
 
 
 def _daily(bull, bear):
@@ -56,10 +62,11 @@ def _urls(text):
 
 
 def _assert_post(text, lang, platform, bulls, bears):
-    assert _head(lang, len(bulls), len(bears)) in text, (lang, platform, text[:180])
+    assert _head(lang, len(bulls), len(bears), platform) in text, (lang, platform, text[:180])
     assert DAY in text
     assert WINDOW in text
-    assert share.SHORT[lang]['disc'] in text
+    # Instagram carries the humanize disclaimer; other platforms the SHORT one.
+    assert (DISC[lang] if platform == 'instagram' else share.SHORT[lang]['disc']) in text
     assert TAG[lang] in text
     assert share.xlen(text) <= 280 or platform != 'x'
     if platform == 'threads':
@@ -94,12 +101,15 @@ def _assert_post(text, lang, platform, bulls, bears):
     if platform == 'instagram':
         assert urls == [], (lang, urls)
         assert 'thecrowdtape.com' not in text.lower()
-        assert share.IG_BIO[lang] in text
-        assert text.count(share.IG_BIO[lang]) == 1
+        # Exactly one brand line, whichever humanize variant was picked for this caption.
+        bios = [ln.strip() for ln in text.splitlines() if ln.strip() in BRAND[lang]]
+        assert len(bios) == 1, (lang, bios, text[-250:])
         tags = re.findall(r'#[^\s#]+', text)
-        assert len(tags) <= 5, (lang, tags)
+        assert len(tags) <= share.IG_MAX_TAGS, (lang, tags)
         assert len(re.findall(r'#([A-Z]{1,6})\b', text)) <= 2
         key = share.top5_ig_key_line(lang, bulls, bears)
+        if lang == 'zh':
+            key = zh_written(key)
         if key:
             assert text.split('\n', 1)[0] == key
         for row in bulls + bears:
