@@ -28,34 +28,36 @@ HIDDEN = (
     'Newsletter subscribers',
     'Instagram 追蹤人數',
     'Instagram followers',
-    'Threads 追蹤人數',
-    'Threads followers',
-    'Facebook 追蹤人數',
-    'Facebook followers',
 )
 ROW = {
     'zh': {
-        'updated': '以下數字係 2026-10-21 嘅快照，唔係即時流量；未有新數字前，唔好當今日表現。',
-        'monthly': '<span>每月訪客（近 30 日）</span><b>761 人，1349 次瀏覽</b>',
-        'followers': '<span>X 追蹤人數</span><b>50</b>',
+        'updated': '以下數字唔係即時流量，每項標明截至日期；未有新數字前，唔好當今日表現。',
+        'monthly': '<span>每月訪客（近 30 日）（截至 2026-10-21）</span><b>761 人，1349 次瀏覽</b>',
+        'followers': '<span>X 追蹤人數（截至 2026-10-21）</span><b>50</b>',
+        'threads': '<span>Threads 追蹤人數（截至 2026-12-13）</span><b>10</b>',
+        'facebook': '<span>Facebook 追蹤人數（截至 2026-12-13）</span><b>7</b>',
         'impress': '<span>X 近 7 日曝光（截至 2026-10-20）</span><b>~5.6K</b>',
         'countries': '中國、美國、台灣、香港',
+        'countries_head': '主要國家同地區（截至 2026-10-21）',
         'daily': '每日以中英雙語喺 <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a>（中文）同 <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X @thecrowdtape</a>（英文）發佈，係我哋嘅主力渠道；<a href="https://www.facebook.com/people/The-Crowd-Tape/61595208727153/" rel="noopener" target="_blank">Facebook 專頁</a>亦已開通。',
         'pay': '付款用 PayPal 發票。',
-        'note': '頁面瀏覽按網站語言。',
+        'note': '頁面瀏覽按網站語言（截至 2026-10-21）。',
         'zh': '<span>中文</span><b>81%</b>',
         'en': '<span>英文</span><b>15%</b>',
         'subject': '廣告合作查詢',
     },
     'en': {
-        'updated': 'The figures below are a snapshot from 2026-10-21, not live traffic; until newer figures are published, do not treat them as today\'s performance.',
-        'monthly': '<span>Monthly visitors (last 30 days)</span><b>761 users, 1349 page views</b>',
-        'followers': '<span>X followers</span><b>50</b>',
+        'updated': 'The figures below are not live traffic; each one is dated. Until newer figures are published, do not treat them as today\'s performance.',
+        'monthly': '<span>Monthly visitors (last 30 days, as of 2026-10-21)</span><b>761 users, 1349 page views</b>',
+        'followers': '<span>X followers (as of 2026-10-21)</span><b>50</b>',
+        'threads': '<span>Threads followers (as of 2026-12-13)</span><b>10</b>',
+        'facebook': '<span>Facebook followers (as of 2026-12-13)</span><b>7</b>',
         'impress': '<span>X impressions, past 7 days (as of 2026-10-20)</span><b>~5.6K</b>',
         'countries': 'China, United States, Taiwan, Hong Kong',
+        'countries_head': 'Top countries and regions (as of 2026-10-21)',
         'daily': 'Published daily in Chinese and English on <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a> (Chinese) and <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X @thecrowdtape</a> (English), our main channels; our <a href="https://www.facebook.com/people/The-Crowd-Tape/61595208727153/" rel="noopener" target="_blank">Facebook page</a> is also live.',
         'pay': 'Payment is by PayPal invoice.',
-        'note': 'Page views by site language.',
+        'note': 'Page views by site language (as of 2026-10-21).',
         'zh': '<span>Chinese</span><b>81%</b>',
         'en': '<span>English</span><b>15%</b>',
         'subject': 'Advertising enquiry',
@@ -74,18 +76,21 @@ def assert_page(lang, html):
     assert want['updated'] in html
     assert want['monthly'] in html
     assert want['followers'] in html
+    assert want['threads'] in html
+    assert want['facebook'] in html
     assert want['impress'] in html
     assert want['countries'] in html
+    assert want['countries_head'] in html
     assert want['daily'] in html
     assert want['pay'] in html
     assert want['note'] in html
     assert want['zh'] in html and want['en'] in html
     assert '761' in html and '1349' in html and '~5.6K' in html
-    assert '2026-10-21' in html and '2026-10-20' in html
+    assert '2026-10-21' in html and '2026-10-20' in html and '2026-12-13' in html
     assert '81%' in html and '15%' in html and '4%' in html
     blocks = re.findall(r'<ul class="stats">(.*?)</ul>', html, flags=re.S)
     assert len(blocks) == 2, (lang, len(blocks))
-    assert blocks[0].count('<li>') == 3, (lang, blocks[0])
+    assert blocks[0].count('<li>') == 5, (lang, blocks[0])  # monthly, X, impressions, Threads, Facebook
     assert blocks[1].count('<li>') == 3  # zh 81 + en 15 + other 4, (lang, blocks[1])
     assert 'href="#contact"' not in html
     hrefs = re.findall(r'href="(mailto:[^"]+)"', html)
@@ -103,6 +108,7 @@ def assert_page(lang, html):
     assert '557682506' not in html
     assert '{{' not in html
     assert '{updated}' not in html and '{users}' not in html and '{as_of}' not in html
+    assert '_as_of}' not in html
     assert f'lang="{advertise.LANGS[lang]}"' in html
     assert f'https://thecrowdtape.com/{lang}/advertise/' in html
     if lang != 'zh':
@@ -112,14 +118,20 @@ def assert_page(lang, html):
 
 def test_real_pages():
     stats = advertise.load_stats()
-    assert stats['updated'] == '2026-10-21'
+    assert stats['updated'] == '2026-12-13'
     assert stats['monthly_users'] == 761
     assert stats['monthly_views'] == 1349
+    assert stats['monthly_as_of'] == '2026-10-21'
     assert stats['x_followers'] == 50
+    assert stats['x_followers_as_of'] == '2026-10-21'
+    assert stats['threads_followers'] == 10
+    assert stats['threads_followers_as_of'] == '2026-12-13'
+    assert stats['facebook_followers'] == 7
+    assert stats['facebook_followers_as_of'] == '2026-12-13'
     assert stats['x_impressions_7d'] == {'value': '~5.6K', 'as_of': '2026-10-20'}
     assert stats['lang_views_pct'] == {'zh': 81, 'en': 15}
     assert stats['top_countries'] == ['China', 'United States', 'Taiwan', 'Hong Kong']
-    for key in ('newsletter_subscribers', 'instagram_followers', 'threads_followers', 'facebook_followers'):
+    for key in ('newsletter_subscribers', 'instagram_followers'):
         assert key not in stats
     template = advertise.load_template()
     rendered = {}
@@ -145,7 +157,7 @@ def test_missing_keys_render_nothing():
     template = advertise.load_template()
     stats = {'updated': '2026-10-21', 'x_followers': 50}
     html = advertise.page(template, 'en', stats)
-    assert 'snapshot from 2026-10-21, not live traffic' in html
+    assert 'not live traffic; each one is dated' in html
     assert '<span>X followers</span><b>50</b>' in html
     for bad in HIDDEN:
         assert bad not in html, bad
