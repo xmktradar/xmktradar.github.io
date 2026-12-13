@@ -1,10 +1,27 @@
 {
- "updated": "2026-10-21",
- "note": "Static snapshot. GA4 property 557682506, last 30 days to 2026-10-20 (30daysAgo..yesterday). X followers read live from the X API on 2026-10-21. X impressions from the X analytics screenshot of 2026-10-20. Metrics with no real data are left out and hidden on the page.",
+ "updated": "2026-12-13",
+ "note": "Mixed-date snapshot; each figure on the page carries its own as-of date. GA4 property 557682506 figures (monthly_users, monthly_views, lang_views_pct, top_countries): last 30 days to 2026-10-20, snapshot 2026-10-21, not refreshed on 2026-12-13 (no GA access). x_followers 50 read live from the X API on 2026-10-21, not refreshed on 2026-12-13 (X public page not readable, WoopSocial has no X account analytics). x_impressions_7d from the X analytics screenshot of 2026-10-20. threads_followers 10 from WoopSocial account analytics for Threads @thecrowdtape on 2026-12-13. facebook_followers 7 from the public Facebook page checked on 2026-12-13. Metrics with no real data are left out and hidden on the page.",
  "monthly_users": 761,
  "monthly_views": 1349,
- "lang_views_pct": {"zh": 81, "en": 15},
- "top_countries": ["China", "United States", "Taiwan", "Hong Kong"],
+ "monthly_as_of": "2026-10-21",
+ "lang_views_pct": {
+  "zh": 81,
+  "en": 15
+ },
+ "top_countries": [
+  "China",
+  "United States",
+  "Taiwan",
+  "Hong Kong"
+ ],
  "x_followers": 50,
- "x_impressions_7d": {"value": "~5.6K", "as_of": "2026-10-20"}
+ "x_followers_as_of": "2026-10-21",
+ "x_impressions_7d": {
+  "value": "~5.6K",
+  "as_of": "2026-10-20"
+ },
+ "threads_followers": 10,
+ "threads_followers_as_of": "2026-12-13",
+ "facebook_followers": 7,
+ "facebook_followers_as_of": "2026-12-13"
 }

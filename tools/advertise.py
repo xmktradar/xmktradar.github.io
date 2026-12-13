@@ -15,7 +15,11 @@ JSON keys that become a row or block when present:
   facebook_followers
   lang_views_pct                 language-split block
   top_countries                  country line, names translated per language
-  updated                        以下數字係 {updated} 嘅快照，唔係即時流量。
+  updated                        page figures were last reviewed on this date
+  *_as_of                        optional per-figure date (monthly_as_of,
+                                 x_followers_as_of, threads_followers_as_of,
+                                 facebook_followers_as_of); shown in the row
+                                 label so mixed-date snapshots stay honest
 
 Writes advertise/index.html (thin redirect to /zh/advertise/) and zh|en/advertise/index.html, and
 lists the three language URLs in sitemap.xml.
@@ -111,11 +115,20 @@ def load_stats(path=None):
     return data
 
 
+def dated_label(label, stats, as_of_key):
+    # '{monthly_as_of}'-style placeholder; fill() substitutes the date after
+    # translation, so i18n keys carry the placeholder, not a baked-in date.
+    if present(stats, as_of_key):
+        return label + '（截至 {' + as_of_key + '}）'
+    return label
+
+
 def monthly_items(stats):
     has_u = present(stats, 'monthly_users')
     has_v = present(stats, 'monthly_views')
     if has_u and has_v:
-        return [li('每月訪客（近 30 日）', '{users} 人，{views} 次瀏覽')]
+        return [li(dated_label('每月訪客（近 30 日）', stats, 'monthly_as_of'),
+                   '{users} 人，{views} 次瀏覽')]
     if has_u:
         return [li('每月訪客（近 30 日使用者）', html_mod.escape(num(stats['monthly_users'])))]
     if has_v:
@@ -145,7 +158,8 @@ def stat_items(stats):
     if present(stats, 'newsletter_subscribers'):
         rows.append(li('電子報訂閱人數', html_mod.escape(num(stats['newsletter_subscribers']))))
     if present(stats, 'x_followers'):
-        rows.append(li('X 追蹤人數', html_mod.escape(num(stats['x_followers']))))
+        rows.append(li(dated_label('X 追蹤人數', stats, 'x_followers_as_of'),
+                       html_mod.escape(num(stats['x_followers']))))
     imp = impression_item(stats)
     if imp:
         rows.append(imp)
@@ -155,7 +169,8 @@ def stat_items(stats):
         ('facebook_followers', 'Facebook 追蹤人數'),
     ):
         if present(stats, key):
-            rows.append(li(label, html_mod.escape(num(stats[key]))))
+            rows.append(li(dated_label(label, stats, key + '_as_of'),
+                           html_mod.escape(num(stats[key]))))
     return rows
 
 
@@ -170,7 +185,7 @@ def stats_block(stats):
 def updated_html(stats):
     if not present(stats, 'updated') or stats.get('updated') == '':
         return ''
-    return '  <p class="asof">以下數字係 {updated} 嘅快照，唔係即時流量；未有新數字前，唔好當今日表現。</p>\n'
+    return '  <p class="asof">以下數字唔係即時流量，每項標明截至日期；未有新數字前，唔好當今日表現。</p>\n'
 
 
 def lang_block(stats):
@@ -197,9 +212,11 @@ def lang_block(stats):
     if not rows:
         return ''
     body = '\n'.join('    ' + row for row in rows)
+    note = ('頁面瀏覽按網站語言（截至 {monthly_as_of}）。'
+            if present(stats, 'monthly_as_of') else '頁面瀏覽按網站語言。')
     return (
         '  <h3>語言分佈</h3>\n'
-        '  <p class="asof">頁面瀏覽按網站語言。</p>\n'
+        f'  <p class="asof">{note}</p>\n'
         '  <ul class="stats">\n'
         f'{body}\n'
         '  </ul>\n'
@@ -224,7 +241,9 @@ def country_block(stats, lang, tr):
         return ''
     sep = '、' if lang == 'zh' else ', '
     text = sep.join(html_mod.escape(s) for s in shown)
-    heading = html_mod.escape(phrase('主要國家同地區', lang, tr))
+    head_zh = ('主要國家同地區（截至 {monthly_as_of}）'
+               if present(stats, 'monthly_as_of') else '主要國家同地區')
+    heading = html_mod.escape(phrase(head_zh, lang, tr))
     return f'  <h3>{heading}</h3>\n  <p>{text}</p>\n'
 
 
@@ -239,12 +258,18 @@ def fill(html, stats):
     updated = num(stats.get('updated')) if present(stats, 'updated') else ''
     users = num(stats['monthly_users']) if present(stats, 'monthly_users') else ''
     views = num(stats['monthly_views']) if present(stats, 'monthly_views') else ''
-    for key, val in (
+    pairs = [
         ('{updated}', updated),
         ('{users}', users),
         ('{views}', views),
         ('{as_of}', as_of),
-    ):
+    ]
+    for as_of_key in ('monthly_as_of', 'x_followers_as_of',
+                      'instagram_followers_as_of', 'threads_followers_as_of',
+                      'facebook_followers_as_of'):
+        if present(stats, as_of_key):
+            pairs.append(('{' + as_of_key + '}', num(stats[as_of_key])))
+    for key, val in pairs:
         html = html.replace(key, html_mod.escape(val))
     return html
 
