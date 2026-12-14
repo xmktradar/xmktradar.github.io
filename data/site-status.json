@@ -1,18 +1,20 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-14 09:17",
- "generated_hkt": "2026-12-14 01:07",
- "cutoff_hkt": "2026-12-12T10:06:17+08:00",
- "posts_on_site": 14560,
+ "checked_hkt": "2026-12-14 16:52",
+ "generated_hkt": "2026-12-14 16:11",
+ "cutoff_hkt": "2026-12-14T01:00:01+08:00",
+ "posts_on_site": 14717,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 0,
- "waiting_with_stock": 0,
- "expired_unsummarised_this_run": 807,
- "chitchat_skipped_this_run": 879,
- "pruned_this_run": 409,
+ "waiting_for_summary": 495,
+ "waiting_with_stock": 185,
+ "expired_unsummarised_this_run": 0,
+ "chitchat_skipped_this_run": 993,
+ "pruned_this_run": 22,
  "fetch_failed": [],
- "warnings": [],
+ "warnings": [
+  "未分析：495 則新帖等待 Grok 分析"
+ ],
  "writeups_applied": [
   "zh/daily 2026-12-12",
   "zh/weekly 2026-12-12",
@@ -42,6 +44,11 @@
    "briefing": "2026-12-12"
   }
  },
- "layout_warnings": [],
- "layout_checked_hkt": "2026-12-14 01:19"
+ "layout_warnings": [
+  "zh 1280px：今日重點卡有 0 張（應該 3 張）",
+  "zh 390px：今日重點卡有 0 張（應該 3 張）",
+  "en 1280px：今日重點卡有 0 張（應該 3 張）",
+  "en 390px：今日重點卡有 0 張（應該 3 張）"
+ ],
+ "layout_checked_hkt": "2026-12-14 17:06"
 }
