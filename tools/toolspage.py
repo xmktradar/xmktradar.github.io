@@ -27,6 +27,7 @@ DEFAULT_TOOLS = {
     'ibkr': False,
     'stockrover': False,
     'optionstrat': False,
+    'simplywallst': False,
 }
 
 
@@ -35,13 +36,14 @@ def money_links():
     tools = dict(DEFAULT_TOOLS)
     sr_url = ''
     os_url = ''
+    sws_url = ''
     path = os.path.join(ROOT, 'data', 'money-links.json')
     try:
         data = json.load(open(path, encoding='utf-8'))
     except (OSError, json.JSONDecodeError):
-        return tools, sr_url, os_url
+        return tools, sr_url, os_url, sws_url
     if not isinstance(data, dict):
-        return tools, sr_url, os_url
+        return tools, sr_url, os_url, sws_url
     got = data.get('tools') or {}
     if isinstance(got, dict):
         tools.update(got)
@@ -51,7 +53,10 @@ def money_links():
     os_url = data.get('optionstrat_url') or ''
     if not isinstance(os_url, str):
         os_url = ''
-    return tools, sr_url, os_url
+    sws_url = data.get('simplywallst_url') or ''
+    if not isinstance(sws_url, str):
+        sws_url = ''
+    return tools, sr_url, os_url, sws_url
 
 
 def table(lang):
@@ -95,6 +100,14 @@ def optionstrat(html, url):
     return html.replace('{{os_hidden}}', ' hidden').replace('{{os_href}}', '')
 
 
+def simplywallst(html, url):
+    """Fill Simply Wall St placeholders; hide the card when the URL is empty."""
+    url = (url or '').strip()
+    if url:
+        return html.replace('{{sws_hidden}}', '').replace('{{sws_href}}', html_lib.escape(url, quote=True))
+    return html.replace('{{sws_hidden}}', ' hidden').replace('{{sws_href}}', '')
+
+
 def drop_disabled(html, tools):
     """Remove each <article> whose inner a.tool-btn has tools[data-tool] false."""
     def keep(m):
@@ -106,10 +119,11 @@ def drop_disabled(html, tools):
     return re.sub(r'\s*<article\b[^>]*>.*?</article>', keep, html, flags=re.S)
 
 
-def page(template, lang, tools, sr_url, os_url):
+def page(template, lang, tools, sr_url, os_url, sws_url=''):
     cur = {k: (' aria-current="page"' if k == lang else '') for k in LANGS}
     html = stockrover(template, sr_url)
     html = optionstrat(html, os_url)
+    html = simplywallst(html, sws_url)
     html = html.replace('{{lang}}', LANGS[lang]).replace('{{lang_code}}', lang)
     html = html.replace('{{canon}}', f'{SITE}{lang}/tools/')
     html = html.replace('{{home}}', f'/{lang}/')
@@ -121,6 +135,8 @@ def page(template, lang, tools, sr_url, os_url):
         enabled['stockrover'] = False
     if not (os_url or '').strip():
         enabled['optionstrat'] = False
+    if not (sws_url or '').strip():
+        enabled['simplywallst'] = False
     html = drop_disabled(html, enabled)
     return html.replace('{{futu_link}}', FUTU_LINK if lang == 'zh' else '')
 
@@ -172,13 +188,13 @@ def sitemap():
 
 def main():
     os.chdir(ROOT)
-    tools, sr_url, os_url = money_links()
+    tools, sr_url, os_url, sws_url = money_links()
     template = open(os.path.join(ROOT, 'tools', 'toolspage.html'), encoding='utf-8').read()
-    zh = page(template, 'zh', tools, sr_url, os_url)
+    zh = page(template, 'zh', tools, sr_url, os_url, sws_url)
     write('tools/index.html', with_root_redirect(zh, 'tools'))
     write('zh/tools/index.html', zh)
     for lang in ('en',):
-        html = page(template, lang, tools, sr_url, os_url)
+        html = page(template, lang, tools, sr_url, os_url, sws_url)
         body = re.sub(r'<nav class="lang".*?</nav>', '', html, flags=re.S)
         left = HAN.findall(body)
         if left:
