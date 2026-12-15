@@ -50,7 +50,7 @@ const T = {
     dsDesc: (t, s) => `追蹤帳號對 $${t} 的最新立場，資料窗 ${s.from} 至 ${s.to}（香港時間）。看多帳號 ${s.bull}、看空帳號 ${s.bear}、提及帳號 ${s.mentions}。不構成投資建議。`,
     title: (t, nm, c) => `${t}${nm ? `（${nm}）` : ''} 股價／討論：看多 ${c.bull}・看空 ${c.bear}・中性 ${c.neu}｜The Crowd Tape`,
     desc: (t, n, c) => `過去 28 天有 ${n} 個追蹤帳號提及 $${t}：看多 ${c.bull}、中性 ${c.neu}、看空 ${c.bear}、未表態 ${c.none}。查看每個帳號的最新觀點、理由與原帖，每 8 小時更新，不構成投資建議。`,
-    related: '同業相關股票',
+    related: '相關股票',
     hot: '熱門個股',
     hotNote: '近 7 日提及次數',
     faqHow: (t, s) => ({ q: `目前有多少個追蹤帳號對 $${t} 看多或看空？`, a: `在 ${s.from} 至 ${s.to}（香港時間）的資料窗內，看多 ${s.bull} 個帳號、看空 ${s.bear} 個帳號；共有 ${s.mentions} 個帳號提及。數字來自公開貼文整理，不構成投資建議。` }),
@@ -742,13 +742,22 @@ function loadSectors() {
   try { return JSON.parse(fs.readFileSync('data/sectors.json', 'utf8')); } catch (_) { return {}; }
 }
 
-/** Same-sector peers from the current stock list, 6–10 tickers, ordered by mention count. */
+/** Related tickers from the current stock list, 6–10, ordered by mention count.
+ * Same-sector peers first (data/sectors.json only covers part of the list); when a
+ * ticker has no sector or fewer than 6 peers, fill with the most-mentioned other
+ * tickers so every stock page carries related-stock internal links. */
 function relatedTickers(t, list, sectors) {
   const sec = (sectors[t] || {}).sector;
-  if (!sec) return [];
-  const peers = list.filter(([x]) => x !== t && (sectors[x] || {}).sector === sec).map(([x]) => x);
-  if (peers.length < 6) return peers;
-  return peers.slice(0, Math.min(10, peers.length));
+  const peers = sec
+    ? list.filter(([x]) => x !== t && (sectors[x] || {}).sector === sec).map(([x]) => x)
+    : [];
+  if (peers.length >= 6) return peers.slice(0, 10);
+  const seen = new Set([t, ...peers]);
+  for (const [x] of list) {
+    if (peers.length >= 6) break;
+    if (!seen.has(x)) { peers.push(x); seen.add(x); }
+  }
+  return peers;
 }
 
 function relatedBlock(lang, t, list, sectors) {
@@ -1069,4 +1078,4 @@ if (require.main === module) {
 })();
 }
 
-module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, settledHistory, historyMarkup, ledgerMarkup, conclusionMarkup, tickerSearchMarkup, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };
+module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, settledHistory, historyMarkup, ledgerMarkup, conclusionMarkup, tickerSearchMarkup, relatedTickers, relatedBlock, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };

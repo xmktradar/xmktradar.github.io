@@ -302,6 +302,9 @@ def main():
     test_all_sends_sitemap_without_backfill_split()
     test_empty_does_not_post()
     test_workflow_submits_only_after_publish()
+    # sitemap_lastmod writes data/indexnow-changed.json; its lastmod stamping is
+    # covered here so Build check runs it without a separate workflow step.
+    import test_sitemap_lastmod  # noqa: F401  (asserts run on import)
     print('test_indexnow: order, rotating slice, hour gate, notices, no sent state')
 
 

@@ -230,3 +230,35 @@ test('tickerSearchMarkup: normalises ticker, falls back to homepage view', () =>
   assert.match(html, /#stock\//);
   assert.match(html, /method:'HEAD'/);
 });
+
+
+const { relatedTickers, relatedBlock } = require('./stock_pages.js');
+
+test('relatedTickers: same-sector peers first, capped at 10', () => {
+  const list = [['NVDA', 50], ...Array.from({ length: 12 }, (_, i) => ['T' + i, 40 - i]), ['ZZZ', 1]];
+  const sectors = { NVDA: { sector: 'Technology' }, ZZZ: { sector: 'Energy' } };
+  for (let i = 0; i < 12; i++) sectors['T' + i] = { sector: 'Technology' };
+  const peers = relatedTickers('NVDA', list, sectors);
+  assert.equal(peers.length, 10);
+  assert.ok(!peers.includes('NVDA') && !peers.includes('ZZZ'));
+});
+
+test('relatedTickers: no sector still gets related links (most-mentioned fill)', () => {
+  const list = [['AAPL', 90], ['NVDA', 80], ['MSFT', 70], ['AMZN', 60], ['META', 50], ['TSLA', 40], ['ZZZ', 1]];
+  const peers = relatedTickers('ZZZ', list, {});
+  assert.deepEqual(peers, ['AAPL', 'NVDA', 'MSFT', 'AMZN', 'META', 'TSLA']);
+  const html = relatedBlock('zh', 'ZZZ', list, {});
+  assert.match(html, /class="related-stocks/);
+  assert.match(html, /href="\/zh\/stock\/NVDA\//);
+  assert.match(html, /相關股票/);
+});
+
+test('relatedTickers: few sector peers are topped up, no duplicates, never self', () => {
+  const list = [['AAA', 9], ['BBB', 8], ['CCC', 7], ['DDD', 6], ['EEE', 5], ['FFF', 4], ['GGG', 3]];
+  const sectors = { AAA: { sector: 'Energy' }, BBB: { sector: 'Energy' } };
+  const peers = relatedTickers('AAA', list, sectors);
+  assert.equal(peers[0], 'BBB');
+  assert.equal(peers.length, 6);
+  assert.equal(new Set(peers).size, 6);
+  assert.ok(!peers.includes('AAA'));
+});

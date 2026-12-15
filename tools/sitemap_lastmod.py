@@ -131,7 +131,9 @@ def main():
     def put(m):
         u = m.group(1)
         return f'<loc>{u}</loc><lastmod>{new_state[u][1]}</lastmod>' if new_state.get(u, [0, None])[1] else m.group(0)
-    sm = re.sub(r'<loc>([^<]+)</loc><lastmod>[^<]*</lastmod>', put, sm)
+    # Rows a generator wrote without <lastmod> (e.g. privacy/terms) get one inserted;
+    # rows that already have one get it replaced with the real value.
+    sm = re.sub(r'<loc>([^<]+)</loc>(?:<lastmod>[^<]*</lastmod>)?', put, sm)
     open('sitemap.xml', 'w', encoding='utf-8').write(sm)
     json.dump(new_state, open(STATE, 'w'), indent=0, sort_keys=True)
     json.dump(sorted(changed), open(CHANGED, 'w'), indent=0)
