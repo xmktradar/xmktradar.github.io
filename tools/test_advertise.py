@@ -39,7 +39,7 @@ ROW = {
         'impress': '<span>X 近 7 日曝光（截至 2026-10-20）</span><b>~5.6K</b>',
         'countries': '中國、美國、台灣、香港',
         'countries_head': '主要國家同地區（截至 2026-10-21）',
-        'daily': '每日以中英雙語喺 <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a>（中文）同 <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X @thecrowdtape</a>（英文）發佈，係我哋嘅主力渠道；<a href="https://www.facebook.com/people/The-Crowd-Tape/61595208727153/" rel="noopener" target="_blank">Facebook 專頁</a>亦已開通。',
+        'daily': '每日以中英雙語喺 <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a>（中文）同 <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X @thecrowdtape</a>（英文）發佈，係我哋嘅主力渠道；<a href="https://www.facebook.com/profile.php?id=61597515485092" rel="noopener" target="_blank">Facebook 專頁</a>亦已開通。',
         'pay': '付款用 PayPal 發票。',
         'note': '頁面瀏覽按網站語言（截至 2026-10-21）。',
         'zh': '<span>中文</span><b>81%</b>',
@@ -55,7 +55,7 @@ ROW = {
         'impress': '<span>X impressions, past 7 days (as of 2026-10-20)</span><b>~5.6K</b>',
         'countries': 'China, United States, Taiwan, Hong Kong',
         'countries_head': 'Top countries and regions (as of 2026-10-21)',
-        'daily': 'Published daily in Chinese and English on <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a> (Chinese) and <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X @thecrowdtape</a> (English), our main channels; our <a href="https://www.facebook.com/people/The-Crowd-Tape/61595208727153/" rel="noopener" target="_blank">Facebook page</a> is also live.',
+        'daily': 'Published daily in Chinese and English on <a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads @thecrowdtape</a> (Chinese) and <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X @thecrowdtape</a> (English), our main channels; our <a href="https://www.facebook.com/profile.php?id=61597515485092" rel="noopener" target="_blank">Facebook page</a> is also live.',
         'pay': 'Payment is by PayPal invoice.',
         'note': 'Page views by site language (as of 2026-10-21).',
         'zh': '<span>Chinese</span><b>81%</b>',
@@ -162,7 +162,7 @@ def test_missing_keys_render_nothing():
     for bad in HIDDEN:
         assert bad not in html, bad
     # The publishing line still names the channels. Follower rows stay hidden.
-    assert 'our main channels' in html and 'facebook.com/people/The-Crowd-Tape/61595208727153/' in html
+    assert 'our main channels' in html and 'facebook.com/people/The-Crowd-Tape/61597515485092/' in html
     assert 'Language split' not in html
     assert 'Top countries' not in html
     assert '81%' not in html
