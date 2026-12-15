@@ -35,6 +35,8 @@ jobs:
       WORK_DIR: /tmp/site-work
       XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
       XAI_MODEL: ${{ vars.XAI_MODEL }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
       TZ: America/New_York
     steps:
       - uses: actions/checkout@v4
