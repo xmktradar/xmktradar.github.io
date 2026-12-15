@@ -1,5 +1,5 @@
 """Shared helpers for the site update pipeline: read/write the data block in index.html,
-call the xAI (Grok) API, and HKT time helpers."""
+call the analysis LLM API (xAI Grok, or OpenRouter free models), and HKT time helpers."""
 import json
 import os
 import re
@@ -58,31 +58,62 @@ def notice(msg, level='notice'):
     print(f'::{level}::{msg}' if os.environ.get('GITHUB_ACTIONS') else f'[{level}] {msg}', flush=True)
 
 
-# ---------- xAI (Grok) ----------
+# ---------- analysis LLM (xAI Grok / OpenRouter free) ----------
+# Provider selection (2026-12-15, Tim: no more xAI credits):
+#   ANALYSIS_PROVIDER=openrouter  -> OpenRouter, key from OPENROUTER_API_KEY,
+#                                    model from OPENROUTER_MODEL (default a :free model)
+#   ANALYSIS_PROVIDER=xai         -> xAI, key from XAI_API_KEY, model from XAI_MODEL
+#   unset                         -> openrouter if OPENROUTER_API_KEY is set, else xai
+# Rollback to xAI: set ANALYSIS_PROVIDER=xai (and keep XAI_API_KEY secret). No code change.
 XAI = 'https://api.x.ai/v1'
+OPENROUTER = 'https://openrouter.ai/api/v1'
+# Named :free model (repeatable for validation) rather than the openrouter/free router,
+# which silently swaps models. Override with OPENROUTER_MODEL when the free list rotates;
+# check https://openrouter.ai/api/v1/models for current :free ids.
+OPENROUTER_DEFAULT_MODEL = 'z-ai/glm-5.3:free'
 _model = None
 
 
-def _xai(path, body=None, timeout=300):
-    key = os.environ.get('XAI_API_KEY')
+def provider():
+    p = (os.environ.get('ANALYSIS_PROVIDER') or '').strip().lower()
+    if p in ('openrouter', 'xai'):
+        return p
+    return 'openrouter' if os.environ.get('OPENROUTER_API_KEY') else 'xai'
+
+
+def api_key():
+    return os.environ.get('OPENROUTER_API_KEY' if provider() == 'openrouter' else 'XAI_API_KEY')
+
+
+def _llm(path, body=None, timeout=300):
+    key = api_key()
     if not key:
-        raise RuntimeError('XAI_API_KEY 未設定')
+        raise RuntimeError(('OPENROUTER_API_KEY' if provider() == 'openrouter' else 'XAI_API_KEY') + ' 未設定')
+    base = OPENROUTER if provider() == 'openrouter' else XAI
     data = json.dumps(body).encode() if body is not None else None
-    req = urllib.request.Request(XAI + path, data=data, method='POST' if body is not None else 'GET',
+    req = urllib.request.Request(base + path, data=data, method='POST' if body is not None else 'GET',
                                  headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
 
+def _xai(path, body=None, timeout=300):
+    return _llm(path, body, timeout)
+
+
 def model():
-    """XAI_MODEL if set; otherwise the best text model the key can use (a fast Grok 4 first)."""
+    """Provider model: OPENROUTER_MODEL / XAI_MODEL if set; OpenRouter defaults to a :free
+    model, xAI to the best text model the key can use (a fast Grok 4 first)."""
     global _model
     if _model:
+        return _model
+    if provider() == 'openrouter':
+        _model = os.environ.get('OPENROUTER_MODEL') or OPENROUTER_DEFAULT_MODEL
         return _model
     if os.environ.get('XAI_MODEL'):
         _model = os.environ['XAI_MODEL']
         return _model
-    ids = [m['id'] for m in _xai('/models').get('data', [])]
+    ids = [m['id'] for m in _llm('/models').get('data', [])]
     text = [i for i in ids if i.startswith('grok') and not re.search(r'image|vision|imagine|video|voice|code', i)]
     if not text:
         raise RuntimeError('xAI 帳戶冇可用嘅 Grok 文字模型：' + ', '.join(ids))
@@ -95,11 +126,17 @@ def model():
 
 
 def grok_json(system, user, tries=3, max_tokens=16000):
-    """Ask Grok for a JSON object. Retries on bad JSON or transient HTTP errors."""
+    """Ask the analysis LLM for a JSON object. Retries on bad JSON or transient HTTP errors.
+
+    Name kept for callers; provider is provider() above (OpenRouter free or xAI).
+    Note OpenRouter free tier is capped per day (50 requests/day without purchased
+    credits); batch 40 at ~25 requests/day fits, but a 429 here means the daily
+    free cap is hit and remaining posts stay pending for the next run.
+    """
     last = None
     for i in range(tries):
         try:
-            r = _xai('/chat/completions', {
+            r = _llm('/chat/completions', {
                 'model': model(), 'temperature': 0.2, 'max_tokens': max_tokens,
                 'response_format': {'type': 'json_object'},
                 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]})
@@ -110,13 +147,16 @@ def grok_json(system, user, tries=3, max_tokens=16000):
             body = e.read().decode('utf-8', 'replace')[:300]
             last = f'HTTP {e.code} {body}'
             if e.code in (401, 403):
-                raise RuntimeError('xAI 拒絕：' + last)
+                raise RuntimeError('LLM 拒絕：' + last)
             if e.code == 402 or 'credit' in body.lower() or 'quota' in body.lower():
-                raise RuntimeError('xAI 用量不足：' + last)
+                raise RuntimeError('LLM 用量不足：' + last)
+            if e.code == 429 and provider() == 'openrouter':
+                # Free-tier daily cap: retrying only burns the remaining quota.
+                raise RuntimeError('LLM 用量不足：' + last)
             time.sleep(5 * (i + 1))
         except (json.JSONDecodeError, KeyError, IndexError) as e:
             last = f'回覆唔係合法 JSON：{e}'
         except (urllib.error.URLError, TimeoutError) as e:
             last = str(e)
             time.sleep(5 * (i + 1))
-    raise RuntimeError(last or 'Grok 失敗')
+    raise RuntimeError(last or 'LLM 失敗')
