@@ -11,6 +11,12 @@ needs, in the master index.html and in zh/ en/ ko/ index.html:
      dailyWindow, render, paintChrome) and TODAY are globals the build tools call;
   3. no app code moved to an external file (assets/dash-app-*.js): build_langs.py only translates
      the page itself, so an external copy would go stale in en/ko.
+
+Also guards search-engine indexing plumbing (seo_errors): sitemap.xml is well-formed, has no
+duplicate or /ko/ URLs, lists both homepages, every row carries <lastmod>, zh/en stock rows
+match, counts stay sane (a wiped sitemap must go red, like the empty-consensus guard), every
+listed page exists on disk; robots.txt points at the sitemap and does not block the site;
+the IndexNow key file at the root matches the key tools/indexnow.py submits with.
 """
 import json
 import os
@@ -41,6 +47,92 @@ def page_exists(href):
     if not path:
         return True
     return os.path.exists(os.path.join(ROOT, path + 'index.html' if path.endswith('/') else path))
+
+
+SITE = 'https://thecrowdtape.com'
+
+
+def seo_errors(root=ROOT):
+    """Indexing plumbing: sitemap completeness, robots.txt, IndexNow key file."""
+    errs = []
+
+    def exists(href):
+        path = href.split('#')[0].split('?')[0].lstrip('/')
+        if not path:
+            return True
+        return os.path.exists(os.path.join(root, path + 'index.html' if path.endswith('/') else path))
+
+    sm_path = os.path.join(root, 'sitemap.xml')
+    if not os.path.exists(sm_path):
+        errs.append('sitemap.xml: missing (search engines discover pages from it)')
+    else:
+        sm = open(sm_path, encoding='utf-8').read()
+        import xml.etree.ElementTree as ET
+        try:
+            ET.fromstring(sm)
+        except ET.ParseError as e:
+            errs.append('sitemap.xml: not well-formed XML (%s)' % e)
+        blocks = re.findall(r'<url>(.*?)</url>', sm, re.S)
+        locs = []
+        for b in blocks:
+            m = re.search(r'<loc>([^<]+)</loc>', b)
+            if not m:
+                errs.append('sitemap.xml: <url> without <loc>')
+                continue
+            locs.append(m.group(1))
+            if '<lastmod>' not in b:
+                errs.append('sitemap.xml: no <lastmod> for %s (tools/sitemap_lastmod.py should stamp every row)' % m.group(1))
+        from collections import Counter
+        dupes = sorted(u for u, n in Counter(locs).items() if n > 1)
+        if dupes:
+            errs.append('sitemap.xml: duplicate URLs: %s' % ', '.join(dupes[:10]))
+        for u in locs:
+            if not u.startswith(SITE + '/'):
+                errs.append('sitemap.xml: URL outside %s/: %s' % (SITE, u))
+            elif '/ko/' in u:
+                errs.append('sitemap.xml: /ko/ URL must not be listed (Korean pages are redirects): %s' % u)
+        for home in (SITE + '/zh/', SITE + '/en/'):
+            if home not in locs:
+                errs.append('sitemap.xml: homepage missing: %s' % home)
+        if len(locs) < 500:
+            errs.append('sitemap.xml: only %d URLs (expected 500+; a generator may have wiped it)' % len(locs))
+        stock = {lang: {u.split('/stock/')[1] for u in locs if u.startswith('%s/%s/stock/' % (SITE, lang))}
+                 for lang in ('zh', 'en')}
+        for lang, tickers in stock.items():
+            if len(tickers) < 100:
+                errs.append('sitemap.xml: only %d %s stock URLs (expected 100+)' % (len(tickers), lang))
+        if stock['zh'] != stock['en']:
+            only = sorted(stock['zh'] ^ stock['en'])[:10]
+            errs.append('sitemap.xml: zh/en stock rows differ, e.g. %s' % ', '.join(only))
+        missing = [u for u in locs if u.startswith(SITE + '/') and not exists(u[len(SITE):])]
+        if missing:
+            errs.append('sitemap.xml lists missing pages: %s%s'
+                        % (', '.join(missing[:10]), ' (+%d more)' % (len(missing) - 10) if len(missing) > 10 else ''))
+
+    robots_path = os.path.join(root, 'robots.txt')
+    if not os.path.exists(robots_path):
+        errs.append('robots.txt: missing')
+    else:
+        robots = open(robots_path, encoding='utf-8').read()
+        if 'Sitemap: %s/sitemap.xml' % SITE not in robots:
+            errs.append('robots.txt: must contain "Sitemap: %s/sitemap.xml" (Google discovers the sitemap from it)' % SITE)
+        if re.search(r'(?im)^Disallow:\s*/\s*$', robots):
+            errs.append('robots.txt: blanket "Disallow: /" blocks the whole site from search engines')
+
+    indexnow_path = os.path.join(root, 'tools', 'indexnow.py')
+    key = None
+    if os.path.exists(indexnow_path):
+        m = re.search(r"^KEY = '([0-9a-zA-Z-]+)'", open(indexnow_path, encoding='utf-8').read(), re.M)
+        key = m.group(1) if m else None
+    if not key:
+        errs.append('tools/indexnow.py: KEY not found; IndexNow submissions would fail')
+    else:
+        key_path = os.path.join(root, key + '.txt')
+        if not os.path.exists(key_path):
+            errs.append('IndexNow key file %s.txt: missing at site root (IndexNow rejects submissions without it)' % key)
+        elif open(key_path, encoding='utf-8').read().strip() != key:
+            errs.append('IndexNow key file %s.txt: content must be exactly the key' % key)
+    return errs
 
 
 def main():
@@ -125,15 +217,10 @@ def main():
         errs.append('post shard counts differ across homepages (partial publish?): %r' % shard_posts)
     if len(set(shard_cutoff.values())) > 1:
         errs.append('data cutoff differs across homepages (partial publish?): %r' % shard_cutoff)
-    sm_path = os.path.join(ROOT, 'sitemap.xml')
-    if os.path.exists(sm_path):
-        sm = open(sm_path, encoding='utf-8').read()
-        for loc in re.findall(r'<loc>https://thecrowdtape\.com(/[^<]*)</loc>', sm):
-            if loc != '/' and not page_exists(loc):
-                errs.append('sitemap.xml lists a missing page: %s' % loc)
+    errs += seo_errors()
     if errs:
         fail(errs)
-    print('page structure ok: ' + ', '.join(PAGES))
+    print('page structure + SEO indexing plumbing ok: ' + ', '.join(PAGES))
 
 
 if __name__ == '__main__':
