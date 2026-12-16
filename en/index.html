@@ -1243,6 +1243,8 @@ function dailyWindow(){const cut=dataCutoffMs();const sm=summaryOf('daily',TODAY
   const last=cands.length?Math.max(...cands):cut;const from=tsOf(last-DAY),to=tsOf(cut);const n=rawIn(from,to).filter(valid).length;
   if(n)return {from,to,day:TODAY,timed:true,src:'cycle',merged:false,n}}
  const d=dailyWindowByDay();const c=clipDailyRange(d.from,d.to,cut);return {...d,from:c.from,to:c.to,timed:true}}
+// Hero contrast only. Rolling 48h ending at the data cutoff (or now). Board and daily lists keep dailyWindow().
+function heroWindow(){const cut=dataCutoffMs()||Date.now();return {from:tsOf(cut-48*36e5),to:tsOf(cut)}}
 function dailyWindowByDay(){const n=rawIn(TODAY,TODAY).filter(valid).length;const y=addDays(TODAY,-1);const hasPrev=ALLP.some(p=>p.date<TODAY);return n<MIN_POSTS&&hasPrev?{from:y,to:TODAY,day:TODAY,merged:true,n}:{from:TODAY,to:TODAY,day:TODAY,merged:false,n}}
 let DATES=[...new Set(ALLP.map(p=>p.date))].sort();
 
@@ -2144,9 +2146,9 @@ function dailyCovered(){
 function heroCovered(){
  if(postsFailed||postsReady())return true;
  if(!D._ext||!D._ext.posts||!D._ext.posts.length)return true;
- let w;try{w=dailyWindow()}catch(e){return dailyCovered()}
- if(!w||!w.from)return dailyCovered();
- const need=rk(priorDailyRange(w.from,w.to).pf);
+ let need=null;
+ try{const w=dailyWindow();if(w&&w.from)need=rk(priorDailyRange(w.from,w.to).pf)}catch(e){return dailyCovered()}
+ try{const h=heroWindow();const hf=h&&h.from&&h.from.length>10?rk(h.from):null;if(hf!=null&&isFinite(hf)&&(need==null||hf<need))need=hf}catch(e){}
  if(need==null||!isFinite(need))return dailyCovered();
  const xs=ALLP.filter(p=>p.platform!=='truthsocial');
  if(!xs.length)return false;
@@ -2228,30 +2230,39 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tk]');if(b
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('dive').hidden){location.hash=current;return}const card=e.target.closest&&e.target.closest('.acc[data-href]');if(card&&e.key==='Enter'&&e.target===card)location.hash=card.dataset.href});
 window.addEventListener('hashchange',function(){render();if(!scrollTabs)return;scrollTabs=false;const h=decodeURIComponent((location.hash||'#daily').slice(1));if(h==='daily'||h==='weekly'||h==='monthly'||h==='macro'||h==='tracked')scrollTabPanel()});
 let rT=null;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{const m=decodeURIComponent(location.hash.slice(1)).match(/^stock[\/-](.+)$/);if(m)drawChart(m[1].toUpperCase())},150)});
-// Hero live examples: top 3 consensus names from the same daily window + consGroups()
-// the daily view uses, so every 8-hour rebuild (and chunk load) refreshes them. No rows -> honest empty note.
+// Hero contrast: featured split over a rolling 48h window (heroWindow), not jointly-bullish ticker counts.
+// dailyWindow() is unchanged for the board and daily lists. No rows -> honest empty note.
+function pickFeaturedSplit(list){if(!list||!list.length)return null;return list.slice().sort((a,b)=>Math.min(b.nb,b.nr)-Math.min(a.nb,a.nr)||(b.nb+b.nr)-(a.nb+a.nr)||Math.abs(b.nb-b.nr)-Math.abs(a.nb-a.nr)||a.t.localeCompare(b.t))[0]}
+// Latest stance per account per ticker. Count the account when that stance is bull or bear (an account can be in both).
+function heroAccountDir(from,to){const last=new Map();winOf(from,to).xs.forEach(x=>{const k=x.acc+'\n'+x.t,r=last.get(k);if(!r||x.ms>=r.ms)last.set(k,x)});const bull=new Set(),bear=new Set();last.forEach(x=>{if(x.s==='bull')bull.add(x.acc);else if(x.s==='bear')bear.add(x.acc)});return {bull:bull.size,bear:bear.size}}
 let heroLiveKey='';
 function paintHeroLive(){const box=document.getElementById('hero-live');if(!box)return;
- let rows=[],w=null,g=null;try{w=dailyWindow();g=consGroups(w.from,w.to);
-  window.__heroCounts={bull:g.bull.length,bear:g.bear.length};rows=[...g.bull,...g.bear,...g.split].sort((a,b)=>(b.nb+b.nr)-(a.nb+a.nr)||Math.abs(b.nb-b.nr)-Math.abs(a.nb-a.nr)||b.nPosts-a.nPosts||a.t.localeCompare(b.t)).slice(0,5)}catch(e){rows=[]}
+ if(typeof heroCovered==='function'&&!heroCovered()){if(typeof loadDailyCover==='function')loadDailyCover().then(function(){heroLiveKey='';try{paintHeroLive()}catch(e){}});return}
+ let rows=[],w=null,feat=null;
+ try{w=heroWindow();const g=consGroups(w.from,w.to);feat=pickFeaturedSplit(g.split);
+  if(feat){const rest=[...g.split.filter(x=>x.t!==feat.t),...g.bull,...g.bear].sort((a,b)=>(b.nb+b.nr)-(a.nb+a.nr)||Math.abs(b.nb-b.nr)-Math.abs(a.nb-a.nr)||b.nPosts-a.nPosts||a.t.localeCompare(b.t));rows=[feat].concat(rest.slice(0,4))}}catch(e){rows=[];feat=null}
  const tCut=dataCutoffMs();const asof=tCut?hkDate(tCut)+' '+hm(tCut)+' HKT':'';
- const key=(w?w.from+'|'+w.to:'')+'|'+asof+'|'+POSTS.length+'|'+rows.map(g=>g.t+':'+g.nb+'/'+g.nr).join(',');
+ const dir=w?heroAccountDir(w.from,w.to):{bull:0,bear:0};
+ const key=(w?w.from+'|'+w.to:'')+'|'+asof+'|'+POSTS.length+'|'+(feat?feat.t+':'+feat.nb+'/'+feat.nr:'')+'|'+dir.bull+'/'+dir.bear+'|'+rows.map(x=>x.t).join(',');
  if(key===heroLiveKey&&box.innerHTML)return;heroLiveKey=key;
+ if(feat)window.__heroCounts={bull:feat.nb,bear:feat.nr,ticker:feat.t};
  const asofHtml=asof?` <span class="ap-live-asof">As of ${asof}</span>`:'';
- if(!rows.length){
+ const acctHtml='<p class="ap-acct">Accounts with a direction in this window: bullish '+dir.bull+' \u00b7 bearish '+dir.bear+'</p>';
+ if(!feat){
   if(typeof postsReady==='function'&&!postsReady()&&!ALLP.length){box.hidden=true;box.innerHTML='';heroLiveKey='';return}
   box.hidden=false;
-  box.innerHTML=`<h2>Today's consensus examples${asofHtml}</h2><p class="ap-live-empty">No jointly bullish or bearish stocks meet the threshold right now.</p>`;
+  box.innerHTML=`<h2>Today's consensus examples${asofHtml}</h2><p class="ap-live-empty">No split stock in this window.</p>${acctHtml}`;
   return}
- const bullN=(window.__heroCounts||{}).bull??0,bearN=(window.__heroCounts||{}).bear??0,tot=Math.max(1,bullN+bearN);
- const bar=`<div class="ap-vs-bar" aria-hidden="true"><i class="up" style="width:${Math.round(bullN/tot*100)}%"></i><i class="dn" style="width:${Math.round(bearN/tot*100)}%"></i></div>`;
- const cards=rows.map(g=>{const side=g.nb>g.nr?'Consensus bullish':g.nr>g.nb?'Consensus bearish':'Mixed';return `<li class="ap-card"><a class="ap-live-tk" href="#stock/${encodeURIComponent(g.t)}">$${esc(g.t)}</a><span class="ap-live-side">${side}</span><span class="ap-live-counts"><span class="up">${g.nb} accounts bullish</span> · <span class="dn">${g.nr} accounts bearish</span></span></li>`}).join('');
+ const tot=Math.max(1,feat.nb+feat.nr);
+ const upPct=feat.nb?Math.max(8,Math.round(feat.nb/tot*100)):0,dnPct=feat.nr?Math.max(8,Math.round(feat.nr/tot*100)):0;
+ const contrast=`<div class="ap-vs ap-contrast" aria-label="${esc(feat.t)} bullish vs bearish"><div class="ap-vs-side ap-vs-bull"><b class="up">${feat.nb}</b><span>Bullish</span></div><div class="ap-vs-bar ap-vs-bar-up" aria-hidden="true"><i class="up" style="width:${upPct}%"></i></div><div class="ap-vs-mid"><a class="ap-vs-tk" href="#stock/${encodeURIComponent(feat.t)}">$${esc(feat.t)}</a><span class="ap-vs-sub">Split · last 48 hours</span></div><div class="ap-vs-bar ap-vs-bar-dn" aria-hidden="true"><i class="dn" style="width:${dnPct}%"></i></div><div class="ap-vs-side ap-vs-bear"><b class="dn">${feat.nr}</b><span>Bearish</span></div></div>`;
+ const cards=rows.map((row,i)=>{const side=row.nb&&row.nr?'Split':row.nb>row.nr?'Consensus bullish':'Consensus bearish';return `<li class="ap-card${i===0?' ap-card-featured':''}"><a class="ap-live-tk" href="#stock/${encodeURIComponent(row.t)}">$${esc(row.t)}</a><span class="ap-live-side">${side}</span><span class="ap-live-counts"><span class="up">${row.nb} accounts bullish</span> · <span class="dn">${row.nr} accounts bearish</span></span></li>`}).join('');
  // 博主點講：X 博主摘要（唔係引文、唔自己作），每句加頭像，5 句內，每次重建跟最新帖文自動更新
  let blog='';try{const seen=new Set(),picks=[];
   POSTS.filter(x=>x.why&&x.why.length>=12&&(x.s==='bull'||x.s==='bear')&&inR(x.d,x.ms,w.from,w.to)).sort((a,b)=>b.ms-a.ms).forEach(x=>{if(picks.length>=5||seen.has(x.acc))return;seen.add(x.acc);picks.push(x)});
   if(picks.length)blog=`<h2>What bloggers say (summaries, not quotes)</h2><ul class="ap-blog">${picks.map(x=>`<li>${avImg(x.acc,'ap-av')}<div><b>@${esc(x.acc)}</b> <span class="${x.s==='bull'?'up':'dn'}">$${esc(x.t)} ${x.s==='bull'?'Bullish':'Bearish'}</span><p>${esc(x.why.length>90?x.why.slice(0,90)+'…':x.why)}</p></div></li>`).join('')}</ul>`}catch(e){}
  box.hidden=false;
- box.innerHTML=`<div class="ap-vs" aria-label="Today's consensus bullish vs bearish"><div><b class="up">${bullN}</b><span>Consensus bullish</span></div><div class="ap-vs-x">vs</div><div><b class="dn">${bearN}</b><span>Consensus bearish</span></div></div>${bar}<h2>Today's consensus examples${asofHtml}</h2><ol class="ap-cards">${cards}</ol>${blog}`}
+ box.innerHTML=contrast+acctHtml+`<h2>Today's consensus examples${asofHtml}</h2><ol class="ap-cards">${cards}</ol>${blog}`}
 function paintChrome(){try{paintHeroLive()}catch(e){}const m=D.meta;const cut=document.getElementById('cutoff');const tCut=dataCutoffMs();cut.textContent=tCut?hkDate(tCut)+' '+hm(tCut)+' (HKT)':'Not enough data';if(m.generated_hkt)cut.title='Page rebuilt at '+m.generated_hkt+' HKT';
  const rawSlots=(m.update_slots_hkt&&m.update_slots_hkt.length)?m.update_slots_hkt:['03:00','07:00','11:00','15:00','19:00','23:00'];
  const cronOf=s=>{const p=String(s).split(':'),hh=+p[0]||0,mm=+p[1]||0;if(mm>=35){const t=((hh*60+mm-35)%1440+1440)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}return (String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0'))};
@@ -2519,6 +2530,25 @@ header.ap-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hd-t
 .ap-live-counts .dn{color:var(--bear-ink,#c0392b);font-weight:600}
 .ap-live-empty{margin:0;color:var(--mut);font-size:15px}
 @media(max-width:734px){.ap-live{padding:14px}.ap-live-counts{margin-left:0;flex-basis:100%}}
+.ap-vs.ap-contrast{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"bull mid bear" "barup barup barup" "bardn bardn bardn";align-items:center;text-align:center;gap:8px 18px;margin:4px 0 8px}
+.ap-vs-bull{grid-area:bull}.ap-vs-mid{grid-area:mid;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:88px}.ap-vs-bear{grid-area:bear}
+.ap-vs-bar-up{grid-area:barup}.ap-vs-bar-dn{grid-area:bardn}
+.ap-vs-bar{display:block;height:10px;border-radius:99px;overflow:hidden;background:var(--line-soft,#eceae4);max-width:none;margin:0}
+.ap-vs-bar i{display:block;height:100%;border-radius:99px}
+.ap-vs-tk{font-weight:700;font-size:28px;line-height:1.1;color:var(--tx-strong);text-decoration:none;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:4px 10px}
+.ap-vs-sub{font-size:13px;color:var(--mut)}
+.ap-acct{margin:0 0 14px;text-align:center;font-size:14.5px;line-height:1.45;color:var(--tx)}
+.ap-card-featured{border:2px solid var(--tx-strong,#1d1d1f);background:var(--surface,#fff)}
+.ap-card-featured .ap-live-tk{font-size:20px}
+.ap-card:not(.ap-card-featured) .ap-live-tk{font-size:15px;font-weight:600}
+.ap-card .ap-live-tk{min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+@media(max-width:734px){
+ .ap-vs.ap-contrast{grid-template-columns:1fr;grid-template-areas:"bull" "barup" "mid" "bardn" "bear";gap:6px}
+ .ap-vs-bar{width:100%}
+ .ap-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:10px;padding:0 0 8px}
+ .ap-card{flex:0 0 78%;scroll-snap-align:start;scroll-snap-stop:always;min-height:44px}
+ .ap-card-featured{flex-basis:86%}
+}
 .wk-summary{margin:22px auto 0;max-width:720px;text-align:left}
 .wk-summary h2{margin:0 0 10px;font:600 18px/1.3 var(--f-body);color:var(--tx-strong)}
 .wk-sum-wrap{overflow-x:auto}
