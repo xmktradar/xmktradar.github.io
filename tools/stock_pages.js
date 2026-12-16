@@ -39,10 +39,10 @@ const T = {
     embed: '嵌入此卡片',
     advice: '不構成投資建議。本頁只整理公開貼文，供參考。',
     tools: '工具',
-    support: '支持我哋',
+    support: '支持我們',
     news: '電子報',
     promo: '推廣',
-    tv: '用 TradingView 睇圖表',
+    tv: '用 TradingView 看圖表',
     bullName: '看多帳號',
     bearName: '看空帳號',
     menName: '提及帳號',
@@ -94,12 +94,12 @@ const T = {
 const NL_ENDPOINT = 'https://crowdtape-newsletter.vercel.app/api/subscribe';
 const NL_ZH = {
   aria: '訂閱每日觀點並領取財報清單',
-  title: '免費：每天收到這檔股票的 X 觀點變化',
+  title: '免費：每天收到這檔股票的 X 觀如何變化化',
   note: '隨時退訂・不構成投資建議・訂閱後開啟財報清單',
   label: '電郵地址',
   placeholder: '你的電郵',
   button: '免費訂閱',
-  ok: '多謝！正在開啟免費財報清單…',
+  ok: '謝謝！正在開啟免費財報清單…',
 };
 const NL_CSS = `/* The Crowd Tape — newsletter signup box (A/B). Scoped to .ct-nl. Uses site :root vars only; no bull/bear colours. */
 .ct-nl{margin-top:12px;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;
@@ -329,7 +329,7 @@ function conclusionMarkup(lang, ticker, stats) {
     ? `$${t} 目前<span class="${cls}">${verdict}</span>：${bull} 個帳號看多、${bear} 個看空、${neu} 個中性、${none} 個未表態（共 ${mentions} 個帳號提及${from && to ? `，資料窗 ${esc(from)} 至 ${esc(to)} HKT` : ''}）。`
     : `$${t} is currently <span class="${cls}">${verdict}</span>: ${bull} accounts bullish, ${bear} bearish, ${neu} neutral, ${none} with no stated stance (${mentions} accounts mentioning it${from && to ? `, data window ${esc(from)} to ${esc(to)} HKT` : ''}).`;
   const note = lang === 'zh'
-    ? '每個帳號只計最新立場，約每 8 小時更新。呢個係群眾講緊咩，唔係買賣建議；向下睇每個帳號嘅理由同原帖。'
+    ? '每個帳號只計最新立場，約每 8 小時更新。這個是群眾在說什麼，不是買賣建議；向下看每個帳號的理由與原帖。'
     : 'Each account counts once, by its latest stance, refreshed about every 8 hours. This is what the crowd is saying, not a buy or sell signal; scroll down for each account\u2019s reasoning and original posts.';
   const tot=Math.max(1,bull+bear);
   const vs=`<div class="ct-vs"><div><b class="up">${bull}</b><span>${lang==='zh'?'個帳號看好':'accounts bullish'}</span></div><div class="ct-vs-x">vs</div><div><b class="dn">${bear}</b><span>${lang==='zh'?'個帳號看淡':'accounts bearish'}</span></div></div><div class="ct-bar" aria-hidden="true"><i class="up" style="width:${Math.round(bull/tot*100)}%"></i><i class="dn" style="width:${Math.round(bear/tot*100)}%"></i></div>`;
@@ -422,11 +422,11 @@ function stockFooterCta(lang, ticker) {
   if (lang === 'zh') {
     aria = '免費領取財報解讀清單 · 開市前盤勢訊號';
     title = '免費領取財報解讀清單 · 開市前盤勢訊號';
-    note = '訂閱後即開清單；唔會濫發，隨時取消。';
+    note = '訂閱後即開清單；不會濫發，隨時取消。';
     label = '電郵地址';
     placeholder = '你的電郵';
     button = '電郵領取清單';
-    ok = '多謝！正在開啟免費財報清單…';
+    ok = '謝謝！正在開啟免費財報清單…';
     bad = '電郵地址有誤，請再試。';
     more = '或者直接打開 <a href="' + checkRel + '">財報解讀清單</a> · <a href="' + newsRel + '">電子報</a>。';
   } else {
@@ -1075,8 +1075,8 @@ if (require.main === module) {
   await b.close();
   srv.server.close();
   console.log('tv fallback pages ' + fallbackPages + ' tickers ' + fallbackTickers.join(','));
-  console.log(`股票網頁：${list.length} 隻 × ${Object.keys(LANGS).length} 個語言，頭像 ${seen.size} 個`);
-  if (bad.length) { console.log('::error::股票網頁檢查唔合格：' + bad.join('、')); process.exit(1); }
+  console.log(`股票網頁：${list.length} 檔 × ${Object.keys(LANGS).length} 個語言，頭像 ${seen.size} 個`);
+  if (bad.length) { console.log('::error::股票網頁檢查不合格：' + bad.join('、')); process.exit(1); }
 })();
 }
 

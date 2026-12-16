@@ -32,41 +32,41 @@ E = html.escape
 L = {
     'zh': dict(
         brief='財報簡報', list_title='最新財報簡報：市值 500 億美元以上美股｜The Crowd Tape',
-        list_h1='最新財報簡報', list_lead='市值 500 億美元以上嘅美國上市公司，每間最新一季財報整理成 5 章：結果 vs 預期、成長率、收入線、利潤率、現金流。數字全部來自 SEC 文件同 Yahoo Finance，每 8 小時自動更新。',
+        list_h1='最新財報簡報', list_lead='市值 500 億美元以上的美國上市公司，每間最新一季財報整理成 5 章：結果 vs 預期、成長率、收入線、利潤率、現金流。數字全部來自 SEC 文件與 Yahoo Finance，每 8 小時自動更新。',
         list_desc='市值 500 億美元以上美股最新季度財報：收入、EPS、指引與現金流。免費領取財報解讀清單，每 8 小時自動更新。',
-        recent='過去 30 日公布', upcoming='未來 14 日將公布', all='全部公司', none='暫時冇。',
+        recent='過去 30 日公布', upcoming='未來 14 日將公布', all='全部公司', none='暫時沒有。',
         th_date='日期', th_co='公司', th_q='財季', th_rev='收入按年', th_eps='EPS vs 預期',
-        reported='公布', find='搵公司（代號或名稱）', no_match='搵唔到。', open_brief='睇完整簡報',
+        reported='公布', find='找公司（代號或名稱）', no_match='找不到。', open_brief='看完整簡報',
         ended=lambda q: f'截至 {q}',
         title=lambda t, n, q: f'{t} 財報簡報 {q}：收入、EPS、利潤率同現金流｜{n}｜The Crowd Tape',
         desc=lambda t, n, q, r, y: f'{n}（{t}）{q} 財報：收入 {r}，按年 {y}。對比市場預期、業務線拆解、利潤率同自由現金流，數字來自 SEC 文件。',
         h1=lambda t, q: f'{t} 財報簡報：{q}',
         meta=lambda n, e, f: f'{n}｜季度截至 {e}｜{f} 向 SEC 提交',
         mcap='市值', next='下次財報', us_time='（美國日期，Yahoo Finance）',
-        pending=lambda q, a, s: f'⏳ 截至 {q} 嘅一季已經公布：經調整 EPS {a}' + (f'（市場預期 {s}）' if s else '') + '。完整數字要等公司向 SEC 提交 10-Q／10-K，之後自動更新。',
-        c1='結果 vs 預期', c2='成長率表現', c3='收入線拆解', c4='利潤率分析', c5='現金流：撐得幾耐', c6='500 個帳號點睇',
+        pending=lambda q, a, s: f'⏳ 截至 {q} 的一季已經公布：經調整 EPS {a}' + (f'（市場預期 {s}）' if s else '') + '。完整數字要等公司向 SEC 提交 10-Q／10-K，之後自動更新。',
+        c1='結果 vs 預期', c2='成長率表現', c3='收入線拆解', c4='利潤率分析', c5='現金流：撐得幾耐', c6='500 個帳號怎麼看',
         cons_bull='共同看好', cons_bear='共同看淡', cons_split='有分歧', cons_none='未上共識名單', th_cons='500 帳號共識',
-        cons_note=lambda d: f'我哋追蹤 500 個美股帳號：至少 2 個帳號最新立場同方向、零個反對，先叫共同看好／看淡。最新名單日期 {d}。',
+        cons_note=lambda d: f'我們追蹤 500 個美股帳號：至少 2 個帳號最新立場同方向、零個反對，先叫共同看好／看淡。最新名單日期 {d}。',
         cons_days=lambda n: f'過去 14 日有 {n} 日上共識名單', cons_settled=lambda n,w,a: f'已結算共識 {n} 次，{w} 次跑贏 QQQ，平均相對 QQQ {a}', cons_no_settled='未有已結算共識紀錄。',
         actual='實際', est='市場預期', diff='差距', beat='好過預期', miss='差過預期', inline='符合預期',
-        rev='收入', eps_adj='EPS（經調整）', eps_gaap='GAAP 攤薄 EPS', no_est='冇預期數據',
-        est_note=lambda s: f'收入預期係 {s} 喺 Yahoo Finance 記錄嘅分析師平均；EPS 實際同預期來自 Yahoo Finance（經調整口徑，同公司 GAAP 數字可能唔同）。',
-        est_note_eps='EPS 實際同預期來自 Yahoo Finance（經調整口徑，同公司 GAAP 數字可能唔同）。',
+        rev='收入', eps_adj='EPS（經調整）', eps_gaap='GAAP 攤薄 EPS', no_est='沒有預期數據',
+        est_note=lambda s: f'收入預期是 {s} 在 Yahoo Finance 記錄的分析師平均；EPS 實際同預期來自 Yahoo Finance（經調整口徑，同公司 GAAP 數字可能不同）。',
+        est_note_eps='EPS 實際同預期來自 Yahoo Finance（經調整口徑，同公司 GAAP 數字可能不同）。',
         yoy='按年', qoq='按季', ni='淨利潤', q8='最近季度收入', growth_note='按年 = 同去年同一季比；按季 = 同上一季比。',
-        seg_none='公司喺 SEC 文件冇清楚按業務線拆解收入（或者拆解加唔埋總數），所以呢章唔顯示。',
-        seg_year='公司喺年報（10-K）只公布全年嘅業務線數字，以下係全年數字。', share='佔比', other='其他',
+        seg_none='公司在 SEC 文件沒有清楚按業務線拆解收入（或者拆解無法加總），所以這章不顯示。',
+        seg_year='公司在年報（10-K）只公布全年的業務線數字，以下是全年數字。', share='佔比', other='其他',
         gm='毛利率', om='經營利潤率', nm='淨利率', this_q='今季', last_q='上季', last_y='去年同季', na='不適用',
-        bank_note='銀行同金融公司冇「毛利」概念，收入係扣除利息支出後嘅淨收入。',
+        bank_note='銀行與金融公司沒有「毛利」概念，收入是扣除利息支出後的淨收入。',
         cash='現金同短期投資', debt='債務（長期債 + 短期借款）', net_cash='淨現金', net_debt='淨負債',
         ocf='經營現金流（今季）', capex='資本開支（今季）', fcf='自由現金流（今季）', fcf_ttm='自由現金流（過去 4 季）',
-        runway=lambda m: f'⚠️ 過去 4 季自由現金流係負數。照呢個速度，現金同短期投資大約撐到 {m} 個月。',
-        runway_ok='✅ 過去 4 季自由現金流係正數，日常運作唔使靠消耗現有現金。',
-        runway_na='現金流數據未齊，暫時計唔到。',
-        runway_bank='銀行嘅現金流主要受存款同貸款變動影響，唔適合用嚟計「撐得幾耐」。',
-        source=lambda f: f'資料來源：SEC EDGAR（XBRL，{f} 提交）、Yahoo Finance。只係整理公開數字，唔構成投資建議。',
-        source_yh='資料來源：Yahoo Finance 季度財務（SEC 冇呢間公司嘅季度 10-Q）。只係整理公開數字，唔構成投資建議。',
-        fx_note=lambda c, r: f'原幣係 {c}，已按今日匯率 1 美元 = {r} {c} 折成美元，只係對照用。',
-        updated='更新時間', back='返回最新財報列表', home='首頁', stock='大神點睇呢隻股', all_briefs='最新財報簡報',
+        runway=lambda m: f'⚠️ 過去 4 季自由現金流是負數。照這個速度，現金同短期投資大約撐到 {m} 個月。',
+        runway_ok='✅ 過去 4 季自由現金流是正數，日常運作不必靠消耗現有現金。',
+        runway_na='現金流數據未齊，暫時計不到。',
+        runway_bank='銀行的現金流主要受存款同貸款變動影響，不適合用來計「撐得幾耐」。',
+        source=lambda f: f'資料來源：SEC EDGAR（XBRL，{f} 提交）、Yahoo Finance。只是整理公開數字，不構成投資建議。',
+        source_yh='資料來源：Yahoo Finance 季度財務（SEC 沒有這間公司的季度 10-Q）。只是整理公開數字，不構成投資建議。',
+        fx_note=lambda c, r: f'原幣是 {c}，已按今日匯率 1 美元 = {r} {c} 折成美元，只是對照用。',
+        updated='更新時間', back='返回最新財報列表', home='首頁', stock='大神怎麼看這檔股', all_briefs='最新財報簡報',
         link_row='📊 最新財報簡報', link_note='市值 500 億美元以上美股', bn=lambda v: fmt_zh(v),
         nav='網站', lang_nav='語言', na_short='—',
     ),
@@ -261,8 +261,8 @@ def news_cta(lang, src):
     check_rel = f'/{lang}/checklist/earnings/?utm_source=site&utm_medium=cta&utm_campaign=earnings_footer'
     news_rel = f'/{lang}/newsletter/?utm_source=site&utm_medium=cta&utm_campaign=earnings_footer'
     if lang == 'zh':
-        title, note, btn = '讀完想留住？電郵領取財報解讀清單', '免費 · 唔會 spam · 隨時取消', '電郵領取清單'
-        ok = '多謝！正在開啟免費財報清單…'
+        title, note, btn = '讀完想留住？電郵領取財報解讀清單', '免費 · 不會寄垃圾郵件 · 隨時取消', '電郵領取清單'
+        ok = '謝謝！正在開啟免費財報清單…'
         bad = '電郵地址有誤，請再試。'
         more = (f'或者直接打開 <a href="{check_rel}">財報解讀清單</a>'
                 f' · <a href="{news_rel}">電子報</a>。')
@@ -342,7 +342,7 @@ def aff_cards(lang):
         rows = [
             ('tradingview', TV_URL, '看完好淡，打開圖表驗證', '打開 TradingView', note),
             ('stockrover', SR_URL, '人人看好？先看估值與基本面', '打開 Stock Rover', note),
-            ('optionstrat', OS_URL, '想睇呢個結構嘅損益圖？用 OptionStrat 試', '打開 OptionStrat', note),
+            ('optionstrat', OS_URL, '想看這個結構的損益圖？用 OptionStrat 試', '打開 OptionStrat', note),
             ('futu', FUTU_URL, '香港用戶開美股戶口迎新優惠', '去富途開戶', FUTU_NOTE),
         ]
     else:
@@ -803,7 +803,7 @@ def load_briefs():
 def main():
     cos = load_briefs()
     if not cos:
-        notice('財報頁：未有數據，今次唔整', 'warning')
+        notice('財報頁：未有數據，這次不整', 'warning')
         return
     stamp = datetime.now(HK).strftime('%Y-%m-%d %H:%M')
     keep = {co['t'] for co in cos}
