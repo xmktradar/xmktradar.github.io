@@ -159,8 +159,10 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     </ul>
   </section>
   <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">{{cta}}</a></p>
+  <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe_annual" href="https://buy.stripe.com/3cI5kD3PWgFCb1m97L2cg03">{{annual_cta}}</a></p>
   <p class="trust-line">{{trust_line}}</p>
   <p class="trust-line">{{pricing_note}}</p>
+  <section class="wk-get" id="referral"><h2>{{referral_h}}</h2><p>{{referral_p}}</p><form class="book-mail" id="referral-form" data-loading="{{referral_loading}}" data-fail="{{referral_fail}}" data-code="{{referral_code_label}}"><label>{{referral_email_label}}<br><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">{{referral_btn}}</button><p class="note" id="referral-msg" role="status" hidden></p></form></section>
   {{attract_block}}
   <section class="wk-get">
     <h2>{{cmp_h}}</h2>
@@ -287,5 +289,6 @@ document.addEventListener("click",function(e){
   if(h==="x.com"||h.endsWith(".x.com")||h==="twitter.com"||h.endsWith(".twitter.com"))gtag("event","x_outbound",{link_url:u,page:"weekly",lang:document.documentElement.lang||"",transport_type:"beacon"});
 });
 </script>
+<script>(function(){var f=document.getElementById("referral-form");if(!f)return;var msg=document.getElementById("referral-msg");f.addEventListener("submit",function(e){e.preventDefault();var d=Object.fromEntries(new FormData(f));if(d.website)return;msg.hidden=false;msg.textContent=f.getAttribute("data-loading");fetch("https://crowdtape-newsletter.vercel.app/api/referral",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:String(d.email||"").trim()})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){var code=x.j&&(x.j.code||x.j.referral_code||x.j.referralCode);msg.textContent=(x.ok&&code)?(f.getAttribute("data-code")+code):f.getAttribute("data-fail");}).catch(function(){msg.textContent=f.getAttribute("data-fail");});});})();</script>
 </body>
 </html>

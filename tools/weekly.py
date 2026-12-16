@@ -1,12 +1,12 @@
-# TODO: restore 14-day free-trial copy once Stripe trial is confirmed enabled on the payment link.
 """Write the weekly sales page in Chinese and English.
 
 Writes zh/weekly/index.html and en/weekly/index.html. /weekly/ redirects to
 the Chinese page and keeps the query and hash. The subscription is the Monday
 brief plus the names to watch. It is not a second product.
 
-The subscribe button links to the Stripe Payment Link for USD 5/month
-(same tab). The tracked-account count is len(tracked.accounts) from the
+The subscribe buttons link to the Stripe Payment Links for USD 5/month
+and USD 50/year (same tab), both with a 14-day free trial. Subscribers
+can fetch a personal referral code from the referral API on this page. The tracked-account count is len(tracked.accounts) from the
 Chinese master dash-data in index.html.
 """
 import json
@@ -19,12 +19,15 @@ import pay_moments
 SITE = 'https://thecrowdtape.com/'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAYMENT_LINK = 'https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02'
+ANNUAL_PAYMENT_LINK = 'https://buy.stripe.com/3cI5kD3PWgFCb1m97L2cg03'
+REFERRAL_API = 'https://crowdtape-newsletter.vercel.app/api/referral'
 PAID_API = 'https://crowdtape-newsletter.vercel.app/api/paid'
 HOLDINGS_API = 'https://crowdtape-newsletter.vercel.app/api/holdings'
 REDIRECT = '<script>(function(){location.replace("/zh/weekly/"+location.search+location.hash)})();</script>'
 DASH = re.compile(r'<script type="application/json" id="dash-data">(.*?)</script>', re.S)
 # Placeholder copy and lookalikes that must not return. A billing-portal id can
-# resemble a Payment Link id; only PAYMENT_LINK is allowed.
+# resemble a Payment Link id; only PAYMENT_LINK and ANNUAL_PAYMENT_LINK
+# are allowed.
 FORBIDDEN = (
     'Checkout 尚未接通',
     '唔會收費',
@@ -636,7 +639,7 @@ ZH = {
     'lang': 'zh', 'html_lang': 'zh-Hant', 'canon': SITE + 'zh/weekly/', 'home': '/zh/',
     'zh_current': 'aria-current="page"', 'en_current': '',
     'title': '週報・潛力觀察｜The Crowd Tape',
-    'desc': '星期一電郵有週報，另加最多八隻做多的名字。上週新列入看好，上一次看好之後跑贏 QQQ，也跑贏 SPY。名稱只寫在電郵。每月 USD 5。不是投資建議。',
+    'desc': '星期一電郵有週報，另加最多八隻做多的名字。上週新列入看好，上一次看好之後跑贏 QQQ，也跑贏 SPY。名稱只寫在電郵。每月 USD 5 或每年 USD 50，14 日免費試用。不是投資建議。',
     'nav_label': '網站', 'lang_label': '語言', 'nav_home': '今日共識', 'nav_weekly': '週報', 'nav_about': '關於', 'nav_privacy': '私隱政策', 'nav_terms': '使用條款', 'nav_tools': '工具', 'nav_support': '支持我們', 'nav_news': '電子報', 'nav_alerts': '共識警報', 'aff_tag': '推廣',
     'futu_link': ' · <a href="https://invest.futuhk.com/invite-centre_share?lang=zh-hk&invite_code=MMKAXKFN&inviter=15056112&channel=1287&subchannel=1&global_content=%7B%22promote_content%22%3A%2230%22%2C%22promote_id%22%3A16069%2C%22promote_type%22%3A1%2C%22sub_promote_id%22%3A14%2C%22invite%22%3A15056112%7D" rel="sponsored nofollow noopener" target="_blank" data-tool="futu">富途牛牛 <span class="aff-tag">推廣</span></a>',
     'h1': '週報・潛力觀察',
@@ -646,13 +649,16 @@ ZH = {
     'get1': '你自己的持倉，最多八隻，對照這一期群眾怎麼講。沒有填的話，週報仍會寄出，只是沒有那封持倉對照。',
     'get2': '最多八隻做多的名字：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。',
     'get3': '週報本身：本週一句話、方向最齊同最分裂嘅股票、跟上期變化，連 QQQ／SOX 同重點股價格對照，情緒同股價同向定背離一目了然。',
-    'cta': '訂週報・潛力觀察，每月 USD 5（隨時可取消）',
-    'pricing_note': '每月 USD 5，隨時取消。今日共識免費；付費買歷史變化同已結算成績檔案。',
-    'trust_line': 'Stripe 安全付款・隨時取消・取消後用到期日',
+    'cta': '訂週報・潛力觀察，每月 USD 5（14 日免費試用，隨時可取消）',
+    'annual_cta': '年費訂閱，每年 USD 50（14 日免費試用，隨時可取消）',
+    'pricing_note': '月費 USD 5／年費 USD 50，兩者都有 14 日免費試用：試用期唔收費，試用到期前取消就唔會扣款；之後隨時取消。今日共識免費；付費買歷史變化同已結算成績檔案。',
+    'trust_line': 'Stripe 安全付款・14 日免費試用・試用期唔收費・隨時取消・取消後用到期日',
     'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">常見問題</h2>'
     '<h3>共識係咩？</h3><p>網站追蹤 500 個美股相關帳號，統計佢哋共同看好／看淡邊啲股票。共識係群眾意見統計，唔係買賣訊號。</p>'
     '<h3>幾耐更新一次？</h3><p>網站每 8 小時重建一次，香港時間約 03:00、11:00、19:00 更新。</p>'
     '<h3>取消點運作？</h3><p>隨時取消，唔使打電話：用 Stripe 付款收據入面嘅管理訂閱連結取消，或者電郵 grokbottimli@gmail.com，寫明你付款時用嘅電郵，要求取消訂閱。取消後用到已付期尾，之後唔再扣款。留意：週報電郵入面嘅退訂連結只係停電郵，唔等於取消訂閱；要停收費，請跟上面步驟做。</p>'
+    '<h3>14 日免費試用點運作？</h3><p>月費同年費都有 14 日免費試用。試用期唔收費；試用到期前取消，就唔會扣款。唔取消嘅話，試用完結後先按所選月費 USD 5 或年費 USD 50 收費，之後隨時可取消。</p>'
+    '<h3>推薦計劃點運作？</h3><p>已訂閱用戶喺本頁輸入訂閱電郵即可拎個人推薦碼。朋友訂閱時輸入該碼，首次付款減 US$5；朋友成功訂閱後，推薦人嘅訂閱自動減 US$5。未有個人碼嘅朋友可用優惠碼 REFERRAL1M，首次付款減 US$5。</p>'
     '<h3>退款點運作？</h3><p>首次付款後 7 日內唔滿意，電郵 grokbottimli@gmail.com，寫明付款電郵要求退款；我哋人手核實後經 Stripe 原路退回該次付款，並取消訂閱。超過 7 日嘅付款唔設退款，但可隨時取消，取消後用到已付期尾。</p>'
     '<h3>可以用咩付款方式？</h3><p>付款經 Stripe 處理，接受信用卡同扣賬卡；Apple Pay、Google Pay 同 Link 會按你嘅裝置同瀏覽器喺 Stripe 付款頁自動顯示，唔支援嘅裝置就用卡付款。轉數快暫時唔支援。</p>'
     '<h3>持倉資料點用？</h3><p>只用嚟寄持倉對照電郵，唔會出售；想刪除可電郵 grokbottimli@gmail.com。</p>'
@@ -722,7 +728,7 @@ ZH = {
     'archive_total': '合共 {weeks} 週、{n} 次列入：相對 QQQ 平均 {qqq}，相對 SPY 平均 {spy}，當中 {both} 同時跑贏兩個指數。',
     'archive_note': '老實講樣本仲好細：只有幾週、每週最多八次列入，早期週追蹤帳號數同而家唔同（例如範例嗰期由 84 個增至 239 個），唔好將幾週數字當長期勝率。重算用現有數據檔：入選當時上一次紀錄未必已經結算，而家重算會用返結算後嘅數字，所以同當時電郵實際名單可能有出入。篩選唔保證之後跑贏，範例週報入面就有成週跑輸嘅紀錄。不是投資建議。',
     'paid_h': '付費內容（已訂閱即時睇全部）',
-    'paid_intro': '每月 USD 5。星期一早上 09:00（香港時間）寄送週報電郵，已訂閱亦可即時喺呢度睇全部。付費版包括：<br>• 價格對照：QQQ／SOX 同重點股本週升跌，情緒同股價同向定背離<br>• 成績逐隻：上期列入股票逐隻回報，跑贏定跑輸 QQQ／SPY，連全部已結算成績同帳號數<br>• 潛力觀察名單：最多八隻，附上次跑贏幅度<br>• 持倉對照：你最多八隻持倉嘅好淡比例同變化<br>• 引文連原帖連結：博主點講，撳入去睇原文<br>• 下週觀察門檻：財報日同情緒轉變標準，下期對照有冇應驗<br>輸入付款電郵驗證訂閱後顯示。',
+    'paid_intro': '每月 USD 5 或每年 USD 50，兩者都有 14 日免費試用（試用期唔收費，到期前取消唔扣款）。星期一早上 09:00（香港時間）寄送週報電郵，已訂閱亦可即時喺呢度睇全部。付費版包括：<br>• 價格對照：QQQ／SOX 同重點股本週升跌，情緒同股價同向定背離<br>• 成績逐隻：上期列入股票逐隻回報，跑贏定跑輸 QQQ／SPY，連全部已結算成績同帳號數<br>• 潛力觀察名單：最多八隻，附上次跑贏幅度<br>• 持倉對照：你最多八隻持倉嘅好淡比例同變化<br>• 引文連原帖連結：博主點講，撳入去睇原文<br>• 下週觀察門檻：財報日同情緒轉變標準，下期對照有冇應驗<br>輸入付款電郵驗證訂閱後顯示。',
     'paid_hold_label': '你嘅持倉，最多八隻（可留空，會用返之前儲存嘅）',
     'paid_hold_ph': '輸入代號，逗號分隔',
     'paid_btn': '驗證電郵，睇全部付費內容',
@@ -760,6 +766,13 @@ ZH = {
     'paid_streak': '連續 {n} 日',
     'paid_settled_summary': '最近已結算一週共 {n} 次列入，相對 QQQ 平均 {qqq}，相對 SPY 平均 {spy}，當中 {hit} 同時跑贏兩個指數。',
     'paid_note': '內容由系統按最新數據自動生成，唔係投資建議，電郵同呢度都唔叫人買賣。',
+    'referral_h': '推薦朋友，兩個都減 US$5',
+    'referral_p': '已訂閱嘅朋友：喺下面輸入你訂閱用嘅電郵，拎你嘅個人推薦碼。朋友訂閱時輸入你嘅碼，首次付款減 US$5；朋友成功訂閱後，你嘅訂閱會自動減 US$5，唔使另外申請。未有個人碼嘅朋友，訂閱時亦可輸入優惠碼 REFERRAL1M，首次付款減 US$5。',
+    'referral_email_label': '訂閱電郵',
+    'referral_btn': '拎我嘅個人推薦碼',
+    'referral_loading': '生成緊你嘅個人推薦碼…',
+    'referral_fail': '暫時拎唔到個人推薦碼。請確認電郵係訂閱時用嗰個，再試一次；如果仍然唔得，電郵 grokbottimli@gmail.com 我哋幫你跟進。',
+    'referral_code_label': '你嘅個人推薦碼：',
     'count': '{n} 個帳號',
 }
 
@@ -768,7 +781,7 @@ EN = {
     'lang': 'en', 'html_lang': 'en', 'canon': SITE + 'en/weekly/', 'home': '/en/',
     'zh_current': '', 'en_current': 'aria-current="page"',
     'title': 'Weekly brief and names to watch | The Crowd Tape',
-    'desc': 'Monday\'s email is a written brief plus at most eight bullish names. Newly listed as bullish last week, after the previous bullish call beat QQQ and also beat SPY. Tickers are only in the email. USD 5 a month. Not investment advice.',
+    'desc': 'Monday\'s email is a written brief plus at most eight bullish names. Newly listed as bullish last week, after the previous bullish call beat QQQ and also beat SPY. Tickers are only in the email. USD 5 a month or USD 50 a year, 14-day free trial. Not investment advice.',
     'nav_label': 'Site', 'lang_label': 'Language', 'nav_home': 'Today', 'nav_weekly': 'Weekly', 'nav_about': 'About', 'nav_privacy': 'Privacy', 'nav_terms': 'Terms', 'nav_tools': 'Tools', 'nav_support': 'Support', 'nav_news': 'Newsletter', 'nav_alerts': 'Consensus alerts', 'aff_tag': 'Affiliate',
     'futu_link': '',
     'h1': 'Weekly brief and names to watch',
@@ -778,13 +791,16 @@ EN = {
     'get1': 'Your own holdings, up to eight, set against what the crowd said that week. If you leave them blank, the brief still goes out. You just do not get the separate holdings note.',
     'get2': 'Up to eight bullish names: newly listed as jointly bullish last week, and the previous bullish call beat QQQ and also beat SPY over ten sessions. For comparing with what you hold, not a buy list.',
     'get3': 'The brief itself: one line on the week, the most agreed and most divided names, change from last issue, plus a price check on QQQ/SOX and key stocks showing whether sentiment and price agree or diverge.',
-    'cta': 'Get the Monday brief — USD 5 a month (cancel any time)',
-    'pricing_note': 'USD 5/month, cancel any time. Today\'s consensus is free; paid adds history and the settled track record.',
-    'trust_line': 'Secure payment by Stripe · Cancel any time · Access runs to the end of the paid period',
+    'cta': 'Get the Monday brief — USD 5 a month (14-day free trial, cancel any time)',
+    'annual_cta': 'Annual plan — USD 50 a year (14-day free trial, cancel any time)',
+    'pricing_note': 'USD 5/month or USD 50/year, both with a 14-day free trial: no charge during the trial, and cancel before it ends and you will not be charged. Cancel any time after that too. Today\'s consensus is free; paid adds history and the settled track record.',
+    'trust_line': 'Secure payment by Stripe · 14-day free trial · No charge during trial · Cancel any time · Access runs to the end of the paid period',
     'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2>'
     '<h3>What is the consensus?</h3><p>We track 500 US-stock accounts and count which stocks they jointly favour or oppose. It is a crowd-opinion statistic, not a buy or sell signal.</p>'
     '<h3>How often is it updated?</h3><p>The site rebuilds every 8 hours, at about 03:00, 11:00 and 19:00 Hong Kong time.</p>'
     '<h3>How does cancellation work?</h3><p>Cancel any time, no phone call: use the manage-subscription link in your Stripe payment receipt, or email grokbottimli@gmail.com from your payment email asking to cancel. Access runs to the end of the paid period and you will not be charged again. Note: the unsubscribe link in the weekly email only stops the email; it does not cancel billing. To stop charges, follow the steps above.</p>'
+    '<h3>How does the 14-day free trial work?</h3><p>Both the monthly and annual plans include a 14-day free trial. There is no charge during the trial; cancel before it ends and you will not be charged. If you do not cancel, billing starts after the trial at USD 5/month or USD 50/year, and you can cancel any time after that.</p>'
+    '<h3>How does the referral programme work?</h3><p>Subscribers enter their subscription email on this page to get a personal referral code. A friend who subscribes with that code saves US$5 on their first payment, and the referrer\'s subscription automatically saves US$5 once the friend has subscribed. Friends without a personal code can use promo code REFERRAL1M to save US$5 on their first payment.</p>'
     '<h3>How do refunds work?</h3><p>If you are not satisfied within 7 days of your first payment, email grokbottimli@gmail.com from your payment email asking for a refund. We verify it manually, refund that payment through Stripe to the original payment method, and cancel the subscription. Payments older than 7 days are not refundable, but you can cancel any time and keep access to the end of the paid period.</p>'
     '<h3>What payment methods can I use?</h3><p>Payments are handled by Stripe and accept credit and debit cards. Apple Pay, Google Pay and Link appear automatically on the Stripe payment page when your device and browser support them; otherwise you can pay by card. FPS is not supported at the moment.</p>'
     '<h3>How are my holdings used?</h3><p>Only to send your holdings comparison email. Never sold. Email grokbottimli@gmail.com to have them deleted.</p>'
@@ -854,7 +870,7 @@ EN = {
     'archive_total': 'Across {weeks} weeks and {n} listings: average {qqq} versus QQQ, average {spy} versus SPY, and {both} beat both indexes.',
     'archive_note': 'Honestly, the sample is still small: a handful of weeks, at most eight listings each, and early weeks tracked fewer accounts than today (the sample issue alone grew from 84 to 239), so do not read a few weeks as a long-run win rate. The rebuild uses today\'s data files: a previous call that had not settled yet at listing time is counted with its settled result now, so the rebuilt list can differ from the email actually sent that week. The filter does not promise future outperformance — the sample report above includes a week that lagged across the board. Not investment advice.',
     'paid_h': 'Paid content (subscribers see it all now)',
-    'paid_intro': 'USD 5/month. The weekly brief is emailed on Monday at 09:00 Hong Kong time, and subscribers can also see it all here now. Paid includes:<br>• Price check: weekly moves in QQQ/SOX and key stocks, and whether sentiment and price agree or diverge<br>• Stock-by-stock results: returns for the previous issue names versus QQQ/SPY, plus all settled results with account counts<br>• Potential watchlist: up to eight names, with how much they beat the benchmarks last time<br>• Holdings comparison: bullish/bearish split and change for up to eight of your holdings<br>• Quotes with original-post links: what bloggers said, tap through to the source<br>• Next-week thresholds: earnings dates and sentiment-change markers, checked against next issue<br>Enter your payment email to verify your subscription.',
+    'paid_intro': 'USD 5/month or USD 50/year, both with a 14-day free trial (no charge during the trial; cancel before it ends and you will not be charged). The weekly brief is emailed on Monday at 09:00 Hong Kong time, and subscribers can also see it all here now. Paid includes:<br>• Price check: weekly moves in QQQ/SOX and key stocks, and whether sentiment and price agree or diverge<br>• Stock-by-stock results: returns for the previous issue names versus QQQ/SPY, plus all settled results with account counts<br>• Potential watchlist: up to eight names, with how much they beat the benchmarks last time<br>• Holdings comparison: bullish/bearish split and change for up to eight of your holdings<br>• Quotes with original-post links: what bloggers said, tap through to the source<br>• Next-week thresholds: earnings dates and sentiment-change markers, checked against next issue<br>Enter your payment email to verify your subscription.',
     'paid_hold_label': 'Your holdings, up to eight (optional; saved holdings are used if blank)',
     'paid_hold_ph': 'Tickers, comma-separated',
     'paid_btn': 'Verify email and show all paid content',
@@ -892,6 +908,13 @@ EN = {
     'paid_streak': '{n} days in a row',
     'paid_settled_summary': 'Latest settled week: {n} listings, average {qqq} versus QQQ, average {spy} versus SPY, {hit} beat both indexes.',
     'paid_note': 'Auto-generated from the latest data. Not investment advice; neither the email nor this page says buy or sell.',
+    'referral_h': 'Refer a friend — you both save US$5',
+    'referral_p': 'Subscribers: enter the email you subscribed with below to get your personal referral code. When a friend subscribes with your code, they save US$5 on their first payment, and once they have subscribed your own subscription automatically saves US$5 — no extra claim needed. Friends without a personal code can also enter promo code REFERRAL1M at checkout to save US$5 on their first payment.',
+    'referral_email_label': 'Subscription email',
+    'referral_btn': 'Get my personal referral code',
+    'referral_loading': 'Generating your personal referral code…',
+    'referral_fail': 'We could not get your personal referral code just now. Check that this is the email you subscribed with and try again; if it still fails, email grokbottimli@gmail.com and we will help.',
+    'referral_code_label': 'Your personal referral code: ',
     'count': '{n} accounts',
 }
 
@@ -1002,6 +1025,12 @@ def check(html, root_html, en_html, accounts):
         for bad in FORBIDDEN:
             if bad in doc:
                 raise SystemExit('weekly page must not contain ' + bad)
+        if ANNUAL_PAYMENT_LINK not in doc:
+            raise SystemExit('weekly page is missing the annual Stripe Payment Link')
+        if REFERRAL_API not in doc or 'id="referral-form"' not in doc:
+            raise SystemExit('weekly page is missing the referral code form')
+        if 'REFERRAL1M' not in doc:
+            raise SystemExit('weekly page is missing the referral promo code')
         if 'https://crowdtape-newsletter.vercel.app/api/paid' not in doc:
             raise SystemExit('weekly page is missing the paid-content unlock endpoint')
         if 'class="ct-paid-form"' not in doc:
@@ -1031,6 +1060,10 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('weekly page is missing the subscription name')
     if html.find('class="wk-get"') > html.find('class="lead-cta"'):
         raise SystemExit('what you get must sit above the subscribe button')
+    if '14 日免費試用' not in html or '14-day free trial' not in en_html:
+        raise SystemExit('weekly page must state the 14-day free trial')
+    if '試用期唔收費' not in html or 'no charge during the trial' not in en_html.lower():
+        raise SystemExit('weekly page must state the trial is not charged')
     if '你會收到' not in html or 'What you get' not in en_html:
         raise SystemExit('weekly page must say what the subscriber gets')
     if '不是另買一份' not in html or 'not a second purchase' not in en_html:
