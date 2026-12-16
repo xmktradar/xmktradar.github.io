@@ -36,9 +36,9 @@ small,.ct-news-msg,.ct-tickers-hint{flex:1 0 100%;color:#666;margin:0}
 <a href="/zh/">今日共識</a><a href="/zh/weekly/">週報</a><a href="/zh/tools/">工具</a><a href="/en/alerts/" hreflang="en">EN</a>
 </nav>
 <h1>免費共識警報</h1>
-<p>我們追蹤 500 個美股帳號。選最多 3 檔你持有或者關注的股票登記：警報電郵逐步開通中，開通後，當他們出現共同看好／看淡（至少 2 個帳號同方向、零反對）或者共識反轉，會電郵通知你。登記同時會收到免費電子報，隨時退訂。數字行先，不給買賣建議。</p>
+<p>我們追蹤 500 個美股帳號。選最多 3 檔你持有或者關注的股票登記：警報電郵逐步開通中，開通後，當他們出現共同看好／看淡（至少 2 個帳號同方向、零反對）或者共識反轉，會電郵通知你。登記同時會收到免費電子報，隨時退訂。數字優先，不給買賣建議。</p>
 <form class="ct-news" id="ct-alerts" data-lang="zh" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
-  <label class="ct-news-t" for="ct-alert-email">免費登記警報（最多 3 檔股）</label>
+  <label class="ct-news-t" for="ct-alert-email">免費登記警報（最多 3 檔股票）</label>
   <input id="ct-alert-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
   <input id="ct-alert-tickers" type="text" name="tickers" required maxlength="32" placeholder="例如 NVDA, MU, AVGO" aria-label="股票代號，最多 3 檔" autocomplete="off" autocapitalize="characters">
   <p class="ct-tickers-hint" role="status" hidden></p>
@@ -51,7 +51,7 @@ small,.ct-news-msg,.ct-tickers-hint{flex:1 0 100%;color:#666;margin:0}
   <small>警報逐步開通；期間先收到免費電子報。隨時退訂。付費版即時通知、無限股票，稍後推出。</small>
   <p class="ct-news-msg" role="status" hidden></p>
 </form>
-<p><a href="/zh/#daily">返今日共識</a></p>
+<p><a href="/zh/#daily">返回今日共識</a></p>
 </main>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>(function(){
