@@ -2438,9 +2438,193 @@
       "FIG"
      ]
     }
+   },
+   "intraday_4": {
+    "post_et": "14:45",
+    "post_hkt": "03:45",
+    "generated_at": "2026-12-16T16:47:05-05:00",
+    "date": "2026-12-16",
+    "date_kst": "2026-12-17",
+    "quotes": {
+     "SPY": {
+      "price": 696.15,
+      "prev_close": 688.57,
+      "chg_pct": 1.1,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 638.94,
+      "prev_close": 626.53,
+      "chg_pct": 1.98,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 479.43,
+      "prev_close": 477.56,
+      "chg_pct": 0.39,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "TSLA": {
+      "price": 363.56,
+      "prev_close": 366.18,
+      "chg_pct": -0.72,
+      "time": "2026-12-16T16:00:01-05:00"
+     },
+     "APP": {
+      "price": 448.21,
+      "prev_close": 432.54,
+      "chg_pct": 3.62,
+      "time": "2026-12-16T16:00:01-05:00"
+     },
+     "CBRS": {
+      "price": 127.61,
+      "prev_close": 108.97,
+      "chg_pct": 17.11,
+      "time": "2026-12-16T16:00:01-05:00"
+     },
+     "IREN": {
+      "price": 12.29,
+      "prev_close": 11.84,
+      "chg_pct": 3.8,
+      "time": "2026-12-16T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-16T16:00:01-05:00",
+     "hkt": "2026-12-17 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "TSLA",
+      "chg_pct": -0.72,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "TradingThomas3",
+       "BlackPantherCap",
+       "PhotonCap",
+       "ripster47",
+       "SawyerMerritt",
+       "awealthofcs",
+       "OptionsMike",
+       "RichardMoglen"
+      ]
+     },
+     {
+      "ticker": "APP",
+      "chg_pct": 3.62,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "OptionsMike",
+       "techfund1",
+       "JonahLupton",
+       "rubicon59"
+      ]
+     },
+     {
+      "ticker": "CBRS",
+      "chg_pct": 17.11,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "michaelsikand",
+       "CKCapitalxx",
+       "StockSavvyShay"
+      ]
+     },
+     {
+      "ticker": "IREN",
+      "chg_pct": 3.8,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "ACInvestorBlog",
+       "TheValueist",
+       "negligible_cap",
+       "BlackPantherCap",
+       "KevInvestingYT",
+       "MarketRebels",
+       "petenajarian"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Afternoon tape · As of 16:00 ET (05:00 HKT)\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$TSLA -0.7%, 3 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #TSLA #APP",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "尾盤前 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$TSLA -0.7%，網站 3 個帳號看好\n$APP +3.6%，網站 3 個帳號看好\n$CBRS +17.1%，網站 3 個帳號看好\n$IREN +3.8%，網站 2 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #TSLA #APP",
+      "url": ""
+     },
+     "en": {
+      "text": "Afternoon tape · As of 16:00 ET (05:00 HKT)\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$TSLA -0.7%, 3 accounts bullish on site\n$APP +3.6%, 3 accounts bullish on site\n$CBRS +17.1%, 3 accounts bullish on site\n$IREN +3.8%, 2 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #TSLA #APP",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "NET",
+      "AVGO",
+      "PANW",
+      "COHR",
+      "PLTR",
+      "RKLB",
+      "BB",
+      "LSCC",
+      "TSLA",
+      "APP",
+      "CBRS",
+      "IREN",
+      "CSCO",
+      "CRWD",
+      "MRVL",
+      "DIS",
+      "GM",
+      "SHOP",
+      "CIBR",
+      "EQIX",
+      "IONQ",
+      "ACM",
+      "DLR",
+      "ENH.OL",
+      "LPX",
+      "MBX",
+      "QNT",
+      "SGOV"
+     ],
+     "bear": [
+      "RSP",
+      "ES",
+      "CRM",
+      "KBE",
+      "OPEN",
+      "IWM",
+      "KRE",
+      "DELL",
+      "UNH",
+      "IBIT",
+      "EWY",
+      "RH",
+      "FIG"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-16T16:46:59-05:00",
-  "generated_hkt": "2026-12-17 05:46"
+  "generated_at": "2026-12-16T16:47:05-05:00",
+  "generated_hkt": "2026-12-17 05:47"
  }
 }
