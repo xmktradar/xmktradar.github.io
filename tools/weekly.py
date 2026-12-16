@@ -19,6 +19,8 @@ import pay_moments
 SITE = 'https://thecrowdtape.com/'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAYMENT_LINK = 'https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02'
+PAID_API = 'https://crowdtape-newsletter.vercel.app/api/paid'
+HOLDINGS_API = 'https://crowdtape-newsletter.vercel.app/api/holdings'
 REDIRECT = '<script>(function(){location.replace("/zh/weekly/"+location.search+location.hash)})();</script>'
 DASH = re.compile(r'<script type="application/json" id="dash-data">(.*?)</script>', re.S)
 # Placeholder copy and lookalikes that must not return. A billing-portal id can
@@ -247,8 +249,40 @@ def top_settled_rows(pub_rows):
     return shown
 
 
+PAID_JS_KEYS = ('lang', 'bull', 'bear', 'split', 'paid_loading', 'paid_denied', 'paid_error')
+
+
+PAID_JS = '(function(){\nvar S=__STRINGS__,API="__API__",HAPI="__HAPI__";\nvar box=document.currentScript.previousElementSibling;if(!box)return;\nvar form=box.querySelector(".ct-paid-form"),msg=box.querySelector(".ct-paid-msg"),out=box.querySelector(".ct-paid-out");\nfunction esc(x){return String(x==null?"":x).split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split(String.fromCharCode(34)).join("&quot;")}\nfunction render(d){var html="";\n(d.blocks||[]).forEach(function(b){\nif(b.kind==="subject")html+=\'<h3 style="margin:18px 0 6px;font-size:17px">\'+esc(b.text)+"</h3>";\nelse if(b.kind==="h")html+=\'<h3 style="margin:18px 0 6px;font-size:16px">\'+esc(b.text)+"</h3>";\nelse if(b.kind==="p"){html+=\'<p style="margin:6px 0;font-size:14px;line-height:1.55">\'+esc(b.text);\n(b.links||[]).forEach(function(l){if(/^https:\\/\\//.test(l.href||""))html+=\' <a href="\'+esc(l.href)+\'" target="_blank" rel="noopener noreferrer">\'+esc(l.label)+"</a>"});\nhtml+="</p>";}\nelse if(b.kind==="row"){var cls=b.side==="bull"?"wk-side wk-up":b.side==="bear"?"wk-side wk-dn":"wk-side";var lab=b.side==="bull"?S.bull:b.side==="bear"?S.bear:S.split;\nhtml+=\'<div class="wk-row"><span class="wk-t">\'+esc(b.ticker)+\'</span><span class="\'+cls+\'">\'+lab+\'</span><span class="wk-meta">\'+esc(b.meta)+"</span></div>";}\nelse if(b.kind==="table"){html+=\'<div style="overflow-x:auto"><table style="border-collapse:collapse;font-size:13px"><thead><tr>\'+(b.head||[]).map(function(x){return \'<th style="text-align:left;padding:2px 10px 2px 0">\'+esc(x)+"</th>"}).join("")+"</tr></thead><tbody>"+\n(b.rows||[]).map(function(r){return "<tr>"+r.map(function(x){return \'<td style="padding:2px 10px 2px 0">\'+esc(x)+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table></div>";}\n});\nout.innerHTML=html;out.hidden=false;\nvar sec=box.closest("section");if(sec){var free=sec.querySelector(".wk-free-rows");if(free)free.hidden=true;var pw=sec.querySelector(".wk-paywall");if(pw)pw.hidden=true;}}\nfunction unlock(email,holdings,quiet){msg.hidden=false;msg.textContent=S.paid_loading;\nfetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,lang:S.lang,holdings:holdings||""})})\n.then(function(r){return r.json().then(function(j){return{status:r.status,j:j}})})\n.then(function(x){if(x.status===200&&x.j.ok){msg.hidden=true;try{localStorage.setItem("ct-paid-email",email);if(holdings)localStorage.setItem("ct-paid-holdings",holdings)}catch(e){}\nif(holdings)fetch(HAPI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,holdings:holdings})}).catch(function(){});\nrender(x.j);}\nelse if(x.status===403){msg.textContent=S.paid_denied;if(quiet){try{localStorage.removeItem("ct-paid-email")}catch(e){}}}\nelse msg.textContent=S.paid_error;})\n.catch(function(){msg.textContent=S.paid_error;});}\nform.addEventListener("submit",function(e){e.preventDefault();var d=Object.fromEntries(new FormData(form));if(d.website)return;unlock(String(d.email||"").trim(),String(d.holdings||"").trim(),false)});\ntry{var em=localStorage.getItem("ct-paid-email"),ho=localStorage.getItem("ct-paid-holdings")||"";\nif(em){form.email.value=em;if(ho)form.holdings.value=ho;unlock(em,ho,true);}}catch(e){}\n})();\n'
+
+
+def paid_unlock_html(t):
+    """Paid-content unlock: email verified server-side against the paid
+    Resend segment (Stripe webhook maintains it). No paid rows are embedded
+    in this static page; /api/paid returns them only for a paid email."""
+    strings = json.dumps({k: t[k] for k in PAID_JS_KEYS}, ensure_ascii=False)
+    script = PAID_JS.replace('__STRINGS__', strings).replace('__API__', PAID_API).replace('__HAPI__', HOLDINGS_API)
+    return (
+        '<div class="ct-paid" style="margin:14px 0 0;padding:14px 16px;border:1px solid var(--line,#ddd);border-radius:16px">'
+        f'<p style="margin:0 0 6px;font-weight:700">{t["paid_h"]}</p>'
+        f'<p style="margin:0 0 10px;font-size:14px">{t["paid_intro"]}</p>'
+        '<form class="ct-paid-form">'
+        f'<label style="display:block;margin:0 0 8px;font-size:14px">{t["email_label"]}<br>'
+        '<input type="email" name="email" required autocomplete="email" placeholder="you@example.com" '
+        'style="width:100%;max-width:420px;box-sizing:border-box;margin-top:4px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#ddd);font:inherit"></label>'
+        f'<label style="display:block;margin:0 0 10px;font-size:14px">{t["paid_hold_label"]}<br>'
+        f'<input type="text" name="holdings" maxlength="80" placeholder="' + t['paid_hold_ph'] + '" autocomplete="off" '
+        'style="width:100%;max-width:420px;box-sizing:border-box;margin-top:4px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#ddd);font:inherit"></label>'
+        '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">'
+        f'<button type="submit" style="min-height:44px;padding:10px 20px;border:0;border-radius:999px;background:var(--accent,#0a7a3e);color:#fff;font:inherit;font-weight:700;cursor:pointer">{t["paid_btn"]}</button>'
+        f' <a href="{PAYMENT_LINK}">{t["settled_paywall_cta"]}</a>'
+        '<p class="ct-paid-msg" role="status" hidden style="margin:10px 0 0;font-size:14px"></p>'
+        '</form><div class="ct-paid-out" hidden></div></div>'
+        '<script>' + script + '</script>'
+    )
+
+
 def ticker_rows_html(t, pub_rows, paywall_href=None):
-    parts = ['<div>']
+    parts = ['<div class="wk-free-rows">']
     ordered = top_settled_rows(pub_rows)
     for row in ordered:
         ticker = str(row.get('ticker') or '')
@@ -273,13 +307,14 @@ def ticker_rows_html(t, pub_rows, paywall_href=None):
             f'<span class="wk-meta">{" · ".join(bits)}</span></div>'
         )
     hidden = len(pub_rows) - len(ordered)
+    parts.append('</div>')
     if hidden > 0:
-        href = paywall_href or ('/zh/weekly/' if t['lang'] == 'zh' else '/en/weekly/')
+        href = paywall_href or PAYMENT_LINK
         parts.append(
             f'<p class="wk-paywall">{t["settled_paywall"].format(n=hidden)} '
             f'<a href="{href}">{t["settled_paywall_cta"]}</a></p>'
         )
-    parts.append('</div>')
+    parts.append(paid_unlock_html(t))
     return ''.join(parts), ordered
 
 
@@ -310,7 +345,7 @@ def summary_table_html(t, settled, *, homepage=False):
         parts.append('</tr></tbody></table></div>')
         parts.append(footnote_html(t))
         if homepage:
-            rows, _ = ticker_rows_html(t, settled['pub_rows'])
+            rows, _ = ticker_rows_html(t, settled['pub_rows'], paywall_href=PAYMENT_LINK)
             parts.append(rows)
     else:
         parts.append(f'<p>{t["no_settled"]}</p>')
@@ -605,7 +640,7 @@ ZH = {
     'futu_link': ' · <a href="https://invest.futuhk.com/invite-centre_share?lang=zh-hk&invite_code=MMKAXKFN&inviter=15056112&channel=1287&subchannel=1&global_content=%7B%22promote_content%22%3A%2230%22%2C%22promote_id%22%3A16069%2C%22promote_type%22%3A1%2C%22sub_promote_id%22%3A14%2C%22invite%22%3A15056112%7D" rel="sponsored nofollow noopener" target="_blank" data-tool="futu">富途牛牛 <span class="aff-tag">推廣</span></a>',
     'h1': '週報・潛力觀察',
     'checkout_ok': '訂閱已完成。下星期一早上開始收到週報，以及最多八隻潛力觀察。',
-    'lead': '今日共識名單免費。付費買歷史變化同已結算成績檔案，星期一電郵另寫簡報，同最多八隻觀察名單。納入條件係：上一次共同看好，其後十個交易日同時跑贏 QQQ 同 SPY。呢個係篩選規則，唔係業績承諾。名稱只寫在電郵。',
+    'lead': '今日共識名單免費。付費買星期一簡報、篩選觀察名單、持倉對照、歷史變化同全部已結算成績，星期一電郵另寫簡報，同最多八隻觀察名單。已訂閱可喺下面輸入付款電郵即時睇全部付費內容。納入條件係：上一次共同看好，其後十個交易日同時跑贏 QQQ 同 SPY。呢個係篩選規則，唔係業績承諾。名稱只寫在電郵。',
     'get_h': '訂閱後，每星期一你會收到',
     'get1': '你自己的持倉，最多八隻，對照這一期群眾怎麼講。沒有填的話，週報仍會寄出，只是沒有那封持倉對照。',
     'get2': '最多八隻做多的名字：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。',
@@ -662,7 +697,7 @@ ZH = {
     'summary_avg': '平均 {v}',
     'summary_note': '列入唔等於下次會再升。完整規則同細則見每週頁。',
     'sample_label': '此為已結算樣本，不是當時電郵原文，不是投資建議。電郵不叫人買，也不叫人賣。',
-    'settled_p': '以下是最近一個已滿十個交易日的星期，共 {n} 次列入。相對 QQQ 平均 {avg}，相對 SPY 平均 {spy}。當中 {hit} 同時跑贏兩個指數。免費只顯示最多人看好同最多人看淡合共最多 2 隻，其餘係付費內容。看淡若顯示跑贏，是指那次看淡之後股價弱過指數，不是股價上升。不是投資建議。',
+    'settled_p': '以下是最近一個已滿十個交易日的星期，共 {n} 次列入。相對 QQQ 平均 {avg}，相對 SPY 平均 {spy}。當中 {hit} 同時跑贏兩個指數。免費只顯示最多人看好同最多人看淡合共最多 2 隻，其餘連同簡報、篩選名單、持倉對照同歷史變化係付費內容，已訂閱輸入付款電郵即可睇全部。看淡若顯示跑贏，是指那次看淡之後股價弱過指數，不是股價上升。不是投資建議。',
     'acc_bull': '{n} 個帳號看好', 'acc_bear': '{n} 個帳號看淡',
     'settled_paywall': '其餘 {n} 隻已結算成績係付費內容。', 'settled_paywall_cta': '每月 USD 5 睇完整歷史同成績檔案',
     'bull': '共同看好', 'bear': '共同看淡', 'split': '分歧',
@@ -681,6 +716,45 @@ ZH = {
     'archive_p': '以下每一週都用返星期一電郵同一條篩選規則重算：上週新列入共同看好、最多八隻，而且上一次共同看好其後十個交易日同時跑贏 QQQ 同 SPY；入選後十個交易日結算。只列全部入選名都已結算嘅星期，只出總數唔出名，未結算同今期嘅名唔會喺度出現。數據截至 {asof}，係按現有數據檔重算，唔係當時電郵原文。原始數據：<a href="/data/followthrough.json">followthrough.json</a>、<a href="/data/consensus-history.json">consensus-history.json</a>；過往期數見<a href="/zh/newsletter/">電子報存檔</a>。',
     'archive_total': '合共 {weeks} 週、{n} 次列入：相對 QQQ 平均 {qqq}，相對 SPY 平均 {spy}，當中 {both} 同時跑贏兩個指數。',
     'archive_note': '老實講樣本仲好細：只有幾週、每週最多八次列入，早期週追蹤帳號數同而家唔同（例如範例嗰期由 84 個增至 239 個），唔好將幾週數字當長期勝率。重算用現有數據檔：入選當時上一次紀錄未必已經結算，而家重算會用返結算後嘅數字，所以同當時電郵實際名單可能有出入。篩選唔保證之後跑贏，範例週報入面就有成週跑輸嘅紀錄。不是投資建議。',
+    'paid_h': '付費內容（已訂閱即時睇全部）',
+    'paid_intro': '星期一簡報、篩選觀察名單、持倉對照、歷史變化、全部已結算成績連帳號數，系統按最新數據自動生成。輸入付款電郵驗證訂閱後顯示；未訂閱每月 USD 5。',
+    'paid_hold_label': '你嘅持倉，最多八隻（可留空，會用返之前儲存嘅）',
+    'paid_hold_ph': '輸入代號，逗號分隔',
+    'paid_btn': '驗證電郵，睇全部付費內容',
+    'paid_loading': '驗證緊訂閱同生成內容…',
+    'paid_denied': '呢個電郵未有有效訂閱。請用付款時嘅電郵，或每月 USD 5 訂閱後再試。',
+    'paid_error': '暫時未能載入付費內容，請稍後再試。',
+    'paid_brief_h': '星期一簡報（自動生成）',
+    'paid_watch_h': '篩選觀察名單・潛力觀察',
+    'paid_hold_h': '持倉對照',
+    'paid_hist_h': '歷史變化（最近 14 個共識日）',
+    'paid_settled_h': '全部已結算成績（共 {n} 隻）',
+    'paid_asof': '數據截至 {date}',
+    'paid_new_week': '本週至今新列入：共同看好 {bull} 隻、共同看淡 {bear} 隻。',
+    'paid_most_bull': '方向最齊・看好',
+    'paid_most_bear': '方向最齊・看淡',
+    'paid_most_divided': '意見最分裂',
+    'paid_counts_na': '帳號數暫時未核，唔報方向最齊。',
+    'paid_vs_weekago': '同 {date} 比較：',
+    'paid_added': '新入',
+    'paid_dropped': '跌出',
+    'paid_watch_rule': '規則：本週至今新列入共同看好，而且上一次共同看好其後十個交易日同時跑贏 QQQ 同 SPY，最多八隻。用來對照持倉，不是買入名單。',
+    'paid_watch_empty': '本週至今未有符合篩選規則嘅名稱，今次不列。',
+    'paid_listed': '{date} 新列入',
+    'paid_prev': '上次共同看好（{date} 訊號）十個交易日',
+    'paid_hold_empty': '未填持倉。喺上面填最多八隻，再撳驗證，就會逐隻對照。',
+    'paid_status_none': '今期未列入共同看好／看淡／分歧',
+    'paid_newly': '本週 {date} 新列入',
+    'paid_not_newly': '本週未有新列入',
+    'paid_days14': '最近 14 個共識日：看好 {bull} 日、看淡 {bear} 日',
+    'paid_last_bull': '上次共同看好已結算',
+    'paid_last_bear': '上次共同看淡已結算',
+    'paid_no_record': '未有已結算紀錄',
+    'paid_repeat_bull': '重複入榜・共同看好（日數）',
+    'paid_repeat_bear': '重複入榜・共同看淡（日數）',
+    'paid_streak': '連續 {n} 日',
+    'paid_settled_summary': '最近已結算一週共 {n} 次列入，相對 QQQ 平均 {qqq}，相對 SPY 平均 {spy}，當中 {hit} 同時跑贏兩個指數。',
+    'paid_note': '內容由系統按最新數據自動生成，唔係投資建議，電郵同呢度都唔叫人買賣。',
     'count': '{n} 個帳號',
 }
 
@@ -751,7 +825,7 @@ EN = {
     'summary_avg': 'average {v}',
     'summary_note': 'A listing does not mean it will rise next time. Full rules and details are on the weekly page.',
     'sample_label': 'This is a settled sample, not the original email, and not investment advice. The email does not say buy or sell.',
-    'settled_p': 'This is the latest week that already has ten session closes: {n} listings. Average versus QQQ {avg}, average versus SPY {spy}. {hit} beat both indexes. Free shows only the most bullish and most bearish names, at most 2 in total; the rest is paid content. If a bearish name shows as ahead, the stock lagged the index after that bearish call. It does not mean the stock rose. Not investment advice.',
+    'settled_p': 'This is the latest week that already has ten session closes: {n} listings. Average versus QQQ {avg}, average versus SPY {spy}. {hit} beat both indexes. Free shows only the most bullish and most bearish names, at most 2 in total; the rest, plus the brief, watchlist, holdings comparison and history, is paid content. Subscribers enter their payment email to see it all. If a bearish name shows as ahead, the stock lagged the index after that bearish call. It does not mean the stock rose. Not investment advice.',
     'acc_bull': '{n} accounts bullish', 'acc_bear': '{n} accounts bearish',
     'settled_paywall': 'The other {n} settled results are paid content.', 'settled_paywall_cta': 'USD 5/month for the full history and track record',
     'bull': 'Jointly bullish', 'bear': 'Jointly bearish', 'split': 'Split',
@@ -770,6 +844,45 @@ EN = {
     'archive_p': 'Every week below is rebuilt with the same selection rule as the Monday email: newly listed as jointly bullish last week, at most eight names, and the previous joint bullish call beat both QQQ and SPY over the following ten sessions; settlement is ten sessions after listing. Only weeks where every selected name has settled are shown, as aggregates with no tickers, so unsettled and current names never appear here. Data as of {asof}, reconstructed from the current data files, not the original emails. Raw data: <a href="/data/followthrough.json">followthrough.json</a>, <a href="/data/consensus-history.json">consensus-history.json</a>; past issues are in the <a href="/en/newsletter/">newsletter archive</a>.',
     'archive_total': 'Across {weeks} weeks and {n} listings: average {qqq} versus QQQ, average {spy} versus SPY, and {both} beat both indexes.',
     'archive_note': 'Honestly, the sample is still small: a handful of weeks, at most eight listings each, and early weeks tracked fewer accounts than today (the sample issue alone grew from 84 to 239), so do not read a few weeks as a long-run win rate. The rebuild uses today\'s data files: a previous call that had not settled yet at listing time is counted with its settled result now, so the rebuilt list can differ from the email actually sent that week. The filter does not promise future outperformance — the sample report above includes a week that lagged across the board. Not investment advice.',
+    'paid_h': 'Paid content (subscribers see it all now)',
+    'paid_intro': 'The Monday brief, filtered watchlist, holdings comparison, consensus history and all settled results with account counts, auto-generated from the latest data. Enter your payment email to verify your subscription; otherwise USD 5/month.',
+    'paid_hold_label': 'Your holdings, up to eight (optional; saved holdings are used if blank)',
+    'paid_hold_ph': 'Tickers, comma-separated',
+    'paid_btn': 'Verify email and show all paid content',
+    'paid_loading': 'Verifying your subscription and generating content…',
+    'paid_denied': 'No active subscription for this email. Use the email you paid with, or subscribe for USD 5/month and try again.',
+    'paid_error': 'Paid content could not be loaded. Try again later.',
+    'paid_brief_h': 'Monday brief (auto-generated)',
+    'paid_watch_h': 'Filtered watchlist — names to watch',
+    'paid_hold_h': 'Holdings comparison',
+    'paid_hist_h': 'History (latest 14 consensus days)',
+    'paid_settled_h': 'All settled results ({n} names)',
+    'paid_asof': 'Data as of {date}',
+    'paid_new_week': 'Newly listed this week so far: {bull} jointly bullish, {bear} jointly bearish.',
+    'paid_most_bull': 'Most agreed bullish',
+    'paid_most_bear': 'Most agreed bearish',
+    'paid_most_divided': 'Most divided',
+    'paid_counts_na': 'Account counts are not checked yet, so no most-agreed name is shown.',
+    'paid_vs_weekago': 'Versus {date}:',
+    'paid_added': 'added',
+    'paid_dropped': 'dropped',
+    'paid_watch_rule': 'Rule: newly listed as jointly bullish this week so far, and the previous joint bullish call beat both QQQ and SPY over ten sessions. At most eight. For comparing with your holdings, not a buy list.',
+    'paid_watch_empty': 'No name passes the filter this week so far, so none is listed.',
+    'paid_listed': 'listed {date}',
+    'paid_prev': 'previous joint bullish call ({date} signal), ten sessions',
+    'paid_hold_empty': 'No holdings entered. Enter up to eight above and verify again to compare them name by name.',
+    'paid_status_none': 'not listed as jointly bullish, bearish or split this issue',
+    'paid_newly': 'newly listed {date} this week',
+    'paid_not_newly': 'not newly listed this week',
+    'paid_days14': 'latest 14 consensus days: bullish {bull} days, bearish {bear} days',
+    'paid_last_bull': 'last settled joint bullish',
+    'paid_last_bear': 'last settled joint bearish',
+    'paid_no_record': 'no settled record',
+    'paid_repeat_bull': 'Repeat listings, jointly bullish (days)',
+    'paid_repeat_bear': 'Repeat listings, jointly bearish (days)',
+    'paid_streak': '{n} days in a row',
+    'paid_settled_summary': 'Latest settled week: {n} listings, average {qqq} versus QQQ, average {spy} versus SPY, {hit} beat both indexes.',
+    'paid_note': 'Auto-generated from the latest data. Not investment advice; neither the email nor this page says buy or sell.',
     'count': '{n} accounts',
 }
 
@@ -880,6 +993,10 @@ def check(html, root_html, en_html, accounts):
         for bad in FORBIDDEN:
             if bad in doc:
                 raise SystemExit('weekly page must not contain ' + bad)
+        if 'https://crowdtape-newsletter.vercel.app/api/paid' not in doc:
+            raise SystemExit('weekly page is missing the paid-content unlock endpoint')
+        if 'class="ct-paid-form"' not in doc:
+            raise SystemExit('weekly page is missing the paid-content unlock form')
         if 'action="https://crowdtape-newsletter.vercel.app/api/subscribe"' not in doc:
             raise SystemExit('weekly page is missing the free newsletter subscribe form')
         if 'challenges.cloudflare.com/turnstile/v0/api.js' not in doc:
