@@ -125,6 +125,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 .book-mail{margin:12px 0 18px}
 .book-mail input{display:block;width:100%;max-width:420px;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
 .book-mail button{min-height:44px}
+.wk-sample-more{margin:8px 0 14px}.wk-sample-more>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .wk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}.wk-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}.wk-card b{display:block;margin-bottom:4px}.wk-card p{margin:0;font-size:14px;line-height:1.55}@media(max-width:420px){.wk-cards{grid-template-columns:1fr}}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
@@ -156,14 +157,6 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
   <p class="trust-line">{{pricing_note}}</p>
   {{holdings_preview}}
   {{summary_table}}
-  <form class="book-mail" id="book-mail" data-saved="{{saved}}" data-fail="{{save_fail}}" data-later="{{save_later}}">
-    <p><b>{{book_who}}</b> {{form_lead}}</p>
-    <label>{{email_label}}<br><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
-    <label>{{hold_label}}<br><input type="text" name="holdings" required maxlength="80" placeholder="NVDA, TSLA" autocomplete="off"></label>
-    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <button class="btn" type="submit">{{save_btn}}</button>
-    <p class="note" id="book-mail-msg" hidden></p>
-  </form>
   {{archive}}
   {{scorecard}}
   {{trust_block}}
@@ -205,6 +198,19 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     <p>{{aff_body}}</p>
   </aside>
   {{faq_section}}
+  <section class="wk-get" id="subscriber-tools">
+    <h2>{{sub_tools_h}}</h2>
+    <p>{{sub_tools_p}}</p>
+    {{paid_unlock}}
+    <form class="book-mail" id="book-mail" data-saved="{{saved}}" data-fail="{{save_fail}}" data-later="{{save_later}}">
+      <p><b>{{book_who}}</b> {{form_lead}}</p>
+      <label>{{email_label}}<br><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label>{{hold_label}}<br><input type="text" name="holdings" required maxlength="80" placeholder="NVDA, TSLA" autocomplete="off"></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn" type="submit">{{save_btn}}</button>
+      <p class="note" id="book-mail-msg" hidden></p>
+    </form>
+  </section>
   <section class="wk-get" id="referral"><h2>{{referral_h}}</h2><p>{{referral_p}}</p><form class="book-mail" id="referral-form" data-loading="{{referral_loading}}" data-fail="{{referral_fail}}" data-code="{{referral_code_label}}"><label>{{referral_email_label}}<br><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">{{referral_btn}}</button><p class="note" id="referral-msg" role="status" hidden></p></form></section>
   <form class="ct-news" id="ct-news-weekly" data-lang="{{form_lang}}" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
     <label for="ct-email-weekly" class="ct-news-t">{{news_label}}</label>

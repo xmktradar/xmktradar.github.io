@@ -452,6 +452,7 @@ def page(template, lang, issues, disc):
     html_s = html_s.replace('{{issues}}', issues)
     html_s = html_s.replace('{{disclaimer}}', esc(disc))
     if lang != 'zh':
+        html_s = html_s.replace('href="/zh/weekly/#', f'href="/{lang}/weekly/#')
         html_s = html_s.replace('href="/zh/weekly/"', f'href="/{lang}/weekly/"')
     html_s = html_s.replace('{{futu_link}}', FUTU_LINK if lang == 'zh' else '')
     if '{{' in html_s:

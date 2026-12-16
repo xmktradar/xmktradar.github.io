@@ -802,7 +802,11 @@ function withStockIndex(html, lang, list) {
   const top = s.includes(SLOT) || s.includes(PROMO);
   if (s.includes(SLOT)) s = s.replace(SLOT, HOT_MARK + hotTop(lang) + HOT_MARK + SLOT);
   else if (s.includes(PROMO)) s = s.replace(PROMO, HOT_MARK + hotTop(lang) + HOT_MARK + PROMO);
-  return s.replace(FOOT, MARK + indexRow(lang, list, top) + MARK + FOOT);
+  const PROMO_FOOT = '<section class="promo-foot wrap" id="promo-foot"';
+  const row = MARK + indexRow(lang, list, top) + MARK;
+  // Keep the single footer promo after the stock index, not pushed back into the page.
+  if (s.includes(PROMO_FOOT)) return s.replace(PROMO_FOOT, row + PROMO_FOOT);
+  return s.replace(FOOT, row + FOOT);
 }
 
 function indexRow(lang, list, noHot) {

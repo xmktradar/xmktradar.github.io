@@ -314,7 +314,7 @@ def paid_unlock_html(t):
     )
 
 
-def ticker_rows_html(t, pub_rows, paywall_href=None):
+def ticker_rows_html(t, pub_rows, paywall_href=None, include_form=True):
     parts = ['<div class="wk-free-rows">']
     ordered = top_settled_rows(pub_rows)
     for row in ordered:
@@ -347,7 +347,8 @@ def ticker_rows_html(t, pub_rows, paywall_href=None):
             f'<p class="wk-paywall">{t["settled_paywall"].format(n=hidden)} '
             f'<a href="{href}">{t["settled_paywall_cta"]}</a></p>'
         )
-    parts.append(paid_unlock_html(t))
+    if include_form:
+        parts.append(paid_unlock_html(t))
     return ''.join(parts), ordered
 
 
@@ -377,7 +378,7 @@ def summary_table_html(t, settled, *, homepage=False):
         parts.append(f'<td>{settled["hit"]}</td>')
         parts.append('</tr></tbody></table></div>')
         parts.append(footnote_html(t))
-        rows, _ = ticker_rows_html(t, settled['pub_rows'], paywall_href=PAYMENT_LINK)
+        rows, _ = ticker_rows_html(t, settled['pub_rows'], paywall_href=PAYMENT_LINK, include_form=False)
         parts.append(rows)
         if homepage:
             parts.append('<p>付費週報每月 USD 5：<a href="/zh/weekly/#track-archive">公開成績紀錄</a> · <a href="/zh/weekly/#settled-sample">看已結算樣本</a> · <a href="/zh/weekly/#holdings-preview">持倉對照</a> · <a href="/zh/weekly/#faq-h">取消方法</a></p>' if t['lang']=='zh' else '<p>Paid weekly, USD 5/month: <a href="/en/weekly/#track-archive">public track record</a> · <a href="/en/weekly/#settled-sample">see a settled sample</a> · <a href="/en/weekly/#holdings-preview">holdings comparison</a> · <a href="/en/weekly/#faq-h">how to cancel</a></p>')
@@ -394,7 +395,6 @@ def settled_sample_html(t):
     """
     if t['lang'] == 'zh':
         body = (
-            '<h2>已結算樣本</h2>'
             '<p class="wk-sample-label">此為已結算樣本，不是當時電郵原文，不是投資建議。電郵不叫人買，也不叫人賣。</p>'
             '<p>期間：2026年11月9日至15日</p>'
             '<p>本週一句話：239 個帳號、1,743 則帖文，看好 701、看淡 330。</p>'
@@ -418,7 +418,6 @@ def settled_sample_html(t):
         )
     else:
         body = (
-            '<h2>Settled sample</h2>'
             '<p class="wk-sample-label">This is a settled sample, not the original email, and not investment advice. The email does not say buy or sell.</p>'
             '<p>Period: 9–15 Nov 2026</p>'
             '<p>The week in one line: 239 accounts, 1,743 posts, 701 bullish vs 330 bearish.</p>'
@@ -440,7 +439,10 @@ def settled_sample_html(t):
             '<p>Risk note: the brief sets no price target and no stop-loss, and does not say buy. The filter only selects names that beat the indexes last time; it does not promise they will again. Settlement is simply where the price stands ten sessions after listing.</p>'
             '<p>Settlement: ten sessions after listing, $AMD was -10.8% in price, -6.7% versus QQQ and -6.8% versus SPY, behind both. This sample deliberately shows a losing case, so you can see before paying that the filter is not a guarantee.</p>'
         )
-    return ('<section class="wk" id="settled-sample">' + body + '</section>'
+    h2 = '已結算樣本' if t['lang'] == 'zh' else 'Settled sample'
+    more = '展開完整樣本' if t['lang'] == 'zh' else 'Show the full sample'
+    return ('<section class="wk" id="settled-sample"><h2>' + h2 + '</h2>'
+            '<details class="wk-sample-more"><summary>' + more + '</summary>' + body + '</details></section>'
             + format_preview_html(t))
 
 
@@ -683,7 +685,7 @@ ZH = {
     'futu_link': ' · <a href="https://invest.futuhk.com/invite-centre_share?lang=zh-hk&invite_code=MMKAXKFN&inviter=15056112&channel=1287&subchannel=1&global_content=%7B%22promote_content%22%3A%2230%22%2C%22promote_id%22%3A16069%2C%22promote_type%22%3A1%2C%22sub_promote_id%22%3A14%2C%22invite%22%3A15056112%7D" rel="sponsored nofollow noopener" target="_blank" data-tool="futu">富途牛牛 <span class="aff-tag">推廣</span></a>',
     'h1': '週報・潛力觀察',
     'checkout_ok': '訂閱已完成。下星期一早上開始收到週報，以及最多八檔潛力觀察。',
-    'lead': '今日共識名單免費。付費買星期一簡報、篩選觀察名單、持倉對照、歷史變化與全部已結算成績，星期一電郵另寫簡報，與最多八檔觀察名單。已訂閱可在下面輸入付款電郵即時查看全部付費內容。納入條件是：上一次共同看好，其後十個交易日同時跑贏 QQQ 與 SPY。這個是篩選規則，不是業績承諾。名稱只寫在電郵。',
+    'lead': '今日共識名單免費。付費買星期一簡報、篩選觀察名單、持倉對照、歷史變化與全部已結算成績，星期一電郵另寫簡報，與最多八檔觀察名單。已訂閱可在頁尾「已訂閱者」輸入付款電郵即時查看全部付費內容。納入條件是：上一次共同看好，其後十個交易日同時跑贏 QQQ 與 SPY。這個是篩選規則，不是業績承諾。名稱只寫在電郵。',
     'get_h': '訂閱後，每星期一你會收到',
     'get1': '你自己的持倉，最多八檔，對照這一期群眾怎麼說。沒有填的話，週報仍會寄出，只是沒有持倉對照部分。',
     'get2': '最多八檔看多的名稱：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。',
@@ -743,7 +745,7 @@ ZH = {
     'summary_col_both': '同時跑贏兩個指數',
     'summary_n': '{n} 次',
     'summary_avg': '平均 {v}',
-    'summary_note': '列入不等於下次會再升。完整規則與細則見每週頁。',
+    'summary_note': '列入不等於下次會再升。完整規則與細則見每週頁。次數同平均計的是該週每一日已結算的列入（同一週可以有多於一個訊號日），不是只計其中一日，所以可以同舊版只計單日的次數不同。',
     'sample_label': '此為已結算樣本，不是當時電郵原文，不是投資建議。電郵不叫人買，也不叫人賣。',
     'settled_p': '以下是最近一個已滿十個交易日的星期，共 {n} 次列入。相對 QQQ 平均 {avg}，相對 SPY 平均 {spy}。當中 {hit} 同時跑贏兩個指數。免費只顯示最多人看好與最多人看淡合共最多 2 檔，其餘連同簡報、篩選名單、持倉對照與歷史變化是付費內容，已訂閱輸入付款電郵即可看全部。看淡若顯示跑贏，是指那次看淡之後股價弱過指數，不是股價上升。不是投資建議。',
     'acc_bull': '{n} 個帳號看好', 'acc_bear': '{n} 個帳號看淡',
@@ -754,6 +756,7 @@ ZH = {
     'week_h': '這個星期',
     'week_p': '<p>截至 {today}，本週新列入<span class="wk-up">共同看好</span> {bulls} 檔、<span class="wk-dn">共同看淡</span> {bears} 檔。其中討論較集中的有 {focus} 檔。名稱只寫在星期一電郵，這不是即將爆發的名單。不是投資建議。</p>',
     'nav_sub': '訂閱', 'anchor_sub': '訂閱', 'anchor_holdings': '持倉對照預覽', 'anchor_sample': '免費看已結算樣本', 'anchor_archive': '已結算存檔', 'book_who': '已訂閱者。',
+    'sub_tools_h': '已訂閱者', 'sub_tools_p': '下面的驗證與持倉表格只給已訂閱者。未訂閱請用頁首的訂閱按鈕。',
     'trust_block': '<section class="wk-get" id="before-you-pay"><h2>付費之前，先看證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：列出過去幾期的總數，以及少量已結算例子，贏與輸都照樣寫明。全部逐檔成績屬付費內容。</li><li><a href="#settled-sample">已結算樣本</a>：免費看一份已結算舊週的寫法，包括跑輸的結算，不是當時電郵原文。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八檔你的持倉，逐檔看群眾共同看好、共同看淡還是分歧，與上星期比有什麼變化。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫在下面常見問題，不必打電話。</li></ul><p>數據來源：追蹤 500 個美股相關帳號；每期只計那星期有發帖的帳號，所以每期帳號數會變。「共同看好／看淡」即是至少兩個帳號同一方向、零個反對。這個是共識統計，不是投資建議，不叫人買賣。每月 USD 5，約每日 USD 0.17，付款由 Stripe 處理。</p></section>',
     'cmp_extra_rows': '<tr><td>公開成績紀錄與已結算樣本</td><td>✓（總數與少量例子）</td><td>✓（逐檔全部）</td></tr><tr><td>價格對照：情緒與股價同向還是背離、引文連原帖連結</td><td>—</td><td>✓</td></tr><tr><td>下週觀察門檻與財報日子，下期對照有沒有應驗</td><td>—</td><td>✓</td></tr>',
     'preview_h': '你的持倉，逐檔對照群眾怎麼說', 'preview_label': '範例持倉',
@@ -767,7 +770,7 @@ ZH = {
     'archive_total': '合共 {weeks} 週、{n} 次列入：相對 QQQ 平均 {qqq}，相對 SPY 平均 {spy}，當中 {both} 同時跑贏兩個指數。',
     'archive_note': '坦白說樣本還很小：只有幾週、每週最多八次列入，早期週追蹤帳號數與現在不同（例如範例那期由 84 個增至 239 個），不好將幾週數字當長期勝率。重算用現有數據檔：入選當時上一次紀錄未必已經結算，現在重算會使用結算後的數字，所以與當時郵件實際名單可能有出入。篩選不保證之後跑贏，範例週報裡面就有整週跑輸的紀錄。不是投資建議。',
     'paid_h': '付費內容（已訂閱即時查看全部）',
-    'paid_intro': '每月 USD 5 或每年 USD 50，兩者都有 14 日免費試用（試用期不收費，到期前取消不扣款）。星期一早上 09:00（香港時間）寄送週報電郵，已訂閱亦可即時在這裡查看全部。付費版包括：<br>• 價格對照：QQQ／SOX 與重點股本週升跌，情緒與股價同向還是背離<br>• 成績逐檔：上期列入股票逐檔回報，跑贏還是跑輸 QQQ／SPY，連全部已結算成績與帳號數<br>• 潛力觀察名單：最多八檔，附上次跑贏幅度<br>• 持倉對照：你最多八檔持倉的好淡比例與變化<br>• 引文連原帖連結：博主怎麼說，點進去看原文<br>• 下週觀察門檻：財報日與情緒轉變標準，下期對照有沒有應驗<br>輸入付款電郵驗證訂閱後顯示。',
+    'paid_intro': '已訂閱者專用。輸入付款電郵即可在此查看全部付費內容。每月 USD 5 或每年 USD 50，兩者都有 14 日免費試用（試用期不收費，到期前取消不扣款）。完整內容見上面「訂閱後，每星期一你會收到」。',
     'paid_hold_label': '你的持倉，最多八檔（可留空，會使用之前儲存的）',
     'paid_hold_ph': '輸入代號，逗號分隔',
     'paid_btn': '驗證電郵，看全部付費內容',
@@ -885,7 +888,7 @@ EN = {
     'summary_col_both': 'Beat both indexes',
     'summary_n': '{n}',
     'summary_avg': 'average {v}',
-    'summary_note': 'A listing does not mean it will rise next time. Full rules and details are on the weekly page.',
+    'summary_note': 'A listing does not mean it will rise next time. Full rules and details are on the weekly page. The count and averages include every settled listing in that week (a week can have more than one signal day), not a single signal day, so they can differ from an earlier page that counted one day only.',
     'sample_label': 'This is a settled sample, not the original email, and not investment advice. The email does not say buy or sell.',
     'settled_p': 'This is the latest week that already has ten session closes: {n} listings. Average versus QQQ {avg}, average versus SPY {spy}. {hit} beat both indexes. Free shows only the most bullish and most bearish names, at most 2 in total; the rest, plus the brief, watchlist, holdings comparison and history, is paid content. Subscribers enter their payment email to see it all. If a bearish name shows as ahead, the stock lagged the index after that bearish call. It does not mean the stock rose. Not investment advice.',
     'acc_bull': '{n} accounts bullish', 'acc_bear': '{n} accounts bearish',
@@ -896,6 +899,7 @@ EN = {
     'week_h': 'This week',
     'week_p': '<p>As of {today}, this week newly listed <span class="wk-up">jointly bullish</span> {bulls} and <span class="wk-dn">jointly bearish</span> {bears}. Discussion was more concentrated on {focus} of them. Names are only in Monday\'s email. This is not a list of stocks about to surge. Not investment advice.</p>',
     'nav_sub': 'Subscribe', 'anchor_sub': 'Subscribe', 'anchor_holdings': 'Holdings preview', 'anchor_sample': 'See a settled sample', 'anchor_archive': 'Settled archive', 'book_who': 'For subscribers.',
+    'sub_tools_h': 'Subscribers', 'sub_tools_p': 'The verify and holdings forms below are for subscribers. To subscribe, use the button at the top of this page.',
     'trust_block': '<section class="wk-get" id="before-you-pay"><h2>See the evidence before you pay</h2><ul><li><a href="#track-archive">Public track record</a>: totals for past issues, plus a few settled examples, wins and losses alike. The full name-by-name record is paid.</li><li><a href="#settled-sample">Settled sample</a>: a free look at one old settled week, including a name that lagged. Not the original email.</li><li><a href="#holdings-preview">Holdings comparison preview</a>: enter up to eight of your holdings and see, name by name, whether the crowd is jointly bullish, jointly bearish or split, and what changed since last week.</li><li><a href="#faq-h">How to cancel</a>: cancel any time; the steps are in the FAQ below, no phone call needed.</li></ul><p>Data source: 500 tracked US-stock accounts; each issue counts only accounts that posted that week, so the account count varies. Jointly bullish/bearish means at least two accounts in the same direction and none against. This is a consensus statistic, not investment advice and not a buy or sell call. USD 5 a month, about USD 0.17 a day, payments handled by Stripe.</p></section>',
     'cmp_extra_rows': '<tr><td>Public track record and settled sample</td><td>✓ (totals and a short sample)</td><td>✓ (every name)</td></tr><tr><td>Price check: sentiment versus price, quotes with original-post links</td><td>—</td><td>✓</td></tr><tr><td>Next-week thresholds and earnings dates, checked next issue</td><td>—</td><td>✓</td></tr>',
     'preview_h': 'Your holdings, checked name by name against the crowd', 'preview_label': 'Example holdings',
@@ -909,7 +913,7 @@ EN = {
     'archive_total': 'Across {weeks} weeks and {n} listings: average {qqq} versus QQQ, average {spy} versus SPY, and {both} beat both indexes.',
     'archive_note': 'Honestly, the sample is still small: a handful of weeks, at most eight listings each, and early weeks tracked fewer accounts than today (the sample issue alone grew from 84 to 239), so do not read a few weeks as a long-run win rate. The rebuild uses today\'s data files: a previous call that had not settled yet at listing time is counted with its settled result now, so the rebuilt list can differ from the email actually sent that week. The filter does not promise future outperformance — the sample report above includes a week that lagged across the board. Not investment advice.',
     'paid_h': 'Paid content (subscribers see it all now)',
-    'paid_intro': 'USD 5/month or USD 50/year, both with a 14-day free trial (no charge during the trial; cancel before it ends and you will not be charged). The weekly brief is emailed on Monday at 09:00 Hong Kong time, and subscribers can also see it all here now. Paid includes:<br>• Price check: weekly moves in QQQ/SOX and key stocks, and whether sentiment and price agree or diverge<br>• Stock-by-stock results: returns for the previous issue names versus QQQ/SPY, plus all settled results with account counts<br>• Potential watchlist: up to eight names, with how much they beat the benchmarks last time<br>• Holdings comparison: bullish/bearish split and change for up to eight of your holdings<br>• Quotes with original-post links: what bloggers said, tap through to the source<br>• Next-week thresholds: earnings dates and sentiment-change markers, checked against next issue<br>Enter your payment email to verify your subscription.',
+    'paid_intro': 'For subscribers. Enter the email you paid with to see the paid content here. USD 5/month or USD 50/year, both with a 14-day free trial (no charge during the trial; cancel before it ends and you will not be charged). The full list is under What you get.',
     'paid_hold_label': 'Your holdings, up to eight (optional; saved holdings are used if blank)',
     'paid_hold_ph': 'Tickers, comma-separated',
     'paid_btn': 'Verify email and show all paid content',
@@ -958,7 +962,7 @@ EN = {
 }
 
 
-def page(template, text, accounts, scorecard, summary_table='', archive='', holdings_preview=''):
+def page(template, text, accounts, scorecard, summary_table='', archive='', holdings_preview='', paid_unlock=''):
     html = template
     for key, value in text.items():
         if key in ('lang',):
@@ -970,6 +974,7 @@ def page(template, text, accounts, scorecard, summary_table='', archive='', hold
     html = html.replace('{{summary_table}}', summary_table)
     html = html.replace('{{archive}}', archive)
     html = html.replace('{{holdings_preview}}', holdings_preview)
+    html = html.replace('{{paid_unlock}}', paid_unlock)
     return html
 
 
@@ -1090,6 +1095,11 @@ def check(html, root_html, en_html, accounts):
             raise SystemExit('subscribe button, then subscriber holdings form, then the free newsletter form')
         if not (faq_at < form_at and faq_at < doc.find('id="referral-form"')):
             raise SystemExit('referral and free newsletter forms must sit after the FAQ')
+        if not (faq_at < mail_at):
+            raise SystemExit('subscriber holdings form must sit after the FAQ')
+        paid_at = doc.find('class="ct-paid-form"')
+        if not (faq_at < paid_at < form_at):
+            raise SystemExit('paid verify form must sit after the FAQ and before the free newsletter')
         if PORTAL not in doc:
             raise SystemExit('weekly page is missing the Stripe customer portal link')
         if doc.replace(PORTAL, '').count('billing.stripe.com'):
@@ -1120,6 +1130,8 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('weekly page missing settled summary title')
     if '列入不等於下次會再升' not in html or 'does not mean it will rise next time' not in en_html:
         raise SystemExit('weekly page missing settled summary footnote')
+    if '同一週可以有多於一個訊號日' not in html or 'more than one signal day' not in en_html:
+        raise SystemExit('settled summary must say a week can include more than one signal day')
     if '已結算樣本' not in html or 'Settled sample' not in en_html:
         raise SystemExit('weekly page missing settled sample')
     if '付費週報格式預覽' not in html or 'Paid brief format preview' not in en_html:
@@ -1164,9 +1176,9 @@ def main():
     template = open(os.path.join(ROOT, 'tools', 'weekly.html'), encoding='utf-8').read()
     settled = public_settled()
     zh = page(template, ZH, accounts, scorecard_html(ZH, settled), summary_table_html(ZH, settled),
-              archive_html(ZH), holdings_preview_html(ZH))
+              archive_html(ZH), holdings_preview_html(ZH), paid_unlock_html(ZH))
     en = page(template, EN, accounts, scorecard_html(EN, settled), summary_table_html(EN, settled),
-              archive_html(EN), holdings_preview_html(EN))
+              archive_html(EN), holdings_preview_html(EN), paid_unlock_html(EN))
     root_html = with_zh_redirect(zh)
     check(zh, root_html, en, accounts)
     write('zh/weekly/index.html', zh)
