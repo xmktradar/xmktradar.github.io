@@ -685,7 +685,7 @@ ZH = {
     'checkout_ok': '訂閱已完成。下星期一早上開始收到週報，以及最多八檔潛力觀察。',
     'lead': '今日共識名單免費。付費買星期一簡報、篩選觀察名單、持倉對照、歷史變化與全部已結算成績，星期一電郵另寫簡報，與最多八檔觀察名單。已訂閱可在下面輸入付款電郵即時查看全部付費內容。納入條件是：上一次共同看好，其後十個交易日同時跑贏 QQQ 與 SPY。這個是篩選規則，不是業績承諾。名稱只寫在電郵。',
     'get_h': '訂閱後，每星期一你會收到',
-    'get1': '你自己的持倉，最多八檔，對照這一期群眾怎麼說。沒有填的話，週報仍會寄出，只是沒有那封持倉對照。',
+    'get1': '你自己的持倉，最多八檔，對照這一期群眾怎麼說。沒有填的話，週報仍會寄出，只是沒有持倉對照部分。',
     'get2': '最多八檔看多的名稱：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。',
     'get3': '週報本身：本週一句話、方向最一致與最分裂的股票、與上期變化，連 QQQ／SOX 與重點股價格對照，情緒與股價同向還是背離一目了然。',
     'cta': '訂週報・潛力觀察，每月 USD 5（14 日免費試用，隨時可取消）',
@@ -700,7 +700,7 @@ ZH = {
     '<h3>推薦計劃如何運作？</h3><p>已訂閱用戶在本頁輸入訂閱電郵即可取得個人推薦碼。朋友訂閱時輸入該碼，首次付款減 US$5；朋友成功訂閱後，推薦人的訂閱自動減 US$5。未有個人碼的朋友可用優惠碼 REFERRAL1M，首次付款減 US$5。</p>'
     '<h3>退款如何運作？</h3><p>首次付款後 7 日內不滿意，電郵 grokbottimli@gmail.com，寫明付款電郵要求退款；我們人工核實後經 Stripe 原路退回該次付款，並取消訂閱。超過 7 日的付款不設退款，但可隨時取消，取消後用到已付期尾。</p>'
     '<h3>可以用什麼付款方式？</h3><p>付款經 Stripe 處理，接受信用卡與扣賬卡；Apple Pay、Google Pay 與 Link 會按你的裝置與瀏覽器在 Stripe 付款頁自動顯示，不支援的裝置就用卡付款。轉數快暫時不支援。</p>'
-    '<h3>持倉資料如何使用？</h3><p>只用來寄持倉對照電郵，不會出售；想刪除可電郵 grokbottimli@gmail.com。</p>'
+    '<h3>持倉資料如何使用？</h3><p>只用來在週報電郵內做持倉對照，不會出售；想刪除可電郵 grokbottimli@gmail.com。</p>'
     '<h3>這是投資建議嗎？</h3><p>不是。所有內容只供參考，不構成投資建議，買賣決定與風險由你自己承擔。</p></section>',
     'cmp_h': '免費與付費有什麼分別',
     'cmp_free_h': '免費', 'cmp_paid_h': '付費（每月 USD 5：歷史與成績檔案）',
@@ -714,7 +714,7 @@ ZH = {
     'news_label': '免費看群眾好淡 · 開市前盤勢訊號',
     'news_btn': '電郵領取',
     'news_note': '免費 · 不會寄垃圾郵件 · 隨時取消',
-    'form_lead': '請用付款時的電郵，填最多八檔持倉。填了的話，星期一另寄一封，只寫這八檔。沒填的話，週報仍會寄出。持倉資料只用來寄這封對照電郵，不會出售；想刪除的話，電郵 grokbottimli@gmail.com 聯絡我們即可。',
+    'form_lead': '請用付款時的電郵，填最多八檔持倉。填了的話，星期一同一封週報電郵內會逐檔列出這八檔，不會另寄一封。沒填的話，週報仍會寄出。持倉資料只用來在週報電郵內做對照，不會出售；想刪除的話，電郵 grokbottimli@gmail.com 聯絡我們即可。',
     'email_label': '付款電郵', 'hold_label': '持倉，最多八檔', 'save_btn': '儲存持倉',
     'saved': '已儲存。下星期一另有一封寫這八檔。週報仍會寄出。',
     'save_fail': '未能儲存。請用付款同一個電郵再試一次。',
@@ -757,7 +757,7 @@ ZH = {
     'trust_block': '<section class="wk-get" id="before-you-pay"><h2>付費之前，先看證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：列出過去幾期的總數，以及少量已結算例子，贏與輸都照樣寫明。全部逐檔成績屬付費內容。</li><li><a href="#settled-sample">已結算樣本</a>：免費看一份已結算舊週的寫法，包括跑輸的結算，不是當時電郵原文。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八檔你的持倉，逐檔看群眾共同看好、共同看淡還是分歧，與上星期比有什麼變化。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫在下面常見問題，不必打電話。</li></ul><p>數據來源：追蹤 500 個美股相關帳號；每期只計那星期有發帖的帳號，所以每期帳號數會變。「共同看好／看淡」即是至少兩個帳號同一方向、零個反對。這個是共識統計，不是投資建議，不叫人買賣。每月 USD 5，約每日 USD 0.17，付款由 Stripe 處理。</p></section>',
     'cmp_extra_rows': '<tr><td>公開成績紀錄與已結算樣本</td><td>✓（總數與少量例子）</td><td>✓（逐檔全部）</td></tr><tr><td>價格對照：情緒與股價同向還是背離、引文連原帖連結</td><td>—</td><td>✓</td></tr><tr><td>下週觀察門檻與財報日子，下期對照有沒有應驗</td><td>—</td><td>✓</td></tr>',
     'preview_h': '你的持倉，逐檔對照群眾怎麼說', 'preview_label': '範例持倉',
-    'preview_p': '這個才是週報最值錢的部分：你填最多八檔自己的持倉，星期一另寄一封，逐檔說明本期群眾是共同看好、共同看淡還是分歧，上次同類已結算又如何。以下用 NVDA 與 AAPL 做範例持倉，方向是 {date} 共識紀錄，不代表他們在付費名單裡面。',
+    'preview_p': '這個才是週報最值錢的部分：你填最多八檔自己的持倉，星期一同一封週報電郵內逐檔說明本期群眾是共同看好、共同看淡還是分歧，上次同類已結算又如何。以下用 NVDA 與 AAPL 做範例持倉，方向是 {date} 共識紀錄，不代表他們在付費名單裡面。',
     'preview_none': '本期未列入共同看好／看淡',
     'preview_prior': '上次共同看好已結算（{date} 訊號，十個交易日）：相對 QQQ {qqq}，相對 SPY {spy}。星期一的郵件會講明你的持倉本期有沒有新列入，沒有就如實寫明沒有。',
     'preview_no_prior': '上次共同看好未有已結算紀錄，星期一的郵件會照直寫明。',
@@ -827,7 +827,7 @@ EN = {
     'checkout_ok': 'You are subscribed. From next Monday morning you get the brief, plus at most eight names to watch.',
     'lead': 'Today\'s consensus list is free. Paid adds consensus history and the settled track record; Monday\'s email is a written brief plus at most eight names to watch. A name is included only if the last joint bullish call beat both QQQ and SPY over the following ten sessions. That is an inclusion filter, not a performance promise. Tickers are only in the email.',
     'get_h': 'What you get every Monday',
-    'get1': 'Your own holdings, up to eight, set against what the crowd said that week. If you leave them blank, the brief still goes out. You just do not get the separate holdings note.',
+    'get1': 'Your own holdings, up to eight, set against what the crowd said that week. If you leave them blank, the brief still goes out. You just do not get the holdings section.',
     'get2': 'Up to eight bullish names: newly listed as jointly bullish last week, and the previous bullish call beat QQQ and also beat SPY over ten sessions. For comparing with what you hold, not a buy list.',
     'get3': 'The brief itself: one line on the week, the most agreed and most divided names, change from last issue, plus a price check on QQQ/SOX and key stocks showing whether sentiment and price agree or diverge.',
     'cta': 'Get the Monday brief — USD 5 a month (14-day free trial, cancel any time)',
@@ -856,7 +856,7 @@ EN = {
     'news_label': 'Get the crowd\'s bull vs bear · tape tells before the open',
     'news_btn': 'Email me the notes',
     'news_note': 'No spam. Unsubscribe anytime.',
-    'form_lead': 'Use the email you paid with. Enter up to eight holdings. If you do, Monday also sends a separate note on just these eight. If you leave this blank, the brief still goes out. Holdings are only used to send that note and are never sold; email grokbottimli@gmail.com to have them deleted.',
+    'form_lead': 'Use the email you paid with. Enter up to eight holdings. If you do, the same Monday weekly email lists these eight name by name; there is no separate email. If you leave this blank, the brief still goes out. Holdings are only used for that section of the weekly email and are never sold; email grokbottimli@gmail.com to have them deleted.',
     'email_label': 'Payment email', 'hold_label': 'Holdings, up to eight', 'save_btn': 'Save holdings',
     'saved': 'Saved. Next Monday also sends a note on these eight. The brief still goes out.',
     'save_fail': 'Not saved. Use the same email you paid with and try again.',
@@ -899,7 +899,7 @@ EN = {
     'trust_block': '<section class="wk-get" id="before-you-pay"><h2>See the evidence before you pay</h2><ul><li><a href="#track-archive">Public track record</a>: totals for past issues, plus a few settled examples, wins and losses alike. The full name-by-name record is paid.</li><li><a href="#settled-sample">Settled sample</a>: a free look at one old settled week, including a name that lagged. Not the original email.</li><li><a href="#holdings-preview">Holdings comparison preview</a>: enter up to eight of your holdings and see, name by name, whether the crowd is jointly bullish, jointly bearish or split, and what changed since last week.</li><li><a href="#faq-h">How to cancel</a>: cancel any time; the steps are in the FAQ below, no phone call needed.</li></ul><p>Data source: 500 tracked US-stock accounts; each issue counts only accounts that posted that week, so the account count varies. Jointly bullish/bearish means at least two accounts in the same direction and none against. This is a consensus statistic, not investment advice and not a buy or sell call. USD 5 a month, about USD 0.17 a day, payments handled by Stripe.</p></section>',
     'cmp_extra_rows': '<tr><td>Public track record and settled sample</td><td>✓ (totals and a short sample)</td><td>✓ (every name)</td></tr><tr><td>Price check: sentiment versus price, quotes with original-post links</td><td>—</td><td>✓</td></tr><tr><td>Next-week thresholds and earnings dates, checked next issue</td><td>—</td><td>✓</td></tr>',
     'preview_h': 'Your holdings, checked name by name against the crowd', 'preview_label': 'Example holdings',
-    'preview_p': 'This is the part worth paying for: enter up to eight of your own holdings and Monday sends a separate note on just those names — jointly bullish, jointly bearish or split this issue, and how the last settled call went. NVDA and AAPL below are example holdings; the direction is the {date} consensus record, and it does not mean either name is in the paid list.',
+    'preview_p': 'This is the part worth paying for: enter up to eight of your own holdings and the same Monday weekly email covers just those names — jointly bullish, jointly bearish or split this issue, and how the last settled call went. NVDA and AAPL below are example holdings; the direction is the {date} consensus record, and it does not mean either name is in the paid list.',
     'preview_none': 'Not listed as jointly bullish or bearish this issue',
     'preview_prior': 'Last settled joint bullish call ({date} signal, ten sessions): {qqq} versus QQQ, {spy} versus SPY. Monday\'s note says plainly whether your holding was newly listed this issue, and says so when it was not.',
     'preview_no_prior': 'No settled joint bullish call on record yet; Monday\'s note says so plainly.',
