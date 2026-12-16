@@ -83,7 +83,7 @@ def main():
                 done += 1
     print(f'donate box: {done} pages, {len(missed)} without a place')
     if missed:
-        print('::warning::捐款盒搵唔到位置：' + '、'.join(missed[:20]))
+        print('::warning::捐款盒找不到位置：' + '、'.join(missed[:20]))
 
 
 if __name__ == '__main__':

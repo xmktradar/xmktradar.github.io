@@ -30,7 +30,7 @@ DASH = re.compile(r'<script type="application/json" id="dash-data">(.*?)</script
 # are allowed.
 FORBIDDEN = (
     'Checkout 尚未接通',
-    '唔會收費',
+    '不會收費',
     '#checkout-placeholder',
     'cta-wait',
     'wait-note',
@@ -368,10 +368,10 @@ def settled_sample_html(t):
             '<p class="wk-sample-label">此為已結算樣本，不是當時電郵原文，不是投資建議。電郵不叫人買，也不叫人賣。</p>'
             '<p>期間：2026年11月9日至15日</p>'
             '<p>本週一句話：239 個帳號、1,743 則帖文，看好 701、看淡 330。</p>'
-            '<p>方向最齊：$AMD（共同看好，14 好 0 淡，63 次提及）</p>'
+            '<p>方向最一致：$AMD（共同看好，14 好 0 淡，63 次提及）</p>'
             '<p>意見最分裂：$NVDA（16 好 36 淡，703 次提及）</p>'
             '<p>跟上期（11月2日至8日）：帳號由 84 增至 239，帖文由 557 增至 1,743；共同看好由 $SPCX 改為 $AMD，共同看淡由 $ASTS 改為 $MSTR。兩期覆蓋帳號數不同，規模不要直接當同一口徑。</p>'
-            '<p>整體好淡方向唔用嚟報勝率；準唔準睇下面逐隻結算，同 QQQ／SPY 逐隻對照。</p>'
+            '<p>整體好淡方向不用來報勝率；準不準看下面逐檔結算，同 QQQ／SPY 逐檔對照。</p>'
             '<p>潛力觀察（當時新列入，現已滿十個交易日）：用來對照持倉，不是買入名單。納入條件是上一次共同看好其後十個交易日同時跑贏 QQQ 和 SPY，不是業績承諾。</p>'
             '<ol>'
             '<li>$AMZN 共同看好 股價 -4.3% · 相對 QQQ -0.2% 跑輸 · 相對 SPY -0.3% 跑輸</li>'
@@ -381,10 +381,10 @@ def settled_sample_html(t):
             '<li>$SHOP 共同看好 股價 -11.7% · 相對 QQQ -7.5% 跑輸 · 相對 SPY -7.6% 跑輸</li>'
             '</ol>'
             '<p>共 5 次列入。相對 QQQ 平均 -4.0%，相對 SPY 平均 -4.1%。當中 0% 同時跑贏兩個指數。</p>'
-            '<h3>範例：一隻點入選、點結算 — $AMD</h3>'
-            '<p>入選原因：嗰期 $AMD 係方向最齊嘅共同看好，14 個帳號看好、0 個看淡，63 次提及；同時符合付費篩選規則——上一次共同看好其後十個交易日同時跑贏 QQQ 同 SPY（data/followthrough.json 記錄嗰次相對 QQQ +13.2%、相對 SPY +13.2%）。</p>'
-            '<p>風險提示：週報冇目標價、冇止蝕位，唔係叫你買。篩選只係揀「上次跑贏過」嘅名，唔保證今次再跑贏；入選之後十個交易日就係結算點。</p>'
-            '<p>結算結果：入選後十個交易日，$AMD 股價 -10.8%，相對 QQQ -6.7% 跑輸，相對 SPY -6.8% 跑輸。呢個範例特登揀輸嘅一次，等你俾錢之前睇清楚篩選唔係保證。</p>'
+            '<h3>範例：一檔如何入選、如何結算 — $AMD</h3>'
+            '<p>入選原因：那期 $AMD 是方向最一致的共同看好，14 個帳號看好、0 個看淡，63 次提及；同時符合付費篩選規則——上一次共同看好其後十個交易日同時跑贏 QQQ 與 SPY（data/followthrough.json 記錄那次相對 QQQ +13.2%、相對 SPY +13.2%）。</p>'
+            '<p>風險提示：週報沒有目標價、沒有止蝕位，不是叫你買。篩選只是選「上次跑贏過」的名，不保證這次再跑贏；入選之後十個交易日就是結算點。</p>'
+            '<p>結算結果：入選後十個交易日，$AMD 股價 -10.8%，相對 QQQ -6.7% 跑輸，相對 SPY -6.8% 跑輸。這個範例特登選輸的一次，等你給錢之前看清楚篩選不是保證。</p>'
         )
     else:
         body = (
@@ -639,59 +639,59 @@ ZH = {
     'lang': 'zh', 'html_lang': 'zh-Hant', 'canon': SITE + 'zh/weekly/', 'home': '/zh/',
     'zh_current': 'aria-current="page"', 'en_current': '',
     'title': '週報・潛力觀察｜The Crowd Tape',
-    'desc': '星期一電郵有週報，另加最多八隻做多的名字。上週新列入看好，上一次看好之後跑贏 QQQ，也跑贏 SPY。名稱只寫在電郵。每月 USD 5 或每年 USD 50，14 日免費試用。不是投資建議。',
-    'nav_label': '網站', 'lang_label': '語言', 'nav_home': '今日共識', 'nav_weekly': '週報', 'nav_about': '關於', 'nav_privacy': '私隱政策', 'nav_terms': '使用條款', 'nav_tools': '工具', 'nav_support': '支持我們', 'nav_news': '電子報', 'nav_alerts': '共識警報', 'aff_tag': '推廣',
+    'desc': '星期一電郵有週報，另加最多八檔做多的名字。上週新列入看好，上一次看好之後跑贏 QQQ，也跑贏 SPY。名稱只寫在電郵。每月 USD 5 或每年 USD 50，14 日免費試用。不是投資建議。',
+    'nav_label': '網站', 'lang_label': '語言', 'nav_home': '今日共識', 'nav_weekly': '週報', 'nav_about': '關於', 'nav_privacy': '隱私政策', 'nav_terms': '使用條款', 'nav_tools': '工具', 'nav_support': '支持我們', 'nav_news': '電子報', 'nav_alerts': '共識警報', 'aff_tag': '推廣',
     'futu_link': ' · <a href="https://invest.futuhk.com/invite-centre_share?lang=zh-hk&invite_code=MMKAXKFN&inviter=15056112&channel=1287&subchannel=1&global_content=%7B%22promote_content%22%3A%2230%22%2C%22promote_id%22%3A16069%2C%22promote_type%22%3A1%2C%22sub_promote_id%22%3A14%2C%22invite%22%3A15056112%7D" rel="sponsored nofollow noopener" target="_blank" data-tool="futu">富途牛牛 <span class="aff-tag">推廣</span></a>',
     'h1': '週報・潛力觀察',
-    'checkout_ok': '訂閱已完成。下星期一早上開始收到週報，以及最多八隻潛力觀察。',
-    'lead': '今日共識名單免費。付費買星期一簡報、篩選觀察名單、持倉對照、歷史變化同全部已結算成績，星期一電郵另寫簡報，同最多八隻觀察名單。已訂閱可喺下面輸入付款電郵即時睇全部付費內容。納入條件係：上一次共同看好，其後十個交易日同時跑贏 QQQ 同 SPY。呢個係篩選規則，唔係業績承諾。名稱只寫在電郵。',
+    'checkout_ok': '訂閱已完成。下星期一早上開始收到週報，以及最多八檔潛力觀察。',
+    'lead': '今日共識名單免費。付費買星期一簡報、篩選觀察名單、持倉對照、歷史變化與全部已結算成績，星期一電郵另寫簡報，與最多八檔觀察名單。已訂閱可在下面輸入付款電郵即時看全部付費內容。納入條件是：上一次共同看好，其後十個交易日同時跑贏 QQQ 與 SPY。這個是篩選規則，不是業績承諾。名稱只寫在電郵。',
     'get_h': '訂閱後，每星期一你會收到',
-    'get1': '你自己的持倉，最多八隻，對照這一期群眾怎麼講。沒有填的話，週報仍會寄出，只是沒有那封持倉對照。',
-    'get2': '最多八隻做多的名字：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。',
-    'get3': '週報本身：本週一句話、方向最齊同最分裂嘅股票、跟上期變化，連 QQQ／SOX 同重點股價格對照，情緒同股價同向定背離一目了然。',
+    'get1': '你自己的持倉，最多八檔，對照這一期群眾怎麼說。沒有填的話，週報仍會寄出，只是沒有那封持倉對照。',
+    'get2': '最多八檔做多的名字：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。',
+    'get3': '週報本身：本週一句話、方向最一致與最分裂的股票、跟上期變化，連 QQQ／SOX 與重點股價格對照，情緒與股價同向還是背離一目了然。',
     'cta': '訂週報・潛力觀察，每月 USD 5（14 日免費試用，隨時可取消）',
     'annual_cta': '年費訂閱，每年 USD 50（14 日免費試用，隨時可取消）',
-    'pricing_note': '月費 USD 5／年費 USD 50，兩者都有 14 日免費試用：試用期唔收費，試用到期前取消就唔會扣款；之後隨時取消。今日共識免費；付費買歷史變化同已結算成績檔案。',
-    'trust_line': 'Stripe 安全付款・14 日免費試用・試用期唔收費・隨時取消・取消後用到期日',
+    'pricing_note': '月費 USD 5／年費 USD 50，兩者都有 14 日免費試用：試用期不收費，試用到期前取消就不會扣款；之後隨時取消。今日共識免費；付費買歷史變化同已結算成績檔案。',
+    'trust_line': 'Stripe 安全付款・14 日免費試用・試用期不收費・隨時取消・取消後用到期日',
     'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">常見問題</h2>'
-    '<h3>共識係咩？</h3><p>網站追蹤 500 個美股相關帳號，統計佢哋共同看好／看淡邊啲股票。共識係群眾意見統計，唔係買賣訊號。</p>'
+    '<h3>共識是什麼？</h3><p>網站追蹤 500 個美股相關帳號，統計他們共同看好／看淡哪些股票。共識是群眾意見統計，不是買賣訊號。</p>'
     '<h3>幾耐更新一次？</h3><p>網站每 8 小時重建一次，香港時間約 03:00、11:00、19:00 更新。</p>'
-    '<h3>取消點運作？</h3><p>隨時取消，唔使打電話：用 Stripe 付款收據入面嘅管理訂閱連結取消，或者電郵 grokbottimli@gmail.com，寫明你付款時用嘅電郵，要求取消訂閱。取消後用到已付期尾，之後唔再扣款。留意：週報電郵入面嘅退訂連結只係停電郵，唔等於取消訂閱；要停收費，請跟上面步驟做。</p>'
-    '<h3>14 日免費試用點運作？</h3><p>月費同年費都有 14 日免費試用。試用期唔收費；試用到期前取消，就唔會扣款。唔取消嘅話，試用完結後先按所選月費 USD 5 或年費 USD 50 收費，之後隨時可取消。</p>'
-    '<h3>推薦計劃點運作？</h3><p>已訂閱用戶喺本頁輸入訂閱電郵即可拎個人推薦碼。朋友訂閱時輸入該碼，首次付款減 US$5；朋友成功訂閱後，推薦人嘅訂閱自動減 US$5。未有個人碼嘅朋友可用優惠碼 REFERRAL1M，首次付款減 US$5。</p>'
-    '<h3>退款點運作？</h3><p>首次付款後 7 日內唔滿意，電郵 grokbottimli@gmail.com，寫明付款電郵要求退款；我哋人手核實後經 Stripe 原路退回該次付款，並取消訂閱。超過 7 日嘅付款唔設退款，但可隨時取消，取消後用到已付期尾。</p>'
-    '<h3>可以用咩付款方式？</h3><p>付款經 Stripe 處理，接受信用卡同扣賬卡；Apple Pay、Google Pay 同 Link 會按你嘅裝置同瀏覽器喺 Stripe 付款頁自動顯示，唔支援嘅裝置就用卡付款。轉數快暫時唔支援。</p>'
-    '<h3>持倉資料點用？</h3><p>只用嚟寄持倉對照電郵，唔會出售；想刪除可電郵 grokbottimli@gmail.com。</p>'
-    '<h3>係投資建議嗎？</h3><p>唔係。所有內容只供參考，唔構成投資建議，買賣決定同風險由你自己承擔。</p></section>',
-    'cmp_h': '免費同付費有咩分別',
+    '<h3>取消如何運作？</h3><p>隨時取消，不必打電話：用 Stripe 付款收據裡面的管理訂閱連結取消，或者電郵 grokbottimli@gmail.com，寫明你付款時用的電郵，要求取消訂閱。取消後用到已付期尾，之後不再扣款。留意：週報電郵裡面的退訂連結只是停電郵，不等於取消訂閱；要停收費，請跟上面步驟做。</p>'
+    '<h3>14 日免費試用如何運作？</h3><p>月費與年費都有 14 日免費試用。試用期不收費；試用到期前取消，就不會扣款。不取消的話，試用完結後先按所選月費 USD 5 或年費 USD 50 收費，之後隨時可取消。</p>'
+    '<h3>推薦計劃如何運作？</h3><p>已訂閱用戶在本頁輸入訂閱電郵即可取得個人推薦碼。朋友訂閱時輸入該碼，首次付款減 US$5；朋友成功訂閱後，推薦人的訂閱自動減 US$5。未有個人碼的朋友可用優惠碼 REFERRAL1M，首次付款減 US$5。</p>'
+    '<h3>退款如何運作？</h3><p>首次付款後 7 日內不滿意，電郵 grokbottimli@gmail.com，寫明付款電郵要求退款；我們人手核實後經 Stripe 原路退回該次付款，並取消訂閱。超過 7 日的付款不設退款，但可隨時取消，取消後用到已付期尾。</p>'
+    '<h3>可以用什麼付款方式？</h3><p>付款經 Stripe 處理，接受信用卡與扣賬卡；Apple Pay、Google Pay 同 Link 會按你的裝置與瀏覽器在 Stripe 付款頁自動顯示，不支援的裝置就用卡付款。轉數快暫時不支援。</p>'
+    '<h3>持倉資料如何使用？</h3><p>只用來寄持倉對照電郵，不會出售；想刪除可電郵 grokbottimli@gmail.com。</p>'
+    '<h3>這是投資建議嗎？</h3><p>不是。所有內容只供參考，不構成投資建議，買賣決定與風險由你自己承擔。</p></section>',
+    'cmp_h': '免費同付費有什麼分別',
     'cmp_free_h': '免費', 'cmp_paid_h': '付費（每月 USD 5：歷史同成績檔案）',
     'cmp_r1': '今日共同看好／看淡名單', 'cmp_r1f': '✓', 'cmp_r1p': '✓',
     'cmp_r2': '歷史共識變化、連續入榜同已結算成績檔案', 'cmp_r2f': '—', 'cmp_r2p': '✓',
-    'cmp_r3': '最多八隻經篩選觀察名單（名稱只寫在電郵）', 'cmp_r3f': '—', 'cmp_r3p': '✓',
-    'cmp_r4': '你自己持倉逐隻對照群眾點講', 'cmp_r4f': '—', 'cmp_r4p': '✓（填咗持倉先有）',
-    'explain_h': '點解原始共識跑輸，仲要篩選？',
-    'explain_p': '老實講：首頁公開嘅原始共同看好已結算成績，平均相對 QQQ 約 -2.6%、勝率約 41%（以首頁最新數字為準）。即係「多人一齊看好」本身唔係買入理由，免費名單係俾你睇群眾講緊咩，唔係叫你跟。付費週報做多一步篩選：只揀上一次共同看好、其後十個交易日同時跑贏 QQQ 同 SPY、而且今期新列入嘅名，再對照你嘅持倉。篩選唔保證之後跑贏，上面已結算樣本就示範過跑輸嘅情況；我哋公開成績，係等你俾錢之前自己判斷值唔值。',
+    'cmp_r3': '最多八檔經篩選觀察名單（名稱只寫在電郵）', 'cmp_r3f': '—', 'cmp_r3p': '✓',
+    'cmp_r4': '你自己持倉逐檔對照群眾怎麼說', 'cmp_r4f': '—', 'cmp_r4p': '✓（填寫持倉後才有）',
+    'explain_h': '為什麼原始共識跑輸，還要篩選？',
+    'explain_p': '坦白說：首頁公開的原始共同看好已結算成績，平均相對 QQQ 約 -2.6%、勝率約 41%（以首頁最新數字為準）。即是「多人一齊看好」本身不是買入理由，免費名單是給你看群眾在說什麼，不是叫你跟。付費週報做多一步篩選：只選上一次共同看好、其後十個交易日同時跑贏 QQQ 與 SPY、而且本期新列入的名，再對照你的持倉。篩選不保證之後跑贏，上面已結算樣本就示範過跑輸的情況；我們公開成績，是等你給錢之前自己判斷值不值得。',
     'form_lang': 'zh',
-    'news_label': '免費睇群眾好淡 · 開市前盤勢訊號',
+    'news_label': '免費看群眾好淡 · 開市前盤勢訊號',
     'news_btn': '電郵領取',
-    'news_note': '免費 · 唔會 spam · 隨時取消',
-    'form_lead': '請用付款時的電郵，填最多八隻持倉。填了的話，星期一另寄一封，只寫這八隻。沒填的話，週報仍會寄出。持倉資料只用來寄這封對照電郵，不會出售；想刪除的話，電郵 grokbottimli@gmail.com 聯絡我們即可。',
-    'email_label': '付款電郵', 'hold_label': '持倉，最多八隻', 'save_btn': '儲存持倉',
-    'saved': '已儲存。下星期一另有一封寫這八隻。週報仍會寄出。',
+    'news_note': '免費 · 不會寄垃圾郵件 · 隨時取消',
+    'form_lead': '請用付款時的電郵，填最多八檔持倉。填了的話，星期一另寄一封，只寫這八檔。沒填的話，週報仍會寄出。持倉資料只用來寄這封對照電郵，不會出售；想刪除的話，電郵 grokbottimli@gmail.com 聯絡我們即可。',
+    'email_label': '付款電郵', 'hold_label': '持倉，最多八檔', 'save_btn': '儲存持倉',
+    'saved': '已儲存。下星期一另有一封寫這八檔。週報仍會寄出。',
     'save_fail': '未能儲存。請用付款同一個電郵再試一次。',
     'save_later': '未能儲存。請稍後再試。',
     'includes': '追蹤 {{accounts}} 個帳號。週報和潛力觀察是同一次訂閱，不是另買一份。電郵不叫人買，也不叫人賣。',
     'inc1': '上一期沒有出現的名稱，不會寫成上一期是零',
-    'inc2': '成績逐隻同 QQQ／SPY 對照，贏輸照列',
+    'inc2': '成績逐檔同 QQQ／SPY 對照，贏輸照列',
     'inc3': '下一期只追問這一期寫過的名稱',
     'inc4': '潛力觀察不是保證再升。條件只是上一次做多之後跑贏 QQQ 和 SPY，而且這一期才新列入',
-    'fit': '適合已經持有美股、想每星期知道群眾在講什麼、又不想自己逐隻核對的人。下星期一早上開始寄出。',
+    'fit': '適合已經持有美股、想每星期知道群眾在說什麼、又不想自己逐檔核對的人。下星期一早上開始寄出。',
     'disclaimer': '免責：內容只供參考，不構成投資建議。投資涉及風險，包括可能損失本金。',
     'aff_title': '聯盟推廣連結聲明',
     'aff_body': '本站部分連結屬聯盟推廣連結。你經由連結註冊或購買，我們可能獲得佣金，你無需多付。佣金不會影響好淡統計。本站內容不構成投資建議。',
     'back': '返回首頁',
-    'sample_h': '潛力觀察，最多八隻',
-    'sample_p': '這八隻都是做多。上週才被寫成共同看好；上一次看好之後，十個交易日跑贏了 QQQ，也跑贏了 SPY。星期一用來看看這段升勢還在不在，再對照你自己的持倉。名稱只寫在電郵，不列在這一頁。',
+    'sample_h': '潛力觀察，最多八檔',
+    'sample_p': '這八檔都是做多。上週才被寫成共同看好；上一次看好之後，十個交易日跑贏了 QQQ，也跑贏了 SPY。星期一用來看看這段升勢還在不在，再對照你自己的持倉。名稱只寫在電郵，不列在這一頁。',
     'sample_side': '共同看好',
     'sample_meta': '上一次做多，十個交易日跑贏 QQQ 和 SPY。這一期新列入。',
     'no_hist': '共識紀錄暫時讀不到。',
@@ -704,57 +704,57 @@ ZH = {
     'summary_col_both': '同時跑贏兩個指數',
     'summary_n': '{n} 次',
     'summary_avg': '平均 {v}',
-    'summary_note': '列入唔等於下次會再升。完整規則同細則見每週頁。',
+    'summary_note': '列入不等於下次會再升。完整規則與細則見每週頁。',
     'sample_label': '此為已結算樣本，不是當時電郵原文，不是投資建議。電郵不叫人買，也不叫人賣。',
-    'settled_p': '以下是最近一個已滿十個交易日的星期，共 {n} 次列入。相對 QQQ 平均 {avg}，相對 SPY 平均 {spy}。當中 {hit} 同時跑贏兩個指數。免費只顯示最多人看好同最多人看淡合共最多 2 隻，其餘連同簡報、篩選名單、持倉對照同歷史變化係付費內容，已訂閱輸入付款電郵即可睇全部。看淡若顯示跑贏，是指那次看淡之後股價弱過指數，不是股價上升。不是投資建議。',
+    'settled_p': '以下是最近一個已滿十個交易日的星期，共 {n} 次列入。相對 QQQ 平均 {avg}，相對 SPY 平均 {spy}。當中 {hit} 同時跑贏兩個指數。免費只顯示最多人看好與最多人看淡合共最多 2 檔，其餘連同簡報、篩選名單、持倉對照與歷史變化是付費內容，已訂閱輸入付款電郵即可看全部。看淡若顯示跑贏，是指那次看淡之後股價弱過指數，不是股價上升。不是投資建議。',
     'acc_bull': '{n} 個帳號看好', 'acc_bear': '{n} 個帳號看淡',
-    'settled_paywall': '其餘 {n} 隻已結算成績係付費內容。', 'settled_paywall_cta': '每月 USD 5 睇完整歷史同成績檔案',
+    'settled_paywall': '其餘 {n} 檔已結算成績是付費內容。', 'settled_paywall_cta': '每月 USD 5 看完整歷史與成績檔案',
     'bull': '共同看好', 'bear': '共同看淡', 'split': '分歧',
     'price': '股價', 'vs_qqq': '相對 QQQ', 'vs_spy': '相對 SPY', 'beat': '跑贏', 'miss': '跑輸', 'flat': '持平', 'unchecked': '未核',
     'no_settled': '暫時沒有已結算的星期。',
-    'week_h': '今個星期',
-    'week_p': '<p>截至 {today}，本週新列入<span class="wk-up">共同看好</span> {bulls} 隻、<span class="wk-dn">共同看淡</span> {bears} 隻。其中討論較集中的有 {focus} 隻。名稱只寫在星期一電郵，這不是即將爆發的名單。不是投資建議。</p>',
+    'week_h': '這個星期',
+    'week_p': '<p>截至 {today}，本週新列入<span class="wk-up">共同看好</span> {bulls} 檔、<span class="wk-dn">共同看淡</span> {bears} 檔。其中討論較集中的有 {focus} 檔。名稱只寫在星期一電郵，這不是即將爆發的名單。不是投資建議。</p>',
     'anchor_holdings': '持倉對照預覽', 'anchor_sample': '免費完整範例週報', 'anchor_archive': '已結算存檔',
-    'trust_block': '<section class="wk-get" id="before-you-pay"><h2>俾錢之前，先睇證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：過去幾期列入嘅股票之後跑贏定跑輸 QQQ／SPY，贏同輸都照列，累積週數、列入次數同同時跑贏兩個指數嘅比例都寫明。</li><li><a href="#settled-sample">試閱一期完整範例週報</a>：免費睇晒成期點寫，包括一隻入選之後跑輸嘅結算。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八隻你嘅持倉，逐隻睇群眾共同看好、共同看淡定分歧，同上星期比有咩變化。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫喺下面常見問題，唔使打電話。</li></ul><p>數據來源：追蹤 500 個美股相關帳號；每期只計嗰星期有發帖嘅帳號，所以每期帳號數會變。「共同看好／看淡」即係至少兩個帳號同一方向、零個反對。呢個係共識統計，唔係投資建議，唔叫人買賣。每月 USD 5，約每日 USD 0.17，付款由 Stripe 處理。</p></section>',
-    'cmp_extra_rows': '<tr><td>公開成績紀錄同完整範例週報</td><td>✓（總數同範例）</td><td>✓（逐隻全部）</td></tr><tr><td>價格對照：情緒同股價同向定背離、引文連原帖連結</td><td>—</td><td>✓</td></tr><tr><td>下週觀察門檻同財報日子，下期對照有冇應驗</td><td>—</td><td>✓</td></tr>',
-    'preview_h': '你嘅持倉，逐隻對照群眾點講', 'preview_label': '範例持倉',
-    'preview_p': '呢個先係週報最值錢嘅部分：你填最多八隻自己嘅持倉，星期一另寄一封，逐隻講今期群眾係共同看好、共同看淡定分歧，上次同類已結算又點。以下用 NVDA 同 AAPL 做範例持倉，方向係 {date} 共識紀錄，唔代表佢哋喺付費名單入面。',
-    'preview_none': '今期未列入共同看好／看淡',
-    'preview_prior': '上次共同看好已結算（{date} 訊號，十個交易日）：相對 QQQ {qqq}，相對 SPY {spy}。星期一封信會講明你嘅持倉今期有冇新列入，冇就照直寫冇。',
-    'preview_no_prior': '上次共同看好未有已結算紀錄，星期一封信會照直寫明。',
-    'preview_note': '私隱：持倉資料只用來寄呢封對照電郵，不會出售；想刪除，電郵 grokbottimli@gmail.com 即可。填持倉嘅表格喺下面，唔填週報照寄。',
+    'trust_block': '<section class="wk-get" id="before-you-pay"><h2>付費之前，先看證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：過去幾期列入的股票之後跑贏還是跑輸 QQQ／SPY，贏與輸都照列，累積週數、列入次數與同時跑贏兩個指數的比例都寫明。</li><li><a href="#settled-sample">試閱一期完整範例週報</a>：免費看完整期如何撰寫，包括一檔入選之後跑輸的結算。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八檔你的持倉，逐檔看群眾共同看好、共同看淡還是分歧，與上星期比有什麼變化。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫在下面常見問題，不必打電話。</li></ul><p>數據來源：追蹤 500 個美股相關帳號；每期只計那星期有發帖的帳號，所以每期帳號數會變。「共同看好／看淡」即是至少兩個帳號同一方向、零個反對。這個是共識統計，不是投資建議，不叫人買賣。每月 USD 5，約每日 USD 0.17，付款由 Stripe 處理。</p></section>',
+    'cmp_extra_rows': '<tr><td>公開成績紀錄與完整範例週報</td><td>✓（總數同範例）</td><td>✓（逐檔全部）</td></tr><tr><td>價格對照：情緒與股價同向還是背離、引文連原帖連結</td><td>—</td><td>✓</td></tr><tr><td>下週觀察門檻與財報日子，下期對照有沒有應驗</td><td>—</td><td>✓</td></tr>',
+    'preview_h': '你的持倉，逐檔對照群眾怎麼說', 'preview_label': '範例持倉',
+    'preview_p': '這個才是週報最值錢的部分：你填最多八檔自己的持倉，星期一另寄一封，逐檔說明本期群眾是共同看好、共同看淡還是分歧，上次同類已結算又如何。以下用 NVDA 與 AAPL 做範例持倉，方向是 {date} 共識紀錄，不代表他們在付費名單裡面。',
+    'preview_none': '本期未列入共同看好／看淡',
+    'preview_prior': '上次共同看好已結算（{date} 訊號，十個交易日）：相對 QQQ {qqq}，相對 SPY {spy}。星期一的郵件會講明你的持倉本期有沒有新列入，沒有就照直寫沒有。',
+    'preview_no_prior': '上次共同看好未有已結算紀錄，星期一的郵件會照直寫明。',
+    'preview_note': '隱私：持倉資料只用來寄這封對照郵件，不會出售；想刪除，電郵 grokbottimli@gmail.com 即可。填持倉的表格在下面，不填週報照寄。',
     'archive_h': '長期已結算存檔（付費篩選規則）',
-    'archive_p': '以下每一週都用返星期一電郵同一條篩選規則重算：上週新列入共同看好、最多八隻，而且上一次共同看好其後十個交易日同時跑贏 QQQ 同 SPY；入選後十個交易日結算。只列全部入選名都已結算嘅星期，只出總數唔出名，未結算同今期嘅名唔會喺度出現。數據截至 {asof}，係按現有數據檔重算，唔係當時電郵原文。原始數據：<a href="/data/followthrough.json">followthrough.json</a>、<a href="/data/consensus-history.json">consensus-history.json</a>；過往期數見<a href="/zh/newsletter/">電子報存檔</a>。',
+    'archive_p': '以下每一週都用返星期一電郵同一條篩選規則重算：上週新列入共同看好、最多八檔，而且上一次共同看好其後十個交易日同時跑贏 QQQ 與 SPY；入選後十個交易日結算。只列全部入選名都已結算的星期，只出總數不出名，未結算同本期的名不會在度出現。數據截至 {asof}，是按現有數據檔重算，不是當時電郵原文。原始數據：<a href="/data/followthrough.json">followthrough.json</a>、<a href="/data/consensus-history.json">consensus-history.json</a>；過往期數見<a href="/zh/newsletter/">電子報存檔</a>。',
     'archive_total': '合共 {weeks} 週、{n} 次列入：相對 QQQ 平均 {qqq}，相對 SPY 平均 {spy}，當中 {both} 同時跑贏兩個指數。',
-    'archive_note': '老實講樣本仲好細：只有幾週、每週最多八次列入，早期週追蹤帳號數同而家唔同（例如範例嗰期由 84 個增至 239 個），唔好將幾週數字當長期勝率。重算用現有數據檔：入選當時上一次紀錄未必已經結算，而家重算會用返結算後嘅數字，所以同當時電郵實際名單可能有出入。篩選唔保證之後跑贏，範例週報入面就有成週跑輸嘅紀錄。不是投資建議。',
-    'paid_h': '付費內容（已訂閱即時睇全部）',
-    'paid_intro': '每月 USD 5 或每年 USD 50，兩者都有 14 日免費試用（試用期唔收費，到期前取消唔扣款）。星期一早上 09:00（香港時間）寄送週報電郵，已訂閱亦可即時喺呢度睇全部。付費版包括：<br>• 價格對照：QQQ／SOX 同重點股本週升跌，情緒同股價同向定背離<br>• 成績逐隻：上期列入股票逐隻回報，跑贏定跑輸 QQQ／SPY，連全部已結算成績同帳號數<br>• 潛力觀察名單：最多八隻，附上次跑贏幅度<br>• 持倉對照：你最多八隻持倉嘅好淡比例同變化<br>• 引文連原帖連結：博主點講，撳入去睇原文<br>• 下週觀察門檻：財報日同情緒轉變標準，下期對照有冇應驗<br>輸入付款電郵驗證訂閱後顯示。',
-    'paid_hold_label': '你嘅持倉，最多八隻（可留空，會用返之前儲存嘅）',
+    'archive_note': '坦白說樣本還很小：只有幾週、每週最多八次列入，早期週追蹤帳號數同現在不同（例如範例那期由 84 個增至 239 個），不好將幾週數字當長期勝率。重算用現有數據檔：入選當時上一次紀錄未必已經結算，現在重算會用返結算後的數字，所以同當時電郵實際名單可能有出入。篩選不保證之後跑贏，範例週報裡面就有成週跑輸的紀錄。不是投資建議。',
+    'paid_h': '付費內容（已訂閱即時看全部）',
+    'paid_intro': '每月 USD 5 或每年 USD 50，兩者都有 14 日免費試用（試用期不收費，到期前取消不扣款）。星期一早上 09:00（香港時間）寄送週報電郵，已訂閱亦可即時在這裡看全部。付費版包括：<br>• 價格對照：QQQ／SOX 與重點股本週升跌，情緒與股價同向還是背離<br>• 成績逐檔：上期列入股票逐檔回報，跑贏還是跑輸 QQQ／SPY，連全部已結算成績與帳號數<br>• 潛力觀察名單：最多八檔，附上次跑贏幅度<br>• 持倉對照：你最多八檔持倉的好淡比例與變化<br>• 引文連原帖連結：博主怎麼說，點進去看原文<br>• 下週觀察門檻：財報日與情緒轉變標準，下期對照有沒有應驗<br>輸入付款電郵驗證訂閱後顯示。',
+    'paid_hold_label': '你的持倉，最多八檔（可留空，會用返之前儲存的）',
     'paid_hold_ph': '輸入代號，逗號分隔',
-    'paid_btn': '驗證電郵，睇全部付費內容',
-    'paid_loading': '驗證緊訂閱同生成內容…',
-    'paid_denied': '呢個電郵未有有效訂閱。請用付款時嘅電郵，或每月 USD 5 訂閱後再試。',
+    'paid_btn': '驗證電郵，看全部付費內容',
+    'paid_loading': '正在驗證訂閱並生成內容…',
+    'paid_denied': '這個電郵未有有效訂閱。請用付款時的電郵，或每月 USD 5 訂閱後再試。',
     'paid_error': '暫時未能載入付費內容，請稍後再試。',
     'paid_brief_h': '星期一簡報（自動生成）',
     'paid_watch_h': '篩選觀察名單・潛力觀察',
     'paid_hold_h': '持倉對照',
     'paid_hist_h': '歷史變化（最近 14 個共識日）',
-    'paid_settled_h': '全部已結算成績（共 {n} 隻）',
+    'paid_settled_h': '全部已結算成績（共 {n} 檔）',
     'paid_asof': '數據截至 {date}',
-    'paid_new_week': '本週至今新列入：共同看好 {bull} 隻、共同看淡 {bear} 隻。',
-    'paid_most_bull': '方向最齊・看好',
-    'paid_most_bear': '方向最齊・看淡',
+    'paid_new_week': '本週至今新列入：共同看好 {bull} 檔、共同看淡 {bear} 檔。',
+    'paid_most_bull': '方向最一致・看好',
+    'paid_most_bear': '方向最一致・看淡',
     'paid_most_divided': '意見最分裂',
-    'paid_counts_na': '帳號數暫時未核，唔報方向最齊。',
+    'paid_counts_na': '帳號數暫時未核，不報方向最一致。',
     'paid_vs_weekago': '同 {date} 比較：',
     'paid_added': '新入',
     'paid_dropped': '跌出',
-    'paid_watch_rule': '規則：本週至今新列入共同看好，而且上一次共同看好其後十個交易日同時跑贏 QQQ 同 SPY，最多八隻。用來對照持倉，不是買入名單。',
-    'paid_watch_empty': '本週至今未有符合篩選規則嘅名稱，今次不列。',
+    'paid_watch_rule': '規則：本週至今新列入共同看好，而且上一次共同看好其後十個交易日同時跑贏 QQQ 與 SPY，最多八檔。用來對照持倉，不是買入名單。',
+    'paid_watch_empty': '本週至今未有符合篩選規則的名稱，這次不列。',
     'paid_listed': '{date} 新列入',
     'paid_prev': '上次共同看好（{date} 訊號）十個交易日',
-    'paid_hold_empty': '未填持倉。喺上面填最多八隻，再撳驗證，就會逐隻對照。',
-    'paid_status_none': '今期未列入共同看好／看淡／分歧',
+    'paid_hold_empty': '未填持倉。在上面填最多八檔，再點驗證，就會逐檔對照。',
+    'paid_status_none': '本期未列入共同看好／看淡／分歧',
     'paid_newly': '本週 {date} 新列入',
     'paid_not_newly': '本週未有新列入',
     'paid_days14': '最近 14 個共識日：看好 {bull} 日、看淡 {bear} 日',
@@ -765,14 +765,14 @@ ZH = {
     'paid_repeat_bear': '重複入榜・共同看淡（日數）',
     'paid_streak': '連續 {n} 日',
     'paid_settled_summary': '最近已結算一週共 {n} 次列入，相對 QQQ 平均 {qqq}，相對 SPY 平均 {spy}，當中 {hit} 同時跑贏兩個指數。',
-    'paid_note': '內容由系統按最新數據自動生成，唔係投資建議，電郵同呢度都唔叫人買賣。',
+    'paid_note': '內容由系統按最新數據自動生成，不是投資建議，電郵同這度都不叫人買賣。',
     'referral_h': '推薦朋友，兩個都減 US$5',
-    'referral_p': '已訂閱嘅朋友：喺下面輸入你訂閱用嘅電郵，拎你嘅個人推薦碼。朋友訂閱時輸入你嘅碼，首次付款減 US$5；朋友成功訂閱後，你嘅訂閱會自動減 US$5，唔使另外申請。未有個人碼嘅朋友，訂閱時亦可輸入優惠碼 REFERRAL1M，首次付款減 US$5。',
+    'referral_p': '已訂閱的朋友：在下面輸入你訂閱用的電郵，取得你的個人推薦碼。朋友訂閱時輸入你的碼，首次付款減 US$5；朋友成功訂閱後，你的訂閱會自動減 US$5，不必另外申請。未有個人碼的朋友，訂閱時亦可輸入優惠碼 REFERRAL1M，首次付款減 US$5。',
     'referral_email_label': '訂閱電郵',
-    'referral_btn': '拎我嘅個人推薦碼',
-    'referral_loading': '生成緊你嘅個人推薦碼…',
-    'referral_fail': '暫時拎唔到個人推薦碼。請確認電郵係訂閱時用嗰個，再試一次；如果仍然唔得，電郵 grokbottimli@gmail.com 我哋幫你跟進。',
-    'referral_code_label': '你嘅個人推薦碼：',
+    'referral_btn': '取得我的個人推薦碼',
+    'referral_loading': '正在生成你的個人推薦碼…',
+    'referral_fail': '暫時無法取得個人推薦碼。請確認電郵是訂閱時用那個，再試一次；如果仍然不得，電郵 grokbottimli@gmail.com 我們幫你跟進。',
+    'referral_code_label': '你的個人推薦碼：',
     'count': '{n} 個帳號',
 }
 
@@ -1010,7 +1010,7 @@ def sitemap():
 
 def check(html, root_html, en_html, accounts):
     if '畎' in html or '畎' in en_html:
-        raise SystemExit('weekly page still has 畎; use 畀')
+        raise SystemExit('weekly page still has 畎; use 給')
     for doc in (html, en_html):
         if doc.count('<h1') != 1:
             raise SystemExit('weekly page must have one h1')
@@ -1062,7 +1062,7 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('what you get must sit above the subscribe button')
     if '14 日免費試用' not in html or '14-day free trial' not in en_html:
         raise SystemExit('weekly page must state the 14-day free trial')
-    if '試用期唔收費' not in html or 'no charge during the trial' not in en_html.lower():
+    if '試用期不收費' not in html or 'no charge during the trial' not in en_html.lower():
         raise SystemExit('weekly page must state the trial is not charged')
     if '你會收到' not in html or 'What you get' not in en_html:
         raise SystemExit('weekly page must say what the subscriber gets')
@@ -1072,17 +1072,17 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('do not put the subscribe button inside a stock row')
     if '今日共識名單免費' not in html or "Today's consensus list is free" not in en_html:
         raise SystemExit('weekly lead must use the approved hero copy')
-    if '唔係業績承諾' not in html or 'not a performance promise' not in en_html:
+    if '不是業績承諾' not in html or 'not a performance promise' not in en_html:
         raise SystemExit('weekly lead must say the rule is not a performance promise')
     if '已結算成績（最近一週）' not in html or 'Settled results (latest week)' not in en_html:
         raise SystemExit('weekly page missing settled summary title')
-    if '列入唔等於下次會再升' not in html or 'does not mean it will rise next time' not in en_html:
+    if '列入不等於下次會再升' not in html or 'does not mean it will rise next time' not in en_html:
         raise SystemExit('weekly page missing settled summary footnote')
     if '週報・潛力觀察（已結算樣本）' not in html or 'Weekly brief and names to watch (settled sample)' not in en_html:
         raise SystemExit('weekly page missing settled sample')
     if '不是當時電郵原文' not in html or 'not the original email' not in en_html:
         raise SystemExit('settled sample must be labeled as not the original email')
-    if '唔用嚟報勝率' not in html or 'not used as a win rate' not in en_html:
+    if '不用來報勝率' not in html or 'not used as a win rate' not in en_html:
         raise SystemExit('settled sample must not use crowd direction as a win rate')
     if html.find('class="wk-summary"') < html.find('class="lead-cta"'):
         raise SystemExit('settled summary must sit under the subscribe button')
@@ -1104,9 +1104,9 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('holdings preview must be labelled as example holdings')
     if '不會出售' not in html or 'never sold' not in en_html:
         raise SystemExit('holdings privacy note missing')
-    if '範例：一隻點入選、點結算' not in html or 'Sample: how one name got in' not in en_html:
+    if '範例：一檔如何入選、如何結算' not in html or 'Sample: how one name got in' not in en_html:
         raise SystemExit('worked sample example missing')
-    if '冇目標價、冇止蝕位' not in html or 'no price target and no stop-loss' not in en_html:
+    if '沒有目標價、沒有止蝕位' not in html or 'no price target and no stop-loss' not in en_html:
         raise SystemExit('worked example must say there is no target or stop-loss')
     if REDIRECT not in root_html:
         raise SystemExit('root weekly redirect missing')

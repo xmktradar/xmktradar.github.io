@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>免費共識警報｜The Crowd Tape</title>
-<meta name="description" content="揀最多 3 隻你關注嘅美股，登記共識警報。警報電郵逐步開通中，開通後按你揀嘅股票通知你；登記同時收到免費電子報。">
+<meta name="description" content="選最多 3 檔你關注的美股，登記共識警報。警報電郵逐步開通中，開通後按你選的股票通知你；登記同時收到免費電子報。">
 <link rel="canonical" href="https://thecrowdtape.com/zh/alerts/">
 <link rel="alternate" hreflang="zh-Hant" href="https://thecrowdtape.com/zh/alerts/">
 <link rel="alternate" hreflang="en" href="https://thecrowdtape.com/en/alerts/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Crowd Tape">
 <meta property="og:title" content="免費共識警報｜The Crowd Tape">
-<meta property="og:description" content="揀最多 3 隻你關注嘅美股，登記共識警報。警報電郵逐步開通中，開通後按你揀嘅股票通知你；登記同時收到免費電子報。">
+<meta property="og:description" content="選最多 3 檔你關注的美股，登記共識警報。警報電郵逐步開通中，開通後按你選的股票通知你；登記同時收到免費電子報。">
 <meta property="og:url" content="https://thecrowdtape.com/zh/alerts/">
 <meta property="og:image" content="https://thecrowdtape.com/og/latest.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -36,11 +36,11 @@ small,.ct-news-msg,.ct-tickers-hint{flex:1 0 100%;color:#666;margin:0}
 <a href="/zh/">今日共識</a><a href="/zh/weekly/">週報</a><a href="/zh/tools/">工具</a><a href="/en/alerts/" hreflang="en">EN</a>
 </nav>
 <h1>免費共識警報</h1>
-<p>我哋追蹤 500 個美股帳號。揀最多 3 隻你持有或者關注嘅股票登記：警報電郵逐步開通中，開通後，當佢哋出現共同看好／看淡（至少 2 個帳號同方向、零反對）或者共識反轉，會電郵通知你。登記同時會收到免費電子報，隨時退訂。數字行先，唔俾買賣建議。</p>
+<p>我們追蹤 500 個美股帳號。選最多 3 檔你持有或者關注的股票登記：警報電郵逐步開通中，開通後，當他們出現共同看好／看淡（至少 2 個帳號同方向、零反對）或者共識反轉，會電郵通知你。登記同時會收到免費電子報，隨時退訂。數字行先，不給買賣建議。</p>
 <form class="ct-news" id="ct-alerts" data-lang="zh" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
-  <label class="ct-news-t" for="ct-alert-email">免費登記警報（最多 3 隻股）</label>
+  <label class="ct-news-t" for="ct-alert-email">免費登記警報（最多 3 檔股）</label>
   <input id="ct-alert-email" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
-  <input id="ct-alert-tickers" type="text" name="tickers" required maxlength="32" placeholder="例如 NVDA, MU, AVGO" aria-label="股票代號，最多 3 隻" autocomplete="off" autocapitalize="characters">
+  <input id="ct-alert-tickers" type="text" name="tickers" required maxlength="32" placeholder="例如 NVDA, MU, AVGO" aria-label="股票代號，最多 3 檔" autocomplete="off" autocapitalize="characters">
   <p class="ct-tickers-hint" role="status" hidden></p>
   <input type="hidden" name="lang" value="zh">
   <input type="hidden" name="src" value="alerts">
@@ -55,7 +55,7 @@ small,.ct-news-msg,.ct-tickers-hint{flex:1 0 100%;color:#666;margin:0}
 </main>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>(function(){
-var ok='已收到登記（{tickers}）。警報開通後會寄到你電郵；期間先收到免費電子報，隨時退訂。',bad='未能登記，請檢查電郵同股票代號再試。',cap='請完成驗證後再試。',too='最多揀 3 隻股票。',invalid='代號格式唔啱：用英文代號，例如 NVDA, MU。',hint='會登記：{tickers}';
+var ok='已收到登記（{tickers}）。警報開通後會寄到你電郵；期間先收到免費電子報，隨時退訂。',bad='未能登記，請檢查電郵與股票代號再試。',cap='請完成驗證後再試。',too='最多選 3 檔股票。',invalid='代號格式不正確：用英文代號，例如 NVDA, MU。',hint='會登記：{tickers}';
 var f=document.getElementById('ct-alerts'),inp=document.getElementById('ct-alert-tickers'),
     msg=f.querySelector('.ct-news-msg'),hintEl=f.querySelector('.ct-tickers-hint');
 function norm(v){var seen={},out=[];

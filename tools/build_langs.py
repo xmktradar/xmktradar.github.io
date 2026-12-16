@@ -421,7 +421,7 @@ def swap_data(d, lang, fixed):
             if m:
                 localized.append(f'Unanalyzed: {m.group(1)} new posts waiting for Grok analysis')
                 continue
-            m = re.match(r'攞帖失敗[:：]\s*(.+)', s)
+            m = re.match(r'取得帖失敗[:：]\s*(.+)', s)
             if m:
                 localized.append('Fetch failed: ' + m.group(1))
                 continue
