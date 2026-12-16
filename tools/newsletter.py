@@ -418,14 +418,26 @@ def issue_page(issue, text, stocks, disclaimer, ui):
     )
 
 
-def issues_html(rows):
+def display_title(row, lang):
+    title = row.get('title') or ''
+    if lang == 'zh':
+        title = re.sub(r'Weekly digest #(\d+)', r'每週摘要 #\1', title)
+    return title
+
+
+def issues_html(rows, lang='en'):
     items = []
-    for row in rows:
+    noted = False
+    ordered = list(rows)
+    for row in ordered:
+        if lang == 'zh' and not noted and str(row.get('from') or '') >= '2026-10-26':
+            items.append('<li class="gap">10月19日至25日該期沒有存檔。</li>')
+            noted = True
         href = f'/newsletter/{row["slug"]}/'
         items.append(
             '<li><a href="{href}"><span class="t">{title}</span>'
             '<span class="dates">{dates}</span></a></li>'.format(
-                href=esc(href), title=esc(row['title']), dates=esc(row['dates'])))
+                href=esc(href), title=esc(display_title(row, lang)), dates=esc(row['dates'])))
     return '<ul class="issues">' + ''.join(items) + '</ul>'
 
 
@@ -526,12 +538,11 @@ def main():
         print(f'{row["slug"]}: linked {", ".join(linked) or "—"}; no stock page for {", ".join(missed) or "—"}')
         built.append(row['slug'])
     template = open(os.path.join(ROOT, 'tools', 'newsletter.html'), encoding='utf-8').read()
-    listing = issues_html(rows)
-    zh = page(template, 'zh', listing, zh_disc)
+    zh = page(template, 'zh', issues_html(rows, 'zh'), zh_disc)
     write('newsletter/index.html', with_root_redirect(zh, 'newsletter'))
     write('zh/newsletter/index.html', zh)
     for lang in ('en',):
-        html_s = page(template, lang, listing, disclaimer_for(lang, zh_disc))
+        html_s = page(template, lang, issues_html(rows, lang), disclaimer_for(lang, zh_disc))
         body = re.sub(r'<nav class="lang".*?</nav>', '', html_s, flags=re.S)
         left = HAN.findall(body)
         if left:

@@ -23,6 +23,7 @@ ANNUAL_PAYMENT_LINK = 'https://buy.stripe.com/3cI5kD3PWgFCb1m97L2cg03'
 REFERRAL_API = 'https://crowdtape-newsletter.vercel.app/api/referral'
 PAID_API = 'https://crowdtape-newsletter.vercel.app/api/paid'
 HOLDINGS_API = 'https://crowdtape-newsletter.vercel.app/api/holdings'
+PORTAL = 'https://billing.stripe.com/p/login/aFabJ1cmsexu1qMgAd2cg00'
 REDIRECT = '<script>(function(){location.replace("/zh/weekly/"+location.search+location.hash)})();</script>'
 DASH = re.compile(r'<script type="application/json" id="dash-data">(.*?)</script>', re.S)
 # Placeholder copy and lookalikes that must not return. A billing-portal id can
@@ -37,7 +38,6 @@ FORBIDDEN = (
     'aria-disabled',
     'donate.stripe.com',
     'tip-usd-5',
-    'billing.stripe.com',
     'invoice.stripe.com',
     'paypal.com',
     'application/ld+json',
@@ -72,18 +72,14 @@ def pct(value):
 
 
 def sample_html(t):
-    """Eight redacted slots. No tickers and no numbers from the public scorecard."""
-    parts = [
-        f'<h2>{t["sample_h"]}</h2>',
-        f'<p>{t["sample_p"]}</p>',
-    ]
-    for n in range(1, 9):
-        parts.append(
-            f'<div class="wk-row"><span class="wk-t">{n}. $____</span>'
-            f'<span class="wk-side">{t["sample_side"]}</span>'
-            f'<span class="wk-meta">{t["sample_meta"]}</span></div>'
-        )
-    return ''.join(parts)
+    """Locked note. Current names stay in the Monday email. No placeholder tickers."""
+    return (
+        f'<h2>{t["sample_h"]}</h2>'
+        f'<p>{t["sample_p"]}</p>'
+        f'<div class="wk-lock"><p>{t["sample_lock"]} '
+        f'<a href="#settled-sample">{t["sample_link"]}</a></p>'
+        f'<p class="lead-cta"><a class="btn" href="{PAYMENT_LINK}">{t["sample_cta"]}</a></p></div>'
+    )
 
 
 def vs_html(t, label, value):
@@ -239,17 +235,51 @@ def settled_account_counts(pub_rows):
 
 
 def top_settled_rows(pub_rows):
-    """Free preview: most accounts bullish + most accounts bearish (max 2)."""
+    """Free teaser: at most two settled names.
+
+    The page already shows AMZN for this track record, so keep that name when
+    it is in the latest settled week and add one opposite outcome (a beat if
+    AMZN missed both indexes, otherwise a miss). Otherwise one beat and one miss.
+    """
+    def both(row):
+        xs, spy = row.get('xs'), row.get('xs_spy')
+        if not isinstance(xs, (int, float)) or not isinstance(spy, (int, float)):
+            return None
+        return xs > 0 and spy > 0
+
+    def rank(row):
+        ret = row.get('ret') if isinstance(row.get('ret'), (int, float)) else 0
+        return (row.get('n_acc') or 0, abs(ret), str(row.get('ticker') or ''))
+
+    def add_opposite(shown, anchor):
+        want_beat = both(anchor) is False
+        pool = [row for row in pub_rows if both(row) is want_beat and row.get('ticker') != anchor.get('ticker')]
+        if not pool:
+            pool = [row for row in pub_rows if row.get('ticker') != anchor.get('ticker') and both(row) is not None]
+        if pool:
+            shown.append(max(pool, key=rank))
+
     shown = []
-    for side in ('bull', 'bear'):
-        candidates = [row for row in pub_rows if row.get('side') == side]
-        if not candidates:
-            continue
-        def rank(row, side=side):
-            ret = row.get('ret') if isinstance(row.get('ret'), (int, float)) else 0
-            return (row.get('n_acc') or 0, ret if side == 'bull' else -ret, str(row.get('ticker') or ''))
-        shown.append(max(candidates, key=rank))
-    return shown
+    anchor = next((row for row in pub_rows if str(row.get('ticker') or '').upper() == 'AMZN'), None)
+    if anchor:
+        shown.append(anchor)
+        add_opposite(shown, anchor)
+        return shown[:2]
+    winners = [row for row in pub_rows if both(row) is True]
+    losers = [row for row in pub_rows if both(row) is False]
+    if winners:
+        shown.append(max(winners, key=rank))
+    if losers:
+        pick = max(losers, key=rank)
+        if all(pick.get('ticker') != row.get('ticker') for row in shown):
+            shown.append(pick)
+    if len(shown) < 2:
+        for row in sorted(pub_rows, key=rank, reverse=True):
+            if all(row.get('ticker') != have.get('ticker') for have in shown):
+                shown.append(row)
+            if len(shown) >= 2:
+                break
+    return shown[:2]
 
 
 PAID_JS_KEYS = ('lang', 'bull', 'bear', 'split', 'paid_loading', 'paid_denied', 'paid_error')
@@ -347,10 +377,10 @@ def summary_table_html(t, settled, *, homepage=False):
         parts.append(f'<td>{settled["hit"]}</td>')
         parts.append('</tr></tbody></table></div>')
         parts.append(footnote_html(t))
+        rows, _ = ticker_rows_html(t, settled['pub_rows'], paywall_href=PAYMENT_LINK)
+        parts.append(rows)
         if homepage:
-            rows, _ = ticker_rows_html(t, settled['pub_rows'], paywall_href=PAYMENT_LINK)
-            parts.append(rows)
-            parts.append('<p>付費週報每月 USD 5：<a href="/zh/weekly/#track-archive">公開成績紀錄</a> · <a href="/zh/weekly/#settled-sample">試閱一期完整範例</a> · <a href="/zh/weekly/#holdings-preview">持倉對照</a> · <a href="/zh/weekly/#faq-h">取消方法</a></p>' if t['lang']=='zh' else '<p>Paid weekly, USD 5/month: <a href="/en/weekly/#track-archive">public track record</a> · <a href="/en/weekly/#settled-sample">read a full sample issue</a> · <a href="/en/weekly/#holdings-preview">holdings comparison</a> · <a href="/en/weekly/#faq-h">how to cancel</a></p>')
+            parts.append('<p>付費週報每月 USD 5：<a href="/zh/weekly/#track-archive">公開成績紀錄</a> · <a href="/zh/weekly/#settled-sample">看已結算樣本</a> · <a href="/zh/weekly/#holdings-preview">持倉對照</a> · <a href="/zh/weekly/#faq-h">取消方法</a></p>' if t['lang']=='zh' else '<p>Paid weekly, USD 5/month: <a href="/en/weekly/#track-archive">public track record</a> · <a href="/en/weekly/#settled-sample">see a settled sample</a> · <a href="/en/weekly/#holdings-preview">holdings comparison</a> · <a href="/en/weekly/#faq-h">how to cancel</a></p>')
     else:
         parts.append(f'<p>{t["no_settled"]}</p>')
     parts.append('</section>')
@@ -364,7 +394,7 @@ def settled_sample_html(t):
     """
     if t['lang'] == 'zh':
         body = (
-            '<h2>週報・潛力觀察（已結算樣本）</h2>'
+            '<h2>已結算樣本</h2>'
             '<p class="wk-sample-label">此為已結算樣本，不是當時電郵原文，不是投資建議。電郵不叫人買，也不叫人賣。</p>'
             '<p>期間：2026年11月9日至15日</p>'
             '<p>本週一句話：239 個帳號、1,743 則帖文，看好 701、看淡 330。</p>'
@@ -388,7 +418,7 @@ def settled_sample_html(t):
         )
     else:
         body = (
-            '<h2>Weekly brief and names to watch (settled sample)</h2>'
+            '<h2>Settled sample</h2>'
             '<p class="wk-sample-label">This is a settled sample, not the original email, and not investment advice. The email does not say buy or sell.</p>'
             '<p>Period: 9–15 Nov 2026</p>'
             '<p>The week in one line: 239 accounts, 1,743 posts, 701 bullish vs 330 bearish.</p>'
@@ -410,7 +440,27 @@ def settled_sample_html(t):
             '<p>Risk note: the brief sets no price target and no stop-loss, and does not say buy. The filter only selects names that beat the indexes last time; it does not promise they will again. Settlement is simply where the price stands ten sessions after listing.</p>'
             '<p>Settlement: ten sessions after listing, $AMD was -10.8% in price, -6.7% versus QQQ and -6.8% versus SPY, behind both. This sample deliberately shows a losing case, so you can see before paying that the filter is not a guarantee.</p>'
         )
-    return '<section class="wk" id="settled-sample">' + body + '</section>'
+    return ('<section class="wk" id="settled-sample">' + body + '</section>'
+            + format_preview_html(t))
+
+
+def format_preview_html(t):
+    """Section list only. One old settled line as a format example. Not a full paid issue."""
+    return (
+        '<section class="wk" id="format-preview">'
+        f'<h2>{t["fmt_h"]}</h2>'
+        f'<p>{t["fmt_p"]}</p>'
+        '<div class="wk-cards">'
+        f'<div class="wk-card"><b>{t["fmt_line_h"]}</b><p>{t["fmt_line_p"]}</p></div>'
+        f'<div class="wk-card"><b>{t["fmt_px_h"]}</b><p>{t["fmt_px_p"]}</p></div>'
+        f'<div class="wk-card"><b>{t["fmt_quote_h"]}</b><p>{t["fmt_quote_p"]}</p></div>'
+        f'<div class="wk-card"><b>{t["fmt_hold_h"]}</b><p>{t["fmt_hold_p"]}</p></div>'
+        f'<div class="wk-card"><b>{t["fmt_next_h"]}</b><p>{t["fmt_next_p"]}</p></div>'
+        '</div>'
+        f'<p>{t["fmt_cta_p"]}</p>'
+        f'<p class="lead-cta"><a class="btn" href="{PAYMENT_LINK}">{t["fmt_btn"]}</a></p>'
+        '</section>'
+    )
 
 
 def _load_json(rel):
@@ -551,19 +601,8 @@ def scorecard_html(t, settled=None):
     bears = settled['bears']
     pub_start = settled['pub_start']
     pub_rows = settled['pub_rows']
-    parts = ['<section class="wk" id="settled">', sample_html(t)]
-    ordered = []
-    if pub_start and pub_rows:
-        span = span_for(t, pub_start, settled['pub_end'])
-        parts.append(f'<h2>{t["settled_h"]} · {span}</h2>')
-        parts.append(
-            f'<p>{t["settled_p"].format(n=len(pub_rows), avg=pct(settled["avg"]), spy=pct(settled["spy_avg"]), hit=settled["hit"])}</p>'
-        )
-        rows, ordered = ticker_rows_html(t, pub_rows, paywall_href=PAYMENT_LINK)
-        parts.append(rows)
-    else:
-        parts.append(f'<h2>{t["settled_h"]}</h2><p>{t["no_settled"]}</p>')
-    parts.append('</section>')
+    parts = ['<section class="wk" id="settled">', sample_html(t), '</section>']
+    ordered = top_settled_rows(pub_rows) if pub_rows else []
     parts.append(settled_sample_html(t))
     parts.append('<section class="wk" id="this-week">')
     span = span_for(t, start, end)
@@ -590,7 +629,7 @@ def scorecard_html(t, settled=None):
     # The settled sample may legally name historical tickers that also appear
     # in the current unpublished week. Scan the rest of the page only.
     scan = re.sub(
-        r'<section\b[^>]*\bid="settled-sample"[^>]*>.*?</section>',
+        r'<section\b[^>]*\bid="(?:settled-sample|format-preview)"[^>]*>.*?</section>',
         '',
         html,
         flags=re.S,
@@ -640,7 +679,7 @@ ZH = {
     'zh_current': 'aria-current="page"', 'en_current': '',
     'title': '週報・潛力觀察｜The Crowd Tape',
     'desc': '星期一電郵有週報，另加最多八檔看多的名稱。上週新列入看好，上一次看好之後跑贏 QQQ，也跑贏 SPY。名稱只寫在電郵。每月 USD 5 或每年 USD 50，14 日免費試用。不是投資建議。',
-    'nav_label': '網站', 'lang_label': '語言', 'nav_home': '今日共識', 'nav_weekly': '週報', 'nav_about': '關於', 'nav_privacy': '隱私政策', 'nav_terms': '使用條款', 'nav_tools': '工具', 'nav_support': '支持我們', 'nav_news': '電子報', 'nav_alerts': '共識警報', 'aff_tag': '推廣',
+    'portal': '管理／取消訂閱', 'nav_label': '網站', 'lang_label': '語言', 'nav_home': '今日共識', 'nav_weekly': '週報', 'nav_about': '關於', 'nav_privacy': '隱私政策', 'nav_terms': '使用條款', 'nav_tools': '工具', 'nav_support': '支持我們', 'nav_news': '電子報', 'nav_alerts': '共識警報', 'aff_tag': '推廣',
     'futu_link': ' · <a href="https://invest.futuhk.com/invite-centre_share?lang=zh-hk&invite_code=MMKAXKFN&inviter=15056112&channel=1287&subchannel=1&global_content=%7B%22promote_content%22%3A%2230%22%2C%22promote_id%22%3A16069%2C%22promote_type%22%3A1%2C%22sub_promote_id%22%3A14%2C%22invite%22%3A15056112%7D" rel="sponsored nofollow noopener" target="_blank" data-tool="futu">富途牛牛 <span class="aff-tag">推廣</span></a>',
     'h1': '週報・潛力觀察',
     'checkout_ok': '訂閱已完成。下星期一早上開始收到週報，以及最多八檔潛力觀察。',
@@ -656,7 +695,7 @@ ZH = {
     'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">常見問題</h2>'
     '<h3>共識是什麼？</h3><p>網站追蹤 500 個美股相關帳號，統計他們共同看好／看淡哪些股票。共識是群眾意見統計，不是買賣訊號。</p>'
     '<h3>多久更新一次？</h3><p>網站每 8 小時重建一次，香港時間約 03:00、11:00、19:00 更新。</p>'
-    '<h3>取消如何運作？</h3><p>隨時取消，不必打電話：用 Stripe 付款收據裡面的管理訂閱連結取消，或者電郵 grokbottimli@gmail.com，寫明你付款時用的電郵，要求取消訂閱。取消後用到已付期尾，之後不再扣款。留意：週報電郵裡面的退訂連結只是停電郵，不等於取消訂閱；要停收費，請跟上面步驟做。</p>'
+    '<h3>取消如何運作？</h3><p>隨時取消，不必打電話：<a href="https://billing.stripe.com/p/login/aFabJ1cmsexu1qMgAd2cg00">管理／取消訂閱</a>，或用 Stripe 付款收據裡面的管理訂閱連結，或者電郵 grokbottimli@gmail.com，寫明你付款時用的電郵，要求取消訂閱。取消後用到已付期尾，之後不再扣款。留意：週報電郵裡面的退訂連結只是停電郵，不等於取消訂閱；要停收費，請跟上面步驟做。</p>'
     '<h3>14 日免費試用如何運作？</h3><p>月費與年費都有 14 日免費試用。試用期不收費；試用到期前取消，就不會扣款。不取消的話，試用完結後先按所選月費 USD 5 或年費 USD 50 收費，之後隨時可取消。</p>'
     '<h3>推薦計劃如何運作？</h3><p>已訂閱用戶在本頁輸入訂閱電郵即可取得個人推薦碼。朋友訂閱時輸入該碼，首次付款減 US$5；朋友成功訂閱後，推薦人的訂閱自動減 US$5。未有個人碼的朋友可用優惠碼 REFERRAL1M，首次付款減 US$5。</p>'
     '<h3>退款如何運作？</h3><p>首次付款後 7 日內不滿意，電郵 grokbottimli@gmail.com，寫明付款電郵要求退款；我們人工核實後經 Stripe 原路退回該次付款，並取消訂閱。超過 7 日的付款不設退款，但可隨時取消，取消後用到已付期尾。</p>'
@@ -690,8 +729,8 @@ ZH = {
     'aff_title': '聯盟推廣連結聲明',
     'aff_body': '本站部分連結屬聯盟推廣連結。你經由連結註冊或購買，我們可能獲得佣金，你無需多付。佣金不會影響好淡統計。本站內容不構成投資建議。',
     'back': '返回首頁',
-    'sample_h': '潛力觀察，最多八檔',
-    'sample_p': '這八檔都是看多。上週才被寫成共同看好；上一次看好之後，十個交易日跑贏了 QQQ，也跑贏了 SPY。星期一用來看看這段升勢還在不在，再對照你自己的持倉。名稱只寫在電郵，不列在這一頁。',
+    'fmt_h': '付費週報格式預覽', 'fmt_p': '下面只列出付費週報有哪幾部分。示例用已結算舊資料，不是今期名單，也不是完整一期。', 'fmt_line_h': '本週一句話', 'fmt_line_p': '例如：239 個帳號、1,743 則帖文，看好 701、看淡 330。（2026年11月9日至15日已結算樣本）', 'fmt_px_h': '價格對照', 'fmt_px_p': 'QQQ／SOX 與重點股本週升跌，情緒與股價同向還是背離。完整數字只在電郵。', 'fmt_quote_h': '引文連原帖連結', 'fmt_quote_p': '博主怎麼說，每句連回原帖。這一頁不放原文。', 'fmt_hold_h': '持倉對照', 'fmt_hold_p': '你最多八檔持倉的好淡比例與變化。上面的 NVDA、AAPL 只是範例。', 'fmt_next_h': '下週觀察門檻', 'fmt_next_p': '財報日與情緒轉變標準，下期對照有沒有應驗。門檻只寫在電郵。', 'fmt_cta_p': '完整一期逢星期一 09:00（香港時間）寄給訂閱者。月費與年費都有 14 日免費試用，試用期不收費。', 'fmt_btn': '訂閱週報（14 日免費試用）', 'sample_h': '本期名稱不公開',
+    'sample_p': '名稱只寫在電郵，不列在這一頁。', 'sample_lock': '本期最多八檔名稱，逢星期一 09:00（香港時間）以電郵寄給訂閱者。想先看格式，可以看已結算樣本。', 'sample_link': '看已結算樣本', 'sample_cta': '訂閱，星期一收名稱（14 日免費試用）',
     'sample_side': '共同看好',
     'sample_meta': '上一次看多，十個交易日跑贏 QQQ 和 SPY。這一期新列入。',
     'no_hist': '共識紀錄暫時讀不到。',
@@ -714,9 +753,9 @@ ZH = {
     'no_settled': '暫時沒有已結算的星期。',
     'week_h': '這個星期',
     'week_p': '<p>截至 {today}，本週新列入<span class="wk-up">共同看好</span> {bulls} 檔、<span class="wk-dn">共同看淡</span> {bears} 檔。其中討論較集中的有 {focus} 檔。名稱只寫在星期一電郵，這不是即將爆發的名單。不是投資建議。</p>',
-    'anchor_holdings': '持倉對照預覽', 'anchor_sample': '免費完整範例週報', 'anchor_archive': '已結算存檔',
-    'trust_block': '<section class="wk-get" id="before-you-pay"><h2>付費之前，先看證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：過去幾期列入的股票之後跑贏還是跑輸 QQQ／SPY，贏與輸都照樣列出，累積週數、列入次數與同時跑贏兩個指數的比例都寫明。</li><li><a href="#settled-sample">試閱一期完整範例週報</a>：免費看完整期如何撰寫，包括一檔入選之後跑輸的結算。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八檔你的持倉，逐檔看群眾共同看好、共同看淡還是分歧，與上星期比有什麼變化。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫在下面常見問題，不必打電話。</li></ul><p>數據來源：追蹤 500 個美股相關帳號；每期只計那星期有發帖的帳號，所以每期帳號數會變。「共同看好／看淡」即是至少兩個帳號同一方向、零個反對。這個是共識統計，不是投資建議，不叫人買賣。每月 USD 5，約每日 USD 0.17，付款由 Stripe 處理。</p></section>',
-    'cmp_extra_rows': '<tr><td>公開成績紀錄與完整範例週報</td><td>✓（總數與範例）</td><td>✓（逐檔全部）</td></tr><tr><td>價格對照：情緒與股價同向還是背離、引文連原帖連結</td><td>—</td><td>✓</td></tr><tr><td>下週觀察門檻與財報日子，下期對照有沒有應驗</td><td>—</td><td>✓</td></tr>',
+    'nav_sub': '訂閱', 'anchor_sub': '訂閱', 'anchor_holdings': '持倉對照預覽', 'anchor_sample': '免費看已結算樣本', 'anchor_archive': '已結算存檔', 'book_who': '已訂閱者。',
+    'trust_block': '<section class="wk-get" id="before-you-pay"><h2>付費之前，先看證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：列出過去幾期的總數，以及少量已結算例子，贏與輸都照樣寫明。全部逐檔成績屬付費內容。</li><li><a href="#settled-sample">已結算樣本</a>：免費看一份已結算舊週的寫法，包括跑輸的結算，不是當時電郵原文。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八檔你的持倉，逐檔看群眾共同看好、共同看淡還是分歧，與上星期比有什麼變化。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫在下面常見問題，不必打電話。</li></ul><p>數據來源：追蹤 500 個美股相關帳號；每期只計那星期有發帖的帳號，所以每期帳號數會變。「共同看好／看淡」即是至少兩個帳號同一方向、零個反對。這個是共識統計，不是投資建議，不叫人買賣。每月 USD 5，約每日 USD 0.17，付款由 Stripe 處理。</p></section>',
+    'cmp_extra_rows': '<tr><td>公開成績紀錄與已結算樣本</td><td>✓（總數與少量例子）</td><td>✓（逐檔全部）</td></tr><tr><td>價格對照：情緒與股價同向還是背離、引文連原帖連結</td><td>—</td><td>✓</td></tr><tr><td>下週觀察門檻與財報日子，下期對照有沒有應驗</td><td>—</td><td>✓</td></tr>',
     'preview_h': '你的持倉，逐檔對照群眾怎麼說', 'preview_label': '範例持倉',
     'preview_p': '這個才是週報最值錢的部分：你填最多八檔自己的持倉，星期一另寄一封，逐檔說明本期群眾是共同看好、共同看淡還是分歧，上次同類已結算又如何。以下用 NVDA 與 AAPL 做範例持倉，方向是 {date} 共識紀錄，不代表他們在付費名單裡面。',
     'preview_none': '本期未列入共同看好／看淡',
@@ -782,7 +821,7 @@ EN = {
     'zh_current': '', 'en_current': 'aria-current="page"',
     'title': 'Weekly brief and names to watch | The Crowd Tape',
     'desc': 'Monday\'s email is a written brief plus at most eight bullish names. Newly listed as bullish last week, after the previous bullish call beat QQQ and also beat SPY. Tickers are only in the email. USD 5 a month or USD 50 a year, 14-day free trial. Not investment advice.',
-    'nav_label': 'Site', 'lang_label': 'Language', 'nav_home': 'Today', 'nav_weekly': 'Weekly', 'nav_about': 'About', 'nav_privacy': 'Privacy', 'nav_terms': 'Terms', 'nav_tools': 'Tools', 'nav_support': 'Support', 'nav_news': 'Newsletter', 'nav_alerts': 'Consensus alerts', 'aff_tag': 'Affiliate',
+    'portal': 'Manage or cancel', 'nav_label': 'Site', 'lang_label': 'Language', 'nav_home': 'Today', 'nav_weekly': 'Weekly', 'nav_about': 'About', 'nav_privacy': 'Privacy', 'nav_terms': 'Terms', 'nav_tools': 'Tools', 'nav_support': 'Support', 'nav_news': 'Newsletter', 'nav_alerts': 'Consensus alerts', 'aff_tag': 'Affiliate',
     'futu_link': '',
     'h1': 'Weekly brief and names to watch',
     'checkout_ok': 'You are subscribed. From next Monday morning you get the brief, plus at most eight names to watch.',
@@ -798,7 +837,7 @@ EN = {
     'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2>'
     '<h3>What is the consensus?</h3><p>We track 500 US-stock accounts and count which stocks they jointly favour or oppose. It is a crowd-opinion statistic, not a buy or sell signal.</p>'
     '<h3>How often is it updated?</h3><p>The site rebuilds every 8 hours, at about 03:00, 11:00 and 19:00 Hong Kong time.</p>'
-    '<h3>How does cancellation work?</h3><p>Cancel any time, no phone call: use the manage-subscription link in your Stripe payment receipt, or email grokbottimli@gmail.com from your payment email asking to cancel. Access runs to the end of the paid period and you will not be charged again. Note: the unsubscribe link in the weekly email only stops the email; it does not cancel billing. To stop charges, follow the steps above.</p>'
+    '<h3>How does cancellation work?</h3><p>Cancel any time, no phone call: <a href="https://billing.stripe.com/p/login/aFabJ1cmsexu1qMgAd2cg00">Manage or cancel subscription</a>, or use the manage-subscription link in your Stripe payment receipt, or email grokbottimli@gmail.com from your payment email asking to cancel. Access runs to the end of the paid period and you will not be charged again. Note: the unsubscribe link in the weekly email only stops the email; it does not cancel billing. To stop charges, follow the steps above.</p>'
     '<h3>How does the 14-day free trial work?</h3><p>Both the monthly and annual plans include a 14-day free trial. There is no charge during the trial; cancel before it ends and you will not be charged. If you do not cancel, billing starts after the trial at USD 5/month or USD 50/year, and you can cancel any time after that.</p>'
     '<h3>How does the referral programme work?</h3><p>Subscribers enter their subscription email on this page to get a personal referral code. A friend who subscribes with that code saves US$5 on their first payment, and the referrer\'s subscription automatically saves US$5 once the friend has subscribed. Friends without a personal code can use promo code REFERRAL1M to save US$5 on their first payment.</p>'
     '<h3>How do refunds work?</h3><p>If you are not satisfied within 7 days of your first payment, email grokbottimli@gmail.com from your payment email asking for a refund. We verify it manually, refund that payment through Stripe to the original payment method, and cancel the subscription. Payments older than 7 days are not refundable, but you can cancel any time and keep access to the end of the paid period.</p>'
@@ -832,8 +871,8 @@ EN = {
     'aff_title': 'Affiliate links',
     'aff_body': 'Some links are affiliate links. If you sign up or buy through them, we may earn a commission at no extra cost to you. Commission does not change the bullish or bearish counts. This is not investment advice.',
     'back': 'Back to the homepage',
-    'sample_h': 'Names to watch, at most eight',
-    'sample_p': 'These eight are bullish names. They were newly marked jointly bullish last week, and the previous bullish call beat QQQ and also beat SPY over ten sessions. On Monday you can see whether that rise is still there, then compare it with what you hold. Tickers are only in the email, not on this page.',
+    'fmt_h': 'Paid brief format preview', 'fmt_p': 'These are the sections of a paid brief. The example uses an old settled week, not this issue and not a full issue.', 'fmt_line_h': 'The week in one line', 'fmt_line_p': 'Example: 239 accounts, 1,743 posts, 701 bullish and 330 bearish. (settled sample, 9–15 Nov 2026)', 'fmt_px_h': 'Price check', 'fmt_px_p': 'Weekly moves in QQQ/SOX and key stocks, and whether sentiment and price agree. Full figures are only in the email.', 'fmt_quote_h': 'Quotes with source links', 'fmt_quote_p': 'What bloggers said, each line linking to the original post. This page does not reprint them.', 'fmt_hold_h': 'Holdings comparison', 'fmt_hold_p': 'Bullish or bearish split for up to eight holdings. NVDA and AAPL above are examples only.', 'fmt_next_h': 'Next-week thresholds', 'fmt_next_p': 'Earnings dates and what would count as a sentiment change, checked next issue. Thresholds are only in the email.', 'fmt_cta_p': 'A full issue is emailed to subscribers on Monday at 09:00 Hong Kong time. Both plans include a 14-day free trial, with no charge during the trial.', 'fmt_btn': 'Subscribe (14-day free trial)', 'sample_h': 'This issue\'s names stay private',
+    'sample_p': 'Tickers are only in the email, not on this page.', 'sample_lock': 'Up to eight names this issue are emailed to subscribers on Monday at 09:00 Hong Kong time. To see the format first, look at the settled sample.', 'sample_link': 'See the settled sample', 'sample_cta': 'Subscribe and get the names on Monday (14-day free trial)',
     'sample_side': 'Jointly bullish',
     'sample_meta': 'The last bullish call beat QQQ and SPY over ten sessions. Newly listed this issue.',
     'no_hist': 'The consensus record is not available.',
@@ -856,9 +895,9 @@ EN = {
     'no_settled': 'No settled week yet.',
     'week_h': 'This week',
     'week_p': '<p>As of {today}, this week newly listed <span class="wk-up">jointly bullish</span> {bulls} and <span class="wk-dn">jointly bearish</span> {bears}. Discussion was more concentrated on {focus} of them. Names are only in Monday\'s email. This is not a list of stocks about to surge. Not investment advice.</p>',
-    'anchor_holdings': 'Holdings preview', 'anchor_sample': 'Free full sample report', 'anchor_archive': 'Settled archive',
-    'trust_block': '<section class="wk-get" id="before-you-pay"><h2>See the evidence before you pay</h2><ul><li><a href="#track-archive">Public track record</a>: how names listed in past issues did versus QQQ/SPY, wins and losses alike, with cumulative weeks, listings and the share that beat both indexes.</li><li><a href="#settled-sample">Read one full sample issue</a>: free, including a settled name that lagged.</li><li><a href="#holdings-preview">Holdings comparison preview</a>: enter up to eight of your holdings and see, name by name, whether the crowd is jointly bullish, jointly bearish or split, and what changed since last week.</li><li><a href="#faq-h">How to cancel</a>: cancel any time; the steps are in the FAQ below, no phone call needed.</li></ul><p>Data source: 500 tracked US-stock accounts; each issue counts only accounts that posted that week, so the account count varies. Jointly bullish/bearish means at least two accounts in the same direction and none against. This is a consensus statistic, not investment advice and not a buy or sell call. USD 5 a month, about USD 0.17 a day, payments handled by Stripe.</p></section>',
-    'cmp_extra_rows': '<tr><td>Public track record and full sample issue</td><td>✓ (totals and sample)</td><td>✓ (every name)</td></tr><tr><td>Price check: sentiment versus price, quotes with original-post links</td><td>—</td><td>✓</td></tr><tr><td>Next-week thresholds and earnings dates, checked next issue</td><td>—</td><td>✓</td></tr>',
+    'nav_sub': 'Subscribe', 'anchor_sub': 'Subscribe', 'anchor_holdings': 'Holdings preview', 'anchor_sample': 'See a settled sample', 'anchor_archive': 'Settled archive', 'book_who': 'For subscribers.',
+    'trust_block': '<section class="wk-get" id="before-you-pay"><h2>See the evidence before you pay</h2><ul><li><a href="#track-archive">Public track record</a>: totals for past issues, plus a few settled examples, wins and losses alike. The full name-by-name record is paid.</li><li><a href="#settled-sample">Settled sample</a>: a free look at one old settled week, including a name that lagged. Not the original email.</li><li><a href="#holdings-preview">Holdings comparison preview</a>: enter up to eight of your holdings and see, name by name, whether the crowd is jointly bullish, jointly bearish or split, and what changed since last week.</li><li><a href="#faq-h">How to cancel</a>: cancel any time; the steps are in the FAQ below, no phone call needed.</li></ul><p>Data source: 500 tracked US-stock accounts; each issue counts only accounts that posted that week, so the account count varies. Jointly bullish/bearish means at least two accounts in the same direction and none against. This is a consensus statistic, not investment advice and not a buy or sell call. USD 5 a month, about USD 0.17 a day, payments handled by Stripe.</p></section>',
+    'cmp_extra_rows': '<tr><td>Public track record and settled sample</td><td>✓ (totals and a short sample)</td><td>✓ (every name)</td></tr><tr><td>Price check: sentiment versus price, quotes with original-post links</td><td>—</td><td>✓</td></tr><tr><td>Next-week thresholds and earnings dates, checked next issue</td><td>—</td><td>✓</td></tr>',
     'preview_h': 'Your holdings, checked name by name against the crowd', 'preview_label': 'Example holdings',
     'preview_p': 'This is the part worth paying for: enter up to eight of your own holdings and Monday sends a separate note on just those names — jointly bullish, jointly bearish or split this issue, and how the last settled call went. NVDA and AAPL below are example holdings; the direction is the {date} consensus record, and it does not mean either name is in the paid list.',
     'preview_none': 'Not listed as jointly bullish or bearish this issue',
@@ -1046,8 +1085,15 @@ def check(html, root_html, en_html, accounts):
         form_at = doc.find('class="ct-news"')
         cta_at = doc.find('class="lead-cta"')
         mail_at = doc.find('id="book-mail"')
-        if not (0 <= cta_at < form_at < mail_at):
-            raise SystemExit('free newsletter form must sit after the paid CTA and before the holdings form')
+        faq_at = doc.find('id="faq-h"')
+        if not (0 <= cta_at < mail_at < form_at):
+            raise SystemExit('subscribe button, then subscriber holdings form, then the free newsletter form')
+        if not (faq_at < form_at and faq_at < doc.find('id="referral-form"')):
+            raise SystemExit('referral and free newsletter forms must sit after the FAQ')
+        if PORTAL not in doc:
+            raise SystemExit('weekly page is missing the Stripe customer portal link')
+        if doc.replace(PORTAL, '').count('billing.stripe.com'):
+            raise SystemExit('unexpected billing.stripe.com URL')
     if f'{accounts} 個' not in html:
         raise SystemExit('Chinese weekly page is missing the tracked account count')
     if f'{accounts} accounts' not in en_html:
@@ -1058,8 +1104,6 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('subscription name is no longer 對倉')
     if '潛力觀察' not in html or 'names to watch' not in en_html:
         raise SystemExit('weekly page is missing the subscription name')
-    if html.find('class="wk-get"') > html.find('class="lead-cta"'):
-        raise SystemExit('what you get must sit above the subscribe button')
     if '14 日免費試用' not in html or '14-day free trial' not in en_html:
         raise SystemExit('weekly page must state the 14-day free trial')
     if '試用期不收費' not in html or 'no charge during the trial' not in en_html.lower():
@@ -1068,8 +1112,6 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('weekly page must say what the subscriber gets')
     if '不是另買一份' not in html or 'not a second purchase' not in en_html:
         raise SystemExit('one subscription must include the brief')
-    if '<a class="btn"' in html.split('id="settled"')[-1].split('id="this-week"')[0]:
-        raise SystemExit('do not put the subscribe button inside a stock row')
     if '今日共識名單免費' not in html or "Today's consensus list is free" not in en_html:
         raise SystemExit('weekly lead must use the approved hero copy')
     if '不是業績承諾' not in html or 'not a performance promise' not in en_html:
@@ -1078,8 +1120,12 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('weekly page missing settled summary title')
     if '列入不等於下次會再升' not in html or 'does not mean it will rise next time' not in en_html:
         raise SystemExit('weekly page missing settled summary footnote')
-    if '週報・潛力觀察（已結算樣本）' not in html or 'Weekly brief and names to watch (settled sample)' not in en_html:
+    if '已結算樣本' not in html or 'Settled sample' not in en_html:
         raise SystemExit('weekly page missing settled sample')
+    if '付費週報格式預覽' not in html or 'Paid brief format preview' not in en_html:
+        raise SystemExit('weekly page missing format preview')
+    if 'id="subscribe"' not in html:
+        raise SystemExit('weekly page missing subscribe anchor')
     if '不是當時電郵原文' not in html or 'not the original email' not in en_html:
         raise SystemExit('settled sample must be labeled as not the original email')
     if '不用來報勝率' not in html or 'not used as a win rate' not in en_html:
@@ -1088,16 +1134,16 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('settled summary must sit under the subscribe button')
     if html.find('id="book-mail"') < html.find('class="wk-summary"'):
         raise SystemExit('settled summary must sit above the holdings form')
-    if html.count('$____') != 8 or en_html.count('$____') != 8:
-        raise SystemExit('weekly page must keep eight redacted name slots')
+    if '$____' in html or '$____' in en_html:
+        raise SystemExit('weekly page must not show placeholder tickers')
     for doc in (html, en_html):
         for anchor in ('href="#holdings-preview"', 'href="#settled-sample"', 'href="#track-archive"',
                        'id="holdings-preview"', 'id="track-archive"',
                        '/data/followthrough.json', '/data/consensus-history.json'):
             if anchor not in doc:
                 raise SystemExit('weekly page missing ' + anchor)
-        if doc.find('id="holdings-preview"') > doc.find('class="lead-cta"'):
-            raise SystemExit('holdings preview must sit above the subscribe button and generic pitch')
+        if doc.find('id="holdings-preview"') < doc.find('id="subscribe"'):
+            raise SystemExit('holdings preview must sit under the subscribe button')
         if doc.find('href="#settled-sample"') > doc.find('class="lead-cta"'):
             raise SystemExit('sample report link must sit near the top, above the subscribe button')
     if '範例持倉' not in html or 'Example holdings' not in en_html:

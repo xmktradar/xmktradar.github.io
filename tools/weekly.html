@@ -71,6 +71,7 @@ p,li{overflow-wrap:anywhere}
 #holdings-preview{border:2px solid var(--accent)}
 #holdings-preview h2{font-size:20px}
 .wk-ex-label{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;vertical-align:middle}
+.wk-lock{margin:10px 0;padding:14px 16px;border:1px dashed var(--line);border-radius:16px;background:var(--accent-soft)}.wk-lock p{margin:0 0 8px}
 main ul{margin:0 0 14px;padding-left:1.2em}
 main li{margin:4px 0}
 a.btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;margin-top:4px;padding:14px 28px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:18px;line-height:1.25;text-align:center;text-decoration:none;overflow-wrap:anywhere}
@@ -134,6 +135,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
   <a class="brand" href="{{home}}">The Crowd Tape</a>
   <nav class="site-nav" aria-label="{{nav_label}}">
     <a href="{{home}}">{{nav_home}}</a>
+    <a href="#subscribe">{{nav_sub}}</a>
     <a href="{{home}}weekly/" aria-current="page">{{nav_weekly}}</a>
     <a href="{{home}}tools/">{{nav_tools}}</a>
     <a href="{{home}}about/">{{nav_about}}</a>
@@ -147,9 +149,24 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
   <h1>{{h1}}</h1>
   <aside class="note" id="checkout-ok" hidden role="status"><p>{{checkout_ok}}</p></aside>
   <p class="lead">{{lead}}</p>
-  <p class="wk-anchors"><a href="#holdings-preview">{{anchor_holdings}}</a> · <a href="#settled-sample">{{anchor_sample}}</a> · <a href="#track-archive">{{anchor_archive}}</a></p>
-  {{trust_block}}
+  <p class="wk-anchors"><a href="#subscribe">{{anchor_sub}}</a> · <a href="#holdings-preview">{{anchor_holdings}}</a> · <a href="#settled-sample">{{anchor_sample}}</a> · <a href="#track-archive">{{anchor_archive}}</a></p>
+  <p class="lead-cta" id="subscribe"><a class="btn" data-cta="weekly_subscribe" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">{{cta}}</a></p>
+  <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe_annual" href="https://buy.stripe.com/3cI5kD3PWgFCb1m97L2cg03">{{annual_cta}}</a></p>
+  <p class="trust-line">{{trust_line}}</p>
+  <p class="trust-line">{{pricing_note}}</p>
   {{holdings_preview}}
+  {{summary_table}}
+  <form class="book-mail" id="book-mail" data-saved="{{saved}}" data-fail="{{save_fail}}" data-later="{{save_later}}">
+    <p><b>{{book_who}}</b> {{form_lead}}</p>
+    <label>{{email_label}}<br><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label>{{hold_label}}<br><input type="text" name="holdings" required maxlength="80" placeholder="NVDA, TSLA" autocomplete="off"></label>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button class="btn" type="submit">{{save_btn}}</button>
+    <p class="note" id="book-mail-msg" hidden></p>
+  </form>
+  {{archive}}
+  {{scorecard}}
+  {{trust_block}}
   <section class="wk-get">
     <h2>{{get_h}}</h2>
     <ul>
@@ -158,12 +175,6 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
       <li>{{get3}}</li>
     </ul>
   </section>
-  <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">{{cta}}</a></p>
-  <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe_annual" href="https://buy.stripe.com/3cI5kD3PWgFCb1m97L2cg03">{{annual_cta}}</a></p>
-  <p class="trust-line">{{trust_line}}</p>
-  <p class="trust-line">{{pricing_note}}</p>
-  <section class="wk-get" id="referral"><h2>{{referral_h}}</h2><p>{{referral_p}}</p><form class="book-mail" id="referral-form" data-loading="{{referral_loading}}" data-fail="{{referral_fail}}" data-code="{{referral_code_label}}"><label>{{referral_email_label}}<br><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">{{referral_btn}}</button><p class="note" id="referral-msg" role="status" hidden></p></form></section>
-  {{attract_block}}
   <section class="wk-get">
     <h2>{{cmp_h}}</h2>
     <div class="wk-sum-wrap"><table class="wk-sum"><thead><tr><th></th><th>{{cmp_free_h}}</th><th>{{cmp_paid_h}}</th></tr></thead><tbody>
@@ -178,6 +189,23 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     <h2>{{explain_h}}</h2>
     <p>{{explain_p}}</p>
   </section>
+  <p class="lead">{{includes}}</p>
+  <ul>
+    <li>{{inc1}}</li>
+    <li>{{inc2}}</li>
+    <li>{{inc3}}</li>
+    <li>{{inc4}}</li>
+  </ul>
+  <p>{{fit}}</p>
+  <aside class="note">
+    <p>{{disclaimer}}</p>
+  </aside>
+  <aside class="note">
+    <b>{{aff_title}}</b>
+    <p>{{aff_body}}</p>
+  </aside>
+  {{faq_section}}
+  <section class="wk-get" id="referral"><h2>{{referral_h}}</h2><p>{{referral_p}}</p><form class="book-mail" id="referral-form" data-loading="{{referral_loading}}" data-fail="{{referral_fail}}" data-code="{{referral_code_label}}"><label>{{referral_email_label}}<br><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px"><button class="btn" type="submit">{{referral_btn}}</button><p class="note" id="referral-msg" role="status" hidden></p></form></section>
   <form class="ct-news" id="ct-news-weekly" data-lang="{{form_lang}}" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
     <label for="ct-email-weekly" class="ct-news-t">{{news_label}}</label>
     <input id="ct-email-weekly" type="email" name="email" required autocomplete="email" placeholder="you@example.com">
@@ -216,37 +244,10 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     });
   })();
   </script>
-  {{summary_table}}
-  {{archive}}
-  <form class="book-mail" id="book-mail" data-saved="{{saved}}" data-fail="{{save_fail}}" data-later="{{save_later}}">
-    <p>{{form_lead}}</p>
-    <label>{{email_label}}<br><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
-    <label>{{hold_label}}<br><input type="text" name="holdings" required maxlength="80" placeholder="NVDA, TSLA" autocomplete="off"></label>
-    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-    <button class="btn" type="submit">{{save_btn}}</button>
-    <p class="note" id="book-mail-msg" hidden></p>
-  </form>
-  {{scorecard}}
-  <p class="lead">{{includes}}</p>
-  <ul>
-    <li>{{inc1}}</li>
-    <li>{{inc2}}</li>
-    <li>{{inc3}}</li>
-    <li>{{inc4}}</li>
-  </ul>
-  <p>{{fit}}</p>
-  <aside class="note">
-    <p>{{disclaimer}}</p>
-  </aside>
-  <aside class="note">
-    <b>{{aff_title}}</b>
-    <p>{{aff_body}}</p>
-  </aside>
-  {{faq_section}}
   <p><a class="back" href="{{home}}">{{back}}</a></p>
 </main>
 <footer class="site-foot">
-  <p><a href="{{home}}tools/">{{nav_tools}}</a> · <a href="{{home}}support/">{{nav_support}}</a> · <a href="{{home}}newsletter/">{{nav_news}}</a> · <a href="{{home}}alerts/">{{nav_alerts}}</a> · <a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview">TradingView <span class="aff-tag">{{aff_tag}}</span></a> · <a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover">Stock Rover <span class="aff-tag">{{aff_tag}}</span></a> · <a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat">OptionStrat <span class="aff-tag">{{aff_tag}}</span></a>{{futu_link}}</p>
+  <p><a href="https://billing.stripe.com/p/login/aFabJ1cmsexu1qMgAd2cg00">{{portal}}</a> · <a href="{{home}}tools/">{{nav_tools}}</a> · <a href="{{home}}support/">{{nav_support}}</a> · <a href="{{home}}newsletter/">{{nav_news}}</a> · <a href="{{home}}alerts/">{{nav_alerts}}</a> · <a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview">TradingView <span class="aff-tag">{{aff_tag}}</span></a> · <a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover">Stock Rover <span class="aff-tag">{{aff_tag}}</span></a> · <a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat">OptionStrat <span class="aff-tag">{{aff_tag}}</span></a>{{futu_link}}</p>
   <p><a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads</a> · <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X</a> · <a href="{{home}}privacy/">{{nav_privacy}}</a> · <a href="{{home}}terms/">{{nav_terms}}</a></p>
 </footer>
 </div>

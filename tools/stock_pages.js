@@ -798,8 +798,10 @@ function withStockIndex(html, lang, list) {
     console.log('::error::no footer for stock index');
     process.exit(1);
   }
-  const top = s.includes(PROMO);
-  if (top) s = s.replace(PROMO, HOT_MARK + hotTop(lang) + HOT_MARK + PROMO);
+  const SLOT = '<div id="hot-slot"></div>';
+  const top = s.includes(SLOT) || s.includes(PROMO);
+  if (s.includes(SLOT)) s = s.replace(SLOT, HOT_MARK + hotTop(lang) + HOT_MARK + SLOT);
+  else if (s.includes(PROMO)) s = s.replace(PROMO, HOT_MARK + hotTop(lang) + HOT_MARK + PROMO);
   return s.replace(FOOT, MARK + indexRow(lang, list, top) + MARK + FOOT);
 }
 

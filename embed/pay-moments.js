@@ -172,7 +172,7 @@
       return '<button type="button" data-drop="' + esc(ticker) + '">' + esc(ticker) + ' ×</button>';
     }).join('');
     box.innerHTML = '<h2>' + t('週報・潛力觀察', 'Weekly brief, and names to watch') + '</h2>'
-      + '<p>' + t('輸入持有的代號。這裡只對照今日免費共識。電郵最多八隻做多，只挑上週新列入、上一次看好之後跑贏 QQQ 也跑贏 SPY 的，星期一才寫名稱。',
+      + '<p>' + t('輸入持有的代號。這裡只對照今日免費共識。電郵最多八檔做多，只挑上週新列入、上一次看好之後跑贏 QQQ 也跑贏 SPY 的，星期一才寫名稱。',
         'Enter the tickers you hold. This checks only today’s free consensus. The Monday email names at most eight bullish ideas: new listings whose last bullish call beat QQQ and also beat SPY.') + '</p>'
       + '<div class="ct-row"><input id="ct-book-in" inputmode="latin" autocapitalize="characters" maxlength="80" placeholder="' + t('例如 NVDA MU QQQ', 'e.g. NVDA MU QQQ') + '" aria-label="' + t('持有代號', 'Holdings') + '">'
       + '<button type="button" class="ct-add" id="ct-book-go">' + t('對照今日', 'Check today') + '</button></div>'
@@ -249,12 +249,12 @@
       foot = document.createElement('section');
       foot.id = 'ct-daily-foot';
     }
-    foot.innerHTML = t('以上係今日免費名單。想睇歷史變化、全部已結算成績，同星期一潛力觀察名單（最多八隻）？',
+    foot.innerHTML = t('以上是今日免費名單。想看歷史變化、全部已結算成績，以及星期一潛力觀察名單（最多八檔）？',
         'That is today’s free list. Want the history, the full settled track record, and Monday’s names to watch (at most eight)?')
       + ' <a href="' + weeklyHref + '">'
-      + t('每月 USD 5，約每日 USD 0.17，睇訂閱頁', 'USD 5/month, about USD 0.17 a day — see the subscribe page')
+      + t('每月 USD 5，約每日 USD 0.17，查看訂閱頁', 'USD 5/month, about USD 0.17 a day — see the subscribe page')
       + '</a> · '
-      + t('唔係投資建議。', 'Not investment advice.');
+      + t('不是投資建議。', 'Not investment advice.');
     if (view.lastChild !== foot) view.appendChild(foot);
   }
   function fillResults(box) {

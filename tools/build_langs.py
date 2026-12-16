@@ -644,7 +644,11 @@ def build(lang, master):
         needle = '<footer class="wrap foot"'
         s = s.replace(needle, stock + needle, 1) if needle in s else s.replace('</body>', stock + '</body>', 1)
     if hot and '<!-- hot-top -->' not in s:
-        s = s.replace('<nav class="wrap ap-promo"', hot + '<nav class="wrap ap-promo"', 1)
+        slot = '<div id="hot-slot"></div>'
+        if slot in s:
+            s = s.replace(slot, hot + slot, 1)
+        else:
+            s = s.replace('<nav class="wrap ap-promo"', hot + '<nav class="wrap ap-promo"', 1)
     if settled:
         s = SETTLED_HOME.sub(lambda _: settled, s, count=1)
     # Stance guard after translation: S_OF keys are stored data values, never display

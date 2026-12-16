@@ -130,7 +130,7 @@ def email_block(rows, ft):
     lines = [
         '',
         '週報・潛力觀察',
-        '這一封是週報，名單最多八隻，以做多為主。只寫上週新列入共同看好、上次同類已結算又同時跑贏 QQQ 同 SPY 的。先看升勢還在不在，再對照自己的倉。不是買入名單。同一方向連續留在名單上只計第一次。不是投資建議。',
+        '這一封是週報，名單最多八檔，以做多為主。只寫上週新列入共同看好、上次同類已結算又同時跑贏 QQQ 同 SPY 的。先看升勢還在不在，再對照自己的倉。不是買入名單。同一方向連續留在名單上只計第一次。不是投資建議。',
     ]
     if not chosen:
         lines.append('上週新列入裡，沒有上次做多已結算而且同時跑贏 QQQ 同 SPY 的名稱。今次不列名單。')
@@ -228,7 +228,7 @@ def focus_block(rows, mentions, posts_by_day, ft, limit=8):
     lines = [
         '',
         '本週討論突然集中',
-        '只寫今次新列入、這 7 日提及佔全站比例至少是之前 7 日兩倍、這 7 日至少 8 則、而且佔全站至少 2% 的名稱。最多八隻。這不是即將爆發。不是投資建議。',
+        '只寫今次新列入、這 7 日提及佔全站比例至少是之前 7 日兩倍、這 7 日至少 8 則、而且佔全站至少 2% 的名稱。最多八檔。這不是即將爆發。不是投資建議。',
     ]
     if not chosen:
         lines.append('上週新列入裡，沒有符合這條的名稱。今次不列。')
@@ -337,7 +337,7 @@ def book_block(tickers, rows, ft):
         by.setdefault(row['t'], row)
     hits = [by[ticker] for ticker in chosen if ticker in by]
     if not hits:
-        lines.append('你呢八隻今次沒有新列入。')
+        lines.append('你這八檔今次沒有新列入。')
         lines.append('不是投資建議。')
         return '\n'.join(lines)
     for row in hits:
