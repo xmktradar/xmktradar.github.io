@@ -319,7 +319,7 @@ h1{{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!im
   <script>
   (function(){{
     var M={{en:["Thanks! Opening your free earnings checklist…","Please check the email address and try again.","Please complete the captcha and try again."],
-           zh:["多謝！正在開啟免費財報清單…","電郵地址有誤，請再試。","請完成驗證後再試。"]}};
+           zh:["謝謝！正在開啟免費財報清單…","電郵地址有誤，請再試。","請完成驗證後再試。"]}};
     function checklistUrl(l,token){{
       var lang=(l==='zh')?'zh':'en';
       var u='https://thecrowdtape.com/'+lang+'/checklist/earnings/?utm_source=resend&utm_medium=email&utm_campaign=welcome1';
@@ -410,7 +410,7 @@ def issue_page(issue, text, stocks, disclaimer, ui):
         json_ld=json.dumps(ld, ensure_ascii=False),
         body=body,
         disclaimer=esc(disclaimer),
-        form_label=esc(ui.get('每週好淡統計，直送你嘅電郵', 'Get the weekly crowd tally by email')),
+        form_label=esc(ui.get('每週好淡統計，直送你的電郵', 'Get the weekly crowd tally by email')),
         form_btn=esc(ui.get('訂閱', 'Subscribe')),
         form_note=esc(ui.get('免費・每週一封・隨時取消', 'Free · weekly · unsubscribe anytime.')),
         back=esc(ui.get('電子報', 'Newsletter')),

@@ -202,7 +202,7 @@ def note_miss(ov, t, now, stamp):
     o = ov.setdefault(t, {'auto': AUTO_RULES, 'first_miss_hkt': stamp})
     o.pop('confirmed', None)
     o.update(unconfirmed=True, checked=now.date().isoformat(),
-             note='Yahoo Finance 搵唔到呢個代號（可能係普通字、已除牌或未上市），自動標為未確認，唔顯示')
+             note='Yahoo Finance 找不到這個代號（可能是普通字、已除牌或未上市），自動標為未確認，不顯示')
 
 
 def hide_unknown(d, ov):

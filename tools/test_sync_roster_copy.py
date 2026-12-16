@@ -12,7 +12,7 @@ spec.loader.exec_module(s)
 def main():
     src = (
         '目前追蹤 208 個帳號，其中 207 個在 X、1 個在 Truth Social，分成 6 類。\n'
-        'The Crowd Tape｜201 個美股帳號，今日共同看好／看淡邊隻？\n'
+        'The Crowd Tape｜201 個美股帳號，今日共同看好／看淡哪一檔？\n'
         '201 帳號｜6 類｜每 8 小時更新\n'
         'It currently tracks 201 accounts (200 on X and 1 on Truth Social).\n'
         '這星期我們追蹤的 201 個 X 帳號，最常聊的宏觀話題是這幾個\n'
