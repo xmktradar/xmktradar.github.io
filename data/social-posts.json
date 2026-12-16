@@ -2622,9 +2622,197 @@
       "FIG"
      ]
     }
+   },
+   "intraday_close": {
+    "post_et": "15:40",
+    "post_hkt": "04:40",
+    "generated_at": "2026-12-16T16:47:10-05:00",
+    "date": "2026-12-16",
+    "date_kst": "2026-12-17",
+    "quotes": {
+     "SPY": {
+      "price": 696.15,
+      "prev_close": 688.57,
+      "chg_pct": 1.1,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 638.94,
+      "prev_close": 626.53,
+      "chg_pct": 1.98,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 479.43,
+      "prev_close": 477.56,
+      "chg_pct": 0.39,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "ORCL": {
+      "price": 112.42,
+      "prev_close": 108.32,
+      "chg_pct": 3.79,
+      "time": "2026-12-16T16:03:49-05:00"
+     },
+     "META": {
+      "price": 677.91,
+      "prev_close": 657.72,
+      "chg_pct": 3.07,
+      "time": "2026-12-16T16:00:01-05:00"
+     },
+     "MSFT": {
+      "price": 422.29,
+      "prev_close": 422.28,
+      "chg_pct": 0.0,
+      "time": "2026-12-16T16:00:00-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-16T16:03:49-05:00",
+     "hkt": "2026-12-17 05:03"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "ORCL",
+      "chg_pct": 3.79,
+      "bull": 5,
+      "bear": 5,
+      "accounts": [
+       "danielkoss",
+       "CNBCFastMoney",
+       "michaelsikand",
+       "StockSavvyShay",
+       "negligible_cap",
+       "DougKass",
+       "James56487175",
+       "steve_hanke"
+      ]
+     },
+     {
+      "ticker": "QQQ",
+      "chg_pct": 1.98,
+      "bull": 5,
+      "bear": 5,
+      "accounts": [
+       "wliang",
+       "Bluekurtic",
+       "TheProfInvestor",
+       "TradableAstro",
+       "DerivativesDon",
+       "RossHaber",
+       "capitalflows",
+       "EliteOptions2"
+      ]
+     },
+     {
+      "ticker": "META",
+      "chg_pct": 3.07,
+      "bull": 5,
+      "bear": 2,
+      "accounts": [
+       "saxena_puru",
+       "market_sleuth",
+       "RihardJarc",
+       "wliang",
+       "Stephanie_Link",
+       "James56487175",
+       "steve_hanke",
+       "unusual_whales"
+      ]
+     },
+     {
+      "ticker": "MSFT",
+      "chg_pct": 0.0,
+      "bull": 5,
+      "bear": 5,
+      "accounts": [
+       "TrendSpider",
+       "dividendology",
+       "RihardJarc",
+       "DougKass",
+       "tenet_research",
+       "cperruna",
+       "James56487175",
+       "wliang"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Into the close · As of 16:03 ET (05:03 HKT)\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$ORCL +3.8%, 5 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #ORCL #QQQ",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "收市前回顧 · 截至 16:03 ET（05:03 HKT）\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$ORCL +3.8%，網站 5 個帳號看好\n$QQQ +2.0%，網站 5 個帳號看好\n$META +3.1%，網站 5 個帳號看好\n$MSFT +0.0%，網站 5 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ORCL #QQQ",
+      "url": null
+     },
+     "en": {
+      "text": "Into the close · As of 16:03 ET (05:03 HKT)\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$ORCL +3.8%, 5 accounts bullish on site\n$QQQ +2.0%, 5 accounts bullish on site\n$META +3.1%, 5 accounts bullish on site\n$MSFT +0.0%, 5 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #ORCL #QQQ",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "NET",
+      "AVGO",
+      "PANW",
+      "COHR",
+      "PLTR",
+      "RKLB",
+      "BB",
+      "LSCC",
+      "TSLA",
+      "APP",
+      "CBRS",
+      "IREN",
+      "CSCO",
+      "CRWD",
+      "MRVL",
+      "DIS",
+      "GM",
+      "SHOP",
+      "CIBR",
+      "EQIX",
+      "IONQ",
+      "ACM",
+      "DLR",
+      "ENH.OL",
+      "LPX",
+      "MBX",
+      "QNT",
+      "SGOV"
+     ],
+     "bear": [
+      "RSP",
+      "ES",
+      "CRM",
+      "KBE",
+      "OPEN",
+      "IWM",
+      "KRE",
+      "DELL",
+      "UNH",
+      "IBIT",
+      "EWY",
+      "RH",
+      "FIG"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-16T16:47:05-05:00",
+  "generated_at": "2026-12-16T16:47:10-05:00",
   "generated_hkt": "2026-12-17 05:47"
  }
 }
