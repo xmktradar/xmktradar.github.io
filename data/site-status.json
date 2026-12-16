@@ -1,52 +1,52 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-16 09:14",
- "generated_hkt": "2026-12-16 05:01",
- "cutoff_hkt": "2026-12-15T12:16:48+08:00",
- "posts_on_site": 16153,
+ "checked_hkt": "2026-12-16 15:11",
+ "generated_hkt": "2026-12-16 14:22",
+ "cutoff_hkt": "2026-12-16T04:58:57+08:00",
+ "posts_on_site": 17525,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 0,
- "waiting_with_stock": 0,
+ "waiting_for_summary": 549,
+ "waiting_with_stock": 202,
  "expired_unsummarised_this_run": 0,
- "chitchat_skipped_this_run": 2006,
- "pruned_this_run": 159,
- "fetch_failed": [],
- "warnings": [],
+ "chitchat_skipped_this_run": 931,
+ "pruned_this_run": 69,
+ "fetch_failed": [
+  "brian_armstrong（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/brian_armstrong/statuses?count=100&with_replies=1&since=1797368337）"
+ ],
+ "warnings": [
+  "攞帖失敗：brian_armstrong",
+  "未分析：549 則新帖等待 Grok 分析"
+ ],
  "writeups_applied": [
-  "zh/daily 2026-12-14",
-  "zh/weekly 2026-12-14",
-  "zh/monthly 2026-12-14",
-  "zh/highlights 2026-12-14",
-  "zh/briefing 2026-12-14",
-  "en/daily 2026-12-14",
-  "en/weekly 2026-12-14",
-  "en/monthly 2026-12-14",
-  "en/highlights 2026-12-14",
-  "en/briefing 2026-12-14"
+  "zh/daily 2026-12-16",
+  "zh/weekly 2026-12-16",
+  "zh/monthly 2026-12-16",
+  "zh/highlights 2026-12-16",
+  "zh/briefing 2026-12-16",
+  "en/daily 2026-12-16",
+  "en/weekly 2026-12-16",
+  "en/monthly 2026-12-16",
+  "en/highlights 2026-12-16",
+  "en/briefing 2026-12-16"
  ],
  "writeups_rejected": [],
  "latest_writeups": {
   "zh": {
-   "daily": "2026-12-14",
-   "weekly": "2026-12-14",
-   "monthly": "2026-12-14",
-   "highlights": "2026-12-14",
-   "briefing": "2026-12-14"
+   "daily": "2026-12-16",
+   "weekly": "2026-12-16",
+   "monthly": "2026-12-16",
+   "highlights": "2026-12-16",
+   "briefing": "2026-12-16"
   },
   "en": {
-   "daily": "2026-12-14",
-   "weekly": "2026-12-14",
-   "monthly": "2026-12-14",
-   "highlights": "2026-12-14",
-   "briefing": "2026-12-14"
+   "daily": "2026-12-16",
+   "weekly": "2026-12-16",
+   "monthly": "2026-12-16",
+   "highlights": "2026-12-16",
+   "briefing": "2026-12-16"
   }
  },
- "layout_warnings": [
-  "zh 1280px：今日重點卡有 0 張（應該 3 張）",
-  "zh 390px：今日重點卡有 0 張（應該 3 張）",
-  "en 1280px：今日重點卡有 0 張（應該 3 張）",
-  "en 390px：今日重點卡有 0 張（應該 3 張）"
- ],
- "layout_checked_hkt": "2026-12-16 05:52"
+ "layout_warnings": [],
+ "layout_checked_hkt": "2026-12-16 15:25"
 }
