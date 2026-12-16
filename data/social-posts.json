@@ -2244,9 +2244,203 @@
       "FIG"
      ]
     }
+   },
+   "intraday_3": {
+    "post_et": "13:30",
+    "post_hkt": "02:30",
+    "generated_at": "2026-12-16T16:46:59-05:00",
+    "date": "2026-12-16",
+    "date_kst": "2026-12-17",
+    "quotes": {
+     "SPY": {
+      "price": 696.15,
+      "prev_close": 688.57,
+      "chg_pct": 1.1,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 638.94,
+      "prev_close": 626.53,
+      "chg_pct": 1.98,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 479.43,
+      "prev_close": 477.56,
+      "chg_pct": 0.39,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "SPCX": {
+      "price": 147.21,
+      "prev_close": 149.25,
+      "chg_pct": -1.37,
+      "time": "2026-12-16T16:00:01-05:00"
+     },
+     "NVDA": {
+      "price": 123.28,
+      "prev_close": 119.22,
+      "chg_pct": 3.41,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "ANT": {
+      "price": 131.4,
+      "prev_close": 129.22,
+      "chg_pct": 1.69,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "MU": {
+      "price": 801.79,
+      "prev_close": 743.26,
+      "chg_pct": 7.87,
+      "time": "2026-12-16T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-16T16:00:01-05:00",
+     "hkt": "2026-12-17 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "SPCX",
+      "chg_pct": -1.37,
+      "bull": 15,
+      "bear": 2,
+      "accounts": [
+       "DougKass",
+       "carlquintanilla",
+       "ACInvestorBlog",
+       "Teslaconomics",
+       "benitoz",
+       "JonahLupton",
+       "SpaceInvestor_D",
+       "TradingThomas3"
+      ]
+     },
+     {
+      "ticker": "NVDA",
+      "chg_pct": 3.41,
+      "bull": 12,
+      "bear": 22,
+      "accounts": [
+       "ACInvestorBlog",
+       "rubicon59",
+       "benitoz",
+       "themissinglinks",
+       "AndreasSteno",
+       "InvestmentGuru_",
+       "Globalflows",
+       "PhotonBull"
+      ]
+     },
+     {
+      "ticker": "ANT",
+      "chg_pct": 1.69,
+      "bull": 9,
+      "bear": 5,
+      "accounts": [
+       "OptionsMike",
+       "Frenchie_",
+       "wliang",
+       "TheStalwart",
+       "3PeaksTrading",
+       "RichardMoglen",
+       "SunriseTrader",
+       "InvestorsLive"
+      ]
+     },
+     {
+      "ticker": "MU",
+      "chg_pct": 7.87,
+      "bull": 9,
+      "bear": 2,
+      "accounts": [
+       "BlackPantherCap",
+       "techfund1",
+       "damnang2",
+       "danielnewmanUV",
+       "WheelieInvestor",
+       "MarketRebels",
+       "StockSavvyShay",
+       "JasonL_Capital"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Early afternoon · As of 16:00 ET (05:00 HKT)\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$SPCX -1.4%, 15 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SPCX #NVDA",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "午后觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$SPCX -1.4%，網站 15 個帳號看好\n$NVDA +3.4%，網站 22 個帳號看空\n$ANT +1.7%，網站 9 個帳號看好\n$MU +7.9%，網站 9 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SPCX #NVDA",
+      "url": null
+     },
+     "en": {
+      "text": "Early afternoon · As of 16:00 ET (05:00 HKT)\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$SPCX -1.4%, 15 accounts bullish on site\n$NVDA +3.4%, 22 accounts bearish on site\n$ANT +1.7%, 9 accounts bullish on site\n$MU +7.9%, 9 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SPCX #NVDA",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "NET",
+      "AVGO",
+      "PANW",
+      "COHR",
+      "PLTR",
+      "RKLB",
+      "BB",
+      "LSCC",
+      "TSLA",
+      "APP",
+      "CBRS",
+      "IREN",
+      "CSCO",
+      "CRWD",
+      "MRVL",
+      "DIS",
+      "GM",
+      "SHOP",
+      "CIBR",
+      "EQIX",
+      "IONQ",
+      "ACM",
+      "DLR",
+      "ENH.OL",
+      "LPX",
+      "MBX",
+      "QNT",
+      "SGOV"
+     ],
+     "bear": [
+      "RSP",
+      "ES",
+      "CRM",
+      "KBE",
+      "OPEN",
+      "IWM",
+      "KRE",
+      "DELL",
+      "UNH",
+      "IBIT",
+      "EWY",
+      "RH",
+      "FIG"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-16T16:46:54-05:00",
+  "generated_at": "2026-12-16T16:46:59-05:00",
   "generated_hkt": "2026-12-17 05:46"
  }
 }
