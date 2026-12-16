@@ -999,8 +999,8 @@ header.top .meta .social .social-row{flex-wrap:wrap;row-gap:6px}/* narrow phones
   <div class="wrap">
     <p class="ap-eyebrow">500 帳號｜6 類｜每 8 小時更新</p>
     <p class="ap-h"><span class="ap-h1">今日共識名單免費。</span></p>
-    <p class="ap-sub">星期一電郵另寫簡報，同最多八隻觀察名單。納入條件係：上一次共同看好，其後十個交易日同時跑贏 QQQ 同 SPY。呢個係篩選規則，唔係業績承諾。名稱只寫在電郵。</p>
-    <div class="ap-cta"><a class="ap-btn" href="#view">看今日重點</a><a class="ap-btn ap-btn-ghost" href="/zh/weekly/">訂週報・潛力觀察（每月 USD 5，隨時取消）</a></div>
+    <p class="ap-sub">今日共識免費睇。每月 USD 5 買嘅係歷史：共識點變、邊隻連續入榜、已結算成績檔案，同星期一簡報加最多八隻觀察名單。名稱只寫在電郵。</p>
+    <div class="ap-cta"><a class="ap-btn" href="#view">看今日重點</a><a class="ap-btn ap-btn-ghost" href="/zh/weekly/#settled-sample">免費睇完整範例週報</a><a class="ap-btn ap-btn-ghost" href="/zh/weekly/">訂閱歷史同成績檔案（每月 USD 5）</a></div>
     <div id="hero-live" class="ap-live" hidden></div>
 <!-- settled-home -->
 <!-- /settled-home -->
@@ -2236,7 +2236,7 @@ let rT=null;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout
 let heroLiveKey='';
 function paintHeroLive(){const box=document.getElementById('hero-live');if(!box)return;
  let rows=[],w=null;try{w=dailyWindow();const g=consGroups(w.from,w.to);
-  rows=[...g.bull,...g.bear,...g.split].sort((a,b)=>(b.nb+b.nr)-(a.nb+a.nr)||Math.abs(b.nb-b.nr)-Math.abs(a.nb-a.nr)||b.nPosts-a.nPosts||a.t.localeCompare(b.t)).slice(0,3)}catch(e){rows=[]}
+  window.__heroCounts={bull:g.bull.length,bear:g.bear.length};rows=[...g.bull,...g.bear,...g.split].sort((a,b)=>(b.nb+b.nr)-(a.nb+a.nr)||Math.abs(b.nb-b.nr)-Math.abs(a.nb-a.nr)||b.nPosts-a.nPosts||a.t.localeCompare(b.t)).slice(0,3)}catch(e){rows=[]}
  const tCut=dataCutoffMs();const asof=tCut?hkDate(tCut)+' '+hm(tCut)+' HKT':'';
  const key=(w?w.from+'|'+w.to:'')+'|'+asof+'|'+POSTS.length+'|'+rows.map(g=>g.t+':'+g.nb+'/'+g.nr).join(',');
  if(key===heroLiveKey&&box.innerHTML)return;heroLiveKey=key;
@@ -2247,7 +2247,7 @@ function paintHeroLive(){const box=document.getElementById('hero-live');if(!box)
   box.innerHTML=`<h2>今日共識例子${asofHtml}</h2><p class="ap-live-empty">暫時未有符合條件嘅共同看好／看淡股票。</p>`;
   return}
  box.hidden=false;
- box.innerHTML=`<h2>今日共識例子${asofHtml}</h2><ol>${rows.map(g=>{const side=g.nb>g.nr?'共同看好':g.nr>g.nb?'共同看淡':'好淡分歧';return `<li><a class="ap-live-tk" href="#stock/${encodeURIComponent(g.t)}">$${esc(g.t)}</a><span class="ap-live-side">${side}</span><span class="ap-live-counts"><span class="up">${g.nb} 個帳號看好</span> · <span class="dn">${g.nr} 個帳號看淡</span></span></li>`}).join('')}</ol>`}
+ box.innerHTML=`<div class="ap-vs" aria-label="今日共同看好對共同看淡"><div><b class="up">${(window.__heroCounts||{}).bull??0}</b><span>共同看好</span></div><div class="ap-vs-x">vs</div><div><b class="dn">${(window.__heroCounts||{}).bear??0}</b><span>共同看淡</span></div></div><h2>今日共識例子${asofHtml}</h2><ol>${rows.map(g=>{const side=g.nb>g.nr?'共同看好':g.nr>g.nb?'共同看淡':'好淡分歧';return `<li><a class="ap-live-tk" href="#stock/${encodeURIComponent(g.t)}">$${esc(g.t)}</a><span class="ap-live-side">${side}</span><span class="ap-live-counts"><span class="up">${g.nb} 個帳號看好</span> · <span class="dn">${g.nr} 個帳號看淡</span></span></li>`}).join('')}</ol>`}
 // 頁首
 function paintChrome(){try{paintHeroLive()}catch(e){}const m=D.meta;const cut=document.getElementById('cutoff');const tCut=dataCutoffMs();cut.textContent=tCut?hkDate(tCut)+' '+hm(tCut)+'（HKT）':'資料不足';if(m.generated_hkt)cut.title='本頁重建於 '+m.generated_hkt+' HKT';
  const rawSlots=(m.update_slots_hkt&&m.update_slots_hkt.length)?m.update_slots_hkt:['03:00','07:00','11:00','15:00','19:00','23:00'];
@@ -2505,7 +2505,7 @@ header.ap-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hd-t
 .ap-sub{margin:18px auto 0;max-width:640px;font:400 21px/1.45 var(--f-body);color:var(--mut)}
 .ap-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .ap-live{margin:22px auto 0;max-width:760px;text-align:left;background:var(--panel);border-radius:18px;padding:16px 18px}
-.ap-live h2{margin:0 0 8px;font:600 17px/1.3 var(--f-body);color:var(--tx-strong)}
+.ap-vs{display:flex;align-items:center;justify-content:center;gap:28px;text-align:center;margin:4px 0 14px}.ap-vs b{display:block;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}.ap-vs span{font-size:14px;color:var(--mut)}.ap-vs-x{font-size:20px;color:var(--mut);font-weight:700}.ap-live h2{margin:0 0 8px;font:600 17px/1.3 var(--f-body);color:var(--tx-strong)}
 .ap-live-asof{font-size:12.5px;font-weight:500;color:var(--mut)}
 .ap-live ol{margin:0;padding:0;list-style:none}
 .ap-live li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
