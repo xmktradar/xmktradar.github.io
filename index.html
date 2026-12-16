@@ -1924,6 +1924,7 @@ function openDive(t){
   <div class="meta">${UNC(t)?'<span>股價 <b>不顯示（代號未確認）</b></span>':c?`<span>上次收盤 <b>${moneyT(t,c[c.length-1][1])}</b>（美東 ${esc(c[c.length-1][0])}${pr&&pr.symbol&&pr.symbol!==t?'，'+esc(pr.symbol):''}）</span><span>28日變動 <b>${pctCell(t,28)}</b></span><span>一年 <b>${pctCell(t,null)}</b></span>`:'<span>股價 <b>無股價資料</b></span>'}<span>提及次數（28 天） <b>${m28}</b></span></div></div>
  ${tvCard(t)}
  <div class="grid">
+ <section class="panel" style="margin:12px 0"><h2>一分鐘結論</h2><div class="ap-vs" aria-label="看好對看淡帳號數"><div><b class="up">${cnt.bull}</b><span>個帳號看好</span></div><div class="ap-vs-x">vs</div><div><b class="dn">${cnt.bear}</b><span>個帳號看淡</span></div></div><div class="ap-vs-bar" aria-hidden="true"><i class="up" style="width:${Math.round(cnt.bull/Math.max(1,cnt.bull+cnt.bear)*100)}%"></i><i class="dn" style="width:${Math.round(cnt.bear/Math.max(1,cnt.bull+cnt.bear)*100)}%"></i></div><p class="note">${ag.l}。以各帳號最新表態計，共 ${cards.length} 個帳號提及過。</p></section>
   <section class="c4 panel"><h2>追蹤帳號的觀點分布 <span class="sub">${cards.length} 個帳號提及過・以最新一則計</span></h2>${distBar(cnt)}<div style="margin-top:10px">${legend}</div>
    <div class="kpis k4" style="margin-top:12px"><div class="kpi"><div class="l">看好</div><div class="v up">${cnt.bull}</div></div><div class="kpi"><div class="l">中性</div><div class="v">${cnt.neu}</div></div><div class="kpi"><div class="l">未表態</div><div class="v">${cnt.none}</div></div><div class="kpi"><div class="l">看淡</div><div class="v dn">${cnt.bear}</div></div></div>
    ${cards.length?`<div class="sx-avs sd-avs">${['bull','bear','neu','none'].map(k=>{const g=recent.filter(y=>y.x.s===k);return g.length?`<span class="g"><span class="lb ${k==='bull'?'b':k==='bear'?'r':''}">${SLABEL[k]} ${g.length}</span>${g.map(y=>`<a href="#sv-${esc(y.a)}" onclick="var c=document.getElementById('sv-${esc(y.a)}');if(c){var d=c.closest('details');if(d)d.open=true}">${avImg(y.a,'sx-av').replace('<img ',`<img loading="lazy" alt="" title="@${esc(y.a)}" `)}</a>`).join('')}</span>`:''}).join('')}</div><p class="note" style="margin-bottom:0">點頭像查看該帳號的最新觀點</p>`:''}</section>
@@ -2235,6 +2236,7 @@ let rT=null;window.addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout
 // the daily view uses, so every 8-hour rebuild (and chunk load) refreshes them. No rows -> honest empty note.
 let heroLiveKey='';
 function paintHeroLive(){const box=document.getElementById('hero-live');if(!box)return;
+ if(typeof heroCovered==='function'&&!heroCovered()){box.hidden=false;box.innerHTML='<p class="ap-live-empty">正在載入共識數據…</p>';heroLiveKey='';if(typeof loadDailyCover==='function')loadDailyCover().then(function(){paintHeroLive()}).catch(function(){});return}
  let rows=[],w=null,g=null;try{w=dailyWindow();g=consGroups(w.from,w.to);
   window.__heroCounts={bull:g.bull.length,bear:g.bear.length};rows=[...g.bull,...g.bear,...g.split].sort((a,b)=>(b.nb+b.nr)-(a.nb+a.nr)||Math.abs(b.nb-b.nr)-Math.abs(a.nb-a.nr)||b.nPosts-a.nPosts||a.t.localeCompare(b.t)).slice(0,5)}catch(e){rows=[]}
  const tCut=dataCutoffMs();const asof=tCut?hkDate(tCut)+' '+hm(tCut)+' HKT':'';
