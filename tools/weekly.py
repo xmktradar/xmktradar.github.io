@@ -147,6 +147,7 @@ def public_settled():
         hits = [row for row in directional if row['xs'] > 0 and row['xs_spy'] > 0]
         out['pub_start'] = pub_start
         out['pub_end'] = pub_end
+        settled_account_counts(pub_rows)
         out['pub_rows'] = pub_rows
         out['avg'] = sum(xs) / len(xs) if xs else None
         out['spy_avg'] = sum(spy_xs) / len(spy_xs) if spy_xs else None
@@ -160,9 +161,95 @@ def span_for(t, start, end):
     return f'{start.month}/{start.day}–{end.month}/{end.day}'
 
 
-def ticker_rows_html(t, pub_rows):
+
+STANCE_SIDE = {'睇好': 'bull', '看好': 'bull', '睇淡': 'bear', '看淡': 'bear'}
+
+
+def settled_account_counts(pub_rows):
+    """Distinct accounts on each settled row's side in its signal window.
+
+    Counts come from the posts chunks (latest stance per account/ticker),
+    so "most bullish / most bearish" is by people, not price move.
+    Missing chunks leave n_acc at 0 and selection falls back to price move.
+    """
+    for row in pub_rows:
+        row['n_acc'] = 0
+    try:
+        hist = json.load(open(os.path.join(ROOT, 'data', 'consensus-history.json'), encoding='utf-8')).get('days') or {}
+        ext = (dash().get('_ext') or {}).get('posts') or []
+    except Exception:
+        return
+    windows = {}
+    wanted = set()
+    for row in pub_rows:
+        signal = str(row.get('signal') or '')[:10]
+        win = (hist.get(signal) or {}).get('window') or [signal, signal]
+        windows[(signal, str(row.get('ticker') or ''))] = (str(win[0])[:16], str(win[-1])[:16])
+        wanted.add(str(row.get('ticker') or ''))
+    if not windows:
+        return
+    lo = min(w[0] for w in windows.values())
+    hi = max(w[1] for w in windows.values())
+    latest = {}
+    for rel in ext:
+        path = os.path.join(ROOT, str(rel).lstrip('/'))
+        if not os.path.isfile(path):
+            continue
+        try:
+            posts = json.load(open(path, encoding='utf-8'))
+        except Exception:
+            continue
+        for post in posts if isinstance(posts, list) else []:
+            when = str(post.get('time_hkt') or '')[:16]
+            if not (lo <= when <= hi) or post.get('promo'):
+                continue
+            acc = post.get('reposted_by') or post.get('handle')
+            if not acc:
+                continue
+            by_ticker = post.get('stance_by_ticker') if isinstance(post.get('stance_by_ticker'), dict) else {}
+            tickers = {str(t).replace('$', '').upper() for t in (post.get('tickers') or [])}
+            tickers |= {str(t).replace('$', '').upper() for t in by_ticker}
+            for ticker in tickers & wanted:
+                raw = None
+                for key, value in by_ticker.items():
+                    if str(key).replace('$', '').upper() == ticker:
+                        raw = value
+                        break
+                side = STANCE_SIDE.get(raw) or (STANCE_SIDE.get(post.get('stance')) if not by_ticker else None)
+                if side not in ('bull', 'bear'):
+                    continue
+                for (signal, want_ticker), (win_lo, win_hi) in windows.items():
+                    if want_ticker != ticker or not (win_lo <= when <= win_hi):
+                        continue
+                    key = (signal, ticker, acc)
+                    if key not in latest or when >= latest[key][0]:
+                        latest[key] = (when, side)
+    for row in pub_rows:
+        signal = str(row.get('signal') or '')[:10]
+        ticker = str(row.get('ticker') or '')
+        row['n_acc'] = sum(
+            1 for (sig, tick, _acc), (_when, side) in latest.items()
+            if sig == signal and tick == ticker and side == row.get('side')
+        )
+
+
+def top_settled_rows(pub_rows):
+    """Free preview: most accounts bullish + most accounts bearish (max 2)."""
+    shown = []
+    for side in ('bull', 'bear'):
+        candidates = [row for row in pub_rows if row.get('side') == side]
+        if not candidates:
+            continue
+        def rank(row, side=side):
+            ret = row.get('ret') if isinstance(row.get('ret'), (int, float)) else 0
+            return (row.get('n_acc') or 0, ret if side == 'bull' else -ret, str(row.get('ticker') or ''))
+        shown.append(max(candidates, key=rank))
+    return shown
+
+
+def ticker_rows_html(t, pub_rows, paywall_href=None):
     parts = ['<div>']
-    ordered = sorted(pub_rows, key=by_move)
+    ordered = top_settled_rows(pub_rows)
     for row in ordered:
         ticker = str(row.get('ticker') or '')
         if row.get('side') == 'bull':
@@ -171,7 +258,10 @@ def ticker_rows_html(t, pub_rows):
             side = f'<span class="wk-side wk-dn">{t["bear"]}</span>'
         else:
             side = f'<span class="wk-side">{t["split"]}</span>'
-        bits = [f'{t["price"]} {pct(row.get("ret"))}']
+        bits = []
+        if row.get('n_acc'):
+            bits.append(t['acc_bull' if row.get('side') == 'bull' else 'acc_bear'].format(n=row['n_acc']))
+        bits.append(f'{t["price"]} {pct(row.get("ret"))}')
         xs_v = row.get('xs')
         spy_v = row.get('xs_spy')
         if ticker != 'QQQ':
@@ -181,6 +271,13 @@ def ticker_rows_html(t, pub_rows):
         parts.append(
             f'<div class="wk-row"><span class="wk-t">{ticker}</span>{side}'
             f'<span class="wk-meta">{" · ".join(bits)}</span></div>'
+        )
+    hidden = len(pub_rows) - len(ordered)
+    if hidden > 0:
+        href = paywall_href or ('/zh/weekly/' if t['lang'] == 'zh' else '/en/weekly/')
+        parts.append(
+            f'<p class="wk-paywall">{t["settled_paywall"].format(n=hidden)} '
+            f'<a href="{href}">{t["settled_paywall_cta"]}</a></p>'
         )
     parts.append('</div>')
     return ''.join(parts), ordered
@@ -423,7 +520,7 @@ def scorecard_html(t, settled=None):
         parts.append(
             f'<p>{t["settled_p"].format(n=len(pub_rows), avg=pct(settled["avg"]), spy=pct(settled["spy_avg"]), hit=settled["hit"])}</p>'
         )
-        rows, ordered = ticker_rows_html(t, pub_rows)
+        rows, ordered = ticker_rows_html(t, pub_rows, paywall_href=PAYMENT_LINK)
         parts.append(rows)
     else:
         parts.append(f'<h2>{t["settled_h"]}</h2><p>{t["no_settled"]}</p>')
@@ -466,10 +563,8 @@ def scorecard_html(t, settled=None):
         if re.search(r'(?<![A-Za-z0-9])' + re.escape(ticker) + r'(?![A-Za-z0-9])', scan):
             raise SystemExit('weekly page leaked a current-week name: ' + ticker)
 
-    rets = [row.get('ret') for row in ordered] if pub_start and pub_rows else []
-    nums = [v for v in rets if isinstance(v, (int, float))]
-    if nums != sorted(nums, reverse=True):
-        raise SystemExit('settled rows are not sorted from biggest gain to biggest drop')
+    if len(ordered) > 2:
+        raise SystemExit('settled free preview must show at most 2 rows (most bullish + most bearish)')
     return html
 
 
@@ -567,7 +662,9 @@ ZH = {
     'summary_avg': '平均 {v}',
     'summary_note': '列入唔等於下次會再升。完整規則同細則見每週頁。',
     'sample_label': '此為已結算樣本，不是當時電郵原文，不是投資建議。電郵不叫人買，也不叫人賣。',
-    'settled_p': '以下是最近一個已滿十個交易日的星期，共 {n} 次列入。相對 QQQ 平均 {avg}，相對 SPY 平均 {spy}。當中 {hit} 同時跑贏兩個指數。次序由股價升幅最高排到跌幅最多。看淡若顯示跑贏，是指那次看淡之後股價弱過指數，不是股價上升。不是投資建議。',
+    'settled_p': '以下是最近一個已滿十個交易日的星期，共 {n} 次列入。相對 QQQ 平均 {avg}，相對 SPY 平均 {spy}。當中 {hit} 同時跑贏兩個指數。免費只顯示最多人看好同最多人看淡合共最多 2 隻，其餘係付費內容。看淡若顯示跑贏，是指那次看淡之後股價弱過指數，不是股價上升。不是投資建議。',
+    'acc_bull': '{n} 個帳號看好', 'acc_bear': '{n} 個帳號看淡',
+    'settled_paywall': '其餘 {n} 隻已結算成績係付費內容。', 'settled_paywall_cta': '每月 USD 5 睇完整歷史同成績檔案',
     'bull': '共同看好', 'bear': '共同看淡', 'split': '分歧',
     'price': '股價', 'vs_qqq': '相對 QQQ', 'vs_spy': '相對 SPY', 'beat': '跑贏', 'miss': '跑輸', 'flat': '持平', 'unchecked': '未核',
     'no_settled': '暫時沒有已結算的星期。',
@@ -654,7 +751,9 @@ EN = {
     'summary_avg': 'average {v}',
     'summary_note': 'A listing does not mean it will rise next time. Full rules and details are on the weekly page.',
     'sample_label': 'This is a settled sample, not the original email, and not investment advice. The email does not say buy or sell.',
-    'settled_p': 'This is the latest week that already has ten session closes: {n} listings. Average versus QQQ {avg}, average versus SPY {spy}. {hit} beat both indexes. Ordered from the biggest price gain to the biggest drop. If a bearish name shows as ahead, the stock lagged the index after that bearish call. It does not mean the stock rose. Not investment advice.',
+    'settled_p': 'This is the latest week that already has ten session closes: {n} listings. Average versus QQQ {avg}, average versus SPY {spy}. {hit} beat both indexes. Free shows only the most bullish and most bearish names, at most 2 in total; the rest is paid content. If a bearish name shows as ahead, the stock lagged the index after that bearish call. It does not mean the stock rose. Not investment advice.',
+    'acc_bull': '{n} accounts bullish', 'acc_bear': '{n} accounts bearish',
+    'settled_paywall': 'The other {n} settled results are paid content.', 'settled_paywall_cta': 'USD 5/month for the full history and track record',
     'bull': 'Jointly bullish', 'bear': 'Jointly bearish', 'split': 'Split',
     'price': 'Price', 'vs_qqq': 'vs QQQ', 'vs_spy': 'vs SPY', 'beat': 'ahead', 'miss': 'behind', 'flat': 'flat', 'unchecked': 'not checked',
     'no_settled': 'No settled week yet.',
