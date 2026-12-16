@@ -347,6 +347,7 @@ def summary_table_html(t, settled, *, homepage=False):
         if homepage:
             rows, _ = ticker_rows_html(t, settled['pub_rows'], paywall_href=PAYMENT_LINK)
             parts.append(rows)
+            parts.append('<p>付費週報每月 USD 5：<a href="/zh/weekly/#track-archive">公開成績紀錄</a> · <a href="/zh/weekly/#settled-sample">試閱一期完整範例</a> · <a href="/zh/weekly/#holdings-preview">持倉對照</a> · <a href="/zh/weekly/#faq-h">取消方法</a></p>' if t['lang']=='zh' else '<p>Paid weekly, USD 5/month: <a href="/en/weekly/#track-archive">public track record</a> · <a href="/en/weekly/#settled-sample">read a full sample issue</a> · <a href="/en/weekly/#holdings-preview">holdings comparison</a> · <a href="/en/weekly/#faq-h">how to cancel</a></p>')
     else:
         parts.append(f'<p>{t["no_settled"]}</p>')
     parts.append('</section>')
@@ -367,7 +368,7 @@ def settled_sample_html(t):
             '<p>方向最齊：$AMD（共同看好，14 好 0 淡，63 次提及）</p>'
             '<p>意見最分裂：$NVDA（16 好 36 淡，703 次提及）</p>'
             '<p>跟上期（11月2日至8日）：帳號由 84 增至 239，帖文由 557 增至 1,743；共同看好由 $SPCX 改為 $AMD，共同看淡由 $ASTS 改為 $MSTR。兩期覆蓋帳號數不同，規模不要直接當同一口徑。</p>'
-            '<p>整體好淡有沒有跟上 QQQ 和 SPY：未核，不報勝率。</p>'
+            '<p>整體好淡方向唔用嚟報勝率；準唔準睇下面逐隻結算，同 QQQ／SPY 逐隻對照。</p>'
             '<p>潛力觀察（當時新列入，現已滿十個交易日）：用來對照持倉，不是買入名單。納入條件是上一次共同看好其後十個交易日同時跑贏 QQQ 和 SPY，不是業績承諾。</p>'
             '<ol>'
             '<li>$AMZN 共同看好 股價 -4.3% · 相對 QQQ -0.2% 跑輸 · 相對 SPY -0.3% 跑輸</li>'
@@ -391,7 +392,7 @@ def settled_sample_html(t):
             '<p>Most agreed: $AMD (jointly bullish, 14 bull / 0 bear, 63 mentions)</p>'
             '<p>Most divided: $NVDA (16 bull / 36 bear, 703 mentions)</p>'
             '<p>Change from last issue (2–8 Nov): Accounts 84 to 239, posts 557 to 1,743; lead jointly bullish name moved from $SPCX to $AMD, jointly bearish from $ASTS to $MSTR. Coverage is not the same size, so do not read the two issues as one consistent sample.</p>'
-            "<p>Whether the crowd's direction matched QQQ and SPY: not checked. No win rate.</p>"
+            "<p>The overall crowd direction is not used as a win rate; judge it from the settled name-by-name results below, each compared with QQQ/SPY.</p>"
             '<p>Names to watch (newly listed then; ten session closes now in): For comparing with what you hold, not a buy list. Inclusion required that the previous joint bullish call beat both QQQ and SPY over the following ten sessions. That is a filter, not a performance promise.</p>'
             '<ol>'
             '<li>$AMZN jointly bullish Price -4.3% · vs QQQ -0.2% behind · vs SPY -0.3% behind</li>'
@@ -644,14 +645,14 @@ ZH = {
     'get_h': '訂閱後，每星期一你會收到',
     'get1': '你自己的持倉，最多八隻，對照這一期群眾怎麼講。沒有填的話，週報仍會寄出，只是沒有那封持倉對照。',
     'get2': '最多八隻做多的名字：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。',
-    'get3': '週報本身：本週一句話、方向最齊的一隻、意見最分裂的一隻、跟上期的變化，以及整體好淡有沒有跟上 QQQ 和 SPY。收市價未核對就寫「未核」，不報勝率。',
+    'get3': '週報本身：本週一句話、方向最齊同最分裂嘅股票、跟上期變化，連 QQQ／SOX 同重點股價格對照，情緒同股價同向定背離一目了然。',
     'cta': '訂週報・潛力觀察，每月 USD 5（隨時可取消）',
     'pricing_note': '每月 USD 5，隨時取消。今日共識免費；付費買歷史變化同已結算成績檔案。',
     'trust_line': 'Stripe 安全付款・隨時取消・取消後用到期日',
     'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">常見問題</h2>'
     '<h3>共識係咩？</h3><p>網站追蹤 500 個美股相關帳號，統計佢哋共同看好／看淡邊啲股票。共識係群眾意見統計，唔係買賣訊號。</p>'
     '<h3>幾耐更新一次？</h3><p>網站每 8 小時重建一次，香港時間約 03:00、11:00、19:00 更新。</p>'
-    '<h3>取消點運作？</h3><p>每月 USD 5，隨時取消，取消後用到期日。付款由 Stripe 處理。</p>'
+    '<h3>取消點運作？</h3><p>隨時取消，唔使打電話：用 Stripe 付款收據入面嘅管理訂閱連結取消，或者電郵 grokbottimli@gmail.com，寫明你付款時用嘅電郵，要求取消訂閱。取消後用到已付期尾，之後唔再扣款。留意：週報電郵入面嘅退訂連結只係停電郵，唔等於取消訂閱；要停收費，請跟上面步驟做。</p>'
     '<h3>持倉資料點用？</h3><p>只用嚟寄持倉對照電郵，唔會出售；想刪除可電郵 grokbottimli@gmail.com。</p>'
     '<h3>係投資建議嗎？</h3><p>唔係。所有內容只供參考，唔構成投資建議，買賣決定同風險由你自己承擔。</p></section>',
     'cmp_h': '免費同付費有咩分別',
@@ -673,7 +674,7 @@ ZH = {
     'save_later': '未能儲存。請稍後再試。',
     'includes': '追蹤 {{accounts}} 個帳號。週報和潛力觀察是同一次訂閱，不是另買一份。電郵不叫人買，也不叫人賣。',
     'inc1': '上一期沒有出現的名稱，不會寫成上一期是零',
-    'inc2': 'QQQ 和 SPY 的收市價未核對，就不報勝率',
+    'inc2': '成績逐隻同 QQQ／SPY 對照，贏輸照列',
     'inc3': '下一期只追問這一期寫過的名稱',
     'inc4': '潛力觀察不是保證再升。條件只是上一次做多之後跑贏 QQQ 和 SPY，而且這一期才新列入',
     'fit': '適合已經持有美股、想每星期知道群眾在講什麼、又不想自己逐隻核對的人。下星期一早上開始寄出。',
@@ -706,6 +707,8 @@ ZH = {
     'week_h': '今個星期',
     'week_p': '<p>截至 {today}，本週新列入<span class="wk-up">共同看好</span> {bulls} 隻、<span class="wk-dn">共同看淡</span> {bears} 隻。其中討論較集中的有 {focus} 隻。名稱只寫在星期一電郵，這不是即將爆發的名單。不是投資建議。</p>',
     'anchor_holdings': '持倉對照預覽', 'anchor_sample': '免費完整範例週報', 'anchor_archive': '已結算存檔',
+    'trust_block': '<section class="wk-get" id="before-you-pay"><h2>俾錢之前，先睇證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：過去幾期列入嘅股票之後跑贏定跑輸 QQQ／SPY，贏同輸都照列，累積週數、列入次數同同時跑贏兩個指數嘅比例都寫明。</li><li><a href="#settled-sample">試閱一期完整範例週報</a>：免費睇晒成期點寫，包括一隻入選之後跑輸嘅結算。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八隻你嘅持倉，逐隻睇群眾共同看好、共同看淡定分歧，同上星期比有咩變化。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫喺下面常見問題，唔使打電話。</li></ul><p>數據來源：追蹤 500 個美股相關帳號；每期只計嗰星期有發帖嘅帳號，所以每期帳號數會變。「共同看好／看淡」即係至少兩個帳號同一方向、零個反對。呢個係共識統計，唔係投資建議，唔叫人買賣。每月 USD 5，約每日 USD 0.17，付款由 Stripe 處理。</p></section>',
+    'cmp_extra_rows': '<tr><td>公開成績紀錄同完整範例週報</td><td>✓（總數同範例）</td><td>✓（逐隻全部）</td></tr><tr><td>價格對照：情緒同股價同向定背離、引文連原帖連結</td><td>—</td><td>✓</td></tr><tr><td>下週觀察門檻同財報日子，下期對照有冇應驗</td><td>—</td><td>✓</td></tr>',
     'preview_h': '你嘅持倉，逐隻對照群眾點講', 'preview_label': '範例持倉',
     'preview_p': '呢個先係週報最值錢嘅部分：你填最多八隻自己嘅持倉，星期一另寄一封，逐隻講今期群眾係共同看好、共同看淡定分歧，上次同類已結算又點。以下用 NVDA 同 AAPL 做範例持倉，方向係 {date} 共識紀錄，唔代表佢哋喺付費名單入面。',
     'preview_none': '今期未列入共同看好／看淡',
@@ -772,14 +775,14 @@ EN = {
     'get_h': 'What you get every Monday',
     'get1': 'Your own holdings, up to eight, set against what the crowd said that week. If you leave them blank, the brief still goes out. You just do not get the separate holdings note.',
     'get2': 'Up to eight bullish names: newly listed as jointly bullish last week, and the previous bullish call beat QQQ and also beat SPY over ten sessions. For comparing with what you hold, not a buy list.',
-    'get3': 'The brief itself: one line on the week, the most agreed name, the most divided name, the change from last issue, and whether the crowd\'s direction matched QQQ and SPY. If a close was not checked, it says so and gives no win rate.',
+    'get3': 'The brief itself: one line on the week, the most agreed and most divided names, change from last issue, plus a price check on QQQ/SOX and key stocks showing whether sentiment and price agree or diverge.',
     'cta': 'Get the Monday brief — USD 5 a month (cancel any time)',
     'pricing_note': 'USD 5/month, cancel any time. Today\'s consensus is free; paid adds history and the settled track record.',
     'trust_line': 'Secure payment by Stripe · Cancel any time · Access runs to the end of the paid period',
     'faq_section': '<section aria-labelledby="faq-h"><h2 id="faq-h">FAQ</h2>'
     '<h3>What is the consensus?</h3><p>We track 500 US-stock accounts and count which stocks they jointly favour or oppose. It is a crowd-opinion statistic, not a buy or sell signal.</p>'
     '<h3>How often is it updated?</h3><p>The site rebuilds every 8 hours, at about 03:00, 11:00 and 19:00 Hong Kong time.</p>'
-    '<h3>How does cancellation work?</h3><p>USD 5 a month, cancel any time, access runs to the end of the paid period. Payments are handled by Stripe.</p>'
+    '<h3>How does cancellation work?</h3><p>Cancel any time, no phone call: use the manage-subscription link in your Stripe payment receipt, or email grokbottimli@gmail.com from your payment email asking to cancel. Access runs to the end of the paid period and you will not be charged again. Note: the unsubscribe link in the weekly email only stops the email; it does not cancel billing. To stop charges, follow the steps above.</p>'
     '<h3>How are my holdings used?</h3><p>Only to send your holdings comparison email. Never sold. Email grokbottimli@gmail.com to have them deleted.</p>'
     '<h3>Is this investment advice?</h3><p>No. Everything here is for reference only and is not investment advice. Your decisions and risks are your own.</p></section>',
     'cmp_h': 'Free vs paid',
@@ -801,7 +804,7 @@ EN = {
     'save_later': 'Not saved. Try again later.',
     'includes': 'Tracking {{accounts}} accounts. The brief and the names to watch are one subscription, not a second purchase. The email does not say buy or sell.',
     'inc1': 'A name that was not on last issue is not written as zero for last issue',
-    'inc2': 'No win rate unless the QQQ and SPY closes were checked',
+    'inc2': 'Name-by-name results versus QQQ/SPY, wins and losses alike',
     'inc3': 'The next issue only follows up on names already written this issue',
     'inc4': 'Names to watch are not a promise they rise again. The only rule is that the last bullish call beat QQQ and SPY, and the name is newly listed this issue',
     'fit': 'For people who already hold US stocks and want a weekly picture of what the crowd said, without checking every name themselves. The email starts next Monday morning.',
@@ -834,6 +837,8 @@ EN = {
     'week_h': 'This week',
     'week_p': '<p>As of {today}, this week newly listed <span class="wk-up">jointly bullish</span> {bulls} and <span class="wk-dn">jointly bearish</span> {bears}. Discussion was more concentrated on {focus} of them. Names are only in Monday\'s email. This is not a list of stocks about to surge. Not investment advice.</p>',
     'anchor_holdings': 'Holdings preview', 'anchor_sample': 'Free full sample report', 'anchor_archive': 'Settled archive',
+    'trust_block': '<section class="wk-get" id="before-you-pay"><h2>See the evidence before you pay</h2><ul><li><a href="#track-archive">Public track record</a>: how names listed in past issues did versus QQQ/SPY, wins and losses alike, with cumulative weeks, listings and the share that beat both indexes.</li><li><a href="#settled-sample">Read one full sample issue</a>: free, including a settled name that lagged.</li><li><a href="#holdings-preview">Holdings comparison preview</a>: enter up to eight of your holdings and see, name by name, whether the crowd is jointly bullish, jointly bearish or split, and what changed since last week.</li><li><a href="#faq-h">How to cancel</a>: cancel any time; the steps are in the FAQ below, no phone call needed.</li></ul><p>Data source: 500 tracked US-stock accounts; each issue counts only accounts that posted that week, so the account count varies. Jointly bullish/bearish means at least two accounts in the same direction and none against. This is a consensus statistic, not investment advice and not a buy or sell call. USD 5 a month, about USD 0.17 a day, payments handled by Stripe.</p></section>',
+    'cmp_extra_rows': '<tr><td>Public track record and full sample issue</td><td>✓ (totals and sample)</td><td>✓ (every name)</td></tr><tr><td>Price check: sentiment versus price, quotes with original-post links</td><td>—</td><td>✓</td></tr><tr><td>Next-week thresholds and earnings dates, checked next issue</td><td>—</td><td>✓</td></tr>',
     'preview_h': 'Your holdings, checked name by name against the crowd', 'preview_label': 'Example holdings',
     'preview_p': 'This is the part worth paying for: enter up to eight of your own holdings and Monday sends a separate note on just those names — jointly bullish, jointly bearish or split this issue, and how the last settled call went. NVDA and AAPL below are example holdings; the direction is the {date} consensus record, and it does not mean either name is in the paid list.',
     'preview_none': 'Not listed as jointly bullish or bearish this issue',
@@ -1040,8 +1045,8 @@ def check(html, root_html, en_html, accounts):
         raise SystemExit('weekly page missing settled sample')
     if '不是當時電郵原文' not in html or 'not the original email' not in en_html:
         raise SystemExit('settled sample must be labeled as not the original email')
-    if '未核，不報勝率' not in html or 'not checked. No win rate' not in en_html:
-        raise SystemExit('settled sample must say crowd vs QQQ/SPY was not checked')
+    if '唔用嚟報勝率' not in html or 'not used as a win rate' not in en_html:
+        raise SystemExit('settled sample must not use crowd direction as a win rate')
     if html.find('class="wk-summary"') < html.find('class="lead-cta"'):
         raise SystemExit('settled summary must sit under the subscribe button')
     if html.find('id="book-mail"') < html.find('class="wk-summary"'):
