@@ -112,6 +112,8 @@
       + '#ct-pay .ct-bull{color:#127a3a;font-weight:700}#ct-pay .ct-bear{color:#c2410c;font-weight:700}'
       + '#ct-pay #ct-book-out a,#ct-pay #ct-weight a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}'
       + '#ct-pay .ct-alert-ex{border:1px solid var(--line,#e3e3e8);border-radius:12px;padding:10px 12px}'
+      + '#ct-daily-foot{box-sizing:border-box;max-width:100%;margin:14px 0;padding:14px 16px;border-radius:16px;background:var(--surface,#fff);font-size:14px;line-height:1.55;overflow-wrap:anywhere}'
+      + '#ct-daily-foot a{font-weight:700}'
       + '#ct-pay a.ct-pay-btn{display:inline-flex;box-sizing:border-box;margin-top:8px;padding:10px 16px;border-radius:999px;background:#0071e3;color:#fff;font-family:inherit;font-weight:700;text-decoration:none}';
     document.head.appendChild(s);
   }
@@ -146,6 +148,8 @@
     var old = document.getElementById('ct-pay');
     if (!view || !onDaily() || !window.__ct) {
       if (old) old.remove();
+      var staleFoot = document.getElementById('ct-daily-foot');
+      if (staleFoot) staleFoot.remove();
       return;
     }
     var box = old;
@@ -240,6 +244,18 @@
     bookIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkBook(); } });
     fillResults(box);
     showBook(box);
+    var foot = document.getElementById('ct-daily-foot');
+    if (!foot) {
+      foot = document.createElement('section');
+      foot.id = 'ct-daily-foot';
+    }
+    foot.innerHTML = t('以上係今日免費名單。想睇歷史變化、全部已結算成績，同星期一潛力觀察名單（最多八隻）？',
+        'That is today’s free list. Want the history, the full settled track record, and Monday’s names to watch (at most eight)?')
+      + ' <a href="' + weeklyHref + '">'
+      + t('每月 USD 5，約每日 USD 0.17，睇訂閱頁', 'USD 5/month, about USD 0.17 a day — see the subscribe page')
+      + '</a> · '
+      + t('唔係投資建議。', 'Not investment advice.');
+    if (view.lastChild !== foot) view.appendChild(foot);
   }
   function fillResults(box) {
     var slot = box.querySelector('#ct-weight');

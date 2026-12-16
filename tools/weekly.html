@@ -124,6 +124,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 .book-mail{margin:12px 0 18px}
 .book-mail input{display:block;width:100%;max-width:420px;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
 .book-mail button{min-height:44px}
+.wk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}.wk-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}.wk-card b{display:block;margin-bottom:4px}.wk-card p{margin:0;font-size:14px;line-height:1.55}@media(max-width:420px){.wk-cards{grid-template-columns:1fr}}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -160,6 +161,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
   <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">{{cta}}</a></p>
   <p class="trust-line">{{trust_line}}</p>
   <p class="trust-line">{{pricing_note}}</p>
+  {{attract_block}}
   <section class="wk-get">
     <h2>{{cmp_h}}</h2>
     <div class="wk-sum-wrap"><table class="wk-sum"><thead><tr><th></th><th>{{cmp_free_h}}</th><th>{{cmp_paid_h}}</th></tr></thead><tbody>

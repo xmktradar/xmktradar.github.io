@@ -124,6 +124,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 .book-mail{margin:12px 0 18px}
 .book-mail input{display:block;width:100%;max-width:420px;box-sizing:border-box;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
 .book-mail button{min-height:44px}
+.wk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}.wk-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}.wk-card b{display:block;margin-bottom:4px}.wk-card p{margin:0;font-size:14px;line-height:1.55}@media(max-width:420px){.wk-cards{grid-template-columns:1fr}}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
@@ -145,21 +146,22 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 <main>
   <h1>週報・潛力觀察</h1>
   <aside class="note" id="checkout-ok" hidden role="status"><p>訂閱已完成。下星期一早上開始收到週報，以及最多八隻潛力觀察。</p></aside>
-  <p class="lead">今日共識名單免費。付費買星期一簡報、篩選觀察名單、持倉對照、歷史變化同全部已結算成績，星期一電郵另寫簡報，同最多八隻觀察名單。已訂閱可喺下面輸入付款電郵即時睇全部付費內容。納入條件係：上一次共同看好，其後十個交易日同時跑贏 QQQ 同 SPY。呢個係篩選規則，唔係業績承諾。名稱只寫在電郵。</p>
+  <p class="lead">今日共識名單免費。付費主打潛力觀察名單：最多八隻，名稱只寫喺星期一電郵，連簡報、持倉對照、歷史變化同全部已結算成績，目標週一十分鐘睇完重點。已訂閱可喺下面輸入付款電郵即時睇全部付費內容。納入條件係：上一次共同看好，其後十個交易日同時跑贏 QQQ 同 SPY。呢個係篩選規則，唔係業績承諾。唔係投資建議。</p>
   <p class="wk-anchors"><a href="#holdings-preview">持倉對照預覽</a> · <a href="#settled-sample">免費完整範例週報</a> · <a href="#track-archive">已結算存檔</a></p>
-  <section class="wk-get" id="before-you-pay"><h2>俾錢之前，先睇證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：過去幾期列入嘅股票之後跑贏定跑輸 QQQ／SPY，贏同輸都照列，累積週數、列入次數同同時跑贏兩個指數嘅比例都寫明。</li><li><a href="#settled-sample">試閱一期完整範例週報</a>：免費睇晒成期點寫，包括一隻入選之後跑輸嘅結算。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八隻你嘅持倉，逐隻睇群眾共同看好、共同看淡定分歧，同上星期比有咩變化。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫喺下面常見問題，唔使打電話。</li></ul><p>數據來源：追蹤 500 個美股相關帳號；每期只計嗰星期有發帖嘅帳號，所以每期帳號數會變。「共同看好／看淡」即係至少兩個帳號同一方向、零個反對。呢個係共識統計，唔係投資建議，唔叫人買賣。每月 USD 5，約每日 USD 0.17，付款由 Stripe 處理。</p></section>
+  <section class="wk-get" id="before-you-pay"><h2>俾錢之前，先睇證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：過去幾期列入嘅股票之後跑贏定跑輸 QQQ／SPY，贏同輸都照列，累積週數、列入次數同同時跑贏兩個指數嘅比例都寫明。</li><li><a href="#settled-sample">試閱一期完整範例週報</a>：免費睇晒成期點寫，包括一隻入選之後跑輸嘅結算。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八隻你嘅持倉，逐隻睇群眾共同看好、共同看淡定分歧，同上星期比有咩變化。</li><li><a href="/zh/newsletter/">過去週報存檔</a>：過去每一期都喺電子報存檔，先睇舊期點寫。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫喺下面常見問題，唔使打電話。</li></ul><p>數據來源同方法：追蹤名單有 500 個美股相關帳號；每期只計嗰星期有發帖嘅帳號，所以每期帳號數會變，帖文／提及數通常大過帳號數好多，兩者唔好混淆。共識按每個帳號最新立場計，唔按帖文量計。「共同看好／看淡」即係至少兩個帳號同一方向、零個反對。呢個係共識統計，唔係投資建議，唔叫人買賣。每月 USD 5，約每日 USD 0.17，付款由 Stripe 處理。</p></section>
   <section class="wk-get" id="holdings-preview"><h2>你嘅持倉，逐隻對照群眾點講 <span class="wk-ex-label">範例持倉</span></h2><p>呢個先係週報最值錢嘅部分：你填最多八隻自己嘅持倉，星期一另寄一封，逐隻講今期群眾係共同看好、共同看淡定分歧，上次同類已結算又點。以下用 NVDA 同 AAPL 做範例持倉，方向係 2026-12-16 共識紀錄，唔代表佢哋喺付費名單入面。</p><div class="wk-row"><span class="wk-t">$NVDA</span><span class="wk-side">分歧</span><span class="wk-meta">上次共同看好已結算（2026-10-31 訊號，十個交易日）：相對 QQQ -18.9%，相對 SPY -20.2%。星期一封信會講明你嘅持倉今期有冇新列入，冇就照直寫冇。</span></div><div class="wk-row"><span class="wk-t">$AAPL</span><span class="wk-side">共同看淡</span><span class="wk-meta">上次共同看好已結算（2026-11-19 訊號，十個交易日）：相對 QQQ -2.4%，相對 SPY -2.7%。星期一封信會講明你嘅持倉今期有冇新列入，冇就照直寫冇。</span></div><p>私隱：持倉資料只用來寄呢封對照電郵，不會出售；想刪除，電郵 grokbottimli@gmail.com 即可。填持倉嘅表格喺下面，唔填週報照寄。</p></section>
   <section class="wk-get">
     <h2>訂閱後，每星期一你會收到</h2>
     <ul>
+      <li>潛力觀察名單主打：最多八隻做多的名字，上週新列入共同看好，而且上一次看好之後十個交易日跑贏 QQQ，也跑贏 SPY。名稱只寫在電郵，用來對照你的持倉，不是買入名單。</li>
       <li>你自己的持倉，最多八隻，對照這一期群眾怎麼講。沒有填的話，週報仍會寄出，只是沒有那封持倉對照。</li>
-      <li>最多八隻做多的名字：上週新列入的共同看好，而且上一次看好之後，十個交易日跑贏 QQQ，也跑贏 SPY。用來對照你的持倉，不是買入名單。</li>
-      <li>週報本身：本週一句話、方向最齊同最分裂嘅股票、跟上期變化，連 QQQ／SOX 同重點股價格對照，情緒同股價同向定背離一目了然。</li>
+      <li>週報本身，目標十分鐘睇完：本週一句話、方向最齊同最分裂嘅股票（分散度）、跟上期變化、QQQ／SOX 同重點股情緒 vs 股價對照，連下週觀察門檻同財報日子。</li>
     </ul>
   </section>
   <p class="lead-cta"><a class="btn" data-cta="weekly_subscribe" href="https://buy.stripe.com/cNiaEXfyE8961qM83H2cg02">訂週報・潛力觀察，每月 USD 5（隨時可取消）</a></p>
   <p class="trust-line">Stripe 安全付款・隨時取消・取消後用到期日</p>
-  <p class="trust-line">每月 USD 5，隨時取消。今日共識免費；付費買歷史變化同已結算成績檔案。</p>
+  <p class="trust-line">每月 USD 5，約每日 USD 0.17，隨時取消。手機電郵／網頁睇，中英版同步，唔使裝 app。今日共識免費；付費買歷史變化同已結算成績檔案。</p>
+  <section class="wk-get" id="why-subscribe"><h2>點解值得訂？一版睇晒</h2><div class="wk-cards"><div class="wk-card"><b>潛力名單主打</b><p>最多八隻，名稱只寫喺星期一電郵。入選要上次共同看好後十個交易日同時跑贏 QQQ 同 SPY，今期新列入先算。唔係買入名單。</p></div><div class="wk-card"><b>週一十分鐘</b><p>唔使自己逐隻翻 500 個帳號。星期一早上電郵整理好重點，目標十分鐘內睇完：名單、持倉對照、邊度變咗。</p></div><div class="wk-card"><b>情緒 vs 股價</b><p>QQQ／SOX 同重點股本週升跌對照群眾好淡：同向定背離，一眼睇到，唔使自己拼圖。</p></div><div class="wk-card"><b>分散度</b><p>方向最齊同意見最分裂嘅股票分開寫，連好淡帳號比例。齊心定分歧，唔同讀法。</p></div><div class="wk-card"><b>下週門檻＋財報</b><p>下週邊啲日子有財報、情緒要變到咩程度先算轉向，預先寫明；下期逐項對照有冇應驗。</p></div><div class="wk-card"><b>每月 USD 5</b><p>約每日 USD 0.17。今日共識名單照舊免費，付費買歷史變化、已結算成績檔案同星期一簡報。</p></div><div class="wk-card"><b>手機＋中英</b><p>手機電郵同網頁都睇到，唔使裝 app；中文版同英文版內容同步，揀啱你嘅語言。</p></div><div class="wk-card"><b>流程簡單</b><p>撳訂閱按鈕完成訂閱，星期一早上收電郵；持倉最多八隻可填可唔填，唔填週報照寄。</p></div><div class="wk-card"><b>過去週報存檔</b><p><a href="/zh/newsletter/">電子報存檔</a>有過去每一期，先睇舊期點寫，再決定訂唔訂。</p></div><div class="wk-card"><b>累積樣本公開</b><p><a href="#track-archive">已結算存檔</a>寫明累積幾多週、幾多次列入、同時跑贏 QQQ／SPY 嘅比例；樣本仲細，唔當長期勝率。</p></div></div><h3>週報精華（真範例，已結算）</h3><div class="wk-cards"><div class="wk-card"><b>範例期規模</b><p>2026年11月9日至15日：239 個帳號、1,743 則帖文，看好 701、看淡 330。</p></div><div class="wk-card"><b>方向最齊：$AMD</b><p>共同看好 14 好 0 淡，63 次提及；其後十個交易日股價 -10.8%，相對 QQQ -6.7% 跑輸。範例特登揀輸嘅一次。</p></div><div class="wk-card"><b>意見最分裂：$NVDA</b><p>16 好 36 淡，703 次提及。分歧唔等於共同看好，週報會分開寫。</p></div><div class="wk-card"><b>嗰期結算</b><p>潛力觀察共 5 次列入，相對 QQQ 平均 -4.0%、相對 SPY 平均 -4.1%，0% 同時跑贏兩個指數。篩選唔保證跑贏。</p></div></div><p>以上精華嚟自下面<a href="#settled-sample">已結算範例週報</a>，唔係今期名單，唔係投資建議，唔叫人買賣。</p></section>
   <section class="wk-get">
     <h2>免費同付費有咩分別</h2>
     <div class="wk-sum-wrap"><table class="wk-sum"><thead><tr><th></th><th>免費</th><th>付費（每月 USD 5：歷史同成績檔案）</th></tr></thead><tbody>
@@ -167,7 +169,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
     <tr><td>歷史共識變化、連續入榜同已結算成績檔案</td><td>—</td><td>✓</td></tr>
     <tr><td>最多八隻經篩選觀察名單（名稱只寫在電郵）</td><td>—</td><td>✓</td></tr>
     <tr><td>你自己持倉逐隻對照群眾點講</td><td>—</td><td>✓（填咗持倉先有）</td></tr>
-    <tr><td>公開成績紀錄同完整範例週報</td><td>✓（總數同範例）</td><td>✓（逐隻全部）</td></tr><tr><td>價格對照：情緒同股價同向定背離、引文連原帖連結</td><td>—</td><td>✓</td></tr><tr><td>下週觀察門檻同財報日子，下期對照有冇應驗</td><td>—</td><td>✓</td></tr></tbody></table></div>
+    <tr><td>公開成績紀錄同完整範例週報</td><td>✓（總數同範例）</td><td>✓（逐隻全部）</td></tr><tr><td>過去週報存檔入口</td><td>✓</td><td>✓</td></tr><tr><td>價格對照：情緒同股價同向定背離、引文連原帖連結</td><td>—</td><td>✓</td></tr><tr><td>分散度：方向最齊／最分裂、好淡帳號比例</td><td>—</td><td>✓</td></tr><tr><td>下週觀察門檻同財報日子，下期對照有冇應驗</td><td>—</td><td>✓</td></tr><tr><td>手機電郵／網頁、中英版同步</td><td>✓</td><td>✓</td></tr></tbody></table></div>
   </section>
   <section class="wk-get">
     <h2>點解原始共識跑輸，仲要篩選？</h2>
@@ -212,7 +214,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
   })();
   </script>
   <section class="wk-summary" id="settled-summary"><h2>已結算成績（最近一週）</h2><div class="wk-sum-wrap"><table class="wk-sum"><thead><tr><th>期間</th><th>列入次數</th><th>相對 QQQ</th><th>相對 SPY</th><th>同時跑贏兩個指數</th></tr></thead><tbody><tr><td>11月30日至12月6日</td><td>16 次</td><td>平均 +0.5%</td><td>平均 +1.3%</td><td>50%</td></tr></tbody></table></div><p class="wk-sum-note">列入唔等於下次會再升。完整規則同細則見<a href="/zh/weekly/">每週頁</a>。</p></section>
-  <section class="wk-get" id="track-archive"><h2>長期已結算存檔（付費篩選規則）</h2><p>以下每一週都用返星期一電郵同一條篩選規則重算：上週新列入共同看好、最多八隻，而且上一次共同看好其後十個交易日同時跑贏 QQQ 同 SPY；入選後十個交易日結算。只列全部入選名都已結算嘅星期，只出總數唔出名，未結算同今期嘅名唔會喺度出現。數據截至 2026-12-14，係按現有數據檔重算，唔係當時電郵原文。原始數據：<a href="/data/followthrough.json">followthrough.json</a>、<a href="/data/consensus-history.json">consensus-history.json</a>；過往期數見<a href="/zh/newsletter/">電子報存檔</a>。</p><p>合共 7 週、40 次列入：相對 QQQ 平均 +4.0%，相對 SPY 平均 +3.5%，當中 60% 同時跑贏兩個指數。</p><div class="wk-sum-wrap"><table class="wk-sum"><thead><tr><th>期間</th><th>列入次數</th><th>相對 QQQ</th><th>相對 SPY</th><th>同時跑贏兩個指數</th></tr></thead><tbody><tr><td>11月23日至29日</td><td>8 次</td><td>平均 +10.0%</td><td>平均 +10.9%</td><td>75%</td></tr><tr><td>11月16日至22日</td><td>8 次</td><td>平均 +1.7%</td><td>平均 +1.9%</td><td>38%</td></tr><tr><td>11月9日至15日</td><td>8 次</td><td>平均 -1.6%</td><td>平均 -1.7%</td><td>25%</td></tr><tr><td>11月2日至8日</td><td>4 次</td><td>平均 +5.2%</td><td>平均 +4.0%</td><td>100%</td></tr><tr><td>10月26日至11月1日</td><td>5 次</td><td>平均 +3.3%</td><td>平均 +1.9%</td><td>80%</td></tr><tr><td>10月19日至25日</td><td>4 次</td><td>平均 +6.6%</td><td>平均 +3.5%</td><td>75%</td></tr><tr><td>10月12日至18日</td><td>3 次</td><td>平均 +4.8%</td><td>平均 +3.7%</td><td>67%</td></tr></tbody></table></div><p>老實講樣本仲好細：只有幾週、每週最多八次列入，早期週追蹤帳號數同而家唔同（例如範例嗰期由 84 個增至 239 個），唔好將幾週數字當長期勝率。重算用現有數據檔：入選當時上一次紀錄未必已經結算，而家重算會用返結算後嘅數字，所以同當時電郵實際名單可能有出入。篩選唔保證之後跑贏，範例週報入面就有成週跑輸嘅紀錄。不是投資建議。</p></section>
+  <section class="wk-get" id="track-archive"><h2>長期已結算存檔（付費篩選規則）</h2><p>以下每一週都用返星期一電郵同一條篩選規則重算：上週新列入共同看好、最多八隻，而且上一次共同看好其後十個交易日同時跑贏 QQQ 同 SPY；入選後十個交易日結算。只列全部入選名都已結算嘅星期，只出總數唔出名，未結算同今期嘅名唔會喺度出現。數據截至 2026-12-14，係按現有數據檔重算，唔係當時電郵原文。原始數據：<a href="/data/followthrough.json">followthrough.json</a>、<a href="/data/consensus-history.json">consensus-history.json</a>；過往期數見<a href="/zh/newsletter/">電子報存檔</a>。</p><p>累積樣本：合共 7 週（期）、40 次列入，相對 QQQ 平均 +4.0%，相對 SPY 平均 +3.5%，當中 60% 同時跑贏兩個指數。樣本期數仲少，唔好當長期勝率。</p><div class="wk-sum-wrap"><table class="wk-sum"><thead><tr><th>期間</th><th>列入次數</th><th>相對 QQQ</th><th>相對 SPY</th><th>同時跑贏兩個指數</th></tr></thead><tbody><tr><td>11月23日至29日</td><td>8 次</td><td>平均 +10.0%</td><td>平均 +10.9%</td><td>75%</td></tr><tr><td>11月16日至22日</td><td>8 次</td><td>平均 +1.7%</td><td>平均 +1.9%</td><td>38%</td></tr><tr><td>11月9日至15日</td><td>8 次</td><td>平均 -1.6%</td><td>平均 -1.7%</td><td>25%</td></tr><tr><td>11月2日至8日</td><td>4 次</td><td>平均 +5.2%</td><td>平均 +4.0%</td><td>100%</td></tr><tr><td>10月26日至11月1日</td><td>5 次</td><td>平均 +3.3%</td><td>平均 +1.9%</td><td>80%</td></tr><tr><td>10月19日至25日</td><td>4 次</td><td>平均 +6.6%</td><td>平均 +3.5%</td><td>75%</td></tr><tr><td>10月12日至18日</td><td>3 次</td><td>平均 +4.8%</td><td>平均 +3.7%</td><td>67%</td></tr></tbody></table></div><p>老實講樣本仲好細：只有幾週、每週最多八次列入，早期週追蹤帳號數同而家唔同（例如範例嗰期由 84 個增至 239 個），唔好將幾週數字當長期勝率。重算用現有數據檔：入選當時上一次紀錄未必已經結算，而家重算會用返結算後嘅數字，所以同當時電郵實際名單可能有出入。篩選唔保證之後跑贏，範例週報入面就有成週跑輸嘅紀錄。不是投資建議。</p></section>
   <form class="book-mail" id="book-mail" data-saved="已儲存。下星期一另有一封寫這八隻。週報仍會寄出。" data-fail="未能儲存。請用付款同一個電郵再試一次。" data-later="未能儲存。請稍後再試。">
     <p>請用付款時的電郵，填最多八隻持倉。填了的話，星期一另寄一封，只寫這八隻。沒填的話，週報仍會寄出。持倉資料只用來寄這封對照電郵，不會出售；想刪除的話，電郵 grokbottimli@gmail.com 聯絡我們即可。</p>
     <label>付款電郵<br><input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
@@ -269,7 +271,7 @@ if(em){form.email.value=em;if(ho)form.holdings.value=ho;unlock(em,ho,true);}}cat
     <b>聯盟推廣連結聲明</b>
     <p>本站部分連結屬聯盟推廣連結。你經由連結註冊或購買，我們可能獲得佣金，你無需多付。佣金不會影響好淡統計。本站內容不構成投資建議。</p>
   </aside>
-  <section aria-labelledby="faq-h"><h2 id="faq-h">常見問題</h2><h3>共識係咩？</h3><p>網站追蹤 500 個美股相關帳號，統計佢哋共同看好／看淡邊啲股票。共識係群眾意見統計，唔係買賣訊號。</p><h3>幾耐更新一次？</h3><p>網站每 8 小時重建一次，香港時間約 03:00、11:00、19:00 更新。</p><h3>取消點運作？</h3><p>隨時取消，唔使打電話：用 Stripe 付款收據入面嘅管理訂閱連結取消，或者電郵 grokbottimli@gmail.com，寫明你付款時用嘅電郵，要求取消訂閱。取消後用到已付期尾，之後唔再扣款。留意：週報電郵入面嘅退訂連結只係停電郵，唔等於取消訂閱；要停收費，請跟上面步驟做。</p><h3>持倉資料點用？</h3><p>只用嚟寄持倉對照電郵，唔會出售；想刪除可電郵 grokbottimli@gmail.com。</p><h3>係投資建議嗎？</h3><p>唔係。所有內容只供參考，唔構成投資建議，買賣決定同風險由你自己承擔。</p></section>
+  <section aria-labelledby="faq-h"><h2 id="faq-h">常見問題</h2><h3>共識係咩？</h3><p>網站追蹤 500 個美股相關帳號，統計佢哋共同看好／看淡邊啲股票。共識係群眾意見統計，唔係買賣訊號。</p><h3>幾耐更新一次？</h3><p>網站每 8 小時重建一次，香港時間約 03:00、11:00、19:00 更新。</p><h3>取消點運作？</h3><p>隨時取消，唔使打電話：用 Stripe 付款收據入面嘅管理訂閱連結取消，或者電郵 grokbottimli@gmail.com，寫明你付款時用嘅電郵，要求取消訂閱。取消後用到已付期尾，之後唔再扣款。留意：週報電郵入面嘅退訂連結只係停電郵，唔等於取消訂閱；要停收費，請跟上面步驟做。</p><h3>持倉資料點用？</h3><p>只用嚟寄持倉對照電郵，唔會出售；想刪除可電郵 grokbottimli@gmail.com。</p><h3>500 個帳號同帖文數有咩分別？</h3><p>500 係追蹤名單嘅帳號數（499 個喺 X、1 個喺 Truth Social），唔係每日都有帖。每期實際計入嘅係嗰星期有發帖嘅帳號，帖文同提及數會大好多（例如範例期 239 個帳號、1,743 則帖文）。共識按每個帳號最新立場計，唔係按帖文量計，所以唔好將帖文數當帳號數。</p><h3>手機睇到嗎？有英文版嗎？流程複唔複雜？</h3><p>手機電郵同網頁都睇到，唔使裝 app；中文版同英文版內容同步。流程好簡單：撳訂閱按鈕完成訂閱，星期一早上收電郵，持倉可填可唔填。</p><h3>係投資建議嗎？</h3><p>唔係。所有內容只供參考，唔構成投資建議，唔叫人買賣，買賣決定同風險由你自己承擔。</p></section>
   <p><a class="back" href="/zh/">返回首頁</a></p>
 </main>
 <footer class="site-foot">
