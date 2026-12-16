@@ -437,6 +437,13 @@ def scorecard_html(t, settled=None):
     shown = today
     if t['lang'] == 'zh' and today and len(str(today)) >= 10:
         shown = f'{int(str(today)[5:7])}月{int(str(today)[8:10])}日'
+    tot = max(1, bulls + bears)
+    zh = t['lang'] == 'zh'
+    parts.append(
+        '<style>.wk-vs{display:flex;align-items:center;justify-content:center;gap:28px;text-align:center;margin:8px 0}.wk-vs b{display:block;font-size:56px;line-height:1}.wk-vs span{font-size:13px;color:var(--mut,#666)}.wk-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:0 auto 12px;max-width:520px}.wk-bar i.up{background:#127a3a}.wk-bar i.dn{background:#c2410c}</style>'
+        f'<div class="wk-vs"><div><b class="wk-up">{bulls}</b><span>{"共同看好" if zh else "jointly bullish"}</span></div><div>vs</div><div><b class="wk-dn">{bears}</b><span>{"共同看淡" if zh else "jointly bearish"}</span></div></div>'
+        f'<div class="wk-bar" aria-hidden="true"><i class="up" style="width:{round(bulls/tot*100)}%"></i><i class="dn" style="width:{round(bears/tot*100)}%"></i></div>'
+    )
     parts.append(t['week_p'].format(today=shown, bulls=bulls, bears=bears, focus=len(focus)))
     parts.append('</section>')
     html = ''.join(parts)
