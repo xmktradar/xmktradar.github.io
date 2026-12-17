@@ -2376,9 +2376,215 @@
       "TTD"
      ]
     }
+   },
+   "intraday_1": {
+    "post_et": "11:00",
+    "post_hkt": "00:00",
+    "generated_at": "2026-12-17T13:25:21-05:00",
+    "date": "2026-12-17",
+    "date_kst": "2026-12-18",
+    "quotes": {
+     "SPY": {
+      "price": 717.39,
+      "prev_close": 696.15,
+      "chg_pct": 3.05,
+      "time": "2026-12-17T13:25:19-05:00"
+     },
+     "QQQ": {
+      "price": 665.145,
+      "prev_close": 638.94,
+      "chg_pct": 4.1,
+      "time": "2026-12-17T13:25:20-05:00"
+     },
+     "DIA": {
+      "price": 489.49,
+      "prev_close": 479.43,
+      "chg_pct": 2.1,
+      "time": "2026-12-17T13:25:03-05:00"
+     },
+     "MU": {
+      "price": 838.42,
+      "prev_close": 801.79,
+      "chg_pct": 4.57,
+      "time": "2026-12-17T13:25:21-05:00"
+     },
+     "GOOGL": {
+      "price": 278.54,
+      "prev_close": 266.0,
+      "chg_pct": 4.71,
+      "time": "2026-12-17T13:25:22-05:00"
+     },
+     "AVGO": {
+      "price": 385.22,
+      "prev_close": 360.68,
+      "chg_pct": 6.8,
+      "time": "2026-12-17T13:25:20-05:00"
+     },
+     "JBL": {
+      "price": 302.92,
+      "prev_close": 287.42,
+      "chg_pct": 5.39,
+      "time": "2026-12-17T13:25:19-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-17T13:25:22-05:00",
+     "hkt": "2026-12-18 02:25"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "MU",
+      "chg_pct": 4.57,
+      "bull": 14,
+      "bear": 0,
+      "accounts": [
+       "EliteOptions2",
+       "WheelieInvestor",
+       "3PeaksTrading",
+       "OpenOutcrier",
+       "AndreasSteno",
+       "petenajarian",
+       "wliang",
+       "CKCapitalxx"
+      ]
+     },
+     {
+      "ticker": "GOOGL",
+      "chg_pct": 4.71,
+      "bull": 10,
+      "bear": 0,
+      "accounts": [
+       "JasonL_Capital",
+       "3PeaksTrading",
+       "Jake__Wujastyk",
+       "JerryCap",
+       "knowledge_vital",
+       "cperruna",
+       "Mayhem4Markets",
+       "Mr_Derivatives"
+      ]
+     },
+     {
+      "ticker": "AVGO",
+      "chg_pct": 6.8,
+      "bull": 7,
+      "bear": 0,
+      "accounts": [
+       "rubicon59",
+       "InvestingVisual",
+       "JonkooTrades",
+       "OpenOutcrier",
+       "BlackPantherCap",
+       "InvestmentGuru_",
+       "Frenchie_",
+       "TradexWhisperer"
+      ]
+     },
+     {
+      "ticker": "JBL",
+      "chg_pct": 5.39,
+      "bull": 6,
+      "bear": 0,
+      "accounts": [
+       "PhotonCap",
+       "JonahLupton",
+       "MarketRebels",
+       "knowledge_vital",
+       "firstadopter",
+       "InvestmentGuru_",
+       "JohnSpall247",
+       "RedDogT3"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Late morning · As of 13:25 ET (02:25 HKT)\n\n$SPY +3.0% · $QQQ +4.1% · $DIA +2.1%\n\n$MU +4.6%, 14 accounts bullish on site\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #MU #GOOGL",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "早盤觀察 · 截至 13:25 ET（02:25 HKT）\n\n$SPY +3.0% · $QQQ +4.1% · $DIA +2.1%\n\n$MU +4.6%，網站 14 個帳號看好\n$GOOGL +4.7%，網站 10 個帳號看好\n$AVGO +6.8%，網站 7 個帳號看好\n$JBL +5.4%，網站 6 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU #GOOGL",
+      "url": ""
+     },
+     "en": {
+      "text": "Late morning · As of 13:25 ET (02:25 HKT)\n\n$SPY +3.0% · $QQQ +4.1% · $DIA +2.1%\n\n$MU +4.6%, 14 accounts bullish on site\n$GOOGL +4.7%, 10 accounts bullish on site\n$AVGO +6.8%, 7 accounts bullish on site\n$JBL +5.4%, 6 accounts bullish on site\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #MU #GOOGL",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "MU",
+      "GOOGL",
+      "AVGO",
+      "JBL",
+      "APP",
+      "LSCC",
+      "CRWD",
+      "CAT",
+      "NET",
+      "CIEN",
+      "ORCL",
+      "TSM",
+      "SKHY",
+      "RKLB",
+      "PANW",
+      "MRVL",
+      "CSCO",
+      "IWM",
+      "BE",
+      "ACM",
+      "GM",
+      "CLF",
+      "ARM",
+      "ASTS",
+      "COHR",
+      "BAC",
+      "CIFR",
+      "PLTR",
+      "CRDO",
+      "RMBS",
+      "FFIV",
+      "IBIT",
+      "LMND",
+      "S",
+      "BORR",
+      "CIBR",
+      "CLH",
+      "CPAY",
+      "FLNC",
+      "GLD",
+      "LPX",
+      "MCD",
+      "PK"
+     ],
+     "bear": [
+      "MSTR",
+      "LEN",
+      "CRM",
+      "CRTO",
+      "GD",
+      "XLU",
+      "BRBR",
+      "CMI",
+      "PEP",
+      "TTD"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-17T13:24:58-05:00",
-  "generated_hkt": "2026-12-18 02:24"
+  "generated_at": "2026-12-17T13:25:21-05:00",
+  "generated_hkt": "2026-12-18 02:25"
  }
 }
