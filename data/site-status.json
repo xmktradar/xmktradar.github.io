@@ -1,18 +1,20 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-17 20:50",
- "generated_hkt": "2026-12-17 17:24",
- "cutoff_hkt": "2026-12-17T01:27:16+08:00",
- "posts_on_site": 18394,
+ "checked_hkt": "2026-12-18 01:59",
+ "generated_hkt": "2026-12-18 01:12",
+ "cutoff_hkt": "2026-12-17T17:17:34+08:00",
+ "posts_on_site": 19528,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 0,
- "waiting_with_stock": 0,
+ "waiting_for_summary": 890,
+ "waiting_with_stock": 403,
  "expired_unsummarised_this_run": 0,
- "chitchat_skipped_this_run": 1209,
- "pruned_this_run": 12,
+ "chitchat_skipped_this_run": 955,
+ "pruned_this_run": 73,
  "fetch_failed": [],
- "warnings": [],
+ "warnings": [
+  "未分析：890 則新帖等待 Grok 分析"
+ ],
  "writeups_applied": [
   "zh/daily 2026-12-17",
   "zh/weekly 2026-12-17",
@@ -43,5 +45,5 @@
   }
  },
  "layout_warnings": [],
- "layout_checked_hkt": "2026-12-17 18:23"
+ "layout_checked_hkt": "2026-12-18 02:10"
 }
