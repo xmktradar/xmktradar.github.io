@@ -3192,9 +3192,209 @@
       "TTD"
      ]
     }
+   },
+   "intraday_close": {
+    "post_et": "15:40",
+    "post_hkt": "04:40",
+    "generated_at": "2026-12-17T17:13:32-05:00",
+    "date": "2026-12-17",
+    "date_kst": "2026-12-18",
+    "quotes": {
+     "SPY": {
+      "price": 719.14,
+      "prev_close": 696.15,
+      "chg_pct": 3.3,
+      "time": "2026-12-17T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 667.39,
+      "prev_close": 638.94,
+      "chg_pct": 4.45,
+      "time": "2026-12-17T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 490.23,
+      "prev_close": 479.43,
+      "chg_pct": 2.25,
+      "time": "2026-12-17T16:00:00-05:00"
+     },
+     "AAPL": {
+      "price": 328.73,
+      "prev_close": 326.57,
+      "chg_pct": 0.66,
+      "time": "2026-12-17T16:00:01-05:00"
+     },
+     "AMD": {
+      "price": 507.18,
+      "prev_close": 454.45,
+      "chg_pct": 11.6,
+      "time": "2026-12-17T16:00:01-05:00"
+     },
+     "NBIS": {
+      "price": 102.34,
+      "prev_close": 93.4,
+      "chg_pct": 9.57,
+      "time": "2026-12-17T16:00:00-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-17T16:00:01-05:00",
+     "hkt": "2026-12-18 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "AAPL",
+      "chg_pct": 0.66,
+      "bull": 8,
+      "bear": 3,
+      "accounts": [
+       "OpenOutcrier",
+       "TradexWhisperer",
+       "damnang2",
+       "BlackPantherCap",
+       "jimcramer",
+       "DougKass",
+       "carlquintanilla",
+       "asymco"
+      ]
+     },
+     {
+      "ticker": "AMD",
+      "chg_pct": 11.6,
+      "bull": 8,
+      "bear": 1,
+      "accounts": [
+       "EliteOptions2",
+       "StockSavvyShay",
+       "wliang",
+       "OptionsHawk",
+       "InvestmentGuru_",
+       "TheProfInvestor",
+       "firstadopter",
+       "InvestorsLive"
+      ]
+     },
+     {
+      "ticker": "QQQ",
+      "chg_pct": 4.45,
+      "bull": 7,
+      "bear": 4,
+      "accounts": [
+       "fundstrat",
+       "Mr_Derivatives",
+       "EliteOptions2",
+       "themissinglinks",
+       "3PeaksTrading",
+       "OptionsHawk",
+       "ripster47",
+       "LukeGromen"
+      ]
+     },
+     {
+      "ticker": "NBIS",
+      "chg_pct": 9.57,
+      "bull": 7,
+      "bear": 1,
+      "accounts": [
+       "ripster47",
+       "midascabal",
+       "BlackPantherCap",
+       "InvestmentGuru_",
+       "ACInvestorBlog",
+       "aleabitoreddit",
+       "danielkoss",
+       "OpenOutcrier"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Into the close · As of 16:00 ET (05:00 HKT)\n\n$SPY +3.3% · $QQQ +4.5% · $DIA +2.2%\n\n$AAPL +0.7%, 8 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #AAPL #AMD",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "收市前回顧 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +3.3% · $QQQ +4.5% · $DIA +2.2%\n\n$AAPL +0.7%，網站 8 個帳號看好\n$AMD +11.6%，網站 8 個帳號看好\n$QQQ +4.5%，網站 7 個帳號看好\n$NBIS +9.6%，網站 7 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AAPL #AMD",
+      "url": ""
+     },
+     "en": {
+      "text": "Into the close · As of 16:00 ET (05:00 HKT)\n\n$SPY +3.3% · $QQQ +4.5% · $DIA +2.2%\n\n$AAPL +0.7%, 8 accounts bullish on site\n$AMD +11.6%, 8 accounts bullish on site\n$QQQ +4.5%, 7 accounts bullish on site\n$NBIS +9.6%, 7 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #AAPL #AMD",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "MU",
+      "GOOGL",
+      "AVGO",
+      "JBL",
+      "APP",
+      "LSCC",
+      "CRWD",
+      "CAT",
+      "NET",
+      "CIEN",
+      "ORCL",
+      "TSM",
+      "SKHY",
+      "RKLB",
+      "PANW",
+      "MRVL",
+      "CSCO",
+      "IWM",
+      "BE",
+      "ACM",
+      "GM",
+      "CLF",
+      "ARM",
+      "ASTS",
+      "COHR",
+      "BAC",
+      "CIFR",
+      "PLTR",
+      "CRDO",
+      "RMBS",
+      "FFIV",
+      "IBIT",
+      "LMND",
+      "S",
+      "BORR",
+      "CIBR",
+      "CLH",
+      "CPAY",
+      "FLNC",
+      "GLD",
+      "LPX",
+      "MCD",
+      "PK"
+     ],
+     "bear": [
+      "MSTR",
+      "LEN",
+      "CRM",
+      "CRTO",
+      "GD",
+      "XLU",
+      "BRBR",
+      "CMI",
+      "PEP",
+      "TTD"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-17T17:13:24-05:00",
+  "generated_at": "2026-12-17T17:13:32-05:00",
   "generated_hkt": "2026-12-18 06:13"
  }
 }
