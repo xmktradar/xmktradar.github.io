@@ -108,6 +108,31 @@ def seo_errors(root=ROOT):
         if missing:
             errs.append('sitemap.xml lists missing pages: %s%s'
                         % (', '.join(missing[:10]), ' (+%d more)' % (len(missing) - 10) if len(missing) > 10 else ''))
+        # GSC 2026-12-17: sitemap must not list noindex or redirect pages either
+        # (/ko/ stubs are noindex+refresh by design and stay out; see ko_redirect.py).
+        nonindex = []
+        for u in locs:
+            if not u.startswith(SITE + '/'):
+                continue
+            p = u[len(SITE):].lstrip('/')
+            fp = os.path.join(root, p + 'index.html' if p.endswith('/') or not p else p)
+            if not os.path.exists(fp):
+                continue
+            head = open(fp, encoding='utf-8', errors='replace').read(65536).lower()
+            if 'name="robots" content="noindex' in head or 'http-equiv="refresh"' in head:
+                nonindex.append(u)
+        if nonindex:
+            errs.append('sitemap.xml lists noindex/redirect pages: %s%s'
+                        % (', '.join(nonindex[:10]), ' (+%d more)' % (len(nonindex) - 10) if len(nonindex) > 10 else ''))
+        # /ko/ is intentionally noindex redirect stubs to /en/ (Korean removed
+        # 2026-10-27): Google reporting them as noindex/redirect is expected and
+        # they drop out of the index; robots.txt must NOT disallow /ko/, or
+        # Google could never crawl the noindex. Guard the stub shape instead.
+        ko_stub = os.path.join(root, 'ko', 'index.html')
+        if os.path.exists(ko_stub):
+            k = open(ko_stub, encoding='utf-8', errors='replace').read().lower()
+            if 'noindex' not in k or 'rel="canonical"' not in k or '/en/' not in k:
+                errs.append('ko/index.html: redirect stub must stay noindex with canonical to /en/')
 
     robots_path = os.path.join(root, 'robots.txt')
     if not os.path.exists(robots_path):
