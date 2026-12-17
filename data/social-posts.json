@@ -2787,9 +2787,209 @@
       "TTD"
      ]
     }
+   },
+   "intraday_3": {
+    "post_et": "13:30",
+    "post_hkt": "02:30",
+    "generated_at": "2026-12-17T13:25:33-05:00",
+    "date": "2026-12-17",
+    "date_kst": "2026-12-18",
+    "quotes": {
+     "SPY": {
+      "price": 717.52,
+      "prev_close": 696.15,
+      "chg_pct": 3.07,
+      "time": "2026-12-17T13:25:32-05:00"
+     },
+     "QQQ": {
+      "price": 665.3,
+      "prev_close": 638.94,
+      "chg_pct": 4.13,
+      "time": "2026-12-17T13:25:31-05:00"
+     },
+     "DIA": {
+      "price": 489.55,
+      "prev_close": 479.43,
+      "chg_pct": 2.11,
+      "time": "2026-12-17T13:25:33-05:00"
+     },
+     "NVDA": {
+      "price": 137.8,
+      "prev_close": 123.28,
+      "chg_pct": 11.78,
+      "time": "2026-12-17T13:25:33-05:00"
+     },
+     "SPCX": {
+      "price": 150.605,
+      "prev_close": 147.21,
+      "chg_pct": 2.31,
+      "time": "2026-12-17T13:25:34-05:00"
+     },
+     "ANT": {
+      "price": 135.75,
+      "prev_close": 131.4,
+      "chg_pct": 3.31,
+      "time": "2026-12-17T13:25:34-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-17T13:25:34-05:00",
+     "hkt": "2026-12-18 02:25"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "NVDA",
+      "chg_pct": 11.78,
+      "bull": 14,
+      "bear": 8,
+      "accounts": [
+       "Dillon_Valdez",
+       "MrMikeInvesting",
+       "howardlindzon",
+       "themissinglinks",
+       "yardeni",
+       "ripster47",
+       "Teslaconomics",
+       "DrJStrategy"
+      ]
+     },
+     {
+      "ticker": "SPY",
+      "chg_pct": 3.07,
+      "bull": 13,
+      "bear": 6,
+      "accounts": [
+       "traderstewie",
+       "Mr_Derivatives",
+       "3PeaksTrading",
+       "Sandeman52",
+       "IBDinvestors",
+       "michaelsikand",
+       "InvestorsLive",
+       "OptionsHawk"
+      ]
+     },
+     {
+      "ticker": "SPCX",
+      "chg_pct": 2.31,
+      "bull": 10,
+      "bear": 1,
+      "accounts": [
+       "farzyness",
+       "3PeaksTrading",
+       "EliteOptions2",
+       "ZeeContrarian1",
+       "jimcramer",
+       "InvestmentGuru_",
+       "DougKass",
+       "carlquintanilla"
+      ]
+     },
+     {
+      "ticker": "ANT",
+      "chg_pct": 3.31,
+      "bull": 10,
+      "bear": 4,
+      "accounts": [
+       "OpenOutcrier",
+       "3PeaksTrading",
+       "ACInvestorBlog",
+       "OptionsHawk",
+       "ZeeContrarian1",
+       "DeItaone",
+       "InvestmentGuru_",
+       "OptionsMike"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Early afternoon · As of 13:25 ET (02:25 HKT)\n\n$SPY +3.1% · $QQQ +4.1% · $DIA +2.1%\n\n$NVDA +11.8%, 14 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #NVDA #SPY",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "午后觀察 · 截至 13:25 ET（02:25 HKT）\n\n$SPY +3.1% · $QQQ +4.1% · $DIA +2.1%\n\n$NVDA +11.8%，網站 14 個帳號看好\n$SPY +3.1%，網站 13 個帳號看好\n$SPCX +2.3%，網站 10 個帳號看好\n$ANT +3.3%，網站 10 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NVDA #SPY",
+      "url": ""
+     },
+     "en": {
+      "text": "Early afternoon · As of 13:25 ET (02:25 HKT)\n\n$SPY +3.1% · $QQQ +4.1% · $DIA +2.1%\n\n$NVDA +11.8%, 14 accounts bullish on site\n$SPY +3.1%, 13 accounts bullish on site\n$SPCX +2.3%, 10 accounts bullish on site\n$ANT +3.3%, 10 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #NVDA #SPY",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "MU",
+      "GOOGL",
+      "AVGO",
+      "JBL",
+      "APP",
+      "LSCC",
+      "CRWD",
+      "CAT",
+      "NET",
+      "CIEN",
+      "ORCL",
+      "TSM",
+      "SKHY",
+      "RKLB",
+      "PANW",
+      "MRVL",
+      "CSCO",
+      "IWM",
+      "BE",
+      "ACM",
+      "GM",
+      "CLF",
+      "ARM",
+      "ASTS",
+      "COHR",
+      "BAC",
+      "CIFR",
+      "PLTR",
+      "CRDO",
+      "RMBS",
+      "FFIV",
+      "IBIT",
+      "LMND",
+      "S",
+      "BORR",
+      "CIBR",
+      "CLH",
+      "CPAY",
+      "FLNC",
+      "GLD",
+      "LPX",
+      "MCD",
+      "PK"
+     ],
+     "bear": [
+      "MSTR",
+      "LEN",
+      "CRM",
+      "CRTO",
+      "GD",
+      "XLU",
+      "BRBR",
+      "CMI",
+      "PEP",
+      "TTD"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-17T13:25:27-05:00",
+  "generated_at": "2026-12-17T13:25:33-05:00",
   "generated_hkt": "2026-12-18 02:25"
  }
 }
