@@ -107,6 +107,26 @@ def main():
     sm = re.sub(r'\n\s*\n', '\n', sm)
     # drop malformed locs (e.g. "https:" without //) so they never ship
     sm = re.sub(r'\n\s*<url><loc>(?!https://)[^<]*</loc>.*?</url>', '', sm)
+    # Drop dead / non-indexable rows (GSC 2026-12-17: noindex, 404, redirect):
+    # a missing file is a delisted ticker (live 404), noindex pages are e.g. the
+    # /ko/ redirect stubs, and meta-refresh pages are redirects. The sitemap
+    # must only list live, indexable pages; keeping a dead row here re-ships it
+    # to Google on every rebuild even after the page itself is gone.
+    def _dead(m):
+        f = file_of(m.group(1))
+        if not os.path.exists(f):
+            return True
+        head = open(f, encoding='utf-8', errors='replace').read(65536).lower()
+        return ('name="robots" content="noindex' in head
+                or "name='robots' content='noindex" in head
+                or 'http-equiv="refresh"' in head
+                or "http-equiv='refresh'" in head)
+    _before = sm.count('<loc>')
+    sm = re.sub(r'\n\s*<url><loc>(https://[^<]+)</loc>.*?</url>',
+                lambda m: '' if _dead(m) else m.group(0), sm, flags=re.S)
+    _dropped = _before - sm.count('<loc>')
+    if _dropped:
+        print(f'sitemap: dropped {_dropped} dead/noindex/redirect rows')
     urls = [u for u in re.findall(r'<loc>([^<]+)</loc>', sm) if u.startswith('https://')]
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     if '--seed' in sys.argv:
