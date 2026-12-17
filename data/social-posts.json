@@ -2300,9 +2300,213 @@
       "XLU"
      ]
     }
+   },
+   "intraday_1": {
+    "post_et": "11:00",
+    "post_hkt": "00:00",
+    "generated_at": "2026-12-16T21:03:05-05:00",
+    "date": "2026-12-16",
+    "date_kst": "2026-12-17",
+    "quotes": {
+     "SPY": {
+      "price": 696.15,
+      "prev_close": 688.57,
+      "chg_pct": 1.1,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 638.94,
+      "prev_close": 626.53,
+      "chg_pct": 1.98,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 479.43,
+      "prev_close": 477.56,
+      "chg_pct": 0.39,
+      "time": "2026-12-16T16:00:00-05:00"
+     },
+     "PLTR": {
+      "price": 182.96,
+      "prev_close": 177.96,
+      "chg_pct": 2.81,
+      "time": "2026-12-16T16:00:01-05:00"
+     },
+     "RKLB": {
+      "price": 53.79,
+      "prev_close": 57.02,
+      "chg_pct": -5.66,
+      "time": "2026-12-16T16:00:01-05:00"
+     },
+     "APP": {
+      "price": 448.21,
+      "prev_close": 432.54,
+      "chg_pct": 3.62,
+      "time": "2026-12-16T16:00:01-05:00"
+     },
+     "BB": {
+      "price": 11.44,
+      "prev_close": 11.16,
+      "chg_pct": 2.51,
+      "time": "2026-12-16T16:00:02-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-16T16:00:02-05:00",
+     "hkt": "2026-12-17 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "PLTR",
+      "chg_pct": 2.81,
+      "bull": 5,
+      "bear": 0,
+      "accounts": [
+       "JonahLupton",
+       "3PeaksTrading",
+       "StockMarketNerd",
+       "Brian_Stoffel_",
+       "amitisinvesting",
+       "InvestmentGuru_",
+       "tenet_research",
+       "OptionsMike"
+      ]
+     },
+     {
+      "ticker": "RKLB",
+      "chg_pct": -5.66,
+      "bull": 5,
+      "bear": 0,
+      "accounts": [
+       "StockSavvyShay",
+       "BlackPantherCap",
+       "JonahLupton",
+       "Dillon_Valdez",
+       "TrendSpider",
+       "negligible_cap",
+       "SpaceInvestor_D",
+       "CKCapitalxx"
+      ]
+     },
+     {
+      "ticker": "APP",
+      "chg_pct": 3.62,
+      "bull": 5,
+      "bear": 0,
+      "accounts": [
+       "OpenOutcrier",
+       "TheValueist",
+       "OptionsMike",
+       "techfund1",
+       "JonahLupton",
+       "wallstengine",
+       "tenet_research",
+       "ripster47"
+      ]
+     },
+     {
+      "ticker": "BB",
+      "chg_pct": 2.51,
+      "bull": 5,
+      "bear": 0,
+      "accounts": [
+       "InvestmentGuru_",
+       "traderstewie",
+       "KawzInvests",
+       "Frenchie_",
+       "ACInvestorBlog",
+       "TheValueist",
+       "johnscharts",
+       "tenet_research"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Late morning · As of 16:00 ET (05:00 HKT)\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$PLTR +2.8%, 5 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #PLTR #RKLB",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "早盤觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$PLTR +2.8%，網站 5 個帳號看好\n$RKLB -5.7%，網站 5 個帳號看好\n$APP +3.6%，網站 5 個帳號看好\n$BB +2.5%，網站 5 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #PLTR #RKLB",
+      "url": null
+     },
+     "en": {
+      "text": "Late morning · As of 16:00 ET (05:00 HKT)\n\n$SPY +1.1% · $QQQ +2.0% · $DIA +0.4%\n\n$PLTR +2.8%, 5 accounts bullish on site\n$RKLB -5.7%, 5 accounts bullish on site\n$APP +3.6%, 5 accounts bullish on site\n$BB +2.5%, 5 accounts bullish on site\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #PLTR #RKLB",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "AVGO",
+      "NET",
+      "PANW",
+      "JBL",
+      "PLTR",
+      "RKLB",
+      "APP",
+      "BB",
+      "LSCC",
+      "MRVL",
+      "CBRS",
+      "COHR",
+      "CSCO",
+      "BE",
+      "LMND",
+      "SHOP",
+      "ACM",
+      "CIEN",
+      "GM",
+      "CLF",
+      "TSM",
+      "CRWD",
+      "ARM",
+      "IREN",
+      "DIS",
+      "IONQ",
+      "ALAB",
+      "MCD",
+      "CIBR",
+      "EQIX",
+      "FFIV",
+      "CLH",
+      "CPAY",
+      "DLR",
+      "LPX",
+      "MBX",
+      "PK",
+      "QNT"
+     ],
+     "bear": [
+      "CRM",
+      "RSP",
+      "KBE",
+      "NQ",
+      "ES",
+      "OPEN",
+      "KRE",
+      "RH",
+      "XLP",
+      "CMI",
+      "PEP",
+      "TTD",
+      "XLU"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-16T21:02:56-05:00",
-  "generated_hkt": "2026-12-17 10:02"
+  "generated_at": "2026-12-16T21:03:05-05:00",
+  "generated_hkt": "2026-12-17 10:03"
  }
 }
