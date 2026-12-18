@@ -1,0 +1,49 @@
+name: Validate analysis model
+
+on:
+  push:
+    branches: [feat/openrouter-free-analysis]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      ANALYSIS_PROVIDER: openrouter
+      OPENROUTER_MODEL: z-ai/glm-5.3:free
+      TZ: Asia/Hong_Kong
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check OpenRouter key present (never print it)
+        run: |
+          if [ -z "${OPENROUTER_API_KEY}" ]; then echo "::error::OPENROUTER_API_KEY secret is empty or missing"; exit 1; fi
+          echo "OPENROUTER_API_KEY is set (value hidden)"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate analysis model
+        id: validate
+        continue-on-error: true
+        run: python3 tools/validate_analysis_model.py --n 200
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validate-analysis-model
+          path: work/validate-analysis-model.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Report validation exit code
+        if: always()
+        run: |
+          echo "validation exit code: ${{ steps.validate.outputs.exit_code }} (0 = gate passed, 2 = below gate, 1 = could not run)"
+          test "${{ steps.validate.outcome }}" = success

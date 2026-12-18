@@ -1,8 +1,9 @@
-"""Step 3: apply inbox summaries if present, else call xAI for stock/macro posts.
+"""Step 3: apply inbox summaries if present, else call the analysis LLM for stock/macro posts.
 
 Inbox files under data/grok-inbox/ (and legacy data/super-grok-analysis.json) are applied
-first when present. Remaining stock/macro posts (see relevance.py) are sent to the xAI API
-via sitedata.grok_json when XAI_API_KEY is set. Chit-chat is not sent. Completed ids go into
+first when present. Remaining stock/macro posts (see relevance.py) are sent via
+sitedata.grok_json when the provider key is set (OpenRouter free via OPENROUTER_API_KEY,
+or xAI via XAI_API_KEY; see sitedata.provider()). Chit-chat is not sent. Completed ids go into
 work/analysed.json; unfinished relevant posts stay in data/pending-posts.json via merge_posts.py.
 """
 import glob
@@ -235,14 +236,14 @@ def main():
     try:
         rx = build(prices)
     except Exception as e:
-        notice(f'分析：relevance 建立失敗，略過 xAI：{e}', 'warning')
+        notice(f'分析：relevance 建立失敗，略過 LLM 分析：{e}', 'warning')
         rx = None
 
     xai_ok, err = 0, None
     todo = xai_todos(posts, done, rx) if rx else []
-    if todo and not os.environ.get('XAI_API_KEY'):
+    if todo and not sitedata.api_key():
         write_json(work('analysed.json'), done)
-        notice(f'分析：inbox 套用 {applied} 則；未設定 XAI_API_KEY，{len(todo)} 則股票／宏觀帖留待下次', 'warning')
+        notice(f'分析：inbox 套用 {applied} 則；未設定 {sitedata.provider()} API key，{len(todo)} 則股票／宏觀帖留待下次', 'warning')
         return
     if todo:
         xai_ok, err = call_xai(todo, done)
@@ -251,11 +252,11 @@ def main():
     left = len([p for p in posts if str(p.get('id')) not in done])
     model = sitedata._model or '未知'
     if xai_ok or todo:
-        notice(f'分析：inbox 套用 {applied} 則，xAI（{model}）完成 {xai_ok} 則，未完成 {left} 則')
+        notice(f'分析：inbox 套用 {applied} 則，{sitedata.provider()}（{model}）完成 {xai_ok} 則，未完成 {left} 則')
     else:
-        notice(f'分析：inbox 套用 {applied} 則，無需 xAI（未完成 {left} 則）')
+        notice(f'分析：inbox 套用 {applied} 則，無需 LLM 分析（未完成 {left} 則）')
     if err:
-        notice('xAI 出錯：' + err[:300], 'warning')
+        notice('LLM 分析出錯：' + err[:300], 'warning')
     if left and applied == 0 and xai_ok == 0 and todo:
         notice('股票／宏觀帖尚未完成摘要，留待下次', 'warning')
 

@@ -236,10 +236,14 @@ def main():
                 errs.append('%s: stock-index links a missing page: %s' % (rel, href))
         # Hero consistency: paintHeroLive must not paint consensus counts from a
         # partially loaded post-shard set (2026-12-16 zh 28/13 vs en 13/6 because
-        # en has more shards and painted earlier). It must gate on heroCovered().
+        # en has more shards and painted earlier). Since a480d9527 paintHeroLive
+        # paints the build-time hero snapshot (full post set, same in zh and en)
+        # when present, otherwise it must wait for postsReady() && !postsFailed,
+        # which is true only after all shards load (stricter than the earlier
+        # #442 heroCovered() gate).
         hero = re.search(r'function paintHeroLive\(\)\{(.{0,600}?)consGroups', s, re.S)
-        if not hero or 'heroCovered()' not in hero.group(1):
-            errs.append(rel + ': paintHeroLive must gate on heroCovered() before consGroups; '
+        if not hero or 'postsReady()' not in hero.group(1) or '!postsFailed' not in hero.group(1):
+            errs.append(rel + ': paintHeroLive must gate on postsReady() && !postsFailed before consGroups; '
                               'partial shard loads paint inconsistent zh/en counts')
         # Stock dive must carry the one-minute conclusion + vs big numbers.
         if '一分鐘結論' not in s and 'One-minute conclusion' not in s:
