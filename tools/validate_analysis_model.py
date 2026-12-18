@@ -115,6 +115,7 @@ def main():
                               'text': p['text'][:200]})
     rate = agree / total if total else 0
     report = {'provider': sitedata.provider(), 'model': sitedata._model, 'n': len(sample),
+              'response_models': list(sitedata._response_models),
               'batches': batches, 'json_batches_ok': json_ok, 'posts_scored': scored,
               'posts_exact': exact, 'ticker_pairs': total, 'ticker_agree': agree,
               'agreement': round(rate, 4), 'gate': GATE, 'passed': rate >= GATE,

@@ -72,6 +72,44 @@ OPENROUTER = 'https://openrouter.ai/api/v1'
 # check https://openrouter.ai/api/v1/models for current :free ids.
 OPENROUTER_DEFAULT_MODEL = 'z-ai/glm-5.3:free'
 _model = None
+# Model ids actually returned on chat completions (order kept, no duplicates).
+# openrouter/free may route to a different id than the one we requested.
+_response_models = []
+
+
+def _note_response_model(r):
+    """Record a routed model id. Prints only that id, never headers or keys."""
+    if not isinstance(r, dict):
+        return
+    mid = r.get('model')
+    if not isinstance(mid, str):
+        return
+    mid = mid.strip()
+    if not mid:
+        return
+    if mid not in _response_models:
+        _response_models.append(mid)
+    print(f'LLM 回覆 model: {mid}', flush=True)
+
+
+def _reasoning_json_object(value):
+    """JSON object from a reasoning field, or None.
+
+    A non-blank string, or a list of string parts joined together, qualifies
+    only when it parses as a JSON object after the same ```json fence strip
+    used for message content. Anything else is ignored.
+    """
+    if isinstance(value, list):
+        parts = [p for p in value if isinstance(p, str)]
+        value = ''.join(parts) if parts else None
+    if not isinstance(value, str) or not value.strip():
+        return None
+    txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', value.strip())
+    try:
+        obj = json.loads(txt)
+    except json.JSONDecodeError:
+        return None
+    return obj if isinstance(obj, dict) else None
 
 
 def provider():
@@ -140,10 +178,17 @@ def grok_json(system, user, tries=3, max_tokens=16000):
                 'model': model(), 'temperature': 0.2, 'max_tokens': max_tokens,
                 'response_format': {'type': 'json_object'},
                 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]})
+            _note_response_model(r)
             # :free models sometimes omit content or send null / a non-string.
+            # Only then: use reasoning / reasoning_content if it is a JSON object.
             msg = r['choices'][0]['message']
             raw = msg.get('content') if isinstance(msg, dict) else None
             if not isinstance(raw, str) or not raw.strip():
+                if isinstance(msg, dict):
+                    for key in ('reasoning', 'reasoning_content'):
+                        obj = _reasoning_json_object(msg.get(key))
+                        if obj is not None:
+                            return obj
                 last = '回覆內容空白'
                 continue
             txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip())
