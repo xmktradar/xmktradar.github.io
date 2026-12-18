@@ -303,7 +303,7 @@ def test_affiliate_cards_and_paypal_qr():
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     home = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
-    promo = re.search(r'class="promo-btn" href="([^"]+)"', home)
+    promo = re.search(r'<a class="ap-pt" href="([^"]+)"[^>]*data-tool="futu"[^>]*data-placement="home-tile"', home)
     assert promo and html.unescape(promo.group(1)) == ep.FUTU_URL
     assert 'invite_code=MMKAXKFN' in ep.FUTU_URL
     os_href = html.escape(ep.OS_URL, quote=True)
