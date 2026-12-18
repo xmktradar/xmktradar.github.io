@@ -126,7 +126,7 @@ def model():
 
 
 def grok_json(system, user, tries=3, max_tokens=16000):
-    """Ask the analysis LLM for a JSON object. Retries on bad JSON or transient HTTP errors.
+    """Ask the analysis LLM for a JSON object. Retries on bad JSON, blank content, or transient HTTP errors.
 
     Name kept for callers; provider is provider() above (OpenRouter free or xAI).
     Note OpenRouter free tier is capped per day (50 requests/day without purchased
@@ -140,8 +140,13 @@ def grok_json(system, user, tries=3, max_tokens=16000):
                 'model': model(), 'temperature': 0.2, 'max_tokens': max_tokens,
                 'response_format': {'type': 'json_object'},
                 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]})
-            txt = r['choices'][0]['message']['content'].strip()
-            txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', txt)
+            # :free models sometimes omit content or send null / a non-string.
+            msg = r['choices'][0]['message']
+            raw = msg.get('content') if isinstance(msg, dict) else None
+            if not isinstance(raw, str) or not raw.strip():
+                last = '回覆內容空白'
+                continue
+            txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw.strip())
             return json.loads(txt)
         except urllib.error.HTTPError as e:
             body = e.read().decode('utf-8', 'replace')[:300]
