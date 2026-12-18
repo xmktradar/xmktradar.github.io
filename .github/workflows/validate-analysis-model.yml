@@ -14,7 +14,7 @@ jobs:
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       ANALYSIS_PROVIDER: openrouter
-      OPENROUTER_MODEL: nvidia/nemotron-3-ultra-550b-a55b:free
+      OPENROUTER_MODEL: recursive/flint-v1.1:free
       TZ: Asia/Hong_Kong
     steps:
       - uses: actions/checkout@v4
