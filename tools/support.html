@@ -148,7 +148,7 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
   <script>
   (function(){
         var M={en:["Thanks! Opening your free earnings checklist…","Please check the email address and try again.","Please complete the captcha and try again."],
-           zh:["多謝！正在開啟免費財報清單…","電郵地址有誤，請再試。","請完成驗證後再試。"]};
+           zh:["謝謝！正在開啟免費財報清單…","電郵地址有誤，請再試。","請完成驗證後再試。"]};
     function checklistUrl(l,token){
       var lang=(l==='zh')?'zh':'en';
       var u='https://thecrowdtape.com/'+lang+'/checklist/earnings/?utm_source=resend&utm_medium=email&utm_campaign=welcome1';
@@ -175,11 +175,15 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
       m.hidden=false;m.textContent=M[l][1];
     });})();
   </script>
+  <aside class="note" id="manage-sub">
+    <b>管理／取消訂閱</b>
+    <p>已訂閱可在這裡管理或取消，不必打電話。<a href="https://billing.stripe.com/p/login/aFabJ1cmsexu1qMgAd2cg00">管理／取消訂閱</a></p>
+  </aside>
   <p><a class="back" href="{{home}}">返回首頁</a></p>
 </main>
 <footer class="site-foot">
   <p><a href="{{home}}tools/">工具</a> · <a href="{{home}}support/">支持我們</a> · <a href="{{home}}newsletter/">電子報</a> · <a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview">TradingView <span class="aff-tag">推廣</span></a> · <a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover">Stock Rover <span class="aff-tag">推廣</span></a> · <a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat">OptionStrat <span class="aff-tag">推廣</span></a>{{futu_link}}</p>
-  <p><a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads</a> · <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X</a> · <a href="{{home}}privacy/">私隱政策</a> · <a href="{{home}}terms/">使用條款</a></p>
+  <p><a href="https://www.threads.com/@thecrowdtape" rel="noopener" target="_blank">Threads</a> · <a href="https://x.com/thecrowdtape" rel="noopener" target="_blank">X</a> · <a href="{{home}}privacy/">隱私政策</a> · <a href="{{home}}terms/">使用條款</a></p>
 </footer>
 </div>
 <script>

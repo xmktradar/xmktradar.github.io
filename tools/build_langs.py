@@ -421,7 +421,7 @@ def swap_data(d, lang, fixed):
             if m:
                 localized.append(f'Unanalyzed: {m.group(1)} new posts waiting for Grok analysis')
                 continue
-            m = re.match(r'攞帖失敗[:：]\s*(.+)', s)
+            m = re.match(r'取得帖失敗[:：]\s*(.+)', s)
             if m:
                 localized.append('Fetch failed: ' + m.group(1))
                 continue
@@ -622,7 +622,20 @@ def build(lang, master):
     s = re.sub(r'(<meta property="og:url" content=")[^"]*', rf'\g<1>{SITE}{lang}/', s, count=1)
     s = og_locale(s, lang)
     s = s.replace('href="/zh/feed.xml"', f'href="/{lang}/feed.xml"', 1)
+    s = s.replace('href="/zh/weekly/#', f'href="/{lang}/weekly/#')
     s = s.replace('href="/zh/weekly/"', f'href="/{lang}/weekly/"')
+    if lang == 'en':
+        # hkWhy's Chinese replacements are dead on /en/ (it returns first) and
+        # would make a source search for 買進 / 本益比 fail the English page.
+        s = s.replace(
+            "function hkWhy(s){s=String(s||'');if(PAGE_LANG==='en')return s;return s.replace(/買進/g,'買入').replace(/本益比/g,'市盈率').replace(/視頻/g,'影片').replace(/信息/g,'資訊').replace(/質量/g,'質素')}",
+            "function hkWhy(s){return String(s||'')}",
+            1,
+        )
+        # Classifier regexes are not shown. Keep the match, drop the literal
+        # characters so an English-page search for 買進 / 本益比 stays at 0.
+        s = s.replace('/買進|', '/\\u8cb7\\u9032|', 1)
+        s = s.replace('|本益比|', '|\\u672c\\u76ca\\u6bd4|', 1)
     alt = (tr.get('meta') or {}).get('image_alt')
     if alt:  # the Chinese alt text changes every day; other versions use a fixed description
         s = re.sub(r'(<meta (?:property="og|name="twitter):image:alt" content=")[^"]*', lambda m: m.group(1) + alt, s)
@@ -644,7 +657,11 @@ def build(lang, master):
         needle = '<footer class="wrap foot"'
         s = s.replace(needle, stock + needle, 1) if needle in s else s.replace('</body>', stock + '</body>', 1)
     if hot and '<!-- hot-top -->' not in s:
-        s = s.replace('<nav class="wrap ap-promo"', hot + '<nav class="wrap ap-promo"', 1)
+        slot = '<div id="hot-slot"></div>'
+        if slot in s:
+            s = s.replace(slot, hot + slot, 1)
+        else:
+            s = s.replace('<nav class="wrap ap-promo"', hot + '<nav class="wrap ap-promo"', 1)
     if settled:
         s = SETTLED_HOME.sub(lambda _: settled, s, count=1)
     # Stance guard after translation: S_OF keys are stored data values, never display

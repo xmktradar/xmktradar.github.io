@@ -8,19 +8,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>財報解讀清單（免費）｜The Crowd Tape</title>
-<meta name="description" content="公布前、公布中、公布後要睇咩：收入／EPS／指引／語氣，再對照 Crowd Tape 好淡。免費電郵領取完整清單。">
+<meta name="description" content="公布前、公布中、公布後要看什麼：收入／EPS／指引／語氣，再對照 Crowd Tape 好淡。免費電郵領取完整清單。">
 <link rel="canonical" href="https://thecrowdtape.com/zh/checklist/earnings/">
 <link rel="alternate" hreflang="zh-Hant" href="https://thecrowdtape.com/zh/checklist/earnings/">
 <link rel="alternate" hreflang="en" href="https://thecrowdtape.com/en/checklist/earnings/">
 <link rel="alternate" hreflang="x-default" href="https://thecrowdtape.com/zh/checklist/earnings/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="財報解讀清單（免費）｜The Crowd Tape">
-<meta property="og:description" content="公布前、公布中、公布後要睇咩：收入／EPS／指引／語氣，再對照 Crowd Tape 好淡。免費電郵領取完整清單。">
+<meta property="og:description" content="公布前、公布中、公布後要看什麼：收入／EPS／指引／語氣，再對照 Crowd Tape 好淡。免費電郵領取完整清單。">
 <meta property="og:url" content="https://thecrowdtape.com/zh/checklist/earnings/">
 <meta property="og:image" content="https://thecrowdtape.com/og/ig-zh.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="財報解讀清單（免費）｜The Crowd Tape">
-<meta name="twitter:description" content="公布前、公布中、公布後要睇咩：收入／EPS／指引／語氣，再對照 Crowd Tape 好淡。免費電郵領取完整清單。">
+<meta name="twitter:description" content="公布前、公布中、公布後要看什麼：收入／EPS／指引／語氣，再對照 Crowd Tape 好淡。免費電郵領取完整清單。">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,13 +85,13 @@ h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",var(--f-body);f
 </header>
 <main>
   <h1>免費財報解讀清單</h1>
-  <p class="lead">一頁實用 checklist：開市前點準備、聽會時記咩、收市後點對照群眾好淡。留低電郵即睇完整版（歡迎電郵亦會附連結）。</p>
+  <p class="lead">一頁實用 checklist：開市前如何準備、聽會時記什麼、收市後如何對照群眾好淡。留下電郵即看完整版（歡迎郵件也會附連結）。</p>
   <section class="card preview" aria-label="預覽">
     <h2>裡面有什麼（預覽）</h2>
     <ul>
       <li>公布前：共識收入／EPS、指引預期、選擇權隱含波動</li>
       <li>公布中：實際 vs 預期、guidance 方向、管理層語氣</li>
-      <li>公布後：股價反應 vs Crowd Tape 好淡，有冇「預期差」</li>
+      <li>公布後：股價反應 vs Crowd Tape 好淡，有沒有「預期差」</li>
     </ul>
   </section>
   <form class="ct-news" id="ct-news-checklist" data-lang="zh" action="https://crowdtape-newsletter.vercel.app/api/subscribe" method="POST">
@@ -105,14 +105,14 @@ h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",var(--f-body);f
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAF1CD19oqPdgLqWt"></div>
     <button type="submit">電郵領取</button>
-    <small>免費 · 唔會 spam · 隨時取消</small>
+    <small>免費 · 不會寄垃圾郵件 · 隨時取消</small>
     <p class="ct-news-msg" role="status" hidden></p>
   </form>
   <section class="card full" id="checklist-full" hidden>
     <h2>完整財報解讀清單</h2>
     <ol id="checklist-items"></ol>
     <p class="note">提示：請把本頁加入書籤；歡迎電郵（Resend）應附上同一連結：https://thecrowdtape.com/zh/checklist/earnings/ — 若未設定自動 welcome，CEO 可於 Resend 手動加。</p>
-    <p class="note" id="checklist-thanks">下一步：睇<a href="/zh/earnings/?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=newsletter">最新財報簡報</a> · <a href="/zh/tools/?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=newsletter">我們用的工具</a></p>
+    <p class="note" id="checklist-thanks">下一步：看<a href="/zh/earnings/?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=newsletter">最新財報簡報</a> · <a href="/zh/tools/?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=newsletter">我們用的工具</a></p>
     <p><a href="/zh/earnings/">返回最新財報簡報</a> · <a href="/zh/tools/?utm_source=site&amp;utm_medium=cta&amp;utm_campaign=checklist">我們用的工具</a></p>
   </section>
   <script>
@@ -121,7 +121,7 @@ h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",var(--f-body);f
     // GET /api/checklist?t= after subscribe returns a token (or URL ?t= / sessionStorage).
     // Do NOT unlock from bare localStorage, ?subscribed=1, or public /data/checklist JSON.
     var M={en:["Thanks! Check your inbox to confirm, then come back any time. Full checklist unlocked below.","Please check the email address and try again.","Please complete the captcha and try again."],
-           zh:["多謝！請去收件匣確認電郵。完整清單已喺下面解鎖。","電郵地址有誤，請再試。","請完成驗證後再試。"]};
+           zh:["謝謝！請去收件匣確認電郵。完整清單已在下面解鎖。","電郵地址有誤，請再試。","請完成驗證後再試。"]};
     var API='https://crowdtape-newsletter.vercel.app/api/checklist?t=';
     var full=document.getElementById('checklist-full'),ol=document.getElementById('checklist-items'),done=false;
     function unlockWithToken(token,scroll){

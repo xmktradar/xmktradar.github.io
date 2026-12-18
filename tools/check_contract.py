@@ -108,6 +108,31 @@ def seo_errors(root=ROOT):
         if missing:
             errs.append('sitemap.xml lists missing pages: %s%s'
                         % (', '.join(missing[:10]), ' (+%d more)' % (len(missing) - 10) if len(missing) > 10 else ''))
+        # GSC 2026-12-17: sitemap must not list noindex or redirect pages either
+        # (/ko/ stubs are noindex+refresh by design and stay out; see ko_redirect.py).
+        nonindex = []
+        for u in locs:
+            if not u.startswith(SITE + '/'):
+                continue
+            p = u[len(SITE):].lstrip('/')
+            fp = os.path.join(root, p + 'index.html' if p.endswith('/') or not p else p)
+            if not os.path.exists(fp):
+                continue
+            head = open(fp, encoding='utf-8', errors='replace').read(65536).lower()
+            if 'name="robots" content="noindex' in head or 'http-equiv="refresh"' in head:
+                nonindex.append(u)
+        if nonindex:
+            errs.append('sitemap.xml lists noindex/redirect pages: %s%s'
+                        % (', '.join(nonindex[:10]), ' (+%d more)' % (len(nonindex) - 10) if len(nonindex) > 10 else ''))
+        # /ko/ is intentionally noindex redirect stubs to /en/ (Korean removed
+        # 2026-10-27): Google reporting them as noindex/redirect is expected and
+        # they drop out of the index; robots.txt must NOT disallow /ko/, or
+        # Google could never crawl the noindex. Guard the stub shape instead.
+        ko_stub = os.path.join(root, 'ko', 'index.html')
+        if os.path.exists(ko_stub):
+            k = open(ko_stub, encoding='utf-8', errors='replace').read().lower()
+            if 'noindex' not in k or 'rel="canonical"' not in k or '/en/' not in k:
+                errs.append('ko/index.html: redirect stub must stay noindex with canonical to /en/')
 
     robots_path = os.path.join(root, 'robots.txt')
     if not os.path.exists(robots_path):
@@ -209,6 +234,16 @@ def main():
         for href in re.findall(r'href="(/[^"]+/stock/[^"/]+/)"', s):
             if not page_exists(href):
                 errs.append('%s: stock-index links a missing page: %s' % (rel, href))
+        # Hero consistency: paintHeroLive must not paint consensus counts from a
+        # partially loaded post-shard set (2026-12-16 zh 28/13 vs en 13/6 because
+        # en has more shards and painted earlier). It must gate on heroCovered().
+        hero = re.search(r'function paintHeroLive\(\)\{(.{0,600}?)consGroups', s, re.S)
+        if not hero or 'heroCovered()' not in hero.group(1):
+            errs.append(rel + ': paintHeroLive must gate on heroCovered() before consGroups; '
+                              'partial shard loads paint inconsistent zh/en counts')
+        # Stock dive must carry the one-minute conclusion + vs big numbers.
+        if '一分鐘結論' not in s and 'One-minute conclusion' not in s:
+            errs.append(rel + ': stock dive one-minute conclusion missing')
         for name in GLOBALS:
             if not re.search(r'(^|\n)\s*(async\s+)?function\s+%s\s*\(|(^|\n)\s*(const|let|var)\s+%s\s*=' % (name, name), s):
                 errs.append('%s: top-level %s() not found; the app must be inline top-level code, not wrapped in a function' % (rel, name))

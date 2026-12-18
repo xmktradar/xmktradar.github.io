@@ -34,7 +34,7 @@ const T = {
     open: '打開互動版（全部貼文）',
     profile: p => `${p} 個人頁 ↗`,
     tools: '工具',
-    support: '支持我哋',
+    support: '支持我們',
     news: '電子報',
     nav: '網站',
     stance: { bull: '看多', bear: '看空', neu: '中性' },
@@ -46,12 +46,12 @@ const T = {
     why: '理由',
     post: '原始貼文 ↗',
     stockPage: '個股頁',
-    summary: (b, r) => `過去 28 天明確看多 ${b} 隻、看空 ${r} 隻股票。`,
+    summary: (b, r) => `過去 28 天明確看多 ${b} 檔、看空 ${r} 檔股票。`,
     note: '只計算表態後的股價變化，不代表帳號準確度，不構成投資建議。',
     pxNote: '起點為發帖前最後一個收市價，終點為最新收市價（Yahoo Finance），非即時報價。',
     advice: '不構成投資建議。本頁只整理公開貼文，供參考。',
     title: (nm, h) => `${nm}（@${h}）最近看多、看空哪些股票？｜The Crowd Tape`,
-    desc: (h, b, r, ts) => `過去 28 天 @${h} 明確看多 ${b} 隻、看空 ${r} 隻股票：${ts}。查看每隻股票的立場、理由、原帖及表態後股價變化，每 8 小時更新，不構成投資建議。`,
+    desc: (h, b, r, ts) => `過去 28 天 @${h} 明確看多 ${b} 檔、看空 ${r} 檔股票：${ts}。查看每檔股票的立場、理由、原帖及表態後股價變化，每 8 小時更新，不構成投資建議。`,
     upd: '更新時間',
   },
   en: {
@@ -417,7 +417,7 @@ if (require.main === module) {
   await b.close();
   srv.server.close();
   console.log(`帳號網頁：${accs.length} 個 × ${Object.keys(LANGS).length} 個語言`);
-  if (bad.length) { console.log('::error::帳號網頁檢查唔合格：' + bad.join('、')); process.exit(1); }
+  if (bad.length) { console.log('::error::帳號網頁檢查不合格：' + bad.join('、')); process.exit(1); }
 })();
 }
 

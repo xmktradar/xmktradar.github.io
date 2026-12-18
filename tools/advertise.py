@@ -185,7 +185,7 @@ def stats_block(stats):
 def updated_html(stats):
     if not present(stats, 'updated') or stats.get('updated') == '':
         return ''
-    return '  <p class="asof">以下數字唔係即時流量，每項標明截至日期；未有新數字前，唔好當今日表現。</p>\n'
+    return '  <p class="asof">以下數字不是即時流量，每項標明截至日期；未有新數字前，不好當今日表現。</p>\n'
 
 
 def lang_block(stats):

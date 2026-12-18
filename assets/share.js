@@ -253,8 +253,12 @@ window.CT_SHARE_OG_THEME = {
       if (!zh) { b = b.toLowerCase(); r = r.toLowerCase(); }
       return nb + ' ' + b + ' · ' + nr + ' ' + r;
     }
-    if (kind === 'bear') return nr + ' ' + dict('count-bear', zh ? '個帳號看空' : 'accounts bearish');
-    return nb + ' ' + dict('count-bull', zh ? '個帳號看多' : 'accounts bullish');
+    if (!zh) {
+      if (kind === 'bear') return nr + ' ' + (nr === 1 ? 'account bearish' : 'accounts bearish');
+      return nb + ' ' + (nb === 1 ? 'account bullish' : 'accounts bullish');
+    }
+    if (kind === 'bear') return nr + ' ' + dict('count-bear', '個帳號看空');
+    return nb + ' ' + dict('count-bull', '個帳號看多');
   }
 
   function stanceWord(s) {
@@ -891,11 +895,13 @@ window.CT_SHARE_OG_THEME = {
     return dict('ret-label', isZh() ? '1 日回報' : '1 d return');
   }
 
-  function countBullLabel() {
+  function countBullLabel(n) {
+    if (!isZh() && n != null && isFinite(Number(n))) return Number(n) === 1 ? 'account bullish' : 'accounts bullish';
     return dict('count-bull', isZh() ? '個帳號看多' : 'accounts bullish');
   }
 
-  function countBearLabel() {
+  function countBearLabel(n) {
+    if (!isZh() && n != null && isFinite(Number(n))) return Number(n) === 1 ? 'account bearish' : 'accounts bearish';
     return dict('count-bear', isZh() ? '個帳號看空' : 'accounts bearish');
   }
 
@@ -1624,8 +1630,8 @@ window.CT_SHARE_OG_THEME = {
   /* Both sides the same count: same numeral size, same label size. Neither row is the footnote. */
   function drawTiedCounts(g, th, data, x, y, maxW, n) {
     var rows = [
-      { label: countBullLabel(), ink: th.bull },
-      { label: countBearLabel(), ink: th.bear },
+      { label: countBullLabel(n), ink: th.bull },
+      { label: countBearLabel(n), ink: th.bear },
     ];
     var start = y;
     var edge = x;
@@ -1699,10 +1705,10 @@ window.CT_SHARE_OG_THEME = {
         var heroBear = nb > 0 && nr > nb;
         var heroN = heroBear ? nr : nb;
         var heroInk = heroBear ? th.bear : (nb ? th.bull : th.muted);
-        var heroLab = heroBear ? countBearLabel() : countBullLabel();
+        var heroLab = heroBear ? countBearLabel(heroN) : countBullLabel(heroN);
         var minorN = heroBear ? nb : nr;
         var minorInk = heroBear ? (nb ? th.bull : th.muted) : (nr ? th.bear : th.muted);
-        var minorLab = minorN + ' ' + (heroBear ? countBullLabel() : countBearLabel());
+        var minorLab = minorN + ' ' + (heroBear ? countBullLabel(minorN) : countBearLabel(minorN));
         var rowTop = y;
         var row = drawNumeralRow(g, th, x, y, maxW, heroN, heroLab, heroInk);
         y += row.h + th.countBlockGap;
