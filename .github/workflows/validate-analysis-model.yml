@@ -14,7 +14,7 @@ jobs:
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       ANALYSIS_PROVIDER: openrouter
-      OPENROUTER_MODEL: google/gemma-4-26b-a4b-it:free
+      OPENROUTER_MODEL: openrouter/free
       TZ: Asia/Hong_Kong
     steps:
       - uses: actions/checkout@v4
