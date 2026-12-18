@@ -8,27 +8,6 @@
    "backlog": true
   },
   {
-   "t": "LOW",
-   "end": "2026-07-31",
-   "label": "FY2026 Q2",
-   "found_hkt": "2026-11-18 00:00",
-   "backlog": true
-  },
-  {
-   "t": "TGT",
-   "end": "2026-08-01",
-   "label": "FY2026 Q2",
-   "found_hkt": "2026-11-18 00:00",
-   "backlog": true
-  },
-  {
-   "t": "AZO",
-   "end": "2026-08-29",
-   "label": "FY2026 Q4",
-   "found_hkt": "2026-12-08 00:00",
-   "backlog": true
-  },
-  {
    "t": "ORCL",
    "end": "2026-08-31",
    "label": "FY2026 Q1",
@@ -2779,6 +2758,39 @@
    "backlog": true,
    "posted": "2026-12-18",
    "slot": "1000"
+  },
+  {
+   "t": "LOW",
+   "end": "2026-07-31",
+   "label": "FY2026 Q2",
+   "found_hkt": "2026-11-18 00:00",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "TGT",
+   "end": "2026-08-01",
+   "label": "FY2026 Q2",
+   "found_hkt": "2026-11-18 00:00",
+   "backlog": true,
+   "dropped": true
+  },
+  {
+   "t": "MU",
+   "end": "2026-12-03",
+   "label": "FY2027 Q1",
+   "found_hkt": "2026-12-19 07:16",
+   "posted": "2026-12-19",
+   "slot": "1000"
+  },
+  {
+   "t": "AZO",
+   "end": "2026-08-29",
+   "label": "FY2026 Q4",
+   "found_hkt": "2026-12-08 00:00",
+   "backlog": true,
+   "posted": "2026-12-19",
+   "slot": "1000"
   }
  ],
  "slots": {
@@ -2795,9 +2807,9 @@
    "items": []
   },
   "1000": {
-   "day": "2026-12-18",
+   "day": "2026-12-19",
    "post_at": "10:00",
-   "made_hkt": "2026-12-18 07:53",
+   "made_hkt": "2026-12-19 07:22",
    "platforms": [
     "x",
     "threads",
@@ -2806,367 +2818,71 @@
    ],
    "items": [
     {
-     "t": "DE",
-     "name": "Deere & Company",
-     "label": "FY2026 Q4",
-     "end": "2026-11-01",
-     "mcap": 165420580864,
-     "backlog": false,
-     "tag": "",
-     "images": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-5.jpg"
-      ]
-     },
-     "images_x": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-5.jpg"
-      ]
-     },
-     "images_fb": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-zh-5-fb.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-DE-en-5-fb.jpg"
-      ]
-     },
-     "posts": {
-      "zh": {
-       "x": "$DE 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$121 億，按年 -2.3%，優於市場預期 17.1%\n\nX 大神怎麼看（近 28 天）：2 個看多、1 個看空\n\n只是整理公開財報數字\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #DE",
-       "threads": "$DE 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$121 億，按年 -2.3%，優於市場預期 17.1%\n・經調整 EPS $3.89，預期 $4.05 ❌\n・淨利率 8.7%\n・最大收入線：Production Agriculture 佔 32%（按年 -9.5%）\n・自由現金流（過去 4 季）US$48.3 億\n\nX 大神怎麼看（近 28 天）：2 個看多、1 個看空\n看多 @schaeffers：$DE 儘管財年第四季度盈利不及預期仍上漲\n看空 @BarbarianCap：BarbarianCap 報導 Deere 季度利潤下降，因大型農業設備銷售下滑 $DE。\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #DE",
-       "instagram": "$DE 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$121 億，按年 -2.3%，優於市場預期 17.1%\n・經調整 EPS $3.89，預期 $4.05 ❌\n・淨利率 8.7%\n・最大收入線：Production Agriculture 佔 32%（按年 -9.5%）\n・自由現金流（過去 4 季）US$48.3 億\n\nX 大神怎麼看（近 28 天）：2 個看多、1 個看空\n看多 @schaeffers：$DE 儘管財年第四季度盈利不及預期仍上漲\n看空 @BarbarianCap：BarbarianCap 報導 Deere 季度利潤下降，因大型農業設備銷售下滑 $DE。\n\n看完 $DE 這份成績單，你最在意哪個數字？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #DE",
-       "facebook": "$DE 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$121 億，按年 -2.3%，優於市場預期 17.1%\n・經調整 EPS $3.89，預期 $4.05 ❌\n・淨利率 8.7%\n・最大收入線：Production Agriculture 佔 32%（按年 -9.5%）\n・自由現金流（過去 4 季）US$48.3 億\n\nX 大神怎麼看（近 28 天）：2 個看多、1 個看空\n看多 @schaeffers：$DE 儘管財年第四季度盈利不及預期仍上漲\n看空 @BarbarianCap：BarbarianCap 報導 Deere 季度利潤下降，因大型農業設備銷售下滑 $DE。\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #DE"
-      },
-      "en": {
-       "x": "$DE just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $12.12B, -2.3% YoY, beat estimates by 17.1%\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #DE",
-       "threads": "",
-       "instagram": "",
-       "facebook": "$DE just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $12.12B, -2.3% YoY, beat estimates by 17.1%\n・Adjusted EPS $3.89 vs $4.05 expected ❌\n・Net margin 8.7%\n・Biggest line: Production Agriculture, 32% of revenue (-9.5% YoY)\n・Free cash flow (last 4 quarters) $4.83B\n\nWhat X accounts say (28 days): 2 bullish, 1 bearish\nBull @schaeffers: $DE higher despite its fiscal fourth-quarter earnings miss\nBear @BarbarianCap: BarbarianCap reports Deere quarterly profit falls as large agricultural equipment sales decline $DE.\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #DE"
-      }
-     },
-     "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/DE/",
-      "en": "https://thecrowdtape.com/en/earnings/DE/"
-     },
-     "ig": true
-    },
-    {
-     "t": "ACN",
-     "name": "Accenture plc",
-     "label": "FY2027 Q1",
-     "end": "2026-11-30",
-     "mcap": 126406000640,
-     "backlog": false,
-     "tag": "",
-     "images": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-5.jpg"
-      ]
-     },
-     "images_x": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-5.jpg"
-      ]
-     },
-     "images_fb": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-zh-5-fb.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-ACN-en-5-fb.jpg"
-      ]
-     },
-     "posts": {
-      "zh": {
-       "x": "$ACN 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$194 億，按年 +3.7%，優於市場預期 0.5%\n\nX 大神怎麼看（近 28 天）：1 個看多、0 個看空\n\n只是整理公開財報數字\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #ACN",
-       "threads": "$ACN 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$194 億，按年 +3.7%，優於市場預期 0.5%\n・經調整 EPS $4.06，預期 $3.93 ✅\n・毛利率 33.1%｜淨利率 12.5%\n・最大收入線：Americas 佔 49%（按年 +4.7%）\n・自由現金流（過去 4 季）US$109 億\n\nX 大神怎麼看（近 28 天）：1 個看多、0 個看空\n看多 @tenet_research：財報前布局，AI需求與訂單增長\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ACN",
-       "instagram": "$ACN 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$194 億，按年 +3.7%，優於市場預期 0.5%\n・經調整 EPS $4.06，預期 $3.93 ✅\n・毛利率 33.1%｜淨利率 12.5%\n・最大收入線：Americas 佔 49%（按年 +4.7%）\n・自由現金流（過去 4 季）US$109 億\n\nX 大神怎麼看（近 28 天）：1 個看多、0 個看空\n看多 @tenet_research：財報前布局，AI需求與訂單增長\n\n你覺得 $ACN 這次財報是好是壞？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ACN",
-       "facebook": "$ACN 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$194 億，按年 +3.7%，優於市場預期 0.5%\n・經調整 EPS $4.06，預期 $3.93 ✅\n・毛利率 33.1%｜淨利率 12.5%\n・最大收入線：Americas 佔 49%（按年 +4.7%）\n・自由現金流（過去 4 季）US$109 億\n\nX 大神怎麼看（近 28 天）：1 個看多、0 個看空\n看多 @tenet_research：財報前布局，AI需求與訂單增長\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ACN"
-      },
-      "en": {
-       "x": "$ACN just reported FY2027 Q1. Here are the numbers that matter.\n\n・Revenue $19.44B, +3.7% YoY, beat estimates by 0.5%\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #ACN",
-       "threads": "",
-       "instagram": "",
-       "facebook": "$ACN just reported FY2027 Q1. Here are the numbers that matter.\n\n・Revenue $19.44B, +3.7% YoY, beat estimates by 0.5%\n・Adjusted EPS $4.06 vs $3.93 expected ✅\n・Gross margin 33.1% | Net margin 12.5%\n・Biggest line: Americas, 49% of revenue (+4.7% YoY)\n・Free cash flow (last 4 quarters) $10.90B\n\nWhat X accounts say (28 days): 1 bullish, 0 bearish\nBull @tenet_research: Tenet_research flags bullish earnings setups for Dec 14 to 18 in $ORCL, $HEI, $JBL, $LEN, $CTAS, $ACN, $MU, $…\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #ACN"
-      }
-     },
-     "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/ACN/",
-      "en": "https://thecrowdtape.com/en/earnings/ACN/"
-     },
-     "ig": false
-    },
-    {
-     "t": "SNPS",
-     "name": "Synopsys, Inc.",
-     "label": "FY2026 Q4",
-     "end": "2026-10-31",
-     "mcap": 90369818624,
-     "backlog": false,
-     "tag": "",
-     "images": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-5.jpg"
-      ]
-     },
-     "images_x": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-5.jpg"
-      ]
-     },
-     "images_fb": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-zh-5-fb.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-SNPS-en-5-fb.jpg"
-      ]
-     },
-     "posts": {
-      "zh": {
-       "x": "$SNPS 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$26.1 億，按年 +15.9%，優於市場預期 1.9%\n\nX 大神怎麼看（近 28 天）：3 個看多、1 個看空\n\n只是整理公開財報數字\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #SNPS",
-       "threads": "$SNPS 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$26.1 億，按年 +15.9%，優於市場預期 1.9%\n・經調整 EPS $4.42，預期 $4.13 ✅\n・毛利率 74.4%｜淨利率 6.2%\n・最大收入線：Time-based products 佔 41%（按年 +13.7%）\n・自由現金流（過去 4 季）US$30.4 億\n\nX 大神怎麼看（近 28 天）：3 個看多、1 個看空\n看多 @wallstengine：列入2027年前五，或先再跌10%至15%\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SNPS",
-       "instagram": "$SNPS 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$26.1 億，按年 +15.9%，優於市場預期 1.9%\n・經調整 EPS $4.42，預期 $4.13 ✅\n・毛利率 74.4%｜淨利率 6.2%\n・最大收入線：Time-based products 佔 41%（按年 +13.7%）\n・自由現金流（過去 4 季）US$30.4 億\n\nX 大神怎麼看（近 28 天）：3 個看多、1 個看空\n看多 @wallstengine：列入2027年前五，或先再跌10%至15%\n\n你覺得 $SNPS 這次財報是好是壞？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SNPS",
-       "facebook": "$SNPS 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$26.1 億，按年 +15.9%，優於市場預期 1.9%\n・經調整 EPS $4.42，預期 $4.13 ✅\n・毛利率 74.4%｜淨利率 6.2%\n・最大收入線：Time-based products 佔 41%（按年 +13.7%）\n・自由現金流（過去 4 季）US$30.4 億\n\nX 大神怎麼看（近 28 天）：3 個看多、1 個看空\n看多 @wallstengine：列入2027年前五，或先再跌10%至15%\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SNPS"
-      },
-      "en": {
-       "x": "$SNPS just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $2.61B, +15.9% YoY, beat estimates by 1.9%\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #SNPS",
-       "threads": "",
-       "instagram": "",
-       "facebook": "$SNPS just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $2.61B, +15.9% YoY, beat estimates by 1.9%\n・Adjusted EPS $4.42 vs $4.13 expected ✅\n・Gross margin 74.4% | Net margin 6.2%\n・Biggest line: Time-based products, 41% of revenue (+13.7% YoY)\n・Free cash flow (last 4 quarters) $3.04B\n\nWhat X accounts say (28 days): 3 bullish, 1 bearish\nBull @wallstengine: BofA's top 5 chip stocks for 2027 are $AVGO as the top pick, $MRVL and $COHR both upgraded to Buy, plus $MU a…\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #SNPS"
-      }
-     },
-     "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/SNPS/",
-      "en": "https://thecrowdtape.com/en/earnings/SNPS/"
-     },
-     "ig": false
-    },
-    {
-     "t": "KEYS",
-     "name": "Keysight Technologies, Inc.",
-     "label": "FY2026 Q4",
-     "end": "2026-10-31",
-     "mcap": 56165539840,
-     "backlog": false,
-     "tag": "",
-     "images": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-5.jpg"
-      ]
-     },
-     "images_x": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-5.jpg"
-      ]
-     },
-     "images_fb": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-zh-5-fb.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-KEYS-en-5-fb.jpg"
-      ]
-     },
-     "posts": {
-      "zh": {
-       "x": "$KEYS 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$19.9 億，按年 +40.5%，優於市場預期 2.3%\n\nX 大神怎麼看（近 28 天）：1 個看多、1 個看空\n\n只是整理公開財報數字\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #KEYS",
-       "threads": "$KEYS 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$19.9 億，按年 +40.5%，優於市場預期 2.3%\n・經調整 EPS $3.61，預期 $3.38 ✅\n・毛利率 66.2%｜淨利率 24.4%\n・最大收入線：Products 佔 78%（按年 +38.1%）\n・自由現金流（過去 4 季）US$17.5 億\n\nX 大神怎麼看（近 28 天）：1 個看多、1 個看空\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #KEYS",
-       "instagram": "$KEYS 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$19.9 億，按年 +40.5%，優於市場預期 2.3%\n・經調整 EPS $3.61，預期 $3.38 ✅\n・毛利率 66.2%｜淨利率 24.4%\n・最大收入線：Products 佔 78%（按年 +38.1%）\n・自由現金流（過去 4 季）US$17.5 億\n\nX 大神怎麼看（近 28 天）：1 個看多、1 個看空\n看多 @PhotonCap：$KEYS推出FITS-16CH，具備16個TX/RX通道，密度較FITS-8CH加倍，用於驗證1.6T光纖與銅互連。…\n看空 @schaeffers：$KEYS在收到多項下調評級後，準備錄得五個交易日內第四次下跌。最低價格調整來自Wells Fargo，由400美元降…\n\n看完 $KEYS 這份成績單，你最在意哪個數字？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #KEYS",
-       "facebook": "$KEYS 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$19.9 億，按年 +40.5%，優於市場預期 2.3%\n・經調整 EPS $3.61，預期 $3.38 ✅\n・毛利率 66.2%｜淨利率 24.4%\n・最大收入線：Products 佔 78%（按年 +38.1%）\n・自由現金流（過去 4 季）US$17.5 億\n\nX 大神怎麼看（近 28 天）：1 個看多、1 個看空\n看多 @PhotonCap：$KEYS推出FITS-16CH，具備16個TX/RX通道，密度較FITS-8CH加倍，用於驗證1.6T光纖與銅互連。…\n看空 @schaeffers：$KEYS在收到多項下調評級後，準備錄得五個交易日內第四次下跌。最低價格調整來自Wells Fargo，由400美元降…\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #KEYS"
-      },
-      "en": {
-       "x": "$KEYS just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $1.99B, +40.5% YoY, beat estimates by 2.3%\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #KEYS",
-       "threads": "",
-       "instagram": "",
-       "facebook": "$KEYS just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $1.99B, +40.5% YoY, beat estimates by 2.3%\n・Adjusted EPS $3.61 vs $3.38 expected ✅\n・Gross margin 66.2% | Net margin 24.4%\n・Biggest line: Products, 78% of revenue (+38.1% YoY)\n・Free cash flow (last 4 quarters) $1.75B\n\nWhat X accounts say (28 days): 1 bullish, 1 bearish\nBull @PhotonCap: $KEYS launched FITS-16CH with 16 TX/RX channels, doubling density versus FITS-8CH for validating 1.6T optical…\nBear @schaeffers: $KEYS ready to log a fourth loss in five sessions after receiving multiple downgrades. Lowest price adjustmen…\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #KEYS"
-      }
-     },
-     "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/KEYS/",
-      "en": "https://thecrowdtape.com/en/earnings/KEYS/"
-     },
-     "ig": false
-    },
-    {
      "t": "MU",
      "name": "Micron Technology, Inc.",
-     "label": "FY2026 Q4",
-     "end": "2026-09-03",
-     "mcap": 975827828736,
-     "backlog": true,
-     "tag": "補發",
+     "label": "FY2027 Q1",
+     "end": "2026-12-03",
+     "mcap": 915176947712,
+     "backlog": false,
+     "tag": "",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-5.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-5.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-4.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-5.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-zh-5-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-zh-5-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-MU-en-5-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-4-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-MU-en-5-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$MU 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$542 億，按年 +379.3%\n・經調整 EPS $33.42，預期 $31.82 ✅\n\nX 大神怎麼看（近 28 天）：31 個看多、12 個看空\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #MU",
-       "threads": "$MU 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$542 億，按年 +379.3%\n・經調整 EPS $33.42，預期 $31.82 ✅\n・毛利率 86.8%｜淨利率 69.5%\n・最大收入線：DRAM 佔 76%（按年 +252.3%）\n・自由現金流（過去 4 季）US$590 億\n\nX 大神怎麼看（近 28 天）：31 個看多、12 個看空\n看多 @TradexWhisperer：業績前看反向頭肩底突破頸線\n看空 @DougKass：被列為長期樂觀造成的投資災難\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU",
-       "instagram": "$MU 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$542 億，按年 +379.3%\n・經調整 EPS $33.42，預期 $31.82 ✅\n・毛利率 86.8%｜淨利率 69.5%\n・最大收入線：DRAM 佔 76%（按年 +252.3%）\n・自由現金流（過去 4 季）US$590 億\n\nX 大神怎麼看（近 28 天）：31 個看多、12 個看空\n看多 @TradexWhisperer：業績前看反向頭肩底突破頸線\n看空 @DougKass：被列為長期樂觀造成的投資災難\n\n看完 $MU 這份成績單，你最在意哪個數字？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU",
-       "facebook": "$MU 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$542 億，按年 +379.3%\n・經調整 EPS $33.42，預期 $31.82 ✅\n・毛利率 86.8%｜淨利率 69.5%\n・最大收入線：DRAM 佔 76%（按年 +252.3%）\n・自由現金流（過去 4 季）US$590 億\n\nX 大神怎麼看（近 28 天）：31 個看多、12 個看空\n看多 @TradexWhisperer：業績前看反向頭肩底突破頸線\n看空 @DougKass：被列為長期樂觀造成的投資災難\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU"
+       "x": "$MU 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$636 億，按年 +366.3%，優於市場預期 2.3%\n\nX 大神怎麼看（近 28 天）：34 個看多、15 個看空\n\n只是整理公開財報數字\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #MU",
+       "threads": "$MU 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$636 億，按年 +366.3%，優於市場預期 2.3%\n・經調整 EPS $39.93，預期 $38.44 ✅\n・毛利率 86.7%｜淨利率 74.2%\n・最大收入線：DRAM 佔 73%（按年 +330.0%）\n・自由現金流（過去 4 季）US$910 億\n\nX 大神怎麼看（近 28 天）：34 個看多、15 個看空\n看多 @PhotonCap：鎖定至2030年產能，顯示對長期需求有信心\n看空 @Brian_Stoffel_：營收增速放緩會衝擊週期股的現金流估值\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU",
+       "instagram": "$MU 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$636 億，按年 +366.3%，優於市場預期 2.3%\n・經調整 EPS $39.93，預期 $38.44 ✅\n・毛利率 86.7%｜淨利率 74.2%\n・最大收入線：DRAM 佔 73%（按年 +330.0%）\n・自由現金流（過去 4 季）US$910 億\n\nX 大神怎麼看（近 28 天）：34 個看多、15 個看空\n看多 @PhotonCap：鎖定至2030年產能，顯示對長期需求有信心\n看空 @Brian_Stoffel_：營收增速放緩會衝擊週期股的現金流估值\n\n看完 $MU 這份成績單，你最在意哪個數字？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU",
+       "facebook": "$MU 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$636 億，按年 +366.3%，優於市場預期 2.3%\n・經調整 EPS $39.93，預期 $38.44 ✅\n・毛利率 86.7%｜淨利率 74.2%\n・最大收入線：DRAM 佔 73%（按年 +330.0%）\n・自由現金流（過去 4 季）US$910 億\n\nX 大神怎麼看（近 28 天）：34 個看多、15 個看空\n看多 @PhotonCap：鎖定至2030年產能，顯示對長期需求有信心\n看空 @Brian_Stoffel_：營收增速放緩會衝擊週期股的現金流估值\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU"
       },
       "en": {
-       "x": "$MU just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $54.23B, +379.3% YoY\n\nWhat X accounts say (28 days): 31 bullish, 12 bearish\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #MU",
+       "x": "$MU just reported FY2027 Q1. Here are the numbers that matter.\n\n・Revenue $63.61B, +366.3% YoY, beat estimates by 2.3%\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #MU",
        "threads": "",
        "instagram": "",
-       "facebook": "$MU just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $54.23B, +379.3% YoY\n・Adjusted EPS $33.42 vs $31.82 expected ✅\n・Gross margin 86.8% | Net margin 69.5%\n・Biggest line: DRAM, 76% of revenue (+252.3% YoY)\n・Free cash flow (last 4 quarters) $58.96B\n\nWhat X accounts say (28 days): 31 bullish, 12 bearish\nBull @TradexWhisperer: $MU reports earnings tomorrow, and the author is bullish, saying an inverse head and shoulders is about to br…\nBear @DougKass: DougKass says business media will not own its rotten ideas, and that perma-bullish calls left a trail of inve…\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #MU"
+       "facebook": "$MU just reported FY2027 Q1. Here are the numbers that matter.\n\n・Revenue $63.61B, +366.3% YoY, beat estimates by 2.3%\n・Adjusted EPS $39.93 vs $38.44 expected ✅\n・Gross margin 86.7% | Net margin 74.2%\n・Biggest line: DRAM, 73% of revenue (+330.0% YoY)\n・Free cash flow (last 4 quarters) $90.98B\n\nWhat X accounts say (28 days): 34 bullish, 15 bearish\nBull @PhotonCap: $MU has secured long-term lithography supply from $ASML through 2030 and likely accepted premium pricing to l…\nBear @Brian_Stoffel_: The author argues that for a cyclical, the revenue growth rate and its direction matter a great deal, and tha…\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #MU"
       }
      },
      "url": {
@@ -3176,176 +2892,98 @@
      "ig": true
     },
     {
-     "t": "CTAS",
-     "name": "Cintas Corporation",
-     "label": "FY2027 Q1",
-     "end": "2026-08-31",
-     "mcap": 89496756224,
+     "t": "AZO",
+     "name": "AutoZone, Inc.",
+     "label": "FY2026 Q4",
+     "end": "2026-08-29",
+     "mcap": 50440511488,
      "backlog": true,
      "tag": "補發",
      "images": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-4.jpg"
       ]
      },
      "images_x": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-4.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-5.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-1.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-2.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-3.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-4.jpg"
       ]
      },
      "images_fb": {
       "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-zh-5-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-zh-4-fb.jpg"
       ],
       "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-CTAS-en-5-fb.jpg"
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-1-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-2-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-3-fb.jpg",
+       "https://thecrowdtape.com/og/e/2026-12-19-1000-AZO-en-4-fb.jpg"
       ]
      },
      "posts": {
       "zh": {
-       "x": "$CTAS 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$30.1 億，按年 +10.9%\n・經調整 EPS $1.39，預期 $1.35 ✅\n\nX 大神怎麼看（近 28 天）：1 個看多、0 個看空\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #CTAS",
-       "threads": "$CTAS 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$30.1 億，按年 +10.9%\n・經調整 EPS $1.39，預期 $1.35 ✅\n・毛利率 51.5%｜淨利率 18.3%\n・最大收入線：Uniform Rental and Facility Services 佔 76%（按年 +9.7%）\n・自由現金流（過去 4 季）US$20.3 億\n\nX 大神怎麼看（近 28 天）：1 個看多、0 個看空\n看多 @tenet_research：財報前布局，獲利持續超預期\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CTAS",
-       "instagram": "$CTAS 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$30.1 億，按年 +10.9%\n・經調整 EPS $1.39，預期 $1.35 ✅\n・毛利率 51.5%｜淨利率 18.3%\n・最大收入線：Uniform Rental and Facility Services 佔 76%（按年 +9.7%）\n・自由現金流（過去 4 季）US$20.3 億\n\nX 大神怎麼看（近 28 天）：1 個看多、0 個看空\n看多 @tenet_research：財報前布局，獲利持續超預期\n\n你覺得 $CTAS 這次財報是好是壞？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CTAS",
-       "facebook": "$CTAS 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$30.1 億，按年 +10.9%\n・經調整 EPS $1.39，預期 $1.35 ✅\n・毛利率 51.5%｜淨利率 18.3%\n・最大收入線：Uniform Rental and Facility Services 佔 76%（按年 +9.7%）\n・自由現金流（過去 4 季）US$20.3 億\n\nX 大神怎麼看（近 28 天）：1 個看多、0 個看空\n看多 @tenet_research：財報前布局，獲利持續超預期\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #CTAS"
+       "x": "$AZO 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$65.9 億，按年 +5.6%\n・經調整 EPS $56.05，預期 $53.89 ✅\n・毛利率 53.3%｜淨利率 14.1%\n\n只是整理公開財報數字\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #AZO",
+       "threads": "$AZO 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$65.9 億，按年 +5.6%\n・經調整 EPS $56.05，預期 $53.89 ✅\n・毛利率 53.3%｜淨利率 14.1%\n・自由現金流（過去 4 季）US$18.2 億\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AZO",
+       "instagram": "$AZO 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$65.9 億，按年 +5.6%\n・經調整 EPS $56.05，預期 $53.89 ✅\n・毛利率 53.3%｜淨利率 14.1%\n・自由現金流（過去 4 季）US$18.2 億\n\n看完 $AZO 這份成績單，你最在意哪個數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AZO",
+       "facebook": "$AZO 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$65.9 億，按年 +5.6%\n・經調整 EPS $56.05，預期 $53.89 ✅\n・毛利率 53.3%｜淨利率 14.1%\n・自由現金流（過去 4 季）US$18.2 億\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AZO"
       },
       "en": {
-       "x": "$CTAS just reported FY2027 Q1. Here are the numbers that matter.\n\n・Revenue $3.01B, +10.9% YoY\n\nWhat X accounts say (28 days): 1 bullish, 0 bearish\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#Earnings #CTAS",
+       "x": "$AZO just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $6.59B, +5.6% YoY\n\nWhat X accounts say\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #AZO",
        "threads": "",
        "instagram": "",
-       "facebook": "$CTAS just reported FY2027 Q1. Here are the numbers that matter.\n\n・Revenue $3.01B, +10.9% YoY\n・Adjusted EPS $1.39 vs $1.35 expected ✅\n・Gross margin 51.5% | Net margin 18.3%\n・Biggest line: Uniform Rental and Facility Services, 76% of revenue (+9.7% YoY)\n・Free cash flow (last 4 quarters) $2.03B\n\nWhat X accounts say (28 days): 1 bullish, 0 bearish\nBull @tenet_research: Tenet_research flags bullish earnings setups for Dec 14 to 18 in $ORCL, $HEI, $JBL, $LEN, $CTAS, $ACN, $MU, $…\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #CTAS"
+       "facebook": "$AZO just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $6.59B, +5.6% YoY\n・Adjusted EPS $56.05 vs $53.89 expected ✅\n・Gross margin 53.3% | Net margin 14.1%\n・Free cash flow (last 4 quarters) $1.82B\n\nWhat X accounts say\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #AZO"
       }
      },
      "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/CTAS/",
-      "en": "https://thecrowdtape.com/en/earnings/CTAS/"
+      "zh": "https://thecrowdtape.com/zh/earnings/AZO/",
+      "en": "https://thecrowdtape.com/en/earnings/AZO/"
      },
-     "ig": false
-    },
-    {
-     "t": "NKE",
-     "name": "NIKE, Inc.",
-     "label": "FY2027 Q1",
-     "end": "2026-08-31",
-     "mcap": 50515349504,
-     "backlog": true,
-     "tag": "補發",
-     "images": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-3.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-5.jpg"
-      ]
-     },
-     "images_x": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-5.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-1.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-2.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-4.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-5.jpg"
-      ]
-     },
-     "images_fb": {
-      "zh": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-zh-5-fb.jpg"
-      ],
-      "en": [
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-1-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-2-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-3-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-4-fb.jpg",
-       "https://thecrowdtape.com/og/e/2026-12-18-1000-NKE-en-5-fb.jpg"
-      ]
-     },
-     "posts": {
-      "zh": {
-       "x": "$NKE 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$112 億，按年 -4.3%\n・經調整 EPS $0.48，預期 $0.44 ✅\n\nX 大神怎麼看（近 28 天）：2 個看多、2 個看空\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#財報 #NKE",
-       "threads": "$NKE 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$112 億，按年 -4.3%\n・經調整 EPS $0.48，預期 $0.44 ✅\n・毛利率 42.8%｜淨利率 6.3%\n・最大收入線：Footwear 佔 64%（按年 -7.2%）\n・自由現金流（過去 4 季）US$21.1 億\n\nX 大神怎麼看（近 28 天）：2 個看多、2 個看空\n看多 @tenet_research：財報前布局，業務轉機有動能\n看空 @TheTranscript_：四大系列從峰值減少70億美元營收\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NKE",
-       "instagram": "$NKE 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$112 億，按年 -4.3%\n・經調整 EPS $0.48，預期 $0.44 ✅\n・毛利率 42.8%｜淨利率 6.3%\n・最大收入線：Footwear 佔 64%（按年 -7.2%）\n・自由現金流（過去 4 季）US$21.1 億\n\nX 大神怎麼看（近 28 天）：2 個看多、2 個看空\n看多 @tenet_research：財報前布局，業務轉機有動能\n看空 @TheTranscript_：四大系列從峰值減少70億美元營收\n\n看完 $NKE 這份成績單，你最在意哪個數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NKE",
-       "facebook": "$NKE 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$112 億，按年 -4.3%\n・經調整 EPS $0.48，預期 $0.44 ✅\n・毛利率 42.8%｜淨利率 6.3%\n・最大收入線：Footwear 佔 64%（按年 -7.2%）\n・自由現金流（過去 4 季）US$21.1 億\n\nX 大神怎麼看（近 28 天）：2 個看多、2 個看空\n看多 @tenet_research：財報前布局，業務轉機有動能\n看空 @TheTranscript_：四大系列從峰值減少70億美元營收\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #NKE"
-      },
-      "en": {
-       "x": "$NKE just reported FY2027 Q1. Here are the numbers that matter.\n\n・Revenue $11.21B, -4.3% YoY\n\nWhat X accounts say (28 days): 2 bullish, 2 bearish\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#Earnings #NKE",
-       "threads": "",
-       "instagram": "",
-       "facebook": "$NKE just reported FY2027 Q1. Here are the numbers that matter.\n\n・Revenue $11.21B, -4.3% YoY\n・Adjusted EPS $0.48 vs $0.44 expected ✅\n・Gross margin 42.8% | Net margin 6.3%\n・Biggest line: Footwear, 64% of revenue (-7.2% YoY)\n・Free cash flow (last 4 quarters) $2.10B\n\nWhat X accounts say (28 days): 2 bullish, 2 bearish\nBull @tenet_research: Tenet_research flags bullish earnings setups for Dec 14 to 18 in $ORCL, $HEI, $JBL, $LEN, $CTAS, $ACN, $MU, $…\nBear @TheTranscript_: On $NKE: Four iconic sneaker franchises (Air Force 1, Air Jordan 1, Dunk, and Chuck Taylor) expected to lose…\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #NKE"
-      }
-     },
-     "url": {
-      "zh": "https://thecrowdtape.com/zh/earnings/NKE/",
-      "en": "https://thecrowdtape.com/en/earnings/NKE/"
-     },
-     "ig": false
+     "ig": true
     }
    ]
   }
  },
  "video": {
-  "day": "2026-12-18",
-  "t": "DE",
+  "day": "2026-12-19",
+  "t": "MU",
   "post_at": "11:00",
   "video": {
-   "zh": "https://thecrowdtape.com/og/e/2026-12-18-video-zh.mp4",
-   "en": "https://thecrowdtape.com/og/e/2026-12-18-video-en.mp4"
+   "zh": "https://thecrowdtape.com/og/e/2026-12-19-video-zh.mp4",
+   "en": "https://thecrowdtape.com/og/e/2026-12-19-video-en.mp4"
   },
   "video_cover": {
-   "zh": "https://thecrowdtape.com/og/e/2026-12-18-video-zh-cover.jpg",
-   "en": "https://thecrowdtape.com/og/e/2026-12-18-video-en-cover.jpg"
+   "zh": "https://thecrowdtape.com/og/e/2026-12-19-video-zh-cover.jpg",
+   "en": "https://thecrowdtape.com/og/e/2026-12-19-video-en-cover.jpg"
   },
   "posts": {
    "zh": {
-    "instagram": "$DE 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$121 億，按年 -2.3%，優於市場預期 17.1%\n・經調整 EPS $3.89，預期 $4.05 ❌\n・淨利率 8.7%\n・最大收入線：Production Agriculture 佔 32%（按年 -9.5%）\n・自由現金流（過去 4 季）US$48.3 億\n\nX 大神怎麼看（近 28 天）：2 個看多、1 個看空\n看多 @schaeffers：$DE 儘管財年第四季度盈利不及預期仍上漲\n看空 @BarbarianCap：BarbarianCap 報導 Deere 季度利潤下降，因大型農業設備銷售下滑 $DE。\n\n看完 $DE 這份成績單，你最在意哪個數字？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #DE",
-    "facebook": "$DE 剛公布 FY2026 Q4 財報，重點數字整理如下。\n\n・收入 US$121 億，按年 -2.3%，優於市場預期 17.1%\n・經調整 EPS $3.89，預期 $4.05 ❌\n・淨利率 8.7%\n・最大收入線：Production Agriculture 佔 32%（按年 -9.5%）\n・自由現金流（過去 4 季）US$48.3 億\n\nX 大神怎麼看（近 28 天）：2 個看多、1 個看空\n看多 @schaeffers：$DE 儘管財年第四季度盈利不及預期仍上漲\n看空 @BarbarianCap：BarbarianCap 報導 Deere 季度利潤下降，因大型農業設備銷售下滑 $DE。\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #DE"
+    "instagram": "$MU 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$636 億，按年 +366.3%，優於市場預期 2.3%\n・經調整 EPS $39.93，預期 $38.44 ✅\n・毛利率 86.7%｜淨利率 74.2%\n・最大收入線：DRAM 佔 73%（按年 +330.0%）\n・自由現金流（過去 4 季）US$910 億\n\nX 大神怎麼看（近 28 天）：34 個看多、15 個看空\n看多 @PhotonCap：鎖定至2030年產能，顯示對長期需求有信心\n看空 @Brian_Stoffel_：營收增速放緩會衝擊週期股的現金流估值\n\n看完 $MU 這份成績單，你最在意哪個數字？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU",
+    "facebook": "$MU 剛公布 FY2027 Q1 財報，重點數字整理如下。\n\n・收入 US$636 億，按年 +366.3%，優於市場預期 2.3%\n・經調整 EPS $39.93，預期 $38.44 ✅\n・毛利率 86.7%｜淨利率 74.2%\n・最大收入線：DRAM 佔 73%（按年 +330.0%）\n・自由現金流（過去 4 季）US$910 億\n\nX 大神怎麼看（近 28 天）：34 個看多、15 個看空\n看多 @PhotonCap：鎖定至2030年產能，顯示對長期需求有信心\n看空 @Brian_Stoffel_：營收增速放緩會衝擊週期股的現金流估值\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU"
    },
    "en": {
     "instagram": "",
-    "facebook": "$DE just reported FY2026 Q4. Here are the numbers that matter.\n\n・Revenue $12.12B, -2.3% YoY, beat estimates by 17.1%\n・Adjusted EPS $3.89 vs $4.05 expected ❌\n・Net margin 8.7%\n・Biggest line: Production Agriculture, 32% of revenue (-9.5% YoY)\n・Free cash flow (last 4 quarters) $4.83B\n\nWhat X accounts say (28 days): 2 bullish, 1 bearish\nBull @schaeffers: $DE higher despite its fiscal fourth-quarter earnings miss\nBear @BarbarianCap: BarbarianCap reports Deere quarterly profit falls as large agricultural equipment sales decline $DE.\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #DE"
+    "facebook": "$MU just reported FY2027 Q1. Here are the numbers that matter.\n\n・Revenue $63.61B, +366.3% YoY, beat estimates by 2.3%\n・Adjusted EPS $39.93 vs $38.44 expected ✅\n・Gross margin 86.7% | Net margin 74.2%\n・Biggest line: DRAM, 73% of revenue (+330.0% YoY)\n・Free cash flow (last 4 quarters) $90.98B\n\nWhat X accounts say (28 days): 34 bullish, 15 bearish\nBull @PhotonCap: $MU has secured long-term lithography supply from $ASML through 2030 and likely accepted premium pricing to l…\nBear @Brian_Stoffel_: The author argues that for a cyclical, the revenue growth rate and its direction matter a great deal, and tha…\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #MU"
    }
   }
  },
