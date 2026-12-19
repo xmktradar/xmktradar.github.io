@@ -409,10 +409,19 @@ def main():
     tickers = sorted(t for t in tickers if t not in CRYPTO and not ov.get(t, {}).get('drop') and
                      (not ov.get(t, {}).get('unconfirmed') or ov[t].get('auto')))  # automatic 未確認 retried every run
 
+    # Refresh stalest prices first, so a deadline cannot starve the same tickers every run.
+    tickers.sort(key=lambda t: (d['prices'].get(t, {}).get('fetched_hkt') or '', t))
+
     missing, ok = [], 0
+    deadline = time.time() + 20 * 60  # keep Update site inside its 90-min job budget; remaining tickers keep last prices
+    attempted = 0
     matched, gave_up = [], []
     sym_of = {}
     for t in tickers:
+        if time.time() > deadline:
+            print(f'price deadline reached after {attempted}/{len(tickers)} tickers; keeping last prices for the rest')
+            break
+        attempted += 1
         sym = ov.get(t, {}).get('symbol') or d['prices'].get(t, {}).get('symbol') or t
         sym_of[t] = sym
         daily = chart(sym, '1y', '1d')
@@ -512,7 +521,7 @@ def main():
     print('missing:', ','.join(missing))
     print('auto-matched:', ','.join(matched) or '-', '| 未確認:', ','.join(gave_up) or '-', f'| posts with hidden tickers changed {hidden}')
     print(f'dropped {len(dropped)} no longer mentioned:', ','.join(sorted(dropped)))
-    if ok < len(tickers) * 0.5:
+    if attempted and ok < attempted * 0.5:
         sys.exit('too many price failures; not publishing')
 
 
