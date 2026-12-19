@@ -5,7 +5,9 @@ Missing work/new_posts.json is a skipped fetch (inbox-lite), not an empty one: p
 posts stay candidates so merge cannot overwrite the queue with []. Writes work/merge.json
 with what changed, for the analysis step.
 """
+import os
 import re
+import subprocess
 from datetime import timezone
 
 from analyse_posts import NOT_TICKERS, load_candidates
@@ -22,6 +24,41 @@ WAIT_HOURS = 24  # posts with no summary after this long stop waiting (Tim, 2026
 UPDATE_SLOTS = ['03:00', '11:00', '19:00']
 SCRAPE_SLOTS = ['03:30', '11:30', '19:30']
 
+
+
+def save_pending_early(keep):
+    """Commit data/pending-posts.json to main as soon as it is written (Actions only).
+
+    2026-12-20: Update site runs #2376-#2382 all hit the 90-minute job cap in the
+    Stock pages step, before Publish, so fetched-but-unanalysed posts never reached
+    the repo and Muse's 8-hourly summary run had nothing to summarise. Saving the
+    pending list early means a later timeout cannot lose it. Best-effort only:
+    any git failure is a warning, never a build failure. No pull/rebase here --
+    the working tree holds half-built pages; Publish rebases everything later.
+    data/pending-posts.json is in no workflow push path, so this triggers no run.
+    """
+    if os.environ.get('GITHUB_ACTIONS') != 'true' or not keep:
+        return
+    def git(*args):
+        return subprocess.run(['git', *args], capture_output=True, text=True, timeout=120)
+    try:
+        git('config', 'user.name', 'github-actions[bot]')
+        git('config', 'user.email', '41898283+github-actions[bot]@users.noreply.github.com')
+        if git('add', PENDING).returncode != 0:
+            notice('::warning::pending 提早保存：git add 失敗，留返 Publish 一齊出')
+            return
+        if git('diff', '--cached', '--quiet').returncode == 0:
+            return  # unchanged
+        stamp = now_hk().strftime('%Y-%m-%d %H:%M')
+        if git('commit', '-m', f'保存未分析帖清單 {stamp} HKT').returncode != 0:
+            notice('::warning::pending 提早保存：git commit 失敗，留返 Publish 一齊出')
+            return
+        if git('push', 'origin', 'HEAD:main').returncode != 0:
+            notice('::warning::pending 提早保存 push 唔到（main 可能已郁），留返 Publish 一齊出')
+            return
+        notice(f'pending 提早保存：{len(keep)} 則未分析帖已 commit 上 main')
+    except Exception as e:  # never fail the build over the early save
+        notice(f'::warning::pending 提早保存失敗（{e}），留返 Publish 一齊出')
 
 def has_stock(x):
     """A $cashtag in the post or the post it quotes: these go first in the queue for Grok."""
@@ -186,6 +223,7 @@ def main():
     d['posts'] = sorted(d['posts'] + added, key=lambda p: p['time_utc'], reverse=True)
     write_json(PENDING, {'note': f'已抓取但未經 Grok 分析嘅帖，只收股票同宏觀帖（閒聊帖唔寫），有股票代號嘅排最前，等超過 {WAIT_HOURS} 個鐘就唔再等。',
                          'posts': keep}, indent=1)
+    save_pending_early(keep)
 
     gen = now.strftime('%Y-%m-%d %H:%M')
     d['meta']['generated_hkt'] = gen

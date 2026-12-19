@@ -851,6 +851,14 @@ function avatars(html, seen) {
 
 if (require.main === module) {
 (async () => {
+  // 2026-12-20: this step took 1h13m in run #2382; the 90m job cap cancelled before
+  // Publish 8 runs in a row. Self-limit (default 35m, STOCK_PAGES_BUDGET_MIN overrides):
+  // tickers are sorted hottest-first, pages not reached keep their previous version,
+  // and the rest of the build still publishes. Avatar cleanup is skipped when cut short
+  // so old pages never lose their avatar files.
+  const BUDGET_MS = Math.max(1, Number(process.env.STOCK_PAGES_BUDGET_MIN) || 35) * 60000;
+  const DEADLINE = Date.now() + BUDGET_MS;
+  let cutShort = false;
   const { chromium } = require('playwright');
   const root = path.resolve(__dirname, '..');
   const srv = await start(root);
@@ -923,7 +931,8 @@ if (require.main === module) {
       for (const x of rankHot(packed.rows, packed.cutoffMs, 30, packed.rows.length + 1)) sitemapCounts[x.t] = x.n;
     }
     const names = list.map(x => x[0]);
-    const pages = await p.evaluate(({ names, lang }) => names.map(t => {
+    const pages = (await p.evaluate(({ names, lang, deadline }) => names.map(t => {
+      if (Date.now() > deadline) return null;
       openDive(t);
       const el = document.getElementById('dive').cloneNode(true);
       el.querySelectorAll('.tv-card,.lang-sw,script').forEach(x => x.remove());
@@ -949,7 +958,11 @@ if (require.main === module) {
       let modified = last && last.p && last.p.time_utc ? String(last.p.time_utc) : '';
       if (!modified && D.meta) modified = D.meta.cutoff_hkt || D.meta.generated_hkt || '';
       return { t, name, c, html: el.innerHTML, from, to, modified, mentions: c.bull + c.neu + c.none + c.bear };
-    }), { names, lang });
+    }), { names, lang, deadline: DEADLINE })).filter(Boolean);
+    if (pages.length < names.length) {
+      cutShort = true;
+      console.log(`::warning::股票網頁 ${lang} 超過時間預算，今次更新 ${pages.length}/${names.length} 隻，其餘保留舊頁，下次再續`);
+    }
     if (errs.length) { console.log('::error::股票網頁生成時有錯誤：' + errs.join('；')); process.exit(1); }
     const master = fs.readFileSync(file, 'utf8');
     const have = new Set(names.map(slug));
@@ -958,6 +971,11 @@ if (require.main === module) {
     for (const d of fs.readdirSync(dir)) if (!have.has(d)) fs.rmSync(path.join(dir, d), { recursive: true, force: true });
     const n = Object.fromEntries(list);
     for (const pg of pages) {
+      if (Date.now() > DEADLINE) {
+        cutShort = true;
+        console.log(`::warning::股票網頁 ${lang} 寫入超過時間預算，停喺 ${pg.t}，其餘保留舊頁，下次再續`);
+        break;
+      }
       let body = pg.html.replace(/href="#stock\/([^"]+)"/g, (m, k) => {
         const tk = decodeURIComponent(k);
         return names.includes(tk) ? `href="/${lang}/stock/${slug(tk)}/"` : `href="/${lang}/#stock/${k}"`;
@@ -1012,7 +1030,7 @@ if (require.main === module) {
     const rootFile = path.join(root, 'index.html');
     fs.writeFileSync(rootFile, withStockIndex(fs.readFileSync(rootFile, 'utf8'), 'zh', list));
   }
-  for (const f of fs.readdirSync(AV_DIR)) if (!seen.has(f)) fs.rmSync(path.join(AV_DIR, f));
+  if (!cutShort) for (const f of fs.readdirSync(AV_DIR)) if (!seen.has(f)) fs.rmSync(path.join(AV_DIR, f));
 
   // sitemap: drop old stock rows, add the current ones
   let sm = fs.readFileSync('sitemap.xml', 'utf8').replace(/\s*<url><loc>[^<]*\/stock\/[^<]*<\/loc>[\s\S]*?<\/url>/g, '');
