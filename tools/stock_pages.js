@@ -852,12 +852,16 @@ function avatars(html, seen) {
 if (require.main === module) {
 (async () => {
   // 2026-12-20: this step took 1h13m in run #2382; the 90m job cap cancelled before
-  // Publish 8 runs in a row. Self-limit (default 35m, STOCK_PAGES_BUDGET_MIN overrides):
+  // Publish 8 runs in a row. Self-limit (default 10m, STOCK_PAGES_BUDGET_MIN overrides):
+  // 2026-12-21: the 35m deadline checks still let this step run 51-73m (runs #2394/#2395),
+  // because a single browser evaluate/transfer can block past the deadline. A hard watchdog
+  // therefore exits 0 at budget+2m so Publish still runs; unwritten pages keep old versions.
   // tickers are sorted hottest-first, pages not reached keep their previous version,
   // and the rest of the build still publishes. Avatar cleanup is skipped when cut short
   // so old pages never lose their avatar files.
-  const BUDGET_MS = Math.max(1, Number(process.env.STOCK_PAGES_BUDGET_MIN) || 35) * 60000;
+  const BUDGET_MS = Math.max(1, Number(process.env.STOCK_PAGES_BUDGET_MIN) || 10) * 60000;
   const DEADLINE = Date.now() + BUDGET_MS;
+  setTimeout(() => { console.log('::warning::股票網頁硬上限到，保留舊頁先發布'); process.exit(0); }, BUDGET_MS + 120000).unref();
   let cutShort = false;
   const { chromium } = require('playwright');
   const root = path.resolve(__dirname, '..');

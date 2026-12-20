@@ -413,7 +413,7 @@ def main():
     tickers.sort(key=lambda t: (d['prices'].get(t, {}).get('fetched_hkt') or '', t))
 
     missing, ok = [], 0
-    deadline = time.time() + 20 * 60  # keep Update site inside its 90-min job budget; remaining tickers keep last prices
+    deadline = time.time() + 8 * 60  # 2026-12-21: 20m here + Stock pages overrun starved Publish; remaining tickers keep last prices
     attempted = 0
     matched, gave_up = [], []
     sym_of = {}
