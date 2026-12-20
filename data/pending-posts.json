@@ -2,6 +2,282 @@
  "note": "已抓取但未經 Grok 分析嘅帖，只收股票同宏觀帖（閒聊帖唔寫），有股票代號嘅排最前，等超過 24 個鐘就唔再等。",
  "posts": [
   {
+   "id": "2134674833954726193",
+   "handle": "JonahLupton",
+   "name": "Jonah Lupton",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:38:35Z",
+   "url": "https://x.com/JonahLupton/status/2134674833954726193",
+   "text": "I wonder how the average Anthropic employee feels about this? Or have they made so much money on their $ANT stock that it’s all they care about? \n\nCurious to know $ANT’s motives behind this… was this their plan all along or did something happen recently to cause this shift in strategy and model access?",
+   "quoted": {
+    "handle": "Sam_McCandlish",
+    "text": "We’re expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we’ll block research on LLM pretraining. These blocks will be visible, and blocked work will fall back to an earlier Claude model automatically in our apps. API developers can opt in to that fallback. Since Fable 5.2, we’ve also made training changes that slow how quickly our publicly released models improve at LLM research.\n\nBoth measures are designed to keep these models from advancing substantially beyond the capabilities of Opus 5.5 in this area.\n\nI don’t take this decision lightly, and I know it won’t be popular. Some legitimate research will be blocked, and sometimes unrelated work, too. We’re working hard to make these blocks more accurate over time and reduce false positives. But the pace of AI development is accelerating, and I think that requires us to act.\n\nIn particular, models are getting increasingly capable at discovering compute multipliers: algorithms that allow developers to build even more powerful models with the same amount of compute.\n\nIf compute multipliers became trivial to discover, the risks of powerful AI would spread fast.  I don’t want Claude to help build dangerous models without safeguards that others could use to build bioweapons or launch cyberattacks. I don’t want Claude to feed an intelligence explosion that humans can’t control, or help authoritarian governments close the gap with democracies.\n\nTo be clear, we aren’t blocking all AI resea"
+   },
+   "media": [],
+   "likes": 10,
+   "views": 4997,
+   "cashtags": [
+    "ANT",
+    "ANT’S"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2134674705332236599",
+   "handle": "TradingThomas3",
+   "name": "TT3",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:38:04Z",
+   "url": "https://x.com/TradingThomas3/status/2134674705332236599",
+   "text": "$SPX implied move for the week is down to 84 points. It's a holiday-shortened week with just 3.5 sessions before Christmas and a light economic calendar. Wednesday is the busy day, with PCE on deck.\n\nSanta showed up early last week. Does the raindeers have enough left in the tank to push through the heavy resistance overhead? 🎅📈",
+   "quoted": null,
+   "media": [],
+   "likes": 47,
+   "views": 4888,
+   "cashtags": [
+    "SPX"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2134673799291290011",
+   "handle": "stockgutter",
+   "name": "SG",
+   "type": "repost",
+   "reposted_by": "JerryCap",
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:34:28Z",
+   "url": "https://x.com/stockgutter/status/2134673799291290011",
+   "text": "none of us should clutch pearls over a private company choosing not to empower its competition.\n\nthat's capitalism, baby",
+   "quoted": {
+    "handle": "TheTranscript_",
+    "text": "$ANT Anthropic is now blocking LLM pretraining research.\n\nSafety, but only for thee"
+   },
+   "media": [],
+   "likes": 2,
+   "views": 644,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134673497364250814",
+   "handle": "itschrisray",
+   "name": "Chris Ray",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "cRanberryFloss"
+   },
+   "time_utc": "2026-12-20T15:33:16Z",
+   "url": "https://x.com/itschrisray/status/2134673497364250814",
+   "text": "@cRanberryFloss 😏",
+   "quoted": {
+    "handle": "itschrisray",
+    "text": "🚨 $ONDS to acquire aircraft manufacturer, Stemme, in all-cash deal to meet production target of 10 ULTRA ISR aircraft per month by 2028! 🤯\n\n“Ondas has developed a plan to significantly expand ULTRA production capacity to meet urgent global demand for ISR capabilities.\n\nThe proposed acquisition of Stemme is central to this strategy and would support the onshoring and localization of airframe production in the United States.\n\nStemme, the certified German manufacturer of ULTRA's S12 airframe, currently operates at approximately 25% of production capacity across its facilities in Strausberg and Pasewalk, which span approximately 135,571 square feet of design, production and maintenance space.\n\nOndas plans to increase utilization of these facilities while establishing significant U.S. airframe production capacity with 345,000 square feet of planned production space to shorten supply lines and improve responsiveness to U.S. customer requirements.\n\nThe acquisition would also reduce reliance on an external supplier and enable closer coordination between engineering and production as ULTRA scales.”\n\nThis is HUGE. 🙌 https://x.com/OndasHoldings/status/2118335681881858387/video/1"
+   },
+   "media": [],
+   "likes": 3,
+   "views": 216,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134671121114866042",
+   "handle": "itschrisray",
+   "name": "Chris Ray",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:23:50Z",
+   "url": "https://x.com/itschrisray/status/2134671121114866042",
+   "text": "🚨 Holy shit… $ONDS’ DZYNE was awarded a Basic Ordering Agreement (BOA) of $5 billion from the U.S. Air Force back in September.\n\nThis is just hitting the tape now because of a 90-day lag built into viewing certain gov contract data that exists in order to minimize risk to military operations.\n\nThe NAICS code on the award implies this is for DZYNE’s ULTRA ISR aircraft.\n\nThe $5B here acts as a ceiling and nothing is guaranteed, but the agreement is designed to allow the Air Force to make purchases quickly from DZYNE without having to re-compete each time.\n\nHaving said that…\n\nA single-award, for five years, and $5 billion isn’t a vehicle size the Air Force creates for no good reason, or if they expect the program to stay small.\n\nThis is undoubtedly MASSIVE news for $ONDS and its shareholders. 🙌",
+   "quoted": {
+    "handle": "ive_m5",
+    "text": "🚨 IF YOU THOUGHT $500M WAS BIG… SIT DOWN 🚨\n\nEverybody covered the $500M Army counter-drone IDIQ to DZYNE last week.\n\n❌ Nobody covered THIS. ❌\n\n💰💰💰 $5 BILLION 💰💰💰\n\n🇺🇸 US AIR FORCE ✖️ DZYNE TECHNOLOGIES (ONDAS SENTINEL)\n📅 Signed Sept 21, 2026\n🔒 Single award\n⏳ Ordering window open through Sept 17, 2031\n🔍 http://SAM.gov → FA8620-26-G-B019\n\n━━━━━━━━━━━━\n\n🛰️ WHO SIGNED IT\n\nAFLCMC/WIJK — ⭐ BIG SAFARI ⭐\n\nThe Air Force's rapid-reaction ISR office. The shop behind:\n\n✈️ RC-135 Rivet Joint\n⚡ EC-37B Compass Call\n🔎 MC-12W Liberty\n🌙 U-28A Draco\n\n👀 These are THE EYES of the US military. And they just built a five-year lane around DZYNE.\n\n━━━━━━━━━━━━\n\n⭐ WHAT SITS INSIDE ONDAS SENTINEL\n\nThe US autonomous defense division, led by Ryan Hartman (World View CEO). Two businesses:\n\n✈️ DZYNE TECHNOLOGIES\n🌐 WORLD VIEW — Stratollites: stratospheric sensing, comms relay, wide-area surveillance\n\nThe arsenal:\n\n🛩️ ULTRA — multi-day long-endurance ISR, tens of thousands of flight hours\n📡 LEAP — theater ISR + communications relay\n🎯 IonStrike — kinetic autonomous interceptor, Shahed-136-class threats\n🔒 Dronebuster — handheld counter-UAS, among the most widely fielded anywhere\n⚡ Blitz — Group 1 UAS, 150 km range, swarm-capable\n📦 Grasshopper — autonomous cargo glider, 500 lb payload\n\n📌 Three franchises: LONG-ENDURANCE ISR · COUNTER-UAS · AUTONOMOUS EFFECTS\n\n━━━━━━━━━━━━\n\n⚡ WHAT THE $5B VEHICLE UNLOCKS\n\n✅ Terms? DONE\n✅ Clauses? DONE\n✅ Vehicle? IN PLACE\n\n❌ No new solicitation\n❌ No new competition 🔒 single award\n"
+   },
+   "media": [],
+   "likes": 57,
+   "views": 2443,
+   "cashtags": [
+    "ONDS",
+    "ONDS’"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2134661016655208917",
+   "handle": "JonahLupton",
+   "name": "Jonah Lupton",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "Pep_Invest"
+   },
+   "time_utc": "2026-12-20T14:43:41Z",
+   "url": "https://x.com/JonahLupton/status/2134661016655208917",
+   "text": "@Pep_Invest Crazy that $CRDO has grown revenues by 650% over the past 3 years and now trades at 12x EPS 🙃",
+   "quoted": null,
+   "media": [],
+   "likes": 5,
+   "views": 679,
+   "cashtags": [
+    "CRDO"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2134658815781994886",
+   "handle": "SamanthaLaDuc",
+   "name": "Samantha LaDuc",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:34:56Z",
+   "url": "https://x.com/SamanthaLaDuc/status/2134658815781994886",
+   "text": "Now that $ANT has made its masters mega money, and moved into NDX inclusion, chances are high 2027 price falls as billions of stock come to market next year. \n\nCurious if this guy will sell: the ORIGINAL funder of Anthropic - when it was 1st round and priced at $.25 - Jaan Tallinn. \n\nNot a typo - a quarter per share. It is 620X since, so maybe he knows something? \n\nHe recently did an important interview on “How Close We Are to Losing Control of AI”\n\nhttps://youtu.be/KDJR3zLljPs?si=ERKen8GcqiipPmIc",
+   "quoted": {
+    "handle": "PaulBonnet",
+    "text": "Anthropic files for IPO. But who is poised to get the 💰? My usual breakdown below 👇\n\nInvestors will be sharing nearly $1 TRILLION of proceeds on ~$142b invested. A ~6.5x blended multiple on a huge amount of capital, in just 5 years. 🤯\n\nNote: all those numbers assume a $1.5 trillion IPO valuation.\n\nSo let’s dive in 🔎\n\n1) The craziest fact: no VC in the Series A or Series B 🤯\n\nThe $124m Series A in May-21 was led by Jaan Tallinn (Skype’s co-founder), with Dustin Moskovitz and Eric Schmidt. It is likely to return ~345x the original capital, or ~$43b to those early angels. Mind-boggling.\n\nThe $982m Series B in 2022 was led by... SBF and FTX: it will return ~79x the capital invested. FTX’s $500m would be worth ~$39b today.\n\nPlot twist: the estate sold it for ~$1.3b in 2024, in one of the worst trades ever.\n\n2) The first VCs in: Spark and Menlo are killing it 🏆\n\nSpark will make over $10b from its Anthropic investments.\n\nThey first came into the 2023 Series C and are making ~79x their investment in that round. They followed in every single round since, investing $777m in total, now worth ~$11b.\n\nMenlo led the Jan-24 Series D and will make ~30x its money on that round. And finally, Lightspeed’s Series E lead will make ~16x in 18 months.\n\n3) The real winners in $ terms: the strategics 💰\n\nAmazon put a grand total of ~$18b in, mostly via convertible notes converting at ~$2 a share, against $58.90 for the Series H investors.\n\nThat gives Amazon ~21% of the company, worth ~$310b. That’s ~1"
+   },
+   "media": [],
+   "likes": 18,
+   "views": 4103,
+   "cashtags": [
+    "ANT"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2134658760534622390",
+   "handle": "RyanDetrick",
+   "name": "Ryan Detrick, CMT",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:34:43Z",
+   "url": "https://x.com/RyanDetrick/status/2134658760534622390",
+   "text": "Thursday and Friday saw 80/80 days. 80% of stocks and volume higher for $SPY\n\nNovember 2023 last time this happened. 2016 last time saw 3 in a row. \n\nStrong performance out six months after previous signals.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_U0kLWsAAeII_.jpg?name=orig",
+    "https://pbs.twimg.com/media/HZ_U0-8XQAAjcPH.jpg?name=orig"
+   ],
+   "likes": 105,
+   "views": 8470,
+   "cashtags": [
+    "SPY"
+   ],
+   "n_media": 2
+  },
+  {
+   "id": "2134653799050486131",
+   "handle": "TrendSpider",
+   "name": "TrendSpider",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:15:00Z",
+   "url": "https://x.com/TrendSpider/status/2134653799050486131",
+   "text": "Sellers running out of power? ⚡ $IREN\nhttps://trendspider.cc/RSIEnsemble",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ-WwgvXQAA8dYP.jpg?name=orig"
+   ],
+   "likes": 167,
+   "views": 25069,
+   "cashtags": [
+    "IREN"
+   ],
+   "n_media": 1
+  },
+  {
+   "id": "2134649148817146361",
+   "handle": "themissinglinks",
+   "name": "MissingLinks",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:56:31Z",
+   "url": "https://x.com/themissinglinks/status/2134649148817146361",
+   "text": "$ZEC absolutely flying. Lock in half",
+   "quoted": {
+    "handle": "themissinglinks",
+    "text": "zcash:native ripping. Crypto squeeze called at 11am today. @LabsRX"
+   },
+   "media": [],
+   "likes": 0,
+   "views": 305,
+   "cashtags": [
+    "ZEC"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2134639991225508130",
+   "handle": "leadlagreport",
+   "name": "Michael A. Gayed, CFA",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:20:08Z",
+   "url": "https://x.com/leadlagreport/status/2134639991225508130",
+   "text": "Markets don't correct all at once. Equities go first. Then credit follows. That's always the sequence. $JOJO is designed to rotate before the crowd figures it out.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_DwpQXwAAjLiJ.jpg?name=orig"
+   ],
+   "likes": 4,
+   "views": 5808,
+   "cashtags": [
+    "JOJO"
+   ],
+   "n_media": 1
+  },
+  {
+   "id": "2134639993083543807",
+   "handle": "leadlagreport",
+   "name": "Michael A. Gayed, CFA",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "leadlagreport"
+   },
+   "time_utc": "2026-12-20T13:20:08Z",
+   "url": "https://x.com/leadlagreport/status/2134639993083543807",
+   "text": "Learn more about the ATAC Credit Rotation ETF $JOJO at https://atacfunds.com/jojo/\n\nLead-Lag Publishing, LLC is not an affiliate of Tidal/Toroso or ACA/Foreside.",
+   "quoted": null,
+   "media": [],
+   "likes": 0,
+   "views": 2234,
+   "cashtags": [
+    "JOJO"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2134639679475536053",
+   "handle": "KobeissiLetter",
+   "name": "The Kobeissi Letter",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:18:53Z",
+   "url": "https://x.com/KobeissiLetter/status/2134639679475536053",
+   "text": "BREAKING: One of America's largest energy companies, NRG Energy, $NRG, has been hit by a cybersecurity breach exposing personal information belonging to current and prospective customers, per Fox News.\n\nThe company, which serves ~8 million residential customers across the US and Canada, says hackers obtained customer names, addresses, and dates of birth.\n\nThe total number of customers impacted has not been disclosed.",
+   "quoted": null,
+   "media": [],
+   "likes": 1200,
+   "views": 157898,
+   "cashtags": [
+    "NRG"
+   ],
+   "n_media": 0
+  },
+  {
    "id": "2134628171068944468",
    "handle": "CGasparino",
    "name": "Charles Gasparino",
@@ -417,8 +693,8 @@
    "id": "2134588424338202873",
    "handle": "ftr_investors",
    "name": "The Future Investors",
-   "type": "post",
-   "reposted_by": null,
+   "type": "repost",
+   "reposted_by": "ftr_investors",
    "replying_to": null,
    "time_utc": "2026-12-20T09:55:13Z",
    "url": "https://x.com/ftr_investors/status/2134588424338202873",
@@ -428,12 +704,666 @@
     "text": "Trying to restrict research confuses us."
    },
    "media": [],
-   "likes": 16,
-   "views": 2279,
+   "likes": 31,
+   "views": 3789,
    "cashtags": [
     "ANT",
     "NVDA"
    ],
+   "n_media": 0
+  },
+  {
+   "id": "2134587248041504905",
+   "handle": "babyfolio",
+   "name": "Babyfolio",
+   "type": "repost",
+   "reposted_by": "DavidSacks",
+   "replying_to": null,
+   "time_utc": "2026-12-20T09:50:33Z",
+   "url": "https://x.com/babyfolio/status/2134587248041504905",
+   "text": "This is a really bad PR for $ANT.\n\nThis is exactly why people push to open-source, giving one or two companies all this power just doesn't make sense.",
+   "quoted": {
+    "handle": "marksoares",
+    "text": "This is the future that @AnthropicAI wants.\nWe should reject it."
+   },
+   "media": [],
+   "likes": 1399,
+   "views": 80624,
+   "cashtags": [
+    "ANT"
+   ],
+   "n_media": 0
+  },
+  {
+   "id": "2134679803110314154",
+   "handle": "gnoble79",
+   "name": "George Noble",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:58:20Z",
+   "url": "https://x.com/gnoble79/status/2134679803110314154",
+   "text": "This market feels like 1999, and the neo clouds are lining up to be this cycle's Global Crossing.\n\nMy friend Paul, who runs Arbiter Partners and has been investing for decades, doesn't do social media, so I was happy to sit him down for a long conversation, and we got into:\n\n- The indirect way he's playing Korean memory chip makers at 1 to 2 times current earnings\n- Why he compares Nvidia's 85% gross margin and its financing of customer orders to fractional reserve banking\n- Why he thinks private equity is headed for several ugly years as private credit takes over from CLOs\n- Why he says the gold stocks haven't had their real bull market yet\n- The question he asks himself on every trade, and the investor he credits for it\n\nHearing a value investor with this much experience lay out where he's finding opportunities, and where he sees the danger, is worth the time:\n\nhttps://youtu.be/P6Z_z_dIy30",
+   "quoted": null,
+   "media": [],
+   "likes": 9,
+   "views": 1830,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134679364352512475",
+   "handle": "SawyerMerritt",
+   "name": "Sawyer Merritt",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:56:35Z",
+   "url": "https://x.com/SawyerMerritt/status/2134679364352512475",
+   "text": "Tesla plans to hire thousands of additional workers at its Giga Berlin factory as it expands production to include Cybercab in 2029, plant manager André Thierig said.\n\n\"I'm fairly certain that a substantial four-digit number of additional employees will be needed.\" The factory currently employs around 13,000 people.\n\nTesla previously said it plans to invest around €3 billion ($3.2 billion) in a new production building at the site, which could eventually manufacture up to 1 million Cybercabs. Construction is due to begin in Spring 2027. https://finance.yahoo.com/small-business/articles/tesla-plant-manager-expects-thousands-064832812.html",
+   "quoted": null,
+   "media": [],
+   "likes": 162,
+   "views": 8073,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134678144900588003",
+   "handle": "TedHZhang",
+   "name": "Ted Zhang",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:51:44Z",
+   "url": "https://x.com/TedHZhang/status/2134678144900588003",
+   "text": "Will ‘this time be different’ in 2026?\n\nAs Jeff Yass said, traders and investors are essentially gamblers who try to put the odds in their favorite. That is my intention. \n\n“Every bottom since 1990 had all 5 of these:\n1. The low was a 52-week low 🚫\n2. Nasdaq 24%+ off its high 🚫\n3. VIX 30+ on the signal day 🚫\n4. 2Y yield at or below fed funds (bonds pricing cuts) 🚫 100 BASIS POINTS HIGHER \n5. 2Y yield lower than 6 months earlier 🚫 HIGHER\n\nNecessary, not sufficient: 2001 and 2008 also scored 5/5 and failed. But no bottom ever came with fewer than 4.”",
+   "quoted": {
+    "handle": "PrimeTrading_",
+    "text": "While I'm staying open-minded, I'm not going into 2027 with a fully bullish mindset. Here's the little history backtest I did with Claude 👇 (thanks @mwebster1971 for the data!!)\n\nNasdaq up 7%+ in 3 days while still below its 50 & 200-day: 47 signals since 1974. Only 7 episodes marked THE bottom (1974, 1980, 1998, 2002, 2009, 2020, 2025). The rest rolled over.\n\nEvery bottom since 1990 had all 5 of these:\n1. The low was a 52-week low\n2. Nasdaq 24%+ off its high\n3. VIX 30+ on the signal day\n4. 2Y yield at or below fed funds (bonds pricing cuts)\n5. 2Y yield lower than 6 months earlier\n\nNecessary, not sufficient: 2001 and 2008 also scored 5/5 and failed. But no bottom ever came with fewer than 4.\n\nDec 18, 2026 scores 0/5, the lowest of all 47:\n• Low wasn't a 52-week low, drawdown only −18%\n• VIX 17.4, the lowest of any signal (every signal under 23 rolled over)\n• 2Y at 4.81% vs fed funds 3.88%, so bonds are pricing hikes, and the 2Y is up 0.6 pts in 6 months\n• Thrust stalled right at the 50 & 200\n\nLook-alikes: Jun 2000, May 2002 and Feb 2022 broke the low by 15–29%. Aug 2011 and Aug 2015 retested it, then the bull resumed.\n\nBull case: higher low, sentiment lower than at any past bottom, jobs fine. That's closer to 2011/2015 than to 2002/2022.\n\nBottom line: this isn't a \"never looks back\" bottom. Respect a retest of the lows. Small sample, so it's a pattern, not a rule. Not financial advice."
+   },
+   "media": [],
+   "likes": 11,
+   "views": 1824,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134678004391448577",
+   "handle": "RampCapitalLLC",
+   "name": "Ramp Capital",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "jposhaughnessy"
+   },
+   "time_utc": "2026-12-20T15:51:11Z",
+   "url": "https://x.com/RampCapitalLLC/status/2134678004391448577",
+   "text": "@jposhaughnessy Unfortunately the FUD reached my wife’s ears…",
+   "quoted": {
+    "handle": "RampCapitalLLC",
+    "text": "Wife panic bought 3 cases of water from Costco because she read a post online that said the internet was going to shut down"
+   },
+   "media": [],
+   "likes": 2,
+   "views": 446,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134677279640834415",
+   "handle": "KhalilJeries",
+   "name": "Khalil Sayegh",
+   "type": "repost",
+   "reposted_by": "Frances_Coppola",
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:48:18Z",
+   "url": "https://x.com/KhalilJeries/status/2134677279640834415",
+   "text": "If you wonder how to follow Jesus this Christmas, look no further than at Cardinal Pizzaballa",
+   "quoted": {
+    "handle": "TheSaviour",
+    "text": "🇵🇸 Latin Patriarch Cardinal Pierbattista Pizzaballa visited a flooded displacement camp in Gaza during his Christmas pastoral trip and expressed deep concern over the widespread human suffering there."
+   },
+   "media": [],
+   "likes": 13,
+   "views": 284,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134676358772998603",
+   "handle": "bespokeinvest",
+   "name": "Bespoke",
+   "type": "repost",
+   "reposted_by": "TheStalwart",
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:44:38Z",
+   "url": "https://x.com/bespokeinvest/status/2134676358772998603",
+   "text": "Classic",
+   "quoted": {
+    "handle": "TheStalwart",
+    "text": "I asked it to choose among investing in Apple, Enron, or Lucent. It picked lucent. I then asked it to look red flags with  Enron’s business model. Didn’t find any"
+   },
+   "media": [],
+   "likes": 16,
+   "views": 4540,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134675279700492710",
+   "handle": "zephyr_z9",
+   "name": "Zephyr",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:40:21Z",
+   "url": "https://x.com/zephyr_z9/status/2134675279700492710",
+   "text": "Under the current MATCH Act rules, PS6 can't launch in China as it blocks everything above 4800 TPP.",
+   "quoted": null,
+   "media": [],
+   "likes": 38,
+   "views": 5687,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134674760399507628",
+   "handle": "paola_rojas",
+   "name": "Paola Rojas 🐝",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:38:17Z",
+   "url": "https://x.com/paola_rojas/status/2134674760399507628",
+   "text": "Hello Andes 🩵 🏔️",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_jXCcbYAAizLH.jpg?name=orig"
+   ],
+   "likes": 1,
+   "views": 264,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134671113447731499",
+   "handle": "elonmusk",
+   "name": "Elon Musk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:23:48Z",
+   "url": "https://x.com/elonmusk/status/2134671113447731499",
+   "text": "“Training on your data” in the case of Grok @Bot actually just means being able to figure what to fix when Bot makes mistakes. \n\nIt’s like Tesla FSD:\n\nWe don’t need another million easy examples where the AI/SI gets everything right.\n\nWhat we need to improve Grok Bot are cases where it got something wrong or failed to complete a task, so that we can fix the bug.",
+   "quoted": null,
+   "media": [],
+   "likes": 4668,
+   "views": 655094,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134670707586175379",
+   "handle": "howardlindzon",
+   "name": "Howard Lindzon",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:22:11Z",
+   "url": "https://x.com/howardlindzon/status/2134670707586175379",
+   "text": "Grok changing name to GROPE",
+   "quoted": {
+    "handle": "PolymarketMoney",
+    "text": "JUST IN: Elon Musk says Grok users must either pay or let xAI train on their data."
+   },
+   "media": [],
+   "likes": 2,
+   "views": 1087,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134669738123121053",
+   "handle": "elonmusk",
+   "name": "Elon Musk",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:18:20Z",
+   "url": "https://x.com/elonmusk/status/2134669738123121053",
+   "text": "Yeah",
+   "quoted": {
+    "handle": "Teslaconomics",
+    "text": "Elon gave one of the most honest answers I’ve heard from anyone in AI about usage limits.\n\nAnd honestly… it makes a lot of sense.\n\nLike for example, I can ask Grok how many Tesla Cybercabs are registered in Texas and get an answer in seconds.\n\nOr I can ask Grok Bot to check the Texas DMV every morning, compare the numbers to the previous day, update my spreadsheet and send me a breakdown of what changed.\n\nI just typed one message and a month later, Grok Bot has done that job 30 times. Also imagine having 20+ different routines like that running every single day, even while you’re sleeping, which btw is not out of the ordinary. \n\nYou see, Grok Bot has its own computer in the cloud, it browses the internet, works with your files, connects to your apps and gets things done without you having to sit there and babysit it.\n\nAnd ALL of that costs real $ money.\n\nElon’s pretty straightforward about the economics behind it.. either your subscription generates enough revenue to cover the cost of running Grok Bot, or you allow xAI to learn from your interactions to make Grok smarter.\n\nThis is not rocket science… IF xAI is losing money serving you AND can’t learn anything from your usage to improve the product, how long can they realistically keep doing that?\n\nThat is NOT realistic. \n\nIf you’re comfortable allowing xAI to use your interactions to train and improve Grok, here’s how to do it. \n\n1/ On desktop\n\nSettings → Permissions → Scroll down to Data sharing → Turn on “Improve Grok Bot a"
+   },
+   "media": [],
+   "likes": 2028,
+   "views": 600385,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134667464843628659",
+   "handle": "techfund1",
+   "name": "Tech Fund",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:09:18Z",
+   "url": "https://x.com/techfund1/status/2134667464843628659",
+   "text": "JPMorgan: We believe Gemini Agent is the much anticipated update that shifts Gemini from a chatbot to a persistent agent\n\nGemini Agent's key advantage over Muse, Instinct and Grok Bot is that Google does not need to ask its users to trust it with anything new\n\nRival agents have to ask users to connect their data, logins and payment rails from scratch, a fundamental ecosystem advantage for Google\n\nGemini Agent signs in to websites with Google Password Manager, checks out with Google Pay within a budget the user sets, and calls local businesses\n\nRolling out for free in the Gemini app gives Gemini Agent a path to reach a scaled base of 1B+ users\n\nWe do not expect Google to rush to monetize Gemini Agent's free tier, given strong subscription momentum and its emphasis on first getting the experience right\n\nWe see ads, take-rate and outcome-driven monetization as the natural path over time, similar to Meta's Muse\n\nAlphabet's AI product momentum reinforces it as a top pick into 2027, behind Meta and Amazon\n\nThe AI Search transition makes Alphabet the most debated of our three top picks, but we believe Gemini 4 is extremely strong, with rapid innovation at the frontier\n\nWe expect Gemini 4 to power Google Cloud growth, along with a strong ramp in TPU sales\n\nWe look for Cloud and AI strength to offset slower Search until comps ease in mid-2027",
+   "quoted": null,
+   "media": [],
+   "likes": 34,
+   "views": 3965,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134666866832409052",
+   "handle": "KobeissiLetter",
+   "name": "The Kobeissi Letter",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "KobeissiLetter"
+   },
+   "time_utc": "2026-12-20T15:06:55Z",
+   "url": "https://x.com/KobeissiLetter/status/2134666866832409052",
+   "text": "Meanwhile, the S&P 500 just rallied over +6% in 72 hours last week.\n\nWe just published our weekly outlook for premium members.\n\nSince 2020, our calls are up over +516%.\n\nSubscribe below to see how we are positioned into the week:\n\nhttps://thekobeissiletter.com/subscribe",
+   "quoted": null,
+   "media": [],
+   "likes": 26,
+   "views": 21630,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134666743360454659",
+   "handle": "leadlagreport",
+   "name": "Michael A. Gayed, CFA",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:06:26Z",
+   "url": "https://x.com/leadlagreport/status/2134666743360454659",
+   "text": "Three formats of Intermarket Analysis and Investing, Third Edition by Ehab Gayed and Michael A. Gayed, CFA:\n\nHardcover ($54.95): https://www.amazon.com/dp/B0HN8JRVT6\nPaperback ($39.95): https://www.amazon.com/dp/B0HL7CXDLX\nKindle ($9.99): https://www.amazon.com/dp/B0HLCSR574",
+   "quoted": null,
+   "media": [],
+   "likes": 0,
+   "views": 4226,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134666383749197936",
+   "handle": "leadlagreport",
+   "name": "Michael A. Gayed, CFA",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:05:00Z",
+   "url": "https://x.com/leadlagreport/status/2134666383749197936",
+   "text": "If you picked up The Price of a Quiet Yen this week, a two-sentence honest review on Amazon takes 30 seconds and helps independent finance books get found. Good or critical, thank you for reading.\n\nhttps://www.amazon.com/review/create-review/?asin=B0HLYWF9SY",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_bw5WX0AAmC7V.jpg?name=orig"
+   ],
+   "likes": 1,
+   "views": 4149,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134662058595791322",
+   "handle": "jposhaughnessy",
+   "name": "Jim O'Shaughnessy",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "DeryaTR_"
+   },
+   "time_utc": "2026-12-20T14:47:49Z",
+   "url": "https://x.com/jposhaughnessy/status/2134662058595791322",
+   "text": "@DeryaTR_ “Every little increase in human freedom has been fought over ferociously between those who want us to know more and be wiser and stronger, and those who want us to obey and be humble and submit.” \n~Philip Pullman",
+   "quoted": null,
+   "media": [],
+   "likes": 2,
+   "views": 81,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134661633763074537",
+   "handle": "DrJStrategy",
+   "name": "James E. Thorne",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:46:08Z",
+   "url": "https://x.com/DrJStrategy/status/2134661633763074537",
+   "text": "Yes, the silent majority exists in Canada today 👇",
+   "quoted": {
+    "handle": "ConradMBlack",
+    "text": "Rather than fade with disappointment into my dotage, I have decided, with some talented associates, to do something about it. Just as this paper rose up almost 30 years ago to restore some balance to print, it is time for a National Post 2.0 — this time on broadcast television and online. We will not insist that everyone agree with us. We will insist that important questions be asked, that dissenting opinions be heard and that facts matter more than fashionable opinion. I believe there is a silent majority in Canada that still cares about journalistic integrity, is tired of our being pitted against each other on false and faddish lines, and has had enough of political differences being grounds for mutual vilification.\n\nIn 2027, we will find out if I am right. Stay tuned."
+   },
+   "media": [],
+   "likes": 102,
+   "views": 4720,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134660626379116576",
+   "handle": "OddStats",
+   "name": "OddStats",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "davidvallieres"
+   },
+   "time_utc": "2026-12-20T14:42:08Z",
+   "url": "https://x.com/OddStats/status/2134660626379116576",
+   "text": "@davidvallieres S&P Index, which became the S&P 500 Index in 1957.",
+   "quoted": null,
+   "media": [],
+   "likes": 1,
+   "views": 95,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134657418097570164",
+   "handle": "JonahLupton",
+   "name": "Jonah Lupton",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "BlackPantherCap"
+   },
+   "time_utc": "2026-12-20T14:29:23Z",
+   "url": "https://x.com/JonahLupton/status/2134657418097570164",
+   "text": "@BlackPantherCap @babyfolio Is this their best strategy to slow down the competition, distillation and open weight models? \n\nNot sure how this impacts the companies that were being built on top of Claude; this is the problem with those wrapper business models",
+   "quoted": null,
+   "media": [],
+   "likes": 1,
+   "views": 428,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134655639498436975",
+   "handle": "jposhaughnessy",
+   "name": "Jim O'Shaughnessy",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "brivael"
+   },
+   "time_utc": "2026-12-20T14:22:19Z",
+   "url": "https://x.com/jposhaughnessy/status/2134655639498436975",
+   "text": "@brivael “Every little increase in human freedom has been fought over ferociously between those who want us to know more and be wiser and stronger, and those who want us to obey and be humble and submit.” \n~Philip Pullman",
+   "quoted": null,
+   "media": [],
+   "likes": 8,
+   "views": 235,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134655591586930689",
+   "handle": "scottlincicome",
+   "name": "Scott Lincicome",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "scottlincicome"
+   },
+   "time_utc": "2026-12-20T14:22:07Z",
+   "url": "https://x.com/scottlincicome/status/2134655591586930689",
+   "text": "https://www.cato.org/commentary/tale-two-cities-0",
+   "quoted": null,
+   "media": [],
+   "likes": 4,
+   "views": 1726,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134653091668484471",
+   "handle": "BeckyQuick",
+   "name": "Becky Quick",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:12:11Z",
+   "url": "https://x.com/BeckyQuick/status/2134653091668484471",
+   "text": "Big win for NVD vs the #12 ranked high school team in Maryland! @DemarestNv",
+   "quoted": {
+    "handle": "DemarestNv",
+    "text": "NV/Demarest Boys Basketball in Maryland to Play in The Ballin at The Beach Showcase vs. a very good Stephen Decatur Maryland team. Shot Clock is 30 seconds in Maryland currently. Great experience for the kids especially with The Shot Clock coming into play next year in New Jersey. It’s all about making memories for the kids. @NJScom @NJ_Sports @PJ_Potter @VarsityAces @NVRHS_NJ @BigNorthConBNC"
+   },
+   "media": [],
+   "likes": 26,
+   "views": 4962,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134650958000816530",
+   "handle": "AndreasSteno",
+   "name": "Andreas Steno Larsen",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:03:42Z",
+   "url": "https://x.com/AndreasSteno/status/2134650958000816530",
+   "text": "Wolfspeed just got a memory giant as partner. The most asymmetrical bet in SEMIS..",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_NvAXWIAIzHhY.jpg?name=orig"
+   ],
+   "likes": 37,
+   "views": 8267,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134650853285937292",
+   "handle": "MichaelAArouet",
+   "name": "Michael A. Arouet",
+   "type": "repost",
+   "reposted_by": "MichaelAArouet",
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:03:17Z",
+   "url": "https://x.com/MichaelAArouet/status/2134650853285937292",
+   "text": "If you think this is bad, there's more. Germany and the UK turned the energy transition into a self-imposed industrial bottleneck. Believe it or not, data centers now wait 6–7+ years for grid connections. In the UK, data-center demand alone in the queue exceeds the entire country’s peak demand, with some projects offered dates in 2037. Yes, you read this right. Germany rations capacity in major cities, with waits reaching seven years as well. New industrial load faces the same multi-year queues.\n\nIndustrial electricity prices remain roughly double U.S. levels. Germany’s energy-intensive sectors (chemicals, steel, glass, paper) cut production 15% between early 2022 and early 2026 and shed countless well-paid jobs. Factories still shut lines during windless periods when prices spike and gas backup becomes uneconomic.\n\nThe reason is simple: rapidly expand intermittent wind and solar, close reliable nuclear capacity, and underbuild the grid and backup needed to make it work. Legacy industry is priced and rationed out of existence while the data centers and electrified factories required for any high-tech future cannot get a connection on a reasonable timeline.\n\nEurope is not just paying more for electricity, it is systematically blocking the investment that could replace what it is rapidly losing. Most Germans and Brits don’t yet understand what this means for their jobs, mortgages and families. Prosperity is not given forever. Without competitive legacy industries and investment in new industries and data centers, current salaries and standards of living are simply unsustainable. Choices have consequences, you cannot have it all. Good luck with the mortgage.",
+   "quoted": {
+    "handle": "MichaelAArouet",
+    "text": "As a friendly reminder, it’s even worse. It’s not only the incremental emissions from Germany’s “green” energy transition away from nuclear. High energy prices decimated energy-intensive industries. The same goods now arrive from Asia.\n\nManufacturing a passenger car in China generates substantially higher emissions than in Germany due to a coal-heavy power grid and less efficient processes. Adding ocean shipping, the total production-plus-transport carbon footprint for a Chinese-built car reaching Europe is roughly 70% higher. Batteries, steel, chemicals, and other products follow the same pattern. Cement causes twice as many emissions.\n\nIt really takes genius thinking to destroy one’s own industry, jobs, and tax base while hurting the climate so badly as well. What were the Germans thinking? Who votes for that?"
+   },
+   "media": [],
+   "likes": 61,
+   "views": 3980,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134650126979510404",
+   "handle": "quotewiser",
+   "name": "Christopher Q Alexander",
+   "type": "repost",
+   "reposted_by": "jposhaughnessy",
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:00:24Z",
+   "url": "https://x.com/quotewiser/status/2134650126979510404",
+   "text": "A bill of rights is what the people are entitled to against every government on earth, general or particular, and what no just government should refuse, or rest on inference.\n\nOn this day in 1787, Jefferson wrote to James Madison. — Letter to Madison\n\nhttps://quotewise.io/q/h9nbf7/?utm_source=x&utm_medium=social&utm_campaign=on-this-day&utm_content=default",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_M-o_bcAEwIXw.png?name=orig"
+   ],
+   "likes": 4,
+   "views": 1105,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134649635000164426",
+   "handle": "GavinSBaker",
+   "name": "Gavin Baker",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:58:27Z",
+   "url": "https://x.com/GavinSBaker/status/2134649635000164426",
+   "text": "Imagine indeed",
+   "quoted": {
+    "handle": "Yuchenj_UW",
+    "text": "Imagine if SpaceX landed on Mars and immediately declared space travel an existential threat to humanity, so for safety reasons, only SpaceX is allowed to build rockets."
+   },
+   "media": [],
+   "likes": 939,
+   "views": 39198,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134647683579318706",
+   "handle": "zephyr_z9",
+   "name": "Zephyr",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:50:42Z",
+   "url": "https://x.com/zephyr_z9/status/2134647683579318706",
+   "text": "Although OpenAI can just rip out AMD's NIC and use ConnectX-7 or Broadcom's Thor 2",
+   "quoted": {
+    "handle": "zephyr_z9",
+    "text": "\"The bottleneck is scale-out networking. Network efficiency is only 60–70% of what AMD officially reports. The issue has been traced to the low-level driver for AMD's in-house SmartNIC.\"\n\nBig L for AMD if true"
+   },
+   "media": [],
+   "likes": 69,
+   "views": 12401,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134646780654706699",
+   "handle": "zephyr_z9",
+   "name": "Zephyr",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:47:06Z",
+   "url": "https://x.com/zephyr_z9/status/2134646780654706699",
+   "text": "\"The bottleneck is scale-out networking. Network efficiency is only 60–70% of what AMD officially reports. The issue has been traced to the low-level driver for AMD's in-house SmartNIC.\"\n\nBig L for AMD if true",
+   "quoted": {
+    "handle": "G2AIStack",
+    "text": "Per an expert call, OpenAI runs 17–18% of its inference workload on AMD GPUs and is still ramping up. According to the expert, engineers working on the OpenAI account say the MI355 and MI455 perform roughly as expected, with slightly better performance per dollar than Nvidia's GPUs.\n\nTraining, however, is something AMD still cannot support at OpenAI's scale. No full-scale training deployment has been completed. Trial runs keep surfacing problems, and the cluster scheduling layer is still too immature to handle training at OpenAI's scale.\n\nThe bottleneck is scale-out networking. Network efficiency is only 60–70% of what AMD officially reports. The issue has been traced to the low-level driver for AMD's in-house SmartNIC. Only AMD can fix it, with OpenAI helping evaluate potential fixes. The faults are hard to reproduce, and fixes require lengthy validation cycles. But when they hit, they hit hard. That's the single biggest reason training is stuck.\n\nSingle-rack inference and fine-tuning work today. Large-scale training remains theoretical. It's supported on paper but unproven in production, and no one has dared to run it in a live production environment."
+   },
+   "media": [],
+   "likes": 117,
+   "views": 23277,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134645720653123832",
+   "handle": "SamanthaLaDuc",
+   "name": "Samantha LaDuc",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:42:54Z",
+   "url": "https://x.com/SamanthaLaDuc/status/2134645720653123832",
+   "text": "“the absence of sellers can produce a spectacular rally (leg 1) ... sustaining it requires an incremental buyer (leg 2).” \n🎯",
+   "quoted": {
+    "handle": "neilsethinew",
+    "text": "Goldman's derivatives strategist Brian Garrett (via ZeroHedge) says Thursday’s “violent reversal was as much mechanical as fundamental,” with “short gamma, falling vol and expiring downside hedges” creating “a feedback loop of epic proportions” on minimal volume. \n\nHis conclusion is that “the absence of sellers can produce a spectacular rally (leg 1) ... sustaining it requires an incremental buyer (leg 2).” \n\nHe leans toward thinking it “can have legs,” but warns “Monday might matter more” than Friday’s expiration."
+   },
+   "media": [],
+   "likes": 33,
+   "views": 4017,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134644038993412376",
+   "handle": "zephyr_z9",
+   "name": "Zephyr",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "basedjensen"
+   },
+   "time_utc": "2026-12-20T13:36:13Z",
+   "url": "https://x.com/zephyr_z9/status/2134644038993412376",
+   "text": "@basedjensen not true bro\nWell, Broadcom never liked Nvidia, and they are quite pissed off at Google because they are now using MediaTek as a design partner and are diversifying away from Broadcom for their internal deployments",
+   "quoted": null,
+   "media": [],
+   "likes": 19,
+   "views": 2139,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134637240298999974",
+   "handle": "robin_j_brooks",
+   "name": "Robin Brooks",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:09:12Z",
+   "url": "https://x.com/robin_j_brooks/status/2134637240298999974",
+   "text": "Central bank purchases of gold picked up this year. As much as I like gold and the debasement trade, I don't think this is a bullish signal. This is basically one central bank - China - which tends to buy the dip. So this buying will fade as gold recovers.\nhttps://robinjbrooks.substack.com/p/what-to-make-of-the-rise-in-chinas",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_A7nxXIAA363k.png?name=orig"
+   ],
+   "likes": 63,
+   "views": 9084,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134634637401977329",
+   "handle": "DrJStrategy",
+   "name": "James E. Thorne",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T12:58:51Z",
+   "url": "https://x.com/DrJStrategy/status/2134634637401977329",
+   "text": "PCE Alert\n\nThe Fed Is About to Tighten Into a Price Step That Already Stopped.\n\nThe Fed dropped its supply-shock language, replaced it with a demand story, cut its 2026 core PCE forecast to 3.3%, and still lifted the 2027 rate path by 50 bps. Wednesday's November PCE tests whether that hawkish turn has legs.\n\nWatch the monthly core print, not the year-over-year. Base effects distort the annual rate. October core PCE rose 0.29% on the month (3-month annualized 3.6%, YoY 3.3%), while the Dallas Fed trimmed mean sits at 2.4%.\n\nLook at AI hardware PPI for the tell. November computer equipment jumped 29.4% y/y and electronic components rose 12.3% m/m as server makers repriced contracts for memory. \n\nA repricing, not an acceleration, Server makers went back to customers on orders already signed. Dell, HPE, Lenovo and Supermicro asked for 25% to 45% more months after contracts were agreed, blaming memory costs. IDC finds average server prices up 51% in a year. That is a step up in the price level, taken once, on orders already in the pipeline. A step shows up as a large monthly print and a large annual rate until it drops out of the comparison base. It is not a rising rate of inflation.\n\nYet computer storage PPI tells the real story: 80.4% y/y in October, and 0.0% m/m in both September and October after +13.8% in July. Spot NAND wafers are down 56% from peak, DDR5 server modules are down 38%, and November computer CPI fell 2.5%.\n\nA level shift is not accelerating inflation. A central bank that moves the goalposts to hike against a one-time price step in a cooling sector ends up with higher rates and the same chip prices.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ--v0zWAAADbW2.jpg?name=orig",
+    "https://pbs.twimg.com/media/HZ--v03WgAENyHd.jpg?name=orig"
+   ],
+   "likes": 134,
+   "views": 9048,
+   "cashtags": [],
+   "n_media": 2
+  },
+  {
+   "id": "2134634261990793633",
+   "handle": "DavidFajgenbaum",
+   "name": "David Fajgenbaum, MD",
+   "type": "repost",
+   "reposted_by": "BeckyQuick",
+   "replying_to": null,
+   "time_utc": "2026-12-20T12:57:22Z",
+   "url": "https://x.com/DavidFajgenbaum/status/2134634261990793633",
+   "text": "Thanks, @BeckyQuick, for helping to spread the word about my journey #chasingmycure and our mission at @EveryCure",
+   "quoted": {
+    "handle": "BeckyQuick",
+    "text": "Dr. David Fajgenbaum discovered his own treatment for his Castleman disease 12 years ago. Now he’s trying to help others with rare diseases — looking for cures that might already exist at a drug store near you. https://podcasts.apple.com/us/podcast/the-doctor-who-cured-himself/id6831346026?i=1000808205613"
+   },
+   "media": [],
+   "likes": 24,
+   "views": 3489,
+   "cashtags": [],
    "n_media": 0
   },
   {
@@ -548,8 +1478,8 @@
     "text": "Goldman on AI usage within hedge fund industry\n\n\"At this point, very few managers can specifically point to generative AI usage helping to produce improved returns. Moreover, our manager conversations illustrated a sense of widespread competitive anxiety, with many firms assuming their peers have achieved far more sophisticated implementations than is objectively the case or than they have achieved themselves.\""
    },
    "media": [],
-   "likes": 5,
-   "views": 1233,
+   "likes": 33,
+   "views": 9342,
    "cashtags": [],
    "n_media": 0
   },
@@ -570,6 +1500,45 @@
    "media": [],
    "likes": 5,
    "views": 1907,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134621868585783344",
+   "handle": "BillAckman",
+   "name": "Bill Ackman",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T12:08:07Z",
+   "url": "https://x.com/BillAckman/status/2134621868585783344",
+   "text": "A very good summary.",
+   "quoted": {
+    "handle": "BoringBiz_",
+    "text": "Just finished listening to Bill Ackman on the Master Investor podcast. Highly recommend giving it a listen.\n\nReally fascinating discussion on some topical stocks, including Fannie Mae, Microsoft, Netflix, Starbucks, Anthropic, Amazon, and others\n\nSome of my takeaways from the conversation\n\n1. Markets have changed in a pretty profound way. Indexation keeps shrinking the effective public float of companies. Multi-manager pods at firms like Millennium and Citadel run huge pools of leveraged capital, get paid on short term performance and have almost no tolerance for volatility. The result is far more stock price volatility, which Ackman sees as a big opportunity for anyone who can hold a stock for more than a few months\n\n2. He thought the Fed's latest quarter point hike made sense, but signaling more hikes is probably a mistake. The cost of debt and equity capital is up materially, financial conditions are tightening and the market is already slowing the economy. If the Fed follows through, recession is very possible\n\n3. Outside the brief window in March 2020, he can't remember a time when the best businesses Pershing owns traded this far below what they're worth. Uber is the example. Pershing bought it at 24x earnings, it now trades under 16x with the stock not far from their cost, and he expects earnings to be 30-35% higher a year from now. Either the stock goes up or the multiple compresses to 12x, which he views as very unlikely\n\n4. When Wuhan shut down, Ackman concluded the"
+   },
+   "media": [],
+   "likes": 1322,
+   "views": 172762,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134620326398931277",
+   "handle": "LynAldenContact",
+   "name": "Lyn Alden",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "ragnarrollorok"
+   },
+   "time_utc": "2026-12-20T12:01:59Z",
+   "url": "https://x.com/LynAldenContact/status/2134620326398931277",
+   "text": "@ragnarrollorok @MaxBid24 You could do some basic research before replying, you know.\nhttps://www.lynalden.com/invest-in-bitcoin/",
+   "quoted": null,
+   "media": [],
+   "likes": 6,
+   "views": 784,
    "cashtags": [],
    "n_media": 0
   },
@@ -608,6 +1577,25 @@
    "n_media": 0
   },
   {
+   "id": "2134613579605131427",
+   "handle": "DrJStrategy",
+   "name": "James E. Thorne",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T11:35:11Z",
+   "url": "https://x.com/DrJStrategy/status/2134613579605131427",
+   "text": "AI Fear\n\nOracle Credit Turns First\n\nOracle 5-year CDS peaked at 421 bps on Dec. 7 and has rolled over 72 bps (−17%) to 349 bps. \n\nOn the exact same day, Oracle's 7% 2029 bond bottomed at 96.21 and has bounced back to 98.89, recovering more than 60% of its selloff.\n\nThe Dec. 14 earnings call answered the funding scare. Cloud infrastructure grew 146% to $10 billion, $42 billion in new cloud contracts came mostly with customer prepayments, and a $20 billion equity-and-debt raise leaves \n\nOracle funded through fiscal 2030. Free cash flow is guided to improve from −$24.4 billion in Q2 to roughly −$5 billion in the second half.\n\nAt 349 bps, still more than double June's 156 bps, credit is not giving an all-clear. But bonds are catching a bid, spreads are moving in the right direction, and credit usually turns before equities believe it. Rome was not built in a day.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ-rvO1WUAAHkpy.jpg?name=orig"
+   ],
+   "likes": 308,
+   "views": 24695,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
    "id": "2134611467169153419",
    "handle": "ftr_investors",
    "name": "The Future Investors",
@@ -622,9 +1610,28 @@
    "quoted": null,
    "media": [],
    "likes": 0,
-   "views": 48,
+   "views": 77,
    "cashtags": [],
    "n_media": 0
+  },
+  {
+   "id": "2134608542615093588",
+   "handle": "AndreasSteno",
+   "name": "Andreas Steno Larsen",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T11:15:10Z",
+   "url": "https://x.com/AndreasSteno/status/2134608542615093588",
+   "text": "Tokens got 12% cheaper in a month. Spend on them rose 22% in a WEEK. Jevons says hello.. cheaper AI has never meant less AI.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ-nKH6WwAAja3K.jpg?name=orig"
+   ],
+   "likes": 101,
+   "views": 12417,
+   "cashtags": [],
+   "n_media": 1
   },
   {
    "id": "2134607494702043301",
@@ -700,8 +1707,45 @@
    "text": "Samsung has begun testing MicroLED technology for a smartwatch, a project Apple previously abandoned, according to Korean media reports.\n\nThis is probably why Samsung acquired a stake in ams OSRAM.\n\nhttps://www.etnews.com/20261218000289",
    "quoted": null,
    "media": [],
-   "likes": 82,
-   "views": 16845,
+   "likes": 110,
+   "views": 23876,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134599510777364765",
+   "handle": "gdb",
+   "name": "Greg Brockman",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T10:39:16Z",
+   "url": "https://x.com/gdb/status/2134599510777364765",
+   "text": "♥️",
+   "quoted": {
+    "handle": "x0_lua",
+    "text": "so chatgpt somewhat saved my dads life recently \n\na couple of weeks ago, my dad ate a kebab from the local kebab shop and got a pretty bad case of food poisoning. he never gets sick ever, so it was pretty shocking already to see something wreck him for a full 5 days. \n\non the 6th day he seemed over the illness but then suddenly he was feeling weak in the legs and shaky in the hands.\n\nwe all just passed it off as him still recovering from the food poisoning, having not eaten much and he had lost a significant amount of weight \n\nanother day passed and his “muscle weakness” (so we thought) was getting worse and he suddenly couldn’t lift his feet to take a step and his arms so weak he couldn’t open a bottle of water \n\nmy mum is a pretty avid chatgpt user and basically consults it constantly \nshe asked if it’s just muscle weakness from the food poisoning and it said it was possible, but seemed more likely that he had Guillain-Barré syndrome, despite it being rare. \n\nmum argued with it for a day, and it was adamant that she needed to take him to hospital and would not sway from this. \nshe finally relented and put dad in a car and drove him to emergency despite his arguments \n\nthe small town hospital were reluctant to consider it was this syndrome and argued that he was just weak from the food poisoning \nmum consulted her oracle and it urged her to push back and not take no for an answer \n\nthey ended up calling the larger hospital an hour away, and they told them to put my dad in an"
+   },
+   "media": [],
+   "likes": 1247,
+   "views": 145368,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134598549312868412",
+   "handle": "michaelxpettis",
+   "name": "Michael Pettis",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T10:35:27Z",
+   "url": "https://x.com/michaelxpettis/status/2134598549312868412",
+   "text": "1/2\nA recent Wall Street Journal article notes that “Economists at Goldman Sachs previously applied a rule of thumb that a 1% uptick in China’s economy would lift output elsewhere by 0.2%, on average. But because of the crowding-out effect of China’s dominance of global production, Goldman now says Chinese exports will suppress growth in many countries over the next few years.”\nhttps://www.wsj.com/world/china/china-manufacturing-dumping-tariffs-72e9794c",
+   "quoted": null,
+   "media": [],
+   "likes": 190,
+   "views": 13411,
    "cashtags": [],
    "n_media": 0
   },
@@ -720,8 +1764,8 @@
     "text": "Entertain me for a second.\n> ANT irreversibly burnt the bridge with NVIDIA\n> Brin decides Google’s TPUs are much better off used internally\n> Elon decides he’s on the side of science and fair economy (already showing signs)\n\nCompute comes from where? One girl can dream."
    },
    "media": [],
-   "likes": 434,
-   "views": 42663,
+   "likes": 775,
+   "views": 80732,
    "cashtags": [],
    "n_media": 0
   },
@@ -740,10 +1784,375 @@
     "text": "Korean Media: Meta Is Working with LG Electronics Instead of Broadcom to Develop an ASIC for Instagram\n\nhttps://www.hankyung.com/article/202612201143i"
    },
    "media": [],
-   "likes": 53,
-   "views": 12424,
+   "likes": 75,
+   "views": 18131,
    "cashtags": [],
    "n_media": 0
+  },
+  {
+   "id": "2134674092733432126",
+   "handle": "NateGeraci",
+   "name": "Nate Geraci",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:35:38Z",
+   "url": "https://x.com/NateGeraci/status/2134674092733432126",
+   "text": "This week's ETF buzz...\n\nhttps://theetfeducator.com/2026/12/20/etf-buzz-339/",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_iw0VWEAAOAAp.jpg?name=orig"
+   ],
+   "likes": 3,
+   "views": 1334,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134673183445848279",
+   "handle": "jposhaughnessy",
+   "name": "Jim O'Shaughnessy",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:32:01Z",
+   "url": "https://x.com/jposhaughnessy/status/2134673183445848279",
+   "text": "\"When you are studying any matter or considering any philosophy, ask yourself only: What are the facts and what is the truth that the facts bear out?\"\n~Bertrand Russell",
+   "quoted": {
+    "handle": "For_Film_Fans",
+    "text": "In 1959 BERTRAND RUSSELL was asked what message he would most like to pass on to future generations. \n\nHis answer resonates strongly nearly 70yrs on."
+   },
+   "media": [],
+   "likes": 4,
+   "views": 1300,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134673165607424326",
+   "handle": "AndreasSteno",
+   "name": "Andreas Steno Larsen",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:31:57Z",
+   "url": "https://x.com/AndreasSteno/status/2134673165607424326",
+   "text": "17 of 18 Fed members see two more hikes or more in 2027. The bond market already prices cuts by year-end. Somebody is going to be very WRONG..",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_h7qpWoAEP6ty.jpg?name=orig"
+   ],
+   "likes": 52,
+   "views": 4719,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134666634950287679",
+   "handle": "KobeissiLetter",
+   "name": "The Kobeissi Letter",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T15:06:00Z",
+   "url": "https://x.com/KobeissiLetter/status/2134666634950287679",
+   "text": "Key Events This Week:\n\n1. December Consumer Confidence data - Tuesday\n\n2. API Weekly Crude Oil Inventory data - Tuesday\n\n3. November PCE Inflation data - Wednesday\n\n4. US Q3 2026 GDP data - Wednesday\n\n5. November New Home Sales data - Wednesday\n\n6. US Markets Closed, Merry Christmas! - Friday\n\nA short, but eventful week is ahead of us.",
+   "quoted": null,
+   "media": [],
+   "likes": 472,
+   "views": 78225,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134664997817250119",
+   "handle": "zephyr_z9",
+   "name": "Zephyr",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "terryyuezhuo"
+   },
+   "time_utc": "2026-12-20T14:59:30Z",
+   "url": "https://x.com/zephyr_z9/status/2134664997817250119",
+   "text": "My current prediction for a big jump in capabilities from China (mostly Whale, as they have a lot of money and the most cracked team) is Q2\n\"Deploying $60B and buying compute takes time. It will probably take them around 9 months to burn through all the cash and convert it into compute, and the next big capabilities jump from the Chinese side will probably occur in Q2-Q3 2027.\"\n\nhttps://x.com/zephyr_z9/status/2099429189292327121?a=GDmh7wvAN98tqv-rzbA&s=20",
+   "quoted": {
+    "handle": "zephyr_z9",
+    "text": "There has been very little coverage of how much money Chinese AI labs, specifically Zhipu, Moonshot, and DeepSeek, have raised since June 2026.\n\nThey have raised around $35B in the last 4-5 months, which is 7x higher than what they have raised before May\nKimi and DeepSeek will likely raise another $10B each from their IPO, and Zhipu will likely raise another $5B by January 2027\nThe 3 Chinese labs will raise around $60B from May 2026 to January 2027\nI personally believe that this much money is enough for them to remain competitive with the frontier, especially if they continue focusing on efficiency \nv4.1 Flash enables the whale to generate a loooot more RL rollouts for training compared to what the other labs can achieve with their models. A more efficient model at inference also improves the economics of training ur next gen model\n\nDo I think China may agree to \"pacing AI development\"??\nI certainly expect that Xi-Trump meeting will lead to a\ntesting agreement. I expect that Chinese labs will start publishing safety testing reports as well, and there will be greater scrutiny towards the cybersecurity capabilities of Chinese models. They will likely lobotomize their models in those domains, just like Fable/Opus/Astra/Sol.\n\nAgreeing to a pacing agreement doesn't really impact Chinese AI developers in the next 9-15 months. Deploying $60B and buying compute takes time. It will probably take them around 9 months to burn through all the cash and convert it into compute, and the nex"
+   },
+   "media": [],
+   "likes": 7,
+   "views": 1162,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134664199645081694",
+   "handle": "DrJStrategy",
+   "name": "James E. Thorne",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:56:19Z",
+   "url": "https://x.com/DrJStrategy/status/2134664199645081694",
+   "text": "The Yen Carry trade alive and well.\n\nThe BOJ hiked 25 bps to 1.50% and the yen still slipped to ¥ 161.67. That tells you who sets the global price of money.\n\nThe US minus Japan 2-year spread is 295 bps, up from 227 bps in January. Leveraged funds' net short yen hit 28,621 contracts as of Dec 14, more than four times the Dec 8 level, and 36,560 by Dec 16.\n\nThe Fed is signalling more hikes. Markets price the next BOJ move for April. The rate gap wins.",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_Zxs5WYAEz38q.jpg?name=orig"
+   ],
+   "likes": 46,
+   "views": 4963,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134659859823874282",
+   "handle": "OddStats",
+   "name": "OddStats",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:39:05Z",
+   "url": "https://x.com/OddStats/status/2134659859823874282",
+   "text": "SANTA RALLY TIME. The last 5 days in December plus the first 2 days in January. A tradition unlike any other.\n\nBut did you all get this excited about the big Presidents' Day Rally?\n\nNo?\nWhy not?\n\nBuying and holding for the 7 trading days ending February 19th has the EXACT same median return as the annual Santa Claus Rally (since the S&P went to 500 stocks in 1957).\n\nOh, wait a second, what about the Independence Day Rally? Buying and holding the 7 trading days into July 9th every year yields you a median return of +1.40% vs the +1.11% you get with Santa Claus.\n\nThen of course, there's the Halloween Rally, where you buy 7 trading sessions before November 5th every year and sell that night. That nets you a median return of +1.43%, 32bps better than Santa Claus.\n\nIn fact, here's a list of every holiday that has a higher median 7d return than Santa Claus, depending on the month/day combo you buy and sell on:\n•Presidents' Day \n•Good Friday\n•Easter\n•4th of July\n•Halloween\n•Thanksgiving\n\nYou know, basically every holiday but Christmas and New Years.\n\nMy point isn't that the Santa Rally isn't real or useful, it's that this is pretty typical market behavior around major holidays it turns out.\n\nBut I know how believing in shit gets you thru the day, so go nuts I guess.\n\nOh and by the way, the Santa Claus Rally would look a lot better if you just had it end on January 6th every year, rather than the 5 December Days + 2 January Days thing. You know, in case its \"returns\" you care about and not \"telling people you took part in something silly to get high fives from weirdos.\"",
+   "quoted": null,
+   "media": [],
+   "likes": 120,
+   "views": 9697,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134654988261716315",
+   "handle": "RenMacLLC",
+   "name": "RenMac: Renaissance Macro Research",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:19:43Z",
+   "url": "https://x.com/RenMacLLC/status/2134654988261716315",
+   "text": "Trump’s Lowest-Rates Assumption Meets Bond Market Reality\nCatch the full episode here: https://youtu.be/LCKke9wxig4\nRenMac Off-Script: Deck the Halls, Hedge the Rally",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/amplify_video_thumb/2134654901917515777/img/qbeXkFvpTXSvWUCo.jpg"
+   ],
+   "likes": 12,
+   "views": 2936,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134654473062543695",
+   "handle": "MarkYusko",
+   "name": "Mark W. Yusko - Two Point One Quadrillion",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T14:17:40Z",
+   "url": "https://x.com/MarkYusko/status/2134654473062543695",
+   "text": "Math Is Hard\n\nThe Bezzle",
+   "quoted": {
+    "handle": "hussmanjp",
+    "text": "\"When capex is so high relative to depreciation, the expenses associated with investment reflect earlier years which did not have such extravagant sums being spent. As a result, earnings are mechanically inflated, which drives down P/E ratios.\""
+   },
+   "media": [],
+   "likes": 2,
+   "views": 2762,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134652926924599393",
+   "handle": "JonahLupton",
+   "name": "Jonah Lupton",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "RYANHINGSHING"
+   },
+   "time_utc": "2026-12-20T14:11:32Z",
+   "url": "https://x.com/JonahLupton/status/2134652926924599393",
+   "text": "@RYANHINGSHING With regards to HBM, this is why I think prices go up at least 100% in 2027, at least 60% in 2028 and at least 30% in 2029 because China is nowhere near the big 3 on yields which means any HBM that Chinese memory companies make in the next 2+ years is staying in China.",
+   "quoted": null,
+   "media": [],
+   "likes": 0,
+   "views": 521,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134649895135195342",
+   "handle": "michaelxpettis",
+   "name": "Michael Pettis",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "ivanhoe_normaal"
+   },
+   "time_utc": "2026-12-20T13:59:29Z",
+   "url": "https://x.com/michaelxpettis/status/2134649895135195342",
+   "text": "@ivanhoe_normaal @michaeljmcnair 1. There are many causes of fiscal deficits.\n2. The US trade deficit has been growing, not shrinking.",
+   "quoted": null,
+   "media": [],
+   "likes": 24,
+   "views": 556,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134649511083692516",
+   "handle": "FreeTradeBryan",
+   "name": "𝙱𝚛𝚢𝚊𝚗 𝚁𝚒𝚕𝚎𝚢 🗽🇺🇸",
+   "type": "repost",
+   "reposted_by": "scottlincicome",
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:57:57Z",
+   "url": "https://x.com/FreeTradeBryan/status/2134649511083692516",
+   "text": "Looks like @scottlincicome @washingtonpost & Hazlett didn’t get the memo. More people moving in than moving out is a bad thing. Try to keep up! 🤪",
+   "quoted": {
+    "handle": "scottlincicome",
+    "text": "\"Free trade, not tariffs, made the South Carolina miracle\" https://www.washingtonpost.com/opinions/2026/12/20/free-trade-not-tariffs-made-south-carolina-miracle/\n\"The South Carolina boom is a product of the trade policy that emerged when protectionist tariffs flopped.\""
+   },
+   "media": [
+    "https://pbs.twimg.com/media/HZ_MaojWwAA-QZY.jpg?name=orig",
+    "https://pbs.twimg.com/media/HZ_ManqXkAA-7FK.jpg?name=orig"
+   ],
+   "likes": 0,
+   "views": 1909,
+   "cashtags": [],
+   "n_media": 2
+  },
+  {
+   "id": "2134641688811335825",
+   "handle": "robin_j_brooks",
+   "name": "Robin Brooks",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:26:52Z",
+   "url": "https://x.com/robin_j_brooks/status/2134641688811335825",
+   "text": "The only reason the Yen has been stable around 160 is because of repeated and massive intervention to stem a further slide. Without this the Yen would already be near $/JPY 180. So we're living in a parallel universe of a manipulated exchange rate...\nhttps://robinjbrooks.substack.com/p/japans-carry-trade-unwind-and-the",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_E3VLXEAAcLat.png?name=orig"
+   ],
+   "likes": 102,
+   "views": 13075,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134639885587980412",
+   "handle": "robin_j_brooks",
+   "name": "Robin Brooks",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:19:43Z",
+   "url": "https://x.com/robin_j_brooks/status/2134639885587980412",
+   "text": "Japan's 30-year government bond yield is at least 300 basis points too low, thanks to ongoing BoJ purchases of JGBs. As long as artificial yield caps remain in place, Japanese households have an incentive to invest overseas, so the carry trade keeps going.\nhttps://robinjbrooks.substack.com/p/the-yen-carry-trade-unwind",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_DUyuWcAAv4fU.png?name=orig"
+   ],
+   "likes": 72,
+   "views": 9346,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134638519721357428",
+   "handle": "robin_j_brooks",
+   "name": "Robin Brooks",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:14:17Z",
+   "url": "https://x.com/robin_j_brooks/status/2134638519721357428",
+   "text": "I'm doing my usual Sunday morning live stream today at 9:30 am (ET). I'll be talking about the Yen carry trade, which went into reverse this year. As long as the BoJ is buying JGBs and therefore capping Japanese yields, the carry trade will keep going...\nhttps://open.substack.com/live-stream/514071",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_CGhUW4AAYkyC.png?name=orig"
+   ],
+   "likes": 26,
+   "views": 7255,
+   "cashtags": [],
+   "n_media": 1
+  },
+  {
+   "id": "2134637839396565436",
+   "handle": "scottlincicome",
+   "name": "Scott Lincicome",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T13:11:35Z",
+   "url": "https://x.com/scottlincicome/status/2134637839396565436",
+   "text": "\"Free trade, not tariffs, made the South Carolina miracle\" https://www.washingtonpost.com/opinions/2026/12/20/free-trade-not-tariffs-made-south-carolina-miracle/\n\"The South Carolina boom is a product of the trade policy that emerged when protectionist tariffs flopped.\"",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ_BzaFWQAAjh1t.jpg?name=orig",
+    "https://pbs.twimg.com/media/HZ_BzaBXkAAS5Yb.jpg?name=orig"
+   ],
+   "likes": 86,
+   "views": 6447,
+   "cashtags": [],
+   "n_media": 2
+  },
+  {
+   "id": "2134634886334230585",
+   "handle": "capitalflows",
+   "name": "Hamilton",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T12:59:51Z",
+   "url": "https://x.com/capitalflows/status/2134634886334230585",
+   "text": "Macro forecasters be like..\n\n4 weeks ago: the dollar is too high, top imminent \n\n3 weeks ago: dollar is getting over extended, top imminent\n\n2 weeks ago: dollar position remains crowded, top imminent\n\n1 weeks ago: dollar is at historical levels, top imminent\n\nGoofy bois",
+   "quoted": null,
+   "media": [],
+   "likes": 11,
+   "views": 784,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134630333635293385",
+   "handle": "MichaelAArouet",
+   "name": "Michael A. Arouet",
+   "type": "reply",
+   "reposted_by": null,
+   "replying_to": {
+    "screen_name": "Moncrie59262982"
+   },
+   "time_utc": "2026-12-20T12:41:45Z",
+   "url": "https://x.com/MichaelAArouet/status/2134630333635293385",
+   "text": "@Moncrie59262982 Guess what. It will be debased when the next Euro crisis starts in France and Belgium.",
+   "quoted": null,
+   "media": [],
+   "likes": 2,
+   "views": 193,
+   "cashtags": [],
+   "n_media": 0
+  },
+  {
+   "id": "2134627714011164944",
+   "handle": "AndreasSteno",
+   "name": "Andreas Steno Larsen",
+   "type": "post",
+   "reposted_by": null,
+   "replying_to": null,
+   "time_utc": "2026-12-20T12:31:21Z",
+   "url": "https://x.com/AndreasSteno/status/2134627714011164944",
+   "text": "Hawkish dots this late in the cycle have marked the dollar PEAK before..\n\nFree preview of our 2027 outlook:\nhttps://nowcastiq.com/articles/free-preview-2027-outlook-the-pivot-year-what-the-nowcasts-say/",
+   "quoted": null,
+   "media": [
+    "https://pbs.twimg.com/media/HZ-4mCDXoAAjWgN.jpg?name=orig"
+   ],
+   "likes": 64,
+   "views": 9170,
+   "cashtags": [],
+   "n_media": 1
   },
   {
    "id": "2134624106007982504",
