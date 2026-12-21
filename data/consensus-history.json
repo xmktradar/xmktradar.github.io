@@ -3823,24 +3823,25 @@
     "META",
     "AVGO",
     "GOOGL",
+    "SPY",
     "ONDS",
     "ORCL",
-    "AMZN",
     "PLTR",
+    "SMH",
+    "AMZN",
+    "GOOG",
     "TSM",
     "BE",
     "VOO",
-    "SPY",
-    "GOOG",
     "CRDO",
     "RKLB",
-    "SMH",
     "DOCN",
     "NU",
     "SATL",
     "SCHD",
     "SE",
     "VIG",
+    "FPS",
     "RBLX"
    ],
    "bear": [
@@ -3849,12 +3850,12 @@
    "split": [
     "ANT",
     "NVDA",
-    "SPX",
     "MSFT",
+    "QQQ",
+    "SPX",
     "MU",
     "UBER",
     "NBIS",
-    "QQQ",
     "AMD",
     "NKE",
     "COST",
@@ -3865,24 +3866,24 @@
    ],
    "window": [
     "2026-12-20T03:30",
-    "2026-12-21T06:01"
+    "2026-12-21T09:05"
    ],
    "top": [
     "NVDA",
     "ANT",
     "SPCX",
-    "GOOGL",
-    "SPX",
     "TSLA",
+    "BTC",
+    "SPX",
+    "GOOGL",
     "META",
     "MSFT",
-    "BTC",
-    "AVGO"
+    "QQQ"
    ],
    "src": "live",
-   "updated_hkt": "2026-12-21 09:15"
+   "updated_hkt": "2026-12-21 18:12"
   }
  },
- "updated_hkt": "2026-12-21 09:15",
+ "updated_hkt": "2026-12-21 18:12",
  "note": "consensus tickers per HKT day (bull/bear = 2+ accounts' latest stance in that day's window; split = both sides)"
 }
