@@ -1837,9 +1837,180 @@
       "NKE"
      ]
     }
+   },
+   "intraday_1": {
+    "post_et": "11:00",
+    "post_hkt": "00:00",
+    "generated_at": "2026-12-21T16:41:58-05:00",
+    "date": "2026-12-21",
+    "date_kst": "2026-12-22",
+    "quotes": {
+     "SPY": {
+      "price": 731.48,
+      "prev_close": 727.39,
+      "chg_pct": 0.56,
+      "time": "2026-12-21T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 677.99,
+      "prev_close": 676.7188,
+      "chg_pct": 0.19,
+      "time": "2026-12-21T16:00:01-05:00"
+     },
+     "DIA": {
+      "price": 497.38,
+      "prev_close": 495.34,
+      "chg_pct": 0.41,
+      "time": "2026-12-21T16:00:00-05:00"
+     },
+     "ONDS": {
+      "price": 5.15,
+      "prev_close": 4.68,
+      "chg_pct": 10.04,
+      "time": "2026-12-21T16:00:00-05:00"
+     },
+     "ORCL": {
+      "price": 120.98,
+      "prev_close": 120.46,
+      "chg_pct": 0.43,
+      "time": "2026-12-21T16:04:06-05:00"
+     },
+     "PLTR": {
+      "price": 207.04,
+      "prev_close": 204.26,
+      "chg_pct": 1.36,
+      "time": "2026-12-21T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-21T16:04:06-05:00",
+     "hkt": "2026-12-22 05:04"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "ONDS",
+      "chg_pct": 10.04,
+      "bull": 4,
+      "bear": 0,
+      "accounts": [
+       "BlackPantherCap",
+       "JasonL_Capital",
+       "itschrisray",
+       "InvestmentGuru_",
+       "Jake__Wujastyk"
+      ]
+     },
+     {
+      "ticker": "SPY",
+      "chg_pct": 0.56,
+      "bull": 4,
+      "bear": 0,
+      "accounts": [
+       "fundstrat",
+       "Beth_Kindig",
+       "3PeaksTrading",
+       "RyanDetrick",
+       "CKCapitalxx",
+       "alphatrends",
+       "Jake__Wujastyk",
+       "jam_croissant"
+      ]
+     },
+     {
+      "ticker": "ORCL",
+      "chg_pct": 0.43,
+      "bull": 4,
+      "bear": 0,
+      "accounts": [
+       "wallstengine",
+       "StockSavvyShay",
+       "TrendSpider",
+       "DrJStrategy",
+       "BillBrewsterTBB",
+       "rubicon59",
+       "IUTraders",
+       "edzitron"
+      ]
+     },
+     {
+      "ticker": "PLTR",
+      "chg_pct": 1.36,
+      "bull": 4,
+      "bear": 0,
+      "accounts": [
+       "InvestingVisual",
+       "CKCapitalxx",
+       "RichardMoglen",
+       "InvestmentGuru_",
+       "amitisinvesting",
+       "ftr_investors",
+       "IUTraders"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Late morning · As of 16:04 ET (05:04 HKT)\n\n$SPY +0.6% · $QQQ +0.2% · $DIA +0.4%\n\n$ONDS +10.0%, 4 accounts bullish on site\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #ONDS #SPY",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "早盤觀察 · 截至 16:04 ET（05:04 HKT）\n\n$SPY +0.6% · $QQQ +0.2% · $DIA +0.4%\n\n$ONDS +10.0%，網站 4 個帳號看好\n$SPY +0.6%，網站 4 個帳號看好\n$ORCL +0.4%，網站 4 個帳號看好\n$PLTR +1.4%，網站 4 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ONDS #SPY",
+      "url": ""
+     },
+     "en": {
+      "text": "Late morning · As of 16:04 ET (05:04 HKT)\n\n$SPY +0.6% · $QQQ +0.2% · $DIA +0.4%\n\n$ONDS +10.0%, 4 accounts bullish on site\n$SPY +0.6%, 4 accounts bullish on site\n$ORCL +0.4%, 4 accounts bullish on site\n$PLTR +1.4%, 4 accounts bullish on site\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #ONDS #SPY",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "TSLA",
+      "META",
+      "SPCX",
+      "GOOGL",
+      "ONDS",
+      "SPY",
+      "ORCL",
+      "PLTR",
+      "AVGO",
+      "SMH",
+      "TSM",
+      "AMZN",
+      "IREN",
+      "RKLB",
+      "VOO",
+      "ETH",
+      "GOOG",
+      "DOCN",
+      "NU",
+      "SOFI",
+      "BE",
+      "SATL",
+      "CRDO",
+      "FPS",
+      "RBLX",
+      "SCHD",
+      "VIG"
+     ],
+     "bear": [
+      "NKE"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-21T16:41:50-05:00",
+  "generated_at": "2026-12-21T16:41:58-05:00",
   "generated_hkt": "2026-12-22 05:41"
  }
 }
