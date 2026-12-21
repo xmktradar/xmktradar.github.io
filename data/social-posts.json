@@ -2353,9 +2353,184 @@
       "NKE"
      ]
     }
+   },
+   "intraday_4": {
+    "post_et": "14:45",
+    "post_hkt": "03:45",
+    "generated_at": "2026-12-21T16:42:12-05:00",
+    "date": "2026-12-21",
+    "date_kst": "2026-12-22",
+    "quotes": {
+     "SPY": {
+      "price": 731.48,
+      "prev_close": 727.39,
+      "chg_pct": 0.56,
+      "time": "2026-12-21T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 677.99,
+      "prev_close": 676.7188,
+      "chg_pct": 0.19,
+      "time": "2026-12-21T16:00:01-05:00"
+     },
+     "DIA": {
+      "price": 497.38,
+      "prev_close": 495.34,
+      "chg_pct": 0.41,
+      "time": "2026-12-21T16:00:00-05:00"
+     },
+     "AVGO": {
+      "price": 399.79,
+      "prev_close": 390.33,
+      "chg_pct": 2.42,
+      "time": "2026-12-21T16:00:01-05:00"
+     },
+     "SMH": {
+      "price": 465.93,
+      "prev_close": 469.3681,
+      "chg_pct": -0.73,
+      "time": "2026-12-21T16:00:00-05:00"
+     },
+     "TSM": {
+      "price": 358.04,
+      "prev_close": 355.06,
+      "chg_pct": 0.84,
+      "time": "2026-12-21T16:00:02-05:00"
+     },
+     "AMZN": {
+      "price": 269.62,
+      "prev_close": 264.38,
+      "chg_pct": 1.98,
+      "time": "2026-12-21T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-21T16:00:02-05:00",
+     "hkt": "2026-12-22 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "AVGO",
+      "chg_pct": 2.42,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "Beth_Kindig",
+       "MikeZaccardi",
+       "JonkooTrades",
+       "LiveSquawk",
+       "tenet_research",
+       "Frenchie_",
+       "StockSavvyShay",
+       "zephyr_z9"
+      ]
+     },
+     {
+      "ticker": "SMH",
+      "chg_pct": -0.73,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "TrendSpider",
+       "DrJStrategy",
+       "RichardMoglen",
+       "MikeZaccardi",
+       "EliteOptions2",
+       "alphatrends",
+       "Jake__Wujastyk"
+      ]
+     },
+     {
+      "ticker": "TSM",
+      "chg_pct": 0.84,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "FirstSquawk",
+       "wolfofharcourt",
+       "Biotech2k1",
+       "LiveSquawk",
+       "jukan05"
+      ]
+     },
+     {
+      "ticker": "AMZN",
+      "chg_pct": 1.98,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "FirstSquawk",
+       "MikeZaccardi",
+       "techfund1",
+       "bgurley",
+       "Jake__Wujastyk",
+       "BillAckman"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Afternoon tape · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.6% · $QQQ +0.2% · $DIA +0.4%\n\n$AVGO +2.4%, 3 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #AVGO #SMH",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "尾盤前 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.6% · $QQQ +0.2% · $DIA +0.4%\n\n$AVGO +2.4%，網站 3 個帳號看好\n$SMH -0.7%，網站 3 個帳號看好\n$TSM +0.8%，網站 3 個帳號看好\n$AMZN +2.0%，網站 3 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AVGO #SMH",
+      "url": null
+     },
+     "en": {
+      "text": "Afternoon tape · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.6% · $QQQ +0.2% · $DIA +0.4%\n\n$AVGO +2.4%, 3 accounts bullish on site\n$SMH -0.7%, 3 accounts bullish on site\n$TSM +0.8%, 3 accounts bullish on site\n$AMZN +2.0%, 3 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #AVGO #SMH",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "TSLA",
+      "META",
+      "SPCX",
+      "GOOGL",
+      "ONDS",
+      "SPY",
+      "ORCL",
+      "PLTR",
+      "AVGO",
+      "SMH",
+      "TSM",
+      "AMZN",
+      "IREN",
+      "RKLB",
+      "VOO",
+      "ETH",
+      "GOOG",
+      "DOCN",
+      "NU",
+      "SOFI",
+      "BE",
+      "SATL",
+      "CRDO",
+      "FPS",
+      "RBLX",
+      "SCHD",
+      "VIG"
+     ],
+     "bear": [
+      "NKE"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-21T16:42:07-05:00",
+  "generated_at": "2026-12-21T16:42:12-05:00",
   "generated_hkt": "2026-12-22 05:42"
  }
 }
