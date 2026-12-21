@@ -1,0 +1,745 @@
+{
+  "posts": {
+    "2134987517090750746": {
+      "en_summary": "Reuters headline on a new US bill aiming to limit chip access for China's AI giants.",
+      "zh_summary": "路透社標題指美國新法案旨在限制中國 AI 巨企取得晶片。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": "消息面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "晶片出口管制",
+      "macro_impact": "限制中國AI企業取得晶片",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134987734494396594": {
+      "en_summary": "Dan Ives' top five tech stocks for 2027: Microsoft, Palantir, Apple, CrowdStrike and Amazon.",
+      "zh_summary": "Dan Ives 2027年五大科技股首選：Microsoft、Palantir、Apple、CrowdStrike 及 Amazon。",
+      "tickers": [
+        "MSFT",
+        "PLTR",
+        "AAPL",
+        "CRWD",
+        "AMZN"
+      ],
+      "stance": "睇好",
+      "stance_by_ticker": {
+        "MSFT": "睇好",
+        "PLTR": "睇好",
+        "AAPL": "睇好",
+        "CRWD": "睇好",
+        "AMZN": "睇好"
+      },
+      "horizon": "中線",
+      "basis": "基本面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134988057397125504": {
+      "en_summary": "Dollar nudges down as markets await inflation data and minutes later this week.",
+      "zh_summary": "市場等待本週通脹數據及會議紀錄，美元輕微下跌。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "美元／通脹",
+      "macro_impact": "等待數據期間美元偏軟",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134988129127874851": {
+      "en_summary": "Gold slips on hawkish Fed rate outlook ahead of US inflation data.",
+      "zh_summary": "美國通脹數據公布前，聯儲局利率前景偏鷹派，金價下跌。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "金價／聯儲局",
+      "macro_impact": "鷹派利率前景壓抑金價",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134988271906324595": {
+      "en_summary": "Oil prices stable amid caution over the Middle East backdrop.",
+      "zh_summary": "市場對中東局勢保持審慎，油價保持穩定。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "油價／中東",
+      "macro_impact": "地緣風險下油價穩定",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134988729727266851": {
+      "en_summary": "Jokes about coordinated Congress posts praising Anthropic, comparing it to celebrity vaccine promotion.",
+      "zh_summary": "調侃多名國會議員協調發帖稱讚 Anthropic，並與名人推廣疫苗作比較。",
+      "tickers": [],
+      "stance": null,
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134988997705544018": {
+      "en_summary": "ANT down 2.6% premarket, poised to fall on first Nasdaq 100 day as index support is tested.",
+      "zh_summary": "ANT 盤前跌2.6%，加入納斯達克100指數首日或下跌，指數買盤支持受考驗。",
+      "tickers": [
+        "ANT"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "ANT": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134989043989729718": {
+      "en_summary": "ANT down 2.6% premarket; Anthropic to block Claude from being used to pretrain new AI models.",
+      "zh_summary": "ANT 盤前跌2.6%；Anthropic 將阻止 Claude 被用於預訓練新 AI 模型。",
+      "tickers": [
+        "ANT"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "ANT": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134989142518034509": {
+      "en_summary": "MSFT up 1.4% premarket; CEO warns AI could impose a permanent tax on businesses defending against cyberattacks.",
+      "zh_summary": "MSFT 盤前升1.4%；行政總裁警告 AI 可能令企業防範網絡攻擊成為永久成本。",
+      "tickers": [
+        "MSFT"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "MSFT": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134989273791344707": {
+      "en_summary": "NVDA up 1.3% premarket amid shareholder push for boardroom changes over Nvidia's troubles.",
+      "zh_summary": "NVDA 盤前升1.3%；股東因 Nvidia 的問題推動董事會改革。",
+      "tickers": [
+        "NVDA"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "NVDA": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134989310617420239": {
+      "en_summary": "NVDA up 1.3% premarket; DOJ reportedly tried to question a Commerce official in a chip-smuggling probe.",
+      "zh_summary": "NVDA 盤前升1.3%；報道指司法部曾試圖就晶片走私調查詢問商務部官員。",
+      "tickers": [
+        "NVDA"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "NVDA": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134989404158464434": {
+      "en_summary": "NVDA up 1.3% premarket; Trump says Bessent and Lutnick straightened out the China chip export dispute.",
+      "zh_summary": "NVDA 盤前升1.3%；特朗普稱 Bessent 與 Lutnick 已理順中國晶片出口爭議。",
+      "tickers": [
+        "NVDA"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "NVDA": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134989646627262943": {
+      "en_summary": "US bank regulators shelve long-awaited liquidity rules, Reuters sources say.",
+      "zh_summary": "路透社消息人士指，美國銀行監管機構擱置期待已久的流動性規則。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": "消息面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "銀行監管",
+      "macro_impact": "流動性規則擱置",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134989733373612042": {
+      "en_summary": "DAL up 1.5% premarket as new Berkshire buys push its Delta stake above 10%.",
+      "zh_summary": "DAL 盤前升1.5%，巴郡新增買入令其達美航空持股升至10%以上。",
+      "tickers": [
+        "DAL"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "DAL": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134989819981758738": {
+      "en_summary": "MO flat premarket as Imperial Brands considers a sweetened $38B takeover bid.",
+      "zh_summary": "MO 盤前大致持平，Imperial Brands 考慮提出加碼至380億美元的收購要約。",
+      "tickers": [
+        "MO"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "MO": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134989928828420500": {
+      "en_summary": "Piper Sandler initiated RKT at Overweight with $18 target, citing scale, data, AI and Mr. Cooper acquisition.",
+      "zh_summary": "Piper Sandler 首次覆蓋 RKT，給予「增持」評級及18美元目標價，理由包括規模、數據、AI 及收購 Mr. Cooper。",
+      "tickers": [
+        "RKT"
+      ],
+      "stance": "睇好",
+      "stance_by_ticker": {
+        "RKT": "睇好"
+      },
+      "horizon": null,
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134990070721450408": {
+      "en_summary": "CARS up 31.3% premarket as Capital One nears a deal for Cars.com.",
+      "zh_summary": "CARS 盤前升31.3%，Capital One 接近達成收購 Cars.com 的交易。",
+      "tickers": [
+        "CARS",
+        "COF"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "CARS": "中性",
+        "COF": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134990646557454512": {
+      "en_summary": "HEPS down 47.3% premarket after announcing intent to delist ADSs from Nasdaq and deregister with SEC.",
+      "zh_summary": "HEPS 盤前跌47.3%，此前宣布擬將美國存託股份從納斯達克退市並向美國證交會註銷登記。",
+      "tickers": [
+        "HEPS"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "HEPS": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134990784135139682": {
+      "en_summary": "AbbVie will pay up to $2.2B for rights to Raynovent's weight-loss drug, which showed about 22% weight loss in a late-stage China trial and is dosed every two weeks.",
+      "zh_summary": "AbbVie 將支付最高22億美元取得 Raynovent 減肥藥權利；該藥在中國後期試驗顯示約22%減重效果，每兩週用藥一次。",
+      "tickers": [
+        "ABBV"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "ABBV": "中性"
+      },
+      "horizon": null,
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134991733909770682": {
+      "en_summary": "DXLG up 27.5% premarket as FullBeauty lenders plan an $0.85-per-share tender offer.",
+      "zh_summary": "DXLG 盤前升27.5%，FullBeauty 貸方計劃提出每股0.85美元的收購要約。",
+      "tickers": [
+        "DXLG"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "DXLG": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134991790780588252": {
+      "en_summary": "AMOD up 106.9% premarket after raising $225M through warrant exercise.",
+      "zh_summary": "AMOD 透過行使認股權證籌集2.25億美元後，盤前升106.9%。",
+      "tickers": [
+        "AMOD"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "AMOD": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134991839589745027": {
+      "en_summary": "Top Democrats are concerned Nvidia's planned $13B Hugging Face acquisition would entrench its AI dominance.",
+      "zh_summary": "民主黨高層擔心 Nvidia 計劃以130億美元收購 Hugging Face，將鞏固其 AI 主導地位。",
+      "tickers": [
+        "NVDA"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "NVDA": "中性"
+      },
+      "horizon": null,
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134991962402926839": {
+      "en_summary": "MYND up 112.8% premarket after agreeing to a $12.5M equity settlement with its majority shareholder.",
+      "zh_summary": "MYND 與大股東達成1,250萬美元股權和解後，盤前升112.8%。",
+      "tickers": [
+        "MYND"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "MYND": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134992145559715863": {
+      "en_summary": "Covered shorts on the dip but plans to fade this rally in size, citing hawkish Fed, issuance, fiscal gridlock and other headwinds despite strong growth/earnings.",
+      "zh_summary": "已在下跌時平掉空倉，但計劃大手沽出這輪升勢，理由包括聯儲局偏鷹派、債券發行及財政僵局，儘管增長與盈利強勁。",
+      "tickers": [],
+      "stance": "睇淡",
+      "stance_by_ticker": {},
+      "horizon": "短線",
+      "basis": "基本面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "利率／財政",
+      "macro_impact": "鷹派聯儲局及發債構成逆風",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134992402406617188": {
+      "en_summary": "South Korea's market is down 42% from its peak but still up 22.8% YTD, far better than the S&P 500 this year.",
+      "zh_summary": "南韓股市較高位跌42%，但年初至今仍升22.8%，表現遠勝今年的標普500指數。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": "技術面",
+      "specific": true,
+      "macro": true,
+      "macro_theme": "全球股市",
+      "macro_impact": "南韓股市年初至今跑贏標普500",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134993051970097300": {
+      "en_summary": "PETS up 20.2% premarket after SilverCape offered $1.50 cash per share for 100% of the company.",
+      "zh_summary": "SilverCape 提出以每股1.50美元現金收購 PETS 全部股份後，PETS 盤前升20.2%。",
+      "tickers": [
+        "PETS"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "PETS": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134993543789982203": {
+      "en_summary": "Reply noting BlackRock, State Street, AQR, Morgan Stanley, BNY, UBS and others provide free filings access.",
+      "zh_summary": "回覆指 BlackRock、State Street、AQR、Morgan Stanley、BNY、UBS 等均提供免費申報文件查閱。",
+      "tickers": [],
+      "stance": null,
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134993640384512129": {
+      "en_summary": "OpenAI plans a 2027 H1 IPO, possibly Q2, though timing is not final and public investors urge no rush.",
+      "zh_summary": "OpenAI 計劃於2027年上半年上市，可能在第二季，但時間未定，公開市場投資者希望其不要倉促行事。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": "中線",
+      "basis": "消息面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134994511231078456": {
+      "en_summary": "Argues politics is more vulnerable to deficit increases than decreases and tax rises are unlikely, so the deficit cannot fall.",
+      "zh_summary": "認為政治上赤字增加比減少更脆弱，而加稅可能性低，因此赤字難以下降。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": "基本面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "美國赤字",
+      "macro_impact": "加稅機會低，赤字難降",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134994661894758715": {
+      "en_summary": "Says bonds support equities, but equities likely expect growing deficits.",
+      "zh_summary": "表示債券支持股票，但股市可能已預期赤字持續擴大。",
+      "tickers": [],
+      "stance": "中性",
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": true,
+      "macro_theme": "赤字／資產價格",
+      "macro_impact": "股市預期赤字擴大",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134995333910565366": {
+      "en_summary": "Stifel says rental contracts for Nvidia's older Hopper chips are renewing at up to twice original prices; B300 rates are up over 60% since launch.",
+      "zh_summary": "Stifel 指 Nvidia 舊款 Hopper 晶片租賃合約續約價最高達原價兩倍；B300 租金自推出以來升逾60%。",
+      "tickers": [
+        "NVDA"
+      ],
+      "stance": "睇好",
+      "stance_by_ticker": {
+        "NVDA": "睇好"
+      },
+      "horizon": null,
+      "basis": "基本面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134995532225589395": {
+      "en_summary": "Bearish on a medium timeframe, but sees CTA releveraging could drive the index to 8000 within weeks.",
+      "zh_summary": "中期看淡，但認為 CTA 重新加槓桿可能在數週內推動指數升至8000點。",
+      "tickers": [],
+      "stance": "睇淡",
+      "stance_by_ticker": {},
+      "horizon": "中線",
+      "basis": "技術面",
+      "specific": false,
+      "macro": true,
+      "macro_theme": "CTA資金流",
+      "macro_impact": "短期買盤可能推高指數",
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134996716936159313": {
+      "en_summary": "Capital One nears a $993M deal to acquire Cars.com for $17 a share, potentially expanding its auto lending business.",
+      "zh_summary": "Capital One 接近以每股17美元、總值9.93億美元收購 Cars.com，或有助擴展汽車貸款業務。",
+      "tickers": [
+        "COF",
+        "CARS"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "COF": "中性",
+        "CARS": "中性"
+      },
+      "horizon": null,
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134997509244133528": {
+      "en_summary": "Praises Ian Cassel's book Stock Picker as a companion for investing challenges.",
+      "zh_summary": "稱讚 Ian Cassel 的著作《Stock Picker》是應對投資挑戰的良伴。",
+      "tickers": [],
+      "stance": null,
+      "stance_by_ticker": {},
+      "horizon": null,
+      "basis": null,
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": "book",
+      "ticker_notes": {}
+    },
+    "2134998739572215883": {
+      "en_summary": "Comments that Instinct's Amazon integration shows instinct working more easily with supposedly disruptible megacorps.",
+      "zh_summary": "評論 Instinct 與 Amazon 整合，顯示其較容易與被視為可能被顛覆的大型企業合作。",
+      "tickers": [
+        "AMZN"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "AMZN": "中性"
+      },
+      "horizon": null,
+      "basis": "消息面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134999110637797681": {
+      "en_summary": "Headline: a new wave of cyberattacks sends CRWD, PANW and ZS soaring.",
+      "zh_summary": "標題指新一波網絡攻擊推動 CRWD、PANW 及 ZS 股價急升。",
+      "tickers": [
+        "CRWD",
+        "PANW",
+        "ZS"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "CRWD": "中性",
+        "PANW": "中性",
+        "ZS": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134999135233409339": {
+      "en_summary": "VKTX down 20% after AbbVie's Raynovent obesity-drug deal dampened speculation AbbVie would acquire Viking Therapeutics.",
+      "zh_summary": "AbbVie 與 Raynovent 達成肥胖藥交易後，市場對 AbbVie 收購 Viking Therapeutics 的憧憬降溫，VKTX 跌20%。",
+      "tickers": [
+        "VKTX",
+        "ABBV"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "VKTX": "中性",
+        "ABBV": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134999162307711312": {
+      "en_summary": "Posts '#TeamInstinct' quoting Instinct's Amazon shopping integration announcement.",
+      "zh_summary": "以「#TeamInstinct」引用 Instinct 與 Amazon 購物整合的公布。",
+      "tickers": [
+        "AMZN"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "AMZN": "中性"
+      },
+      "horizon": null,
+      "basis": "消息面",
+      "specific": false,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134999634418471337": {
+      "en_summary": "CSBR up 83.9% premarket after subsidiary Corellia signed an $880M ADC deal with Ipsen.",
+      "zh_summary": "CSBR 子公司 Corellia 與 Ipsen 簽訂8.8億美元 ADC 交易後，CSBR 盤前升83.9%。",
+      "tickers": [
+        "CSBR"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "CSBR": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134999798038335725": {
+      "en_summary": "DH down 19% premarket on a $1.15-per-share Advent buyout to go private.",
+      "zh_summary": "DH 將以每股1.15美元被 Advent 收購私有化，盤前跌19%。",
+      "tickers": [
+        "DH"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "DH": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    },
+    "2134999924907319503": {
+      "en_summary": "EVAX up 11.7% premarket after entering a second research collaboration with MSD.",
+      "zh_summary": "EVAX 與 MSD 展開第二項研究合作後，盤前升11.7%。",
+      "tickers": [
+        "EVAX"
+      ],
+      "stance": "中性",
+      "stance_by_ticker": {
+        "EVAX": "中性"
+      },
+      "horizon": "短線",
+      "basis": "消息面",
+      "specific": true,
+      "macro": false,
+      "macro_theme": null,
+      "macro_impact": null,
+      "promo": null,
+      "ticker_notes": {}
+    }
+  }
+}
