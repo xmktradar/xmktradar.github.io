@@ -3819,71 +3819,70 @@
   "2026-12-21": {
    "bull": [
     "TSLA",
-    "SPCX",
     "META",
-    "AVGO",
+    "SPCX",
     "GOOGL",
-    "SPY",
     "ONDS",
+    "SPY",
     "ORCL",
     "PLTR",
+    "AVGO",
     "SMH",
-    "AMZN",
-    "GOOG",
     "TSM",
-    "BE",
-    "VOO",
-    "CRDO",
+    "AMZN",
+    "IREN",
     "RKLB",
+    "VOO",
+    "ETH",
+    "GOOG",
     "DOCN",
     "NU",
+    "SOFI",
+    "BE",
     "SATL",
-    "SCHD",
-    "SE",
-    "VIG",
+    "CRDO",
     "FPS",
-    "RBLX"
+    "RBLX",
+    "SCHD",
+    "VIG"
    ],
    "bear": [
-    "AAPL"
+    "NKE"
    ],
    "split": [
-    "ANT",
     "NVDA",
-    "MSFT",
+    "ANT",
     "QQQ",
     "SPX",
     "MU",
-    "UBER",
+    "MSFT",
     "NBIS",
+    "UBER",
     "AMD",
-    "NKE",
-    "COST",
     "CRWV",
-    "OPEN",
-    "UPST",
-    "WMT"
+    "AAPL",
+    "OPEN"
    ],
    "window": [
-    "2026-12-20T03:30",
-    "2026-12-21T09:05"
+    "2026-12-20T11:30",
+    "2026-12-21T18:03"
    ],
    "top": [
     "NVDA",
     "ANT",
-    "SPCX",
-    "TSLA",
     "BTC",
+    "SPCX",
     "SPX",
+    "TSLA",
     "GOOGL",
-    "META",
     "MSFT",
+    "META",
     "QQQ"
    ],
    "src": "live",
-   "updated_hkt": "2026-12-21 18:12"
+   "updated_hkt": "2026-12-22 04:22"
   }
  },
- "updated_hkt": "2026-12-21 18:12",
+ "updated_hkt": "2026-12-22 04:22",
  "note": "consensus tickers per HKT day (bull/bear = 2+ accounts' latest stance in that day's window; split = both sides)"
 }
