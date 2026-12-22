@@ -67,6 +67,9 @@ COPY = {
         support_nav='支持我們',
         home_nav='首頁',
         news_nav='電子報',
+        msg_ok='謝謝！請去收件匣確認電郵。完整清單已在下面解鎖。',
+        msg_bad='電郵地址有誤，請再試。',
+        msg_captcha='請完成驗證後再試。',
     ),
     'en': dict(
         title='Free earnings checklist | The Crowd Tape',
@@ -109,6 +112,9 @@ COPY = {
         support_nav='Support us',
         home_nav='Home',
         news_nav='Newsletter',
+        msg_ok='Thanks! Check your inbox to confirm, then come back any time. Full checklist unlocked below.',
+        msg_bad='Please check the email address and try again.',
+        msg_captcha='Please complete the captcha and try again.',
     ),
 }
 
@@ -150,6 +156,9 @@ def page(template, lang):
         '{{news_nav}}': c['news_nav'],
         '{{cur_zh}}': cur['zh'],
         '{{cur_en}}': cur['en'],
+        '{{msg_ok}}': c['msg_ok'],
+        '{{msg_bad}}': c['msg_bad'],
+        '{{msg_captcha}}': c['msg_captcha'],
     }
     for k, v in repl.items():
         html = html.replace(k, v)
