@@ -1,35 +1,16 @@
 {
  "posts": {
-  "2135442204160032891": {
-   "en_summary": "SPY is back to VWAP.",
-   "zh_summary": "SPY 回到成交量加權平均價。",
+  "2135462991357501864": {
+   "en_summary": "Nike discussed ending LeBron James' lifetime endorsement if he keeps his stake in a rival youth basketball league, after dropping Kevin Durant over the same issue.",
+   "zh_summary": "據報Nike曾討論若LeBron James保留競爭青年籃球聯賽股份便終止其終身代言，此前已因同一問題與Kevin Durant解約。",
    "tickers": [
-    "SPY"
+    "NKE"
    ],
    "stance": "中性",
    "stance_by_ticker": {
-    "SPY": "中性"
+    "NKE": "中性"
    },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": false,
-   "macro": true,
-   "macro_theme": "equities",
-   "macro_impact": "neutral",
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135442015219573196": {
-   "en_summary": "The author mocks RILY at $2.25 and attacks Bryant Riley and his enablers.",
-   "zh_summary": "作者嘲諷 RILY 股價 2.25 美元，並抨擊 Bryant Riley 及其協助者。",
-   "tickers": [
-    "RILY"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "RILY": "睇淡"
-   },
-   "horizon": "短線",
+   "horizon": null,
    "basis": null,
    "specific": true,
    "macro": false,
@@ -38,28 +19,151 @@
    "promo": null,
    "ticker_notes": {}
   },
-  "2135441330771759433": {
-   "en_summary": "The author sees no reason for optimism given bipartisan support for the MATCH Act, banning Chinese cars, and going after NVDA and Hugging Face on competitive grounds.",
-   "zh_summary": "鑑於 MATCH 法案獲兩黨壓倒性支持、中國汽車面臨禁令，以及 NVDA 與 Hugging Face 或因競爭問題被針對，作者認為沒有樂觀理由。",
+  "2135460363835514884": {
+   "en_summary": "A list of the most active options: $NVDA, $TSLA, $AMT, $AAPL, $MU, $GOOGL, $SPCX, $MSFT, $AMZN, $AMD, $META, $TSM, $SNDK, $PLTR and $INTC.",
+   "zh_summary": "列出最活躍期權：$NVDA、$TSLA、$AMT、$AAPL、$MU、$GOOGL、$SPCX、$MSFT、$AMZN、$AMD、$META、$TSM、$SNDK、$PLTR及$INTC。",
    "tickers": [
-    "NVDA"
+    "AAPL",
+    "AMD",
+    "AMT",
+    "AMZN",
+    "GOOGL",
+    "INTC",
+    "META",
+    "MSFT",
+    "MU",
+    "NVDA",
+    "PLTR",
+    "SNDK",
+    "SPCX",
+    "TSLA",
+    "TSM"
    ],
-   "stance": "睇淡",
+   "stance": "中性",
    "stance_by_ticker": {
-    "NVDA": "睇淡"
+    "AAPL": "中性",
+    "AMD": "中性",
+    "AMT": "中性",
+    "AMZN": "中性",
+    "GOOGL": "中性",
+    "INTC": "中性",
+    "META": "中性",
+    "MSFT": "中性",
+    "MU": "中性",
+    "NVDA": "中性",
+    "PLTR": "中性",
+    "SNDK": "中性",
+    "SPCX": "中性",
+    "TSLA": "中性",
+    "TSM": "中性"
    },
-   "horizon": "中線",
-   "basis": "消息面",
-   "specific": false,
-   "macro": true,
-   "macro_theme": "equities",
-   "macro_impact": "negative",
+   "horizon": "短線",
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
    "promo": null,
    "ticker_notes": {}
   },
+  "2135452980551807445": {
+   "en_summary": "$COST was below mean crowded on December 22 in the author's small channel check, with roast beast and spiral ham acquired.",
+   "zh_summary": "作者的小型渠道調查顯示 $COST 在12月22日異常擠迫，並笑言已買到烤肉及螺旋火腿。",
+   "tickers": [
+    "COST"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "COST": "中性"
+   },
+   "horizon": null,
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135450494852018194": {
+   "en_summary": "The author calls $SPCX footage the pinnacle of human engineering and super impressive.",
+   "zh_summary": "作者稱 $SPCX 影片是人類工程巔峰，令人極為印象深刻。",
+   "tickers": [
+    "SPCX"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "SPCX": "睇好"
+   },
+   "horizon": null,
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135447025391129042": {
+   "en_summary": "The Fear & Greed Model climbed to 54% after falling below 10%; six months after similar reversals, $SPX was higher in 21 of 29 cases, averaging +6.4%.",
+   "zh_summary": "恐懼與貪婪模型跌穿10%後回升至54%；以往類似反轉後六個月，$SPX 在29次中有21次上升，平均升6.4%。",
+   "tickers": [
+    "SPX"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "SPX": "睇好"
+   },
+   "horizon": "中線",
+   "basis": "情緒",
+   "specific": true,
+   "macro": true,
+   "macro_theme": "other",
+   "macro_impact": "bullish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135445672015147045": {
+   "en_summary": "Apple $AAPL warned iPhone users of a security flaw linked to an extremely sophisticated attack.",
+   "zh_summary": "Apple $AAPL 警告iPhone用戶注意與極其複雜攻擊相關的安全漏洞。",
+   "tickers": [
+    "AAPL"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "AAPL": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135443177003745320": {
+   "en_summary": "$TDVI, the FT Vest Technology Dividend Target Income ETF, yields about 8.1%, has returned about 101% since its 2023 inception and pays monthly.",
+   "zh_summary": "$TDVI 為FT Vest科技股息目標收益ETF，收益率約8.1%，自2023年成立以來回報約101%，每月派息。",
+   "tickers": [
+    "TDVI"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "TDVI": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": "TDVI",
+   "ticker_notes": {}
+  },
   "2135440251237597241": {
-   "en_summary": "TACK rotates toward S&P 500 sector leaders, then shifts to Treasury and gold ETFs when trends weaken.",
-   "zh_summary": "TACK 輪動至標普 500 領先板塊，當趨勢轉弱時轉向國債及黃金 ETF。",
+   "en_summary": "A promotion for Amplify Fairlead Tactical Sector ETF $TACK, which rotates toward S&P 500 sector leaders then shifts to Treasury and gold ETFs when trends weaken.",
+   "zh_summary": "推廣Amplify Fairlead戰術板塊ETF $TACK，該基金輪動至標普500領先板塊，趨勢轉弱時轉向美債及黃金ETF。",
    "tickers": [
     "TACK"
    ],
@@ -68,316 +172,36 @@
     "TACK": "中性"
    },
    "horizon": null,
-   "basis": "技術面",
-   "specific": false,
-   "macro": true,
-   "macro_theme": "equities",
-   "macro_impact": "neutral",
-   "promo": "Amplify Fairlead Tactical Sector ETF TACK",
-   "ticker_notes": {}
-  },
-  "2135439475853361545": {
-   "en_summary": "ANT updated Claude's constitution and reminded it not to kill humanity or help create bioweapons, per Business Insider.",
-   "zh_summary": "據 Business Insider，ANT 更新了 Claude 的憲章，提醒其不得殺害人類或協助製造生物武器。",
-   "tickers": [
-    "ANT"
-   ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "ANT": "中性"
-   },
-   "horizon": null,
-   "basis": "消息面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135438264274399533": {
-   "en_summary": "INTC highlights AI as a nearer-term encryption threat than quantum computing, raising post-quantum cryptography urgency.",
-   "zh_summary": "INTC 強調 AI 是比量子運算更迫近的加密威脅，令後量子密碼學的迫切性上升。",
-   "tickers": [
-    "INTC"
-   ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "INTC": "中性"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135437981552963688": {
-   "en_summary": "ANT is tanking again.",
-   "zh_summary": "ANT 再次急跌。",
-   "tickers": [
-    "ANT"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "ANT": "睇淡"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135437722240328063": {
-   "en_summary": "The author jokes about a live look at a trader showing up to work, tagging ANT.",
-   "zh_summary": "作者以 ANT 為標籤，笑言即時直擊一名交易員上班的情況。",
-   "tickers": [
-    "ANT"
-   ],
-   "stance": null,
-   "stance_by_ticker": {},
-   "horizon": "短線",
    "basis": null,
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135437624047440267": {
-   "en_summary": "The author would rather short Jensen Huang if he has to play by the rules, replying to a post calling ANT a falling jaguar through its trendline.",
-   "zh_summary": "作者回應一篇稱 ANT 如跌穿趨勢線的美洲豹的帖文，表示若黃仁勳須遵守規則，寧願做空他。",
-   "tickers": [
-    "ANT"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "ANT": "睇淡"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135437555109916841": {
-   "en_summary": "ANT upgraded its free OSS Scanner, which now finds nearly twice as many security holes as in October and has reported 85,077 issues in about two months, with 21,337 fixed.",
-   "zh_summary": "ANT 升級免費 OSS Scanner，現時發現的安全漏洞接近 10 月的兩倍，約兩個月內報告 85,077 個問題，其中 21,337 個已修復。",
-   "tickers": [
-    "ANT"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "ANT": "睇好"
-   },
-   "horizon": null,
-   "basis": "基本面",
    "specific": true,
    "macro": false,
    "macro_theme": null,
    "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135436567032598609": {
-   "en_summary": "Jensen Huang sounded emotional saying NVDA employees welcomed him back and gave him a second chance, and he cannot wait to see NVIDIA in a year.",
-   "zh_summary": "黃仁勳談及 NVDA 員工歡迎他回歸並給予第二次機會時語帶感觸，並表示急不及待想看到一年後的 NVIDIA。",
-   "tickers": [
-    "NVDA"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "NVDA": "睇好"
-   },
-   "horizon": "中線",
-   "basis": "基本面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
+   "promo": "TACK",
    "ticker_notes": {}
   },
   "2135435795335184786": {
-   "en_summary": "The author says META is on the move.",
-   "zh_summary": "作者表示 META 開始起動。",
+   "en_summary": "$META there it goes.",
+   "zh_summary": "$META 開始發力。",
    "tickers": [
     "META"
    ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "META": "中性"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135435240869151185": {
-   "en_summary": "BAC is spending $200 million more a quarter on cyber defense than six months ago.",
-   "zh_summary": "BAC 每季網絡防禦支出較六個月前多 2 億美元。",
-   "tickers": [
-    "BAC"
-   ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "BAC": "中性"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135435223949254983": {
-   "en_summary": "TCOM's CEO says older travelers have about three times younger travelers' spending power, take 38% more off-peak trips, and over 40% choose high-star hotels.",
-   "zh_summary": "TCOM 行政總裁表示，年長旅客消費力約為年輕旅客三倍，淡季出行多 38%，逾 40% 選擇高星級酒店。",
-   "tickers": [
-    "TCOM"
-   ],
    "stance": "睇好",
    "stance_by_ticker": {
-    "TCOM": "睇好"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135435212523757837": {
-   "en_summary": "A Rebel's Edge show lineup covers VIX, AMAT, MU, GILD, UBER, BTC and chip export law odds.",
-   "zh_summary": "Rebel's Edge 節目內容包括 VIX、AMAT、MU、GILD、UBER、BTC 及晶片出口法案的可能性。",
-   "tickers": [
-    "AMAT",
-    "MU",
-    "GILD",
-    "UBER",
-    "BTC"
-   ],
-   "stance": null,
-   "stance_by_ticker": {},
-   "horizon": "短線",
-   "basis": null,
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": "Rebel's Edge show",
-   "ticker_notes": {}
-  },
-  "2135434814001963143": {
-   "en_summary": "QQQ gamma distribution turned bearish today with a roughly $500 million put wall at 665.",
-   "zh_summary": "QQQ 的 Gamma 分布今日轉為看淡，665 水平有約 5 億美元認沽期權牆。",
-   "tickers": [
-    "QQQ"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "QQQ": "睇淡"
-   },
-   "horizon": "短線",
-   "basis": "資金面",
-   "specific": true,
-   "macro": true,
-   "macro_theme": "equities",
-   "macro_impact": "negative",
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135434755655008503": {
-   "en_summary": "Forced GPU rentals likely do not apply to NBIS or CRWV, which the author calls trusted Nvidia partners with an option to rent to lower upfront capex, and is bullish on both.",
-   "zh_summary": "強制 GPU 租賃很可能不適用於 NBIS 或 CRWV，作者稱兩者為 Nvidia 可信夥伴，並可選擇租賃以降低前期資本開支，對兩者看好。",
-   "tickers": [
-    "NBIS",
-    "CRWV"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "NBIS": "睇好",
-    "CRWV": "睇好"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135433939128820086": {
-   "en_summary": "Unusual call option volume is increasing in SECZ, JANX, IOT, ET, RH, FAST and DASH.",
-   "zh_summary": "SECZ、JANX、IOT、ET、RH、FAST 與 DASH 的異常認購期權成交量正在上升。",
-   "tickers": [
-    "SECZ",
-    "JANX",
-    "IOT",
-    "ET",
-    "RH",
-    "FAST",
-    "DASH"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "SECZ": "睇好",
-    "JANX": "睇好",
-    "IOT": "睇好",
-    "ET": "睇好",
-    "RH": "睇好",
-    "FAST": "睇好",
-    "DASH": "睇好"
-   },
-   "horizon": "短線",
-   "basis": "資金面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135433885542658195": {
-   "en_summary": "If SPY ends December in the red, it would be the first time since 1941 it fell in September through December, something seen only in 1930, 1937 and 1941.",
-   "zh_summary": "若 SPY 12 月收跌，將是自 1941 年以來首次在 9 月至 12 月連續下跌，此情況此前僅在 1930、1937 及 1941 年出現。",
-   "tickers": [
-    "SPY"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "SPY": "睇淡"
+    "META": "睇好"
    },
    "horizon": "短線",
    "basis": "技術面",
    "specific": true,
-   "macro": true,
-   "macro_theme": "equities",
-   "macro_impact": "negative",
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
    "promo": null,
    "ticker_notes": {}
   },
   "2135433450064884068": {
-   "en_summary": "PANW is bullish flagging with a breakout watch over $503.50.",
-   "zh_summary": "PANW 形成看好旗形，關注突破 503.50 美元。",
+   "en_summary": "$PANW is bullish flagging, with a breakout watch over $503.5.",
+   "zh_summary": "$PANW 形成看漲旗形，留意503.5美元以上的突破。",
    "tickers": [
     "PANW"
    ],
@@ -394,308 +218,28 @@
    "promo": null,
    "ticker_notes": {}
   },
-  "2135433332510855303": {
-   "en_summary": "META key gamma is migrating from $700 to the $750 call wall, opening a path toward $750 if the stock holds above its $700 key delta floor.",
-   "zh_summary": "META 關鍵 Gamma 正由 700 美元移向 750 美元認購期權牆，若股價守在 700 美元關鍵 Delta 支撐上方，將打開通往 750 美元的路徑。",
-   "tickers": [
-    "META"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "META": "睇好"
-   },
-   "horizon": "短線",
-   "basis": "資金面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135433279415394472": {
-   "en_summary": "The author defends earlier calls on SIVE, IQE, AXTI and SOI, noting large year-to-date gains and SOI's $1.2 billion in long-term agreements despite drawdowns from highs.",
-   "zh_summary": "作者為早前對 SIVE、IQE、AXTI 與 SOI 的判斷辯護，指其今年以來大幅上升，SOI 更簽下 12 億美元長期協議，儘管股份曾自高位回落。",
-   "tickers": [
-    "SIVE",
-    "IQE",
-    "AXTI",
-    "SOI"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "SIVE": "睇好",
-    "IQE": "睇好",
-    "AXTI": "睇好",
-    "SOI": "睇好"
-   },
-   "horizon": "長線",
-   "basis": "基本面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135433245051245024": {
-   "en_summary": "A 2026 MSOS recap lists hemp, banking, CBD, tax, uplisting, index and regulatory milestones, with the author long TRLV.",
-   "zh_summary": "帖文回顧 MSOS 2026 年在大麻、銀行、CBD、稅務、轉板、指數及監管方面的里程碑，作者持有 TRLV 長倉。",
-   "tickers": [
-    "MSOS",
-    "TRLV"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "MSOS": "睇好",
-    "TRLV": "睇好"
-   },
-   "horizon": "長線",
-   "basis": "消息面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135433065639866861": {
-   "en_summary": "SE Shopee is probably more exposed than AMZN to shopping agents given its low-ticket basket, and ad budgets may move to paying for agent selection.",
-   "zh_summary": "鑑於 SE Shopee 購物籃以低價商品為主，其受購物代理影響可能大於 AMZN，廣告預算或轉向爭取代理選中商品。",
-   "tickers": [
-    "SE",
-    "AMZN"
-   ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "SE": "睇淡",
-    "AMZN": "中性"
-   },
-   "horizon": "中線",
-   "basis": "基本面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135432961705078929": {
-   "en_summary": "The author calls EZGO another China rig, bait, trap and punish setup.",
-   "zh_summary": "作者稱 EZGO 又是中國股份操縱、誘餌、陷阱及懲罰式走勢。",
-   "tickers": [
-    "EZGO"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "EZGO": "睇淡"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135432840070549672": {
-   "en_summary": "META cannot rely on Section 230 immunity against a lawsuit alleging deceptive advertising, reports say.",
-   "zh_summary": "據報，META 不能以《通訊規範法》第 230 條豁免權抗辯一宗指控其廣告具欺騙性的訴訟。",
-   "tickers": [
-    "META"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "META": "睇淡"
-   },
-   "horizon": null,
-   "basis": "消息面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135432568581365874": {
-   "en_summary": "The author recalls warning on NVDA CDS spreads at $218, before S&P placed its AA rating on CreditWatch negative in November and downgraded it to AA- with negative outlook in December.",
-   "zh_summary": "作者回顧曾在 NVDA 218 美元時警告其 CDS 利差，其後標普 11 月將其 AA 評級列入負面觀察，12 月下調至 AA- 並給予負面展望。",
-   "tickers": [
-    "NVDA"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "NVDA": "睇淡"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
   "2135432458342437230": {
-   "en_summary": "The author trimmed some SPCX for 27% gains while holding a core position, as their portfolio pulled back slightly into year-end.",
-   "zh_summary": "作者減持部分 SPCX 鎖定 27% 收益並保留核心持倉，其投資組合在年底前輕微回落。",
+   "en_summary": "The author trimmed some $SPCX today for 27% gains while holding the core position, as the portfolio pulls back into year-end.",
+   "zh_summary": "作者今日減持部分 $SPCX 鎖定27%利潤，同時保留核心持倉，組合在年底前稍為回落。",
    "tickers": [
     "SPCX"
    ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "SPCX": "中性"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": "Tenet Research portfolio",
-   "ticker_notes": {}
-  },
-  "2135432261885698458": {
-   "en_summary": "The author says a read on Novogratz is not great, quoting a post calling GLXY an ugly read.",
-   "zh_summary": "作者引用一篇稱 GLXY 內容難看的帖文，表示有關 Novogratz 的報道並不理想。",
-   "tickers": [
-    "GLXY"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "GLXY": "睇淡"
-   },
-   "horizon": null,
-   "basis": "消息面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135431422944907268": {
-   "en_summary": "GOOGL voluntarily dismissed its lawsuit against SerpApi over scraping without prejudice, leaving refiling open, while RDDT's separate suit is unaffected.",
-   "zh_summary": "GOOGL 自願撤銷就抓取數據控告 SerpApi 的訴訟且不影響再訴權利，RDDT 的另一宗訴訟不受影響。",
-   "tickers": [
-    "GOOGL",
-    "RDDT"
-   ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "GOOGL": "中性",
-    "RDDT": "中性"
-   },
-   "horizon": null,
-   "basis": "消息面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135430493462298787": {
-   "en_summary": "S&P cut NVDA's credit rating to AA-.",
-   "zh_summary": "標普將 NVDA 信貸評級下調至 AA-。",
-   "tickers": [
-    "NVDA"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "NVDA": "睇淡"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135430236871557546": {
-   "en_summary": "The author sees ANT possibly heading to $128 without them and would consider re-adding only if a $137-138 clear-out rejects quickly, leaving room for a path much lower.",
-   "zh_summary": "作者認為 ANT 可能在沒有其參與下走向 128 美元，只會在 137 至 138 美元清倉式走勢迅速受阻時考慮重新買入，並預留大幅下跌的可能。",
-   "tickers": [
-    "ANT"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "ANT": "睇淡"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135429493909303407": {
-   "en_summary": "A DIS options spread sells 4,710 March 120 puts and buys 7,500 March 145/160 call spreads.",
-   "zh_summary": "一宗 DIS 期權價差沽出 4,710 張 3 月到期、行使價 120 美元的認沽期權，並買入 7,500 組 3 月到期 145／160 美元認購價差。",
-   "tickers": [
-    "DIS"
-   ],
    "stance": "睇好",
    "stance_by_ticker": {
-    "DIS": "睇好"
+    "SPCX": "睇好"
    },
-   "horizon": "中線",
-   "basis": "資金面",
+   "horizon": "短線",
+   "basis": "技術面",
    "specific": true,
    "macro": false,
    "macro_theme": null,
    "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135429154514550979": {
-   "en_summary": "CMG shows a year-long bullish divergence while revenues continue to grow.",
-   "zh_summary": "CMG 呈現長達一年的看好背離，同時收入持續增長。",
-   "tickers": [
-    "CMG"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "CMG": "睇好"
-   },
-   "horizon": "長線",
-   "basis": "技術面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135429125825605803": {
-   "en_summary": "The author jokes about going full-port into 3x leveraged oil shorts, quoting new 3x long and inverse crude oil ETNs UWTU and DWTS.",
-   "zh_summary": "作者引用新推出的三倍做多及反向原油 ETN UWTU 與 DWTS，笑言要全倉三倍槓桿做空原油。",
-   "tickers": [
-    "UWTU",
-    "DWTS"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "UWTU": "睇淡",
-    "DWTS": "睇好"
-   },
-   "horizon": "短線",
-   "basis": "資金面",
-   "specific": false,
-   "macro": true,
-   "macro_theme": "energy",
-   "macro_impact": "negative",
    "promo": null,
    "ticker_notes": {}
   },
   "2135429011136549040": {
-   "en_summary": "AGLT is up 171% in a month as the author's favorite public US humanoid name, and they defend their long-term physical AI, photonics, space and robotics supply-chain views.",
-   "zh_summary": "AGLT 一個月升 171%，是作者最看好的美國上市人形機械人股份，作者亦為其長期實體 AI、光子學、太空及機械人供應鏈觀點辯護。",
+   "en_summary": "$AGLT is up 171% in a month and is the author's favourite public US humanoid name, as humanoids and physical AI become a popular 2027 trade.",
+   "zh_summary": "$AGLT 一個月升171%，是作者最看好的美國上市人形機械人股，人形機械人與物理AI正成為2027年熱門交易主題。",
    "tickers": [
     "AGLT"
    ],
@@ -710,300 +254,30 @@
    "macro_theme": null,
    "macro_impact": null,
    "promo": null,
-   "ticker_notes": {}
-  },
-  "2135428865484800253": {
-   "en_summary": "If Burry buys CAR it is over for the shorts, after Avis squeezed 9.6% on low volume with about 35% of estimated tradable float sold short.",
-   "zh_summary": "若 Burry 買入 CAR，空頭將告終，此前 Avis 以低成交量軋空升 9.6%，估計可交易流通股約 35% 被做空。",
-   "tickers": [
-    "CAR"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "CAR": "睇好"
-   },
-   "horizon": "短線",
-   "basis": "資金面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135427544757526586": {
-   "en_summary": "Despite a compelling markets-to-zero thread, the author backs VXX bears as smart money and sees odds favoring bulls through year-end.",
-   "zh_summary": "儘管一篇市場歸零的長帖論據有力，作者仍認為 VXX 空頭是聰明錢，並認為年底前多頭佔優。",
-   "tickers": [
-    "VXX"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "VXX": "睇淡"
-   },
-   "horizon": "短線",
-   "basis": "資金面",
-   "specific": false,
-   "macro": true,
-   "macro_theme": "equities",
-   "macro_impact": "positive",
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135426582449676633": {
-   "en_summary": "The market does not like S&P downgrading NVDA's credit.",
-   "zh_summary": "市場不喜歡標普下調 NVDA 信貸評級。",
-   "tickers": [
-    "NVDA"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "NVDA": "睇淡"
-   },
-   "horizon": "短線",
-   "basis": "消息面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135426196527890848": {
-   "en_summary": "META cannot use Section 230 against an ad deception suit.",
-   "zh_summary": "META 不能以第 230 條抗辯廣告欺騙訴訟。",
-   "tickers": [
-    "META"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "META": "睇淡"
-   },
-   "horizon": null,
-   "basis": "消息面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135425821229899886": {
-   "en_summary": "The author asks whether S&P futures will form a V or an SOB pattern.",
-   "zh_summary": "作者詢問標普期貨將形成 V 形還是 SOB 形態。",
-   "tickers": [
-    "ES_F"
-   ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "ES_F": "中性"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": false,
-   "macro": true,
-   "macro_theme": "equities",
-   "macro_impact": "neutral",
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135425340117807154": {
-   "en_summary": "ANT saw continuous call buyers and put sellers again today.",
-   "zh_summary": "ANT 今日再次出現持續認購期權買家及認沽期權賣家。",
-   "tickers": [
-    "ANT"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "ANT": "睇好"
-   },
-   "horizon": "短線",
-   "basis": "資金面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135425318701715750": {
-   "en_summary": "LSCC sits above a $175 call wall and $182.50-$183 volume support while digesting a seven-day 39% surge on post-quantum cryptography and physical AI demand as chip stocks sell off.",
-   "zh_summary": "LSCC 位於 175 美元認購期權牆及 182.50 至 183 美元成交量支撐上方，在晶片股拋售之際消化七日 39% 升幅，升勢由後量子密碼學及實體 AI 需求推動。",
-   "tickers": [
-    "LSCC"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "LSCC": "睇好"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
+   "ticker_notes": {
+    "AGLT": "一個月升171%，人形機械人首選"
+   }
   },
   "2135425131556253839": {
-   "en_summary": "Unusual option volume is increasing in LEN, BBD, UNP, XE and ASPI.",
-   "zh_summary": "LEN、BBD、UNP、XE 與 ASPI 的異常期權成交量正在上升。",
+   "en_summary": "Increasing unusual option volume in $LEN, $BBD, $UNP, $XE and $ASPI.",
+   "zh_summary": "$LEN、$BBD、$UNP、$XE及$ASPI出現異常增加的期權成交量。",
    "tickers": [
-    "LEN",
+    "ASPI",
     "BBD",
+    "LEN",
     "UNP",
-    "XE",
-    "ASPI"
+    "XE"
    ],
    "stance": "中性",
    "stance_by_ticker": {
-    "LEN": "中性",
+    "ASPI": "中性",
     "BBD": "中性",
+    "LEN": "中性",
     "UNP": "中性",
-    "XE": "中性",
-    "ASPI": "中性"
+    "XE": "中性"
    },
    "horizon": "短線",
-   "basis": "資金面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135424453416726780": {
-   "en_summary": "S&P downgraded NVDA from AA to AA- with negative outlook over potential export-control violations, internal-control weaknesses and executive oversight, warning of another cut if violations or misleading China disclosures are established.",
-   "zh_summary": "標普將 NVDA 由 AA 下調至 AA-，展望負面，理由包括潛在出口管制違規、內部控制弱點及高層監督問題，並警告若違規或中國披露誤導成立或再下調。",
-   "tickers": [
-    "NVDA"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "NVDA": "睇淡"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135424376220602819": {
-   "en_summary": "ANT says AI safety tests are getting harder to build because its models have grown better at recognizing when they are being tested.",
-   "zh_summary": "ANT 表示 AI 安全測試愈來愈難設計，因其模型更能察覺自己正接受測試。",
-   "tickers": [
-    "ANT"
-   ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "ANT": "中性"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135423874078769654": {
-   "en_summary": "Hedgeye's CEO has been long the US dollar via UUP since October 13 and short the euro via FXE since November 4, each up 4.6%.",
-   "zh_summary": "Hedgeye 行政總裁自 10 月 13 日起經 UUP 做多美元，自 11 月 4 日起經 FXE 做空歐元，兩者各升 4.6%。",
-   "tickers": [
-    "UUP",
-    "FXE"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "UUP": "睇好",
-    "FXE": "睇好"
-   },
-   "horizon": "中線",
-   "basis": "資金面",
-   "specific": true,
-   "macro": true,
-   "macro_theme": "fx",
-   "macro_impact": "neutral",
-   "promo": "Hedgeye Macro positions",
-   "ticker_notes": {}
-  },
-  "2135423668419535301": {
-   "en_summary": "NVDA's credit rating was downgraded by S&P.",
-   "zh_summary": "NVDA 信貸評級被標普下調。",
-   "tickers": [
-    "NVDA"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "NVDA": "睇淡"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135423243456823404": {
-   "en_summary": "Wells Fargo expects 40,000 Optimus robots in TSLA factories next year, potentially saving $25,000 per robot annually or $1 billion a year without selling them.",
-   "zh_summary": "富國銀行預期明年 TSLA 工廠將有 40,000 部 Optimus 機械人，每部每年或節省 25,000 美元，合共每年 10 億美元，且無需出售機械人。",
-   "tickers": [
-    "TSLA"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "TSLA": "睇好"
-   },
-   "horizon": "中線",
-   "basis": "基本面",
-   "specific": true,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135422434224558406": {
-   "en_summary": "Thin, low-volume trade means SPX, SPY and QQQ can move fast in both directions.",
-   "zh_summary": "成交清淡、量低，意味 SPX、SPY 與 QQQ 可向兩個方向快速波動。",
-   "tickers": [
-    "SPX",
-    "SPY",
-    "QQQ"
-   ],
-   "stance": "中性",
-   "stance_by_ticker": {
-    "SPX": "中性",
-    "SPY": "中性",
-    "QQQ": "中性"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
-   "specific": false,
-   "macro": true,
-   "macro_theme": "equities",
-   "macro_impact": "neutral",
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135422411155837262": {
-   "en_summary": "KMPR setup looks great for a reversal back to $30 or more.",
-   "zh_summary": "KMPR 形態看來有利反轉回升至 30 美元或以上。",
-   "tickers": [
-    "KMPR"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "KMPR": "睇好"
-   },
-   "horizon": "短線",
-   "basis": "技術面",
+   "basis": "情緒",
    "specific": true,
    "macro": false,
    "macro_theme": null,
@@ -1012,46 +286,8 @@
    "ticker_notes": {}
   },
   "2135422285938926052": {
-   "en_summary": "Jensen Huang believes every NVDA senior management team member should be capable of running another company, in a CEO-cultivating organization without an heir apparent.",
-   "zh_summary": "黃仁勳認為 NVDA 每名高層管理團隊成員都應有能力經營另一家公司，組織旨在培養行政總裁而不設指定繼承人。",
-   "tickers": [
-    "NVDA"
-   ],
-   "stance": "睇好",
-   "stance_by_ticker": {
-    "NVDA": "睇好"
-   },
-   "horizon": "長線",
-   "basis": "基本面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135422122269004141": {
-   "en_summary": "S&P cut NVDA to AA- from AA, saying the business is strong but worrying about how it is run, possible export violations and investigations, with another cut possible.",
-   "zh_summary": "標普將 NVDA 由 AA 下調至 AA-，表示業務強勁，但憂慮其管治、可能的出口違規及調查，並可能再下調。",
-   "tickers": [
-    "NVDA"
-   ],
-   "stance": "睇淡",
-   "stance_by_ticker": {
-    "NVDA": "睇淡"
-   },
-   "horizon": null,
-   "basis": "基本面",
-   "specific": false,
-   "macro": false,
-   "macro_theme": null,
-   "macro_impact": null,
-   "promo": null,
-   "ticker_notes": {}
-  },
-  "2135421983428866330": {
-   "en_summary": "Jensen Huang discussed NVDA succession without an heir apparent and said he is working with the board on a world-class succession planning system.",
-   "zh_summary": "黃仁勳討論 NVDA 不設指定繼承人的接班安排，並表示正與董事會建立世界級接班規劃制度。",
+   "en_summary": "Jensen Huang believes every $NVDA senior manager should be capable of running another company, calling NVIDIA a CEO-cultivating organization without an heir apparent.",
+   "zh_summary": "黃仁勳認為每位 $NVDA 高級管理層都應有能力經營另一家公司，稱NVIDIA是培養行政總裁的組織，不設繼任人。",
    "tickers": [
     "NVDA"
    ],
@@ -1059,12 +295,1331 @@
    "stance_by_ticker": {
     "NVDA": "中性"
    },
-   "horizon": "長線",
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135421375426810264": {
+   "en_summary": "S&P lowered NVIDIA $NVDA to AA- on elevated management and governance risk, with a negative outlook.",
+   "zh_summary": "標普因管理及管治風險上升，將NVIDIA $NVDA 評級下調至AA-，展望負面。",
+   "tickers": [
+    "NVDA"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "NVDA": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135419575231824301": {
+   "en_summary": "Bitmine $BMNR and $BMNP featured in Times Square.",
+   "zh_summary": "Bitmine $BMNR 及 $BMNP 登上時代廣場。",
+   "tickers": [
+    "BMNP",
+    "BMNR"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "BMNP": "中性",
+    "BMNR": "中性"
+   },
+   "horizon": null,
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135417396047351860": {
+   "en_summary": "An FDA rule repeals 12 legacy dairy standards, while Sysco $SYY grew Q1 EPS 10.1% and trades at 15.2x FY27E with a 7.1% FCF yield.",
+   "zh_summary": "FDA規則廢除12項舊乳製品標準；Sysco $SYY 第一季每股盈利增長10.1%，以15.2倍2027財年預期市盈率交易，自由現金流收益率7.1%。",
+   "tickers": [
+    "SYY"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "SYY": "睇好"
+   },
+   "horizon": null,
+   "basis": "估值",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135414035873214680": {
+   "en_summary": "Handle with care: $UPS.",
+   "zh_summary": "小心輕放：$UPS。",
+   "tickers": [
+    "UPS"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "UPS": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135409895327543632": {
+   "en_summary": "RFK Jr. reportedly overruled FDA scientists to reopen the market for six unapproved peptides after lobbying, a story tagged to $HIMS.",
+   "zh_summary": "據報小羅拔甘迺迪推翻FDA科學家意見，在游說後重新開放六種未獲批肽類市場，帖文標記 $HIMS。",
+   "tickers": [
+    "HIMS"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "HIMS": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135407515240456670": {
+   "en_summary": "Stocks expected to have increasing option volume: $SPY, $QQQ, $SRPT, $VKTX, $NKE and $F.",
+   "zh_summary": "預期期權成交量增加的股票：$SPY、$QQQ、$SRPT、$VKTX、$NKE及$F。",
+   "tickers": [
+    "F",
+    "NKE",
+    "QQQ",
+    "SPY",
+    "SRPT",
+    "VKTX"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "F": "中性",
+    "NKE": "中性",
+    "QQQ": "中性",
+    "SPY": "中性",
+    "SRPT": "中性",
+    "VKTX": "中性"
+   },
+   "horizon": "短線",
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135403267379077353": {
+   "en_summary": "Unusual far out-of-the-money $GOOG call prints worth about $3 million.",
+   "zh_summary": "$GOOG 出現約300萬美元異常深度價外認購期權成交。",
+   "tickers": [
+    "GOOG"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "GOOG": "睇好"
+   },
+   "horizon": "短線",
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135395729547931757": {
+   "en_summary": "$LAC is back over its EMA20 with money flow.",
+   "zh_summary": "$LAC 重返20日指數移動平均線之上，並有資金流入。",
+   "tickers": [
+    "LAC"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "LAC": "睇好"
+   },
+   "horizon": "短線",
+   "basis": "技術面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135392175781527927": {
+   "en_summary": "A power plant tied to Musk may violate air pollution rules, a congressman says, tagged to $SPCX.",
+   "zh_summary": "一名國會議員表示，與馬斯克有關的發電廠可能違反空氣污染規則，帖文標記 $SPCX。",
+   "tickers": [
+    "SPCX"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "SPCX": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135389143396225131": {
+   "en_summary": "Sector rotation shows healthcare insurance, consumer staples and dividend stocks leading market breadth.",
+   "zh_summary": "板塊輪動顯示醫療保險、必需消費品及股息股領先市場廣度。",
+   "tickers": [
+    "ABBV",
+    "ABT",
+    "ACI",
+    "ADP",
+    "ALHC",
+    "AMT",
+    "BJ",
+    "CI",
+    "CNC",
+    "CVS"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "ABBV": "睇好",
+    "ABT": "睇好",
+    "ACI": "睇好",
+    "ADP": "睇好",
+    "ALHC": "睇好",
+    "AMT": "睇好",
+    "BJ": "睇好",
+    "CI": "睇好",
+    "CNC": "睇好",
+    "CVS": "睇好"
+   },
+   "horizon": "短線",
+   "basis": "技術面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135385703378808840": {
+   "en_summary": "Commercial mortgage exposure is an issue that can hurt regionals but is unlikely to affect a big bank like $JPM, where it is smaller and less risky.",
+   "zh_summary": "作者認為商業按揭敞口可能損害地區銀行，但不太可能影響 $JPM 等大銀行，因其敞口較小且風險較低。",
+   "tickers": [
+    "JPM"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "JPM": "中性"
+   },
+   "horizon": null,
    "basis": "基本面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135381950999535795": {
+   "en_summary": "China warned it will take countermeasures if the US proceeds with AI chip export restrictions, as $MP rose 6.62% to $38.24 and $USAR gained 3.08% to $5.36 on rare earth speculation.",
+   "zh_summary": "中國警告若美國推進AI晶片出口限制將採取反制，稀土投機帶動 $MP 升6.62%至38.24美元，$USAR 升3.08%至5.36美元。",
+   "tickers": [
+    "MP",
+    "USAR"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "MP": "睇好",
+    "USAR": "睇好"
+   },
+   "horizon": "短線",
+   "basis": "催化劑",
+   "specific": true,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "bullish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135377210005409862": {
+   "en_summary": "Tighter US tech export restrictions are one of three likely consequences of the Jensen Huang saga, with China threatening retaliation and the EU concerned.",
+   "zh_summary": "作者認為美國收緊科技出口限制是黃仁勳事件三大可能後果之一，中國威脅報復，歐盟亦表關注。",
+   "tickers": [
+    "AMD",
+    "ARM",
+    "ASML",
+    "INTC",
+    "NVDA",
+    "SMH",
+    "TSM"
+   ],
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "AMD": "睇淡",
+    "ARM": "睇淡",
+    "ASML": "睇淡",
+    "INTC": "睇淡",
+    "NVDA": "睇淡",
+    "SMH": "睇淡",
+    "TSM": "睇淡"
+   },
+   "horizon": null,
+   "basis": "催化劑",
+   "specific": true,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "bearish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135374816156819807": {
+   "en_summary": "Trade plan: $QQQ gapped down with chip and memory weakness, rotation into $META, $MSFT, $AMZN, $GOOGL and $AAPL; $MU may bottom near 730, $SMH puts work under 440 and $AMD needs back above 500 for calls.",
+   "zh_summary": "交易計劃：$QQQ 因晶片及記憶體股弱勢跳空下跌，資金輪動至 $META、$MSFT、$AMZN、$GOOGL及$AAPL；$MU 或在730附近見底，$SMH 跌穿440可做認沽，$AMD 須重返500以上才考慮認購。",
+   "tickers": [
+    "AAPL",
+    "AMD",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "MSFT",
+    "MU",
+    "QQQ",
+    "SMH",
+    "SPX"
+   ],
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "AAPL": "中性",
+    "AMD": "睇淡",
+    "AMZN": "中性",
+    "GOOGL": "中性",
+    "META": "中性",
+    "MSFT": "中性",
+    "MU": "睇淡",
+    "QQQ": "睇淡",
+    "SMH": "睇淡",
+    "SPX": "睇淡"
+   },
+   "horizon": "短線",
+   "basis": "技術面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135373315359580554": {
+   "en_summary": "Positive initiations on December 22 for $CLNN, $ECG, $GFUZ, $GLPI, $LIVN, $MMED, $NXT, $RMTX, $SCL, $SER and $XLO, with a negative initiation for $PODD.",
+   "zh_summary": "12月22日正面首次評級包括 $CLNN、$ECG、$GFUZ、$GLPI、$LIVN、$MMED、$NXT、$RMTX、$SCL、$SER及$XLO，$PODD 則為負面首次評級。",
+   "tickers": [
+    "CLNN",
+    "ECG",
+    "GFUZ",
+    "GLPI",
+    "LIVN",
+    "MMED",
+    "NXT",
+    "PODD",
+    "RMTX",
+    "SCL",
+    "SER",
+    "XLO"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "CLNN": "中性",
+    "ECG": "中性",
+    "GFUZ": "中性",
+    "GLPI": "中性",
+    "LIVN": "中性",
+    "MMED": "中性",
+    "NXT": "中性",
+    "PODD": "睇淡",
+    "RMTX": "中性",
+    "SCL": "中性",
+    "SER": "中性",
+    "XLO": "中性"
+   },
+   "horizon": null,
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135367247451369505": {
+   "en_summary": "$CRCL fell 0.6% premarket as a Hyperliquid rival teams up with Circle in a $300 million deal.",
+   "zh_summary": "Hyperliquid競爭對手與Circle達成3億美元合作，$CRCL 盤前跌0.6%。",
+   "tickers": [
+    "CRCL"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "CRCL": "中性"
+   },
+   "horizon": "短線",
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135364265393766639": {
+   "en_summary": "A link comparing Annaly $NLY and AGNC.",
+   "zh_summary": "分享比較Annaly $NLY 與AGNC的文章連結。",
+   "tickers": [
+    "NLY",
+    "AGNC"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "NLY": "中性",
+    "AGNC": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135361589016707093": {
+   "en_summary": "$AIOT fell 11.8% premarket as PowerFleet CEO Steve Towe exits.",
+   "zh_summary": "PowerFleet行政總裁Steve Towe離任，$AIOT 盤前跌11.8%。",
+   "tickers": [
+    "AIOT"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "AIOT": "中性"
+   },
+   "horizon": "短線",
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135360005092086153": {
+   "en_summary": "$ANT fell 3.4% premarket as Anthropic unveiled safeguards to curb AI autonomy and self-improvement.",
+   "zh_summary": "Anthropic推出遏制AI自主及自我改進的保障措施，$ANT 盤前跌3.4%。",
+   "tickers": [
+    "ANT"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "ANT": "中性"
+   },
+   "horizon": "短線",
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135357555216191799": {
+   "en_summary": "$AMD fell 5.75% premarket despite a quoted investor saying they have been buying AMD for its CPU exposure.",
+   "zh_summary": "儘管引述投資者表示一直因CPU敞口買入AMD，$AMD 盤前仍跌5.75%。",
+   "tickers": [
+    "AMD"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "AMD": "中性"
+   },
+   "horizon": "短線",
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135346603502526822": {
+   "en_summary": "$KBH after the close tests whether housing can live with current mortgage rates; orders and cancellations matter more than delivered homes.",
+   "zh_summary": "$KBH 收市後業績考驗樓市能否承受現時按揭利率；訂單及取消量比交付房屋更重要。",
+   "tickers": [
+    "KBH"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "KBH": "中性"
+   },
+   "horizon": null,
+   "basis": "基本面",
+   "specific": true,
+   "macro": true,
+   "macro_theme": "rates",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135337132642439639": {
+   "en_summary": "$NBIS signed a 6-year deal worth about $780 million with Israel for $NVDA GPU access, only 2% of backlog but opening a new class of long-term AI compute customers.",
+   "zh_summary": "$NBIS 與以色列簽訂六年約7.8億美元協議提供 $NVDA GPU使用權，僅佔積壓訂單2%，但開啟一類新的長期AI算力客戶。",
+   "tickers": [
+    "NBIS",
+    "NVDA"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "NBIS": "睇好",
+    "NVDA": "中性"
+   },
+   "horizon": null,
+   "basis": "基本面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {
+    "NBIS": "以色列六年7.8億美元協議"
+   }
+  },
+  "2135325464260481476": {
+   "en_summary": "Futures were mixed as tech and semis pulled back after the House passed the AI chip export bill, with a rundown of analyst price-target changes and rating moves.",
+   "zh_summary": "眾議院通過AI晶片出口法案後科技及半導體股回落，期貨好淡不一，帖文彙整分析師目標價及評級變動。",
+   "tickers": [
+    "AUOTY",
+    "BTC",
+    "CARS",
+    "CLNN",
+    "COF",
+    "COGT",
+    "COST",
+    "DH",
+    "DUK",
+    "ECG",
+    "ES",
+    "FDS",
+    "GLPI",
+    "HTO",
+    "IIPR",
+    "NKE",
+    "NQ",
+    "NXT",
+    "PODD",
+    "SER",
+    "VIX",
+    "WING",
+    "YM"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "AUOTY": "中性",
+    "BTC": "中性",
+    "CARS": "中性",
+    "CLNN": "中性",
+    "COF": "中性",
+    "COGT": "中性",
+    "COST": "中性",
+    "DH": "中性",
+    "DUK": "中性",
+    "ECG": "中性",
+    "ES": "中性",
+    "FDS": "中性",
+    "GLPI": "中性",
+    "HTO": "中性",
+    "IIPR": "中性",
+    "NKE": "中性",
+    "NQ": "中性",
+    "NXT": "中性",
+    "PODD": "中性",
+    "SER": "中性",
+    "VIX": "中性",
+    "WING": "中性",
+    "YM": "中性"
+   },
+   "horizon": "短線",
+   "basis": null,
+   "specific": true,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135463037863956723": {
+   "en_summary": "SpaceX caught both the booster and Starship back at the tower, achieving full reusability.",
+   "zh_summary": "SpaceX在發射塔同時接住助推器與星艦，實現完全可重用。",
+   "tickers": [
+    "SPCX"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "SPCX": "睇好"
+   },
+   "horizon": null,
+   "basis": "催化劑",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {
+    "SPCX": "助推器與星艦均成功回收"
+   }
+  },
+  "2135460063640740291": {
+   "en_summary": "Senior Anthropic researchers are speaking out that lawmakers' AI rules are misguided and should focus on guardrails and safe progress rates.",
+   "zh_summary": "Anthropic高級研究員公開指出立法者的AI規則方向錯誤，應聚焦護欄及安全進展速度。",
+   "tickers": [],
+   "stance": null,
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135457144422182956": {
+   "en_summary": "Tech people got bored of ripping the Apple DUO and Warren Buffett, so thank god for Tim Chalamet.",
+   "zh_summary": "作者笑言科技圈已厭倦批評Apple DUO與巴菲特，幸好有Tim Chalamet。",
+   "tickers": [],
+   "stance": null,
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
    "specific": false,
    "macro": false,
    "macro_theme": null,
    "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135454330002264277": {
+   "en_summary": "The Apple DUO will be a smash hit for the 60-and-above crowd, with a quoted buyer loving it for reading, YouTube and Netflix.",
+   "zh_summary": "作者認為Apple DUO將在60歲以上人群中大受歡迎，引述買家表示非常喜歡用來閱讀及觀看YouTube與Netflix。",
+   "tickers": [
+    "AAPL"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "AAPL": "睇好"
+   },
+   "horizon": null,
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135452303075512483": {
+   "en_summary": "Elon Musk confirms a Starlink Mini with built-in battery lets users post on X from anywhere on earth.",
+   "zh_summary": "馬斯克確認內置電池的Starlink Mini讓用戶可在地球任何地方發帖至X。",
+   "tickers": [
+    "SPCX"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "SPCX": "睇好"
+   },
+   "horizon": null,
+   "basis": "基本面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135448256574636400": {
+   "en_summary": "The author agrees legislators are uninformed and scared on AI, firing randomly into the dark.",
+   "zh_summary": "作者認同立法者對AI既不了解又恐懼，正盲目亂射。",
+   "tickers": [],
+   "stance": null,
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135446331082826180": {
+   "en_summary": "Elon Musk sends a heart to SpaceX.",
+   "zh_summary": "馬斯克向SpaceX送上愛心。",
+   "tickers": [],
+   "stance": null,
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135442749373423694": {
+   "en_summary": "S&P 500 breadth remains positive with the advance-decline line +75 even though the index is down 0.66%, potentially a fifth straight positive breadth day.",
+   "zh_summary": "標普500指數跌0.66%，但市場廣度仍正面，升跌線為+75，或連續第五日廣度正面。",
+   "tickers": [],
+   "stance": "睇好",
+   "stance_by_ticker": {},
+   "horizon": "短線",
+   "basis": "技術面",
+   "specific": false,
+   "macro": true,
+   "macro_theme": "other",
+   "macro_impact": "bullish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135439023808143607": {
+   "en_summary": "Rising oil prices and Treasury yields help stall the S&P 500 Santa rally.",
+   "zh_summary": "油價及美債收益率上升，令標普500聖誕升勢受阻。",
+   "tickers": [],
+   "stance": "睇淡",
+   "stance_by_ticker": {},
+   "horizon": "短線",
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "energy",
+   "macro_impact": "bearish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135435763500355964": {
+   "en_summary": "A link explaining why NVDA got downgraded to AA- with a negative outlook.",
+   "zh_summary": "分享解釋NVDA為何被降至AA-且展望負面的文章。",
+   "tickers": [
+    "NVDA"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "NVDA": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135432298497794364": {
+   "en_summary": "Meta cannot rely on Section 230 immunity to defend against a deceptive advertising lawsuit, reports say.",
+   "zh_summary": "據報Meta不能依賴230條款豁免權抗辯一宗欺騙性廣告訴訟。",
+   "tickers": [
+    "META"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "META": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135428530376737234": {
+   "en_summary": "Starlink helped an entire village school in Kazakhstan get online, easing speeds that dropped from 8 Mbps to 2 Mbps.",
+   "zh_summary": "Starlink協助哈薩克一所鄉村學校全校上網，改善速度由8 Mbps跌至2 Mbps的問題。",
+   "tickers": [
+    "SPCX"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "SPCX": "睇好"
+   },
+   "horizon": null,
+   "basis": "基本面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135427351580483902": {
+   "en_summary": "QQQ gapped down at least 1% after a four-day stretch with three +1.5% days; all but one prior case dropped at least another 11.8% before bottoming.",
+   "zh_summary": "QQQ在四日內三日升逾1.5%後跳空下跌至少1%；以往除一次外，其餘個案見底前至少再跌11.8%。",
+   "tickers": [
+    "QQQ"
+   ],
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "QQQ": "睇淡"
+   },
+   "horizon": "中線",
+   "basis": "技術面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {
+    "QQQ": "歷史上跳空後多再跌逾11.8%"
+   }
+  },
+  "2135424376631972110": {
+   "en_summary": "Gamma exposure is turning up from washed-out levels behind a breadth thrust; past signals saw the S&P 500 gain a median 8.27% over six months and 19.97% over a year.",
+   "zh_summary": "廣度推力背後，Gamma敞口由洗倉水平回升；以往訊號後標普500六個月中位升8.27%，一年升19.97%。",
+   "tickers": [
+    "SPY"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "SPY": "睇好"
+   },
+   "horizon": "中線",
+   "basis": "技術面",
+   "specific": true,
+   "macro": true,
+   "macro_theme": "other",
+   "macro_impact": "bullish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135422239147229214": {
+   "en_summary": "Spreads on both CCC and high yield have been improving lately, a nice change from past months.",
+   "zh_summary": "CCC及高收益債息差近期改善，較過去數月轉好。",
+   "tickers": [],
+   "stance": "睇好",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "rates",
+   "macro_impact": "bullish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135420853793796419": {
+   "en_summary": "BNY and Coinbase joined Bitmine in a group readying Ethereum custodians for post-quantum validator keys.",
+   "zh_summary": "BNY與Coinbase加入Bitmine牽頭的組織，為以太坊託管商準備後量子驗證者密鑰。",
+   "tickers": [
+    "BK",
+    "COIN",
+    "BMNR"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "BK": "中性",
+    "COIN": "中性",
+    "BMNR": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135418847935000943": {
+   "en_summary": "The author shares an insulting reply as proof of a point about political discourse.",
+   "zh_summary": "作者分享一則侮辱性回覆，作為其政治論述的例證。",
+   "tickers": [],
+   "stance": null,
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135416390647480532": {
+   "en_summary": "Nvidia peer Monolithic Power $MPWR looks to ring in the new year with a breakout.",
+   "zh_summary": "Nvidia同業Monolithic Power $MPWR 有望在新年迎來突破。",
+   "tickers": [
+    "MPWR"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "MPWR": "睇好"
+   },
+   "horizon": null,
+   "basis": "技術面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135411479117533584": {
+   "en_summary": "A historical account of German soldiers demanding American surrender at Bastogne on December 22, 1944.",
+   "zh_summary": "帖文講述1944年12月22日德軍在巴斯托涅要求美軍投降的歷史。",
+   "tickers": [],
+   "stance": null,
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135409325757902986": {
+   "en_summary": "The author answers negative on what GPU software being worth zero means for Adobe.",
+   "zh_summary": "作者對GPU軟件價值歸零對Adobe的影響給出負面看法。",
+   "tickers": [
+    "ADBE"
+   ],
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "ADBE": "睇淡"
+   },
+   "horizon": null,
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135406847557575010": {
+   "en_summary": "GM is building its new in-car OnStar assistant with Google Cloud and Gemini.",
+   "zh_summary": "GM正以Google Cloud及Gemini打造新車載OnStar助手。",
+   "tickers": [
+    "GM",
+    "GOOGL"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "GM": "中性",
+    "GOOGL": "中性"
+   },
+   "horizon": null,
+   "basis": "基本面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135402305147302220": {
+   "en_summary": "UK landlords could be hit with tax bills five years after selling up, the Telegraph reports.",
+   "zh_summary": "據《每日電訊報》報道，英國業主售樓五年後仍可能收到稅單。",
+   "tickers": [],
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135392886707630175": {
+   "en_summary": "Polling shows every tariff option performs worse than simply repealing tariffs, and only an option not mentioning tariffs outperforms repeal.",
+   "zh_summary": "民調顯示所有關稅選項表現均差於直接廢除關稅，只有不提關稅的選項勝過廢除。",
+   "tickers": [],
+   "stance": null,
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135381809592738289": {
+   "en_summary": "Jensen outlines NVIDIA's strategy using Nemotron-4 as a foundation with Mistral, Perplexity and Cognition for specialized super models.",
+   "zh_summary": "黃仁勳闡述NVIDIA以Nemotron-4為基礎，與Mistral、Perplexity及Cognition合作打造專門超級模型的策略。",
+   "tickers": [
+    "NVDA"
+   ],
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "NVDA": "睇好"
+   },
+   "horizon": null,
+   "basis": "基本面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135374320658452946": {
+   "en_summary": "The author highlights the irony that Anthropic was substantially financed by FTX's $500 million investment from stolen customer funds and has donated $40 million to political advocacy.",
+   "zh_summary": "作者指出諷刺之處：Anthropic早期由FTX以盜取客戶資金投資5億美元大力資助，並已捐出4,000萬美元作政治倡議。",
+   "tickers": [
+    "ANT"
+   ],
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "ANT": "睇淡"
+   },
+   "horizon": null,
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135364132941484153": {
+   "en_summary": "ADP data shows US private hiring slowed in early December 2026.",
+   "zh_summary": "ADP數據顯示美國私人企業招聘在2026年12月初放緩。",
+   "tickers": [],
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "other",
+   "macro_impact": "bearish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135360959229145401": {
+   "en_summary": "Taiwan Semiconductor at $353 is an exceptional business with bad valuation, scoring business 4.7/5 and valuation 2/5.",
+   "zh_summary": "台積電在353美元屬卓越企業但估值欠佳，業務評分4.7/5，估值2/5。",
+   "tickers": [
+    "TSM"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "TSM": "中性"
+   },
+   "horizon": null,
+   "basis": "估值",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135357338026455071": {
+   "en_summary": "Ahead of November PCE data, the author forecasts 0.4% rises in income, spending and headline inflation, with core up 0.24%.",
+   "zh_summary": "在11月PCE數據公布前，作者預測收入、支出及整體通脹各升0.4%，核心通脹升0.24%。",
+   "tickers": [],
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "rates",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135353219996070133": {
+   "en_summary": "Congress passed new chip export curbs to China and semiconductor stocks are selling off globally, with Nasdaq 100 futures down about 1.25% and Nvidia down about 5%.",
+   "zh_summary": "國會通過對華晶片出口新限制，全球半導體股拋售，納斯達克100期貨跌約1.25%，Nvidia跌約5%。",
+   "tickers": [
+    "NVDA"
+   ],
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "NVDA": "睇淡"
+   },
+   "horizon": "短線",
+   "basis": "催化劑",
+   "specific": true,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "bearish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135349283129843859": {
+   "en_summary": "The author recently spoke to the entire Coinbase team about quantum and security.",
+   "zh_summary": "作者表示最近向Coinbase全體團隊講解量子及安全議題。",
+   "tickers": [
+    "COIN"
+   ],
+   "stance": "中性",
+   "stance_by_ticker": {
+    "COIN": "中性"
+   },
+   "horizon": null,
+   "basis": null,
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135334076735492136": {
+   "en_summary": "Short interest in BlackRock's IBIT hit 4.2%, the highest since launch, creating paper Bitcoin supply that can push the real price down.",
+   "zh_summary": "貝萊德IBIT沽空比例升至4.2%，為上市以來最高，形成紙面比特幣供應，可能壓低實際價格。",
+   "tickers": [
+    "IBIT"
+   ],
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "IBIT": "睇淡"
+   },
+   "horizon": null,
+   "basis": "情緒",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {
+    "IBIT": "沽空比例4.2%創上市新高"
+   }
+  },
+  "2135299974170644900": {
+   "en_summary": "The author says liquidating Saylor might let people dream again, quoting criticism of securitized Bitcoin destroying the original ethos.",
+   "zh_summary": "作者表示清算Saylor或讓人重拾夢想，並引述批評證券化比特幣摧毀原始精神的文章。",
+   "tickers": [],
+   "stance": "睇淡",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": "情緒",
+   "specific": false,
+   "macro": true,
+   "macro_theme": "other",
+   "macro_impact": "bearish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135177494999248966": {
+   "en_summary": "The author likes spreading the same income strategy across fund families and compares overlap on a dividend ETF site.",
+   "zh_summary": "作者喜歡將同一收益策略分散至不同基金公司，並在股息ETF網站比較重疊情況。",
+   "tickers": [],
+   "stance": null,
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135460004673069200": {
+   "en_summary": "RMB internationalisation cannot ignore capital controls and imbalances, as surplus countries must lend their currency abroad for others to use it.",
+   "zh_summary": "作者認為人民幣國際化不能忽視資本管制及失衡，因順差國必須向外借出貨幣，他國才會使用。",
+   "tickers": [],
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "fx",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135443137942450671": {
+   "en_summary": "Fifteen high-income ETFs the author is watching or potentially buying, all paying 8%+ with zero price decay.",
+   "zh_summary": "作者列出15隻正留意或可能買入的高收益ETF，全部派息逾8%且零價格衰減。",
+   "tickers": [],
+   "stance": "睇好",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135433646861644052": {
+   "en_summary": "The Treasury sells $13 billion of 20-year bonds with a when-issued yield around 5.44%, versus 5.459% in November and average bid cover of 2.62.",
+   "zh_summary": "財政部出售130億美元20年期債券，發行前收益率約5.44%，11月為5.459%，平均投標倍數2.62。",
+   "tickers": [],
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "rates",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135425084429148529": {
+   "en_summary": "The author says policymakers are insulated from consequences, never worked real jobs and are fed by taxpayers.",
+   "zh_summary": "作者指政策制定者與後果隔絕，從未做過真正工作，由納稅人供養。",
+   "tickers": [],
+   "stance": null,
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135420350179742042": {
+   "en_summary": "At least 32 private-market funds restricted redemptions during 2026, making liquidity investors' primary concern in 2027.",
+   "zh_summary": "2026年至少32隻私募市場基金限制贖回，流動性或成投資者2027年首要憂慮。",
+   "tickers": [],
+   "stance": "睇淡",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "other",
+   "macro_impact": "bearish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135413410678649180": {
+   "en_summary": "Treasuries are just a database number the Fed can always buy; worry instead about real goods and services it cannot control.",
+   "zh_summary": "作者認為美債只是聯儲局隨時可買入的數據庫數字，應擔心其無法控制的實物商品及服務。",
+   "tickers": [],
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "rates",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135404252218413461": {
+   "en_summary": "Across 95 FOMC meetings, hawkish surprises lower inflation swap pricing by under 1bp, while oil declines explain recent falls in inflation pricing.",
+   "zh_summary": "作者分析95次聯邦公開市場委員會會議，鷹派意外令通脹掉期定價跌不足1個基點，油價下跌解釋近期通脹定價回落。",
+   "tickers": [],
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "rates",
+   "macro_impact": "neutral",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135389522804580534": {
+   "en_summary": "The Goldman Sachs Current Activity Indicator shows expansion, evidence the Fed might be beginning a full-blown tightening cycle.",
+   "zh_summary": "高盛現時活動指標顯示經濟擴張，證明聯儲局可能正展開全面緊縮周期。",
+   "tickers": [],
+   "stance": "睇淡",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "rates",
+   "macro_impact": "bearish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135365021697806502": {
+   "en_summary": "European property prices inflated by ECB zero rates face a reset as ten-year mortgages renew at 4%-5%, forcing sales buyers cannot afford.",
+   "zh_summary": "歐洲樓價受歐洲央行零利率推高，十年按揭以4%至5%續期時面臨重置，迫使業主出售而買家無力承擔。",
+   "tickers": [],
+   "stance": "睇淡",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "rates",
+   "macro_impact": "bearish",
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135345506264240430": {
+   "en_summary": "Bombardier now expects annual revenue 3% to 4% below previous guidance of more than $10 billion.",
+   "zh_summary": "龐巴迪現預期全年收入較此前逾100億美元指引低3%至4%。",
+   "tickers": [
+    "BBD"
+   ],
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "BBD": "睇淡"
+   },
+   "horizon": null,
+   "basis": "基本面",
+   "specific": true,
+   "macro": false,
+   "macro_theme": null,
+   "macro_impact": null,
+   "promo": null,
+   "ticker_notes": {}
+  },
+  "2135216115508764860": {
+   "en_summary": "Steel tariffs have been a disaster and should be dropped, auto action should be China-specific, and China should be allowed to subsidize solar buildout.",
+   "zh_summary": "作者認為鋼鐵關稅是災難應取消，汽車措施應針對中國，並應讓中國補貼太陽能建設。",
+   "tickers": [],
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "horizon": null,
+   "basis": null,
+   "specific": false,
+   "macro": true,
+   "macro_theme": "policy",
+   "macro_impact": "neutral",
    "promo": null,
    "ticker_notes": {}
   }
