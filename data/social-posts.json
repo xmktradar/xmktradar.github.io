@@ -2115,9 +2115,168 @@
       "TE"
      ]
     }
+   },
+   "intraday_3": {
+    "post_et": "13:30",
+    "post_hkt": "02:30",
+    "generated_at": "2026-12-22T14:57:21-05:00",
+    "date": "2026-12-22",
+    "date_kst": "2026-12-23",
+    "quotes": {
+     "SPY": {
+      "price": 727.18,
+      "prev_close": 731.48,
+      "chg_pct": -0.59,
+      "time": "2026-12-22T14:57:10-05:00"
+     },
+     "QQQ": {
+      "price": 667.06,
+      "prev_close": 677.99,
+      "chg_pct": -1.61,
+      "time": "2026-12-22T14:57:20-05:00"
+     },
+     "DIA": {
+      "price": 496.594,
+      "prev_close": 497.38,
+      "chg_pct": -0.16,
+      "time": "2026-12-22T14:57:15-05:00"
+     },
+     "SPCX": {
+      "price": 149.79,
+      "prev_close": 151.77,
+      "chg_pct": -1.3,
+      "time": "2026-12-22T14:57:20-05:00"
+     },
+     "ANT": {
+      "price": 136.525,
+      "prev_close": 148.5,
+      "chg_pct": -8.06,
+      "time": "2026-12-22T14:57:21-05:00"
+     },
+     "TSLA": {
+      "price": 391.935,
+      "prev_close": 391.54,
+      "chg_pct": 0.1,
+      "time": "2026-12-22T14:57:21-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-22T14:57:21-05:00",
+     "hkt": "2026-12-23 03:57"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "SPCX",
+      "chg_pct": -1.3,
+      "bull": 8,
+      "bear": 2,
+      "accounts": [
+       "JonkooTrades",
+       "midascabal",
+       "elonmusk",
+       "BrianFeroldi",
+       "SaraEisen",
+       "market_sleuth",
+       "DanielTNiles",
+       "MrMikeInvesting"
+      ]
+     },
+     {
+      "ticker": "ANT",
+      "chg_pct": -8.06,
+      "bull": 7,
+      "bear": 21,
+      "accounts": [
+       "CheddarFlow",
+       "StockSavvyShay",
+       "zephyr_z9",
+       "SemiAnalysis_",
+       "TheStalwart",
+       "negligible_cap",
+       "CKCapitalxx",
+       "midascabal"
+      ]
+     },
+     {
+      "ticker": "TSLA",
+      "chg_pct": 0.1,
+      "bull": 7,
+      "bear": 2,
+      "accounts": [
+       "Teslaconomics",
+       "StockSavvyShay",
+       "EliteOptions2",
+       "InvestmentGuru_",
+       "TradingThomas3",
+       "farzyness",
+       "Geiger_Capital",
+       "zeroshorts"
+      ]
+     },
+     {
+      "ticker": "QQQ",
+      "chg_pct": -1.61,
+      "bull": 7,
+      "bear": 2,
+      "accounts": [
+       "traderstewie",
+       "EliteOptions2",
+       "fundstrat",
+       "saxena_puru",
+       "wliang",
+       "Beth_Kindig",
+       "3PeaksTrading",
+       "market_sleuth"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Early afternoon · As of 14:57 ET (03:57 HKT)\n\n$SPY -0.6% · $QQQ -1.6% · $DIA -0.2%\n\n$SPCX -1.3%, 8 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SPCX #ANT",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "午后觀察 · 截至 14:57 ET（03:57 HKT）\n\n$SPY -0.6% · $QQQ -1.6% · $DIA -0.2%\n\n$SPCX -1.3%，網站 8 個帳號看好\n$ANT -8.1%，網站 21 個帳號看空\n$TSLA +0.1%，網站 7 個帳號看好\n$QQQ -1.6%，網站 7 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #SPCX #ANT",
+      "url": null
+     },
+     "en": {
+      "text": "Early afternoon · As of 14:57 ET (03:57 HKT)\n\n$SPY -0.6% · $QQQ -1.6% · $DIA -0.2%\n\n$SPCX -1.3%, 8 accounts bullish on site\n$ANT -8.1%, 21 accounts bearish on site\n$TSLA +0.1%, 7 accounts bullish on site\n$QQQ -1.6%, 7 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #SPCX #ANT",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "ASTS",
+      "ONDS",
+      "RKLB",
+      "AAPL",
+      "TSM",
+      "VST",
+      "SMH",
+      "NDX",
+      "FPS",
+      "VIG"
+     ],
+     "bear": [
+      "NKE",
+      "TE"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-22T14:57:16-05:00",
+  "generated_at": "2026-12-22T14:57:21-05:00",
   "generated_hkt": "2026-12-23 03:57"
  }
 }
