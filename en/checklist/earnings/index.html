@@ -120,8 +120,7 @@ h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",var(--f-body);f
     // Gate (server-side): full checklist items load from crowdtape-newsletter
     // GET /api/checklist?t= after subscribe returns a token (or URL ?t= / sessionStorage).
     // Do NOT unlock from bare localStorage, ?subscribed=1, or public /data/checklist JSON.
-    var M={en:["Thanks! Check your inbox to confirm, then come back any time. Full checklist unlocked below.","Please check the email address and try again.","Please complete the captcha and try again."],
-           zh:["謝謝！請去收件匣確認電郵。完整清單已在下面解鎖。","電郵地址有誤，請再試。","請完成驗證後再試。"]};
+    var M={en:["Thanks! Check your inbox to confirm, then come back any time. Full checklist unlocked below.","Please check the email address and try again.","Please complete the captcha and try again."]};
     var API='https://crowdtape-newsletter.vercel.app/api/checklist?t=';
     var full=document.getElementById('checklist-full'),ol=document.getElementById('checklist-items'),done=false;
     function unlockWithToken(token,scroll){
