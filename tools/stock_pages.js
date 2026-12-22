@@ -859,6 +859,9 @@ if (require.main === module) {
   // tickers are sorted hottest-first, pages not reached keep their previous version,
   // and the rest of the build still publishes. Avatar cleanup is skipped when cut short
   // so old pages never lose their avatar files.
+  const bail = e => { console.log('::warning::股票網頁生成失敗，保留舊頁先發布：' + String((e && e.stack) || e).split('\n').slice(0, 3).join(' | ')); process.exit(0); };
+  process.on('unhandledRejection', bail);
+  process.on('uncaughtException', bail);
   const BUDGET_MS = Math.max(1, Number(process.env.STOCK_PAGES_BUDGET_MIN) || 10) * 60000;
   const DEADLINE = Date.now() + BUDGET_MS;
   setTimeout(() => { console.log('::warning::股票網頁硬上限到，保留舊頁先發布'); process.exit(0); }, BUDGET_MS + 120000).unref();
@@ -935,9 +938,13 @@ if (require.main === module) {
       for (const x of rankHot(packed.rows, packed.cutoffMs, 30, packed.rows.length + 1)) sitemapCounts[x.t] = x.n;
     }
     const names = list.map(x => x[0]);
-    const pages = (await p.evaluate(({ names, lang, deadline }) => names.map(t => {
+    const pages = [];
+    for (let ci = 0; ci < names.length; ci += 20) {
+      if (Date.now() > DEADLINE) break;
+      const chunk = names.slice(ci, ci + 20);
+      pages.push(...(await p.evaluate(({ names, lang, deadline }) => names.map(t => {
       if (Date.now() > deadline) return null;
-      try { openDive(t); } catch (e) { return null; }
+      try { openDive(t);
       const el = document.getElementById('dive').cloneNode(true);
       el.querySelectorAll('.tv-card,.lang-sw,script').forEach(x => x.remove());
       const ch = el.querySelector('#chart');
@@ -962,7 +969,9 @@ if (require.main === module) {
       let modified = last && last.p && last.p.time_utc ? String(last.p.time_utc) : '';
       if (!modified && D.meta) modified = D.meta.cutoff_hkt || D.meta.generated_hkt || '';
       return { t, name, c, html: el.innerHTML, from, to, modified, mentions: c.bull + c.neu + c.none + c.bear };
-    }), { names, lang, deadline: DEADLINE })).filter(Boolean);
+      } catch (e) { return null; }
+    }), { names: chunk, lang, deadline: DEADLINE })).filter(Boolean));
+    }
     if (pages.length < names.length) {
       cutShort = true;
       console.log(`::warning::股票網頁 ${lang} 超過時間預算，今次更新 ${pages.length}/${names.length} 隻，其餘保留舊頁，下次再續`);
