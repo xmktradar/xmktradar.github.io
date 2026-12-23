@@ -2421,9 +2421,198 @@
       "TE"
      ]
     }
+   },
+   "intraday_close": {
+    "post_et": "15:40",
+    "post_hkt": "04:40",
+    "generated_at": "2026-12-22T19:16:00-05:00",
+    "date": "2026-12-22",
+    "date_kst": "2026-12-23",
+    "quotes": {
+     "SPY": {
+      "price": 728.7,
+      "prev_close": 731.48,
+      "chg_pct": -0.38,
+      "time": "2026-12-22T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 669.19,
+      "prev_close": 677.99,
+      "chg_pct": -1.3,
+      "time": "2026-12-22T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 497.12,
+      "prev_close": 497.38,
+      "chg_pct": -0.05,
+      "time": "2026-12-22T16:00:00-05:00"
+     },
+     "AMZN": {
+      "price": 272.83,
+      "prev_close": 269.62,
+      "chg_pct": 1.19,
+      "time": "2026-12-22T16:00:01-05:00"
+     },
+     "MSFT": {
+      "price": 458.91,
+      "prev_close": 458.76,
+      "chg_pct": 0.03,
+      "time": "2026-12-22T16:00:01-05:00"
+     },
+     "SOXX": {
+      "price": 140.61,
+      "prev_close": 147.52,
+      "chg_pct": -4.68,
+      "time": "2026-12-22T16:00:00-05:00"
+     },
+     "GOOGL": {
+      "price": 289.92,
+      "prev_close": 290.16,
+      "chg_pct": -0.08,
+      "time": "2026-12-22T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-22T16:00:01-05:00",
+     "hkt": "2026-12-23 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "AMZN",
+      "chg_pct": 1.19,
+      "bull": 10,
+      "bear": 0,
+      "accounts": [
+       "JonkooTrades",
+       "SunriseTrader",
+       "CheddarFlow",
+       "CKCapitalxx",
+       "PhotonCap",
+       "TrendSpider",
+       "firesidealpha",
+       "tenet_research"
+      ]
+     },
+     {
+      "ticker": "MSFT",
+      "chg_pct": 0.03,
+      "bull": 5,
+      "bear": 0,
+      "accounts": [
+       "CKCapitalxx",
+       "tenet_research",
+       "InvestmentGuru_",
+       "wliang",
+       "KawzInvests",
+       "MarketRebels",
+       "JonErlichman",
+       "StockSavvyShay"
+      ]
+     },
+     {
+      "ticker": "SOXX",
+      "chg_pct": -4.68,
+      "bull": 0,
+      "bear": 3,
+      "accounts": [
+       "alphaticaio",
+       "MikeZaccardi",
+       "sunchartist",
+       "WallStJesus",
+       "bespokeinvest",
+       "CNBCFastMoney"
+      ]
+     },
+     {
+      "ticker": "GOOGL",
+      "chg_pct": -0.08,
+      "bull": 7,
+      "bear": 1,
+      "accounts": [
+       "wallstengine",
+       "StockSavvyShay",
+       "FirstSquawk",
+       "DougKass",
+       "wliang",
+       "danielnewmanUV",
+       "KawzInvests",
+       "zeroshorts"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Into the close · As of 16:00 ET (05:00 HKT)\n\n$SPY -0.4% · $QQQ -1.3% · $DIA -0.1%\n\n$AMZN +1.2%, 10 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #AMZN #MSFT",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "收市前回顧 · 截至 16:00 ET（05:00 HKT）\n\n$SPY -0.4% · $QQQ -1.3% · $DIA -0.1%\n\n$AMZN +1.2%，網站 10 個帳號看好\n$MSFT +0.0%，網站 5 個帳號看好\n$SOXX -4.7%，網站 3 個帳號看空\n$GOOGL -0.1%，網站 7 個帳號看好\n\n網站新入看好：$SPCX, $AMZN, $MSFT, $MP\n網站新入看空：$SMH, $SOXX, $RBLX, $LEN\n退出看好：$ASTS, $TSM, $VST, $SMH\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AMZN #MSFT",
+      "url": null
+     },
+     "en": {
+      "text": "Into the close · As of 16:00 ET (05:00 HKT)\n\n$SPY -0.4% · $QQQ -1.3% · $DIA -0.1%\n\n$AMZN +1.2%, 10 accounts bullish on site\n$MSFT +0.0%, 5 accounts bullish on site\n$SOXX -4.7%, 3 accounts bearish on site\n$GOOGL -0.1%, 7 accounts bullish on site\n\nNewly bullish on site: $SPCX, $AMZN, $MSFT, $MP\nNewly bearish on site: $SMH, $SOXX, $RBLX, $LEN\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #AMZN #MSFT",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "SPCX",
+      "AMZN",
+      "MSFT",
+      "MP",
+      "INTC",
+      "GILD",
+      "MRNA",
+      "USAR",
+      "NET",
+      "XRX",
+      "USO",
+      "UUUU",
+      "ETH",
+      "AAPL",
+      "JPM",
+      "RKLB",
+      "CSCO",
+      "GM",
+      "KMPR",
+      "ONDS",
+      "MRK",
+      "RBRK",
+      "ABBV",
+      "JNJ",
+      "NUAI",
+      "AGLT",
+      "CRML",
+      "DOCN",
+      "IBKR",
+      "UAMY"
+     ],
+     "bear": [
+      "NKE",
+      "SMH",
+      "SOXX",
+      "RBLX",
+      "LEN",
+      "SN",
+      "TE",
+      "APO"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-22T14:57:25-05:00",
-  "generated_hkt": "2026-12-23 03:57"
+  "generated_at": "2026-12-22T19:16:00-05:00",
+  "generated_hkt": "2026-12-23 08:16"
  }
 }
