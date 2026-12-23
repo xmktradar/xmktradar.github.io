@@ -2552,9 +2552,199 @@
       "CDNS"
      ]
     }
+   },
+   "intraday_4": {
+    "post_et": "14:45",
+    "post_hkt": "03:45",
+    "generated_at": "2026-12-23T14:46:34-05:00",
+    "date": "2026-12-23",
+    "date_kst": "2026-12-24",
+    "quotes": {
+     "SPY": {
+      "price": 732.75,
+      "prev_close": 728.7,
+      "chg_pct": 0.56,
+      "time": "2026-12-23T14:46:33-05:00"
+     },
+     "QQQ": {
+      "price": 674.84,
+      "prev_close": 669.19,
+      "chg_pct": 0.84,
+      "time": "2026-12-23T14:46:32-05:00"
+     },
+     "DIA": {
+      "price": 499.57,
+      "prev_close": 497.12,
+      "chg_pct": 0.49,
+      "time": "2026-12-23T14:46:24-05:00"
+     },
+     "AAPL": {
+      "price": 342.72,
+      "prev_close": 341.54,
+      "chg_pct": 0.35,
+      "time": "2026-12-23T14:46:33-05:00"
+     },
+     "ASST": {
+      "price": 11.145,
+      "prev_close": 10.8,
+      "chg_pct": 3.19,
+      "time": "2026-12-23T14:46:30-05:00"
+     },
+     "GILD": {
+      "price": 162.24,
+      "prev_close": 161.51,
+      "chg_pct": 0.45,
+      "time": "2026-12-23T14:46:34-05:00"
+     },
+     "NET": {
+      "price": 394.28,
+      "prev_close": 388.59,
+      "chg_pct": 1.46,
+      "time": "2026-12-23T14:46:23-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-23T14:46:34-05:00",
+     "hkt": "2026-12-24 03:46"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "AAPL",
+      "chg_pct": 0.35,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "BenBajarin",
+       "howardlindzon",
+       "InvestmentGuru_",
+       "benitoz",
+       "MarketRebels",
+       "JonErlichman",
+       "tenet_research",
+       "EliteOptions2"
+      ]
+     },
+     {
+      "ticker": "ASST",
+      "chg_pct": 3.19,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "Micro2Macr0",
+       "Jake__Wujastyk",
+       "wliang",
+       "ColeMacro"
+      ]
+     },
+     {
+      "ticker": "GILD",
+      "chg_pct": 0.45,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "wallstengine",
+       "OpenOutcrier",
+       "OptionsHawk",
+       "tenet_research",
+       "MarketRebels",
+       "tastyliveshow"
+      ]
+     },
+     {
+      "ticker": "NET",
+      "chg_pct": 1.46,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "JonkooTrades",
+       "FromValue",
+       "KawzInvests",
+       "amitisinvesting",
+       "TheTranscript_",
+       "TrendSpider"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Afternoon tape · As of 14:46 ET (03:46 HKT)\n\n$SPY +0.6% · $QQQ +0.8% · $DIA +0.5%\n\n$AAPL +0.3%, 3 accounts bullish on site\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #AAPL #ASST",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "尾盤前 · 截至 14:46 ET（03:46 HKT）\n\n$SPY +0.6% · $QQQ +0.8% · $DIA +0.5%\n\n$AAPL +0.3%，網站 3 個帳號看好\n$ASST +3.2%，網站 3 個帳號看好\n$GILD +0.5%，網站 3 個帳號看好\n$NET +1.5%，網站 3 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #AAPL #ASST",
+      "url": null
+     },
+     "en": {
+      "text": "Afternoon tape · As of 14:46 ET (03:46 HKT)\n\n$SPY +0.6% · $QQQ +0.8% · $DIA +0.5%\n\n$AAPL +0.3%, 3 accounts bullish on site\n$ASST +3.2%, 3 accounts bullish on site\n$GILD +0.5%, 3 accounts bullish on site\n$NET +1.5%, 3 accounts bullish on site\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket #AAPL #ASST",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "SPCX",
+      "AMZN",
+      "MP",
+      "CYPH",
+      "ZCSH",
+      "USAR",
+      "XRX",
+      "ETH",
+      "AAPL",
+      "ASST",
+      "GILD",
+      "NET",
+      "MRNA",
+      "UUUU",
+      "JNJ",
+      "USO",
+      "UAMY",
+      "JPM",
+      "CSCO",
+      "GM",
+      "KMPR",
+      "ONDS",
+      "CRML",
+      "DIS",
+      "MRK",
+      "NUAI",
+      "RBRK",
+      "ABBV",
+      "AGLT",
+      "DOCN"
+     ],
+     "bear": [
+      "NKE",
+      "SMH",
+      "SOXX",
+      "RBLX",
+      "AAOI",
+      "SNPS",
+      "ORCL",
+      "LITE",
+      "KBH",
+      "COHR",
+      "KLAC",
+      "SN",
+      "LEN",
+      "APO",
+      "CDNS"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-23T14:46:29-05:00",
+  "generated_at": "2026-12-23T14:46:34-05:00",
   "generated_hkt": "2026-12-24 03:46"
  }
 }
