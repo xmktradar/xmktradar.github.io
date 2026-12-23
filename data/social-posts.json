@@ -1980,9 +1980,196 @@
       "CDNS"
      ]
     }
+   },
+   "intraday_1": {
+    "post_et": "11:00",
+    "post_hkt": "00:00",
+    "generated_at": "2026-12-23T14:46:17-05:00",
+    "date": "2026-12-23",
+    "date_kst": "2026-12-24",
+    "quotes": {
+     "SPY": {
+      "price": 732.74,
+      "prev_close": 728.7,
+      "chg_pct": 0.55,
+      "time": "2026-12-23T14:46:16-05:00"
+     },
+     "QQQ": {
+      "price": 674.82,
+      "prev_close": 669.19,
+      "chg_pct": 0.84,
+      "time": "2026-12-23T14:46:15-05:00"
+     },
+     "DIA": {
+      "price": 499.52,
+      "prev_close": 497.12,
+      "chg_pct": 0.48,
+      "time": "2026-12-23T14:46:02-05:00"
+     },
+     "ZCSH": {
+      "price": 19.1,
+      "prev_close": 19.34,
+      "chg_pct": -1.24,
+      "time": "2026-12-23T14:45:30-05:00"
+     },
+     "USAR": {
+      "price": 6.875,
+      "prev_close": 5.58,
+      "chg_pct": 23.21,
+      "time": "2026-12-23T14:46:17-05:00"
+     },
+     "XRX": {
+      "price": 1.21,
+      "prev_close": 1.25,
+      "chg_pct": -3.2,
+      "time": "2026-12-23T14:46:17-05:00"
+     },
+     "ETH": {
+      "price": 14.445,
+      "prev_close": 14.53,
+      "chg_pct": -0.58,
+      "time": "2026-12-23T14:46:05-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-23T14:46:17-05:00",
+     "hkt": "2026-12-24 03:46"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "ZCSH",
+      "chg_pct": -1.24,
+      "bull": 4,
+      "bear": 0,
+      "accounts": [
+       "CKCapitalxx",
+       "InvestorsLive",
+       "PhotonBull",
+       "KawzInvests",
+       "themissinglinks",
+       "JonkooTrades"
+      ]
+     },
+     {
+      "ticker": "USAR",
+      "chg_pct": 23.21,
+      "bull": 4,
+      "bear": 0,
+      "accounts": [
+       "tenet_research",
+       "WallStJesus",
+       "ACInvestorBlog",
+       "ivanhoff"
+      ]
+     },
+     {
+      "ticker": "XRX",
+      "chg_pct": -3.2,
+      "bull": 4,
+      "bear": 0,
+      "accounts": [
+       "PhotonBull",
+       "themissinglinks",
+       "InvestmentGuru_",
+       "jam_croissant",
+       "michaelsikand",
+       "OpenOutcrier"
+      ]
+     },
+     {
+      "ticker": "ETH",
+      "chg_pct": -0.58,
+      "bull": 3,
+      "bear": 0,
+      "accounts": [
+       "Micro2Macr0",
+       "fundstrat",
+       "VitalikButerin",
+       "kevinxu",
+       "scottmelker"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Late morning · As of 14:46 ET (03:46 HKT)\n\n$SPY +0.6% · $QQQ +0.8% · $DIA +0.5%\n\n$ZCSH -1.2%, 4 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #ZCSH #USAR",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "早盤觀察 · 截至 14:46 ET（03:46 HKT）\n\n$SPY +0.6% · $QQQ +0.8% · $DIA +0.5%\n\n$ZCSH -1.2%，網站 4 個帳號看好\n$USAR +23.2%，網站 4 個帳號看好\n$XRX -3.2%，網站 4 個帳號看好\n$ETH -0.6%，網站 3 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #ZCSH #USAR",
+      "url": ""
+     },
+     "en": {
+      "text": "Late morning · As of 14:46 ET (03:46 HKT)\n\n$SPY +0.6% · $QQQ +0.8% · $DIA +0.5%\n\n$ZCSH -1.2%, 4 accounts bullish on site\n$USAR +23.2%, 4 accounts bullish on site\n$XRX -3.2%, 4 accounts bullish on site\n$ETH -0.6%, 3 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #ZCSH #USAR",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "SPCX",
+      "AMZN",
+      "MP",
+      "CYPH",
+      "ZCSH",
+      "USAR",
+      "XRX",
+      "ETH",
+      "AAPL",
+      "ASST",
+      "GILD",
+      "NET",
+      "MRNA",
+      "UUUU",
+      "JNJ",
+      "USO",
+      "UAMY",
+      "JPM",
+      "CSCO",
+      "GM",
+      "KMPR",
+      "ONDS",
+      "CRML",
+      "DIS",
+      "MRK",
+      "NUAI",
+      "RBRK",
+      "ABBV",
+      "AGLT",
+      "DOCN"
+     ],
+     "bear": [
+      "NKE",
+      "SMH",
+      "SOXX",
+      "RBLX",
+      "AAOI",
+      "SNPS",
+      "ORCL",
+      "LITE",
+      "KBH",
+      "COHR",
+      "KLAC",
+      "SN",
+      "LEN",
+      "APO",
+      "CDNS"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-23T14:46:07-05:00",
+  "generated_at": "2026-12-23T14:46:17-05:00",
   "generated_hkt": "2026-12-24 03:46"
  }
 }
