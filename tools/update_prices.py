@@ -19,7 +19,25 @@ from zoneinfo import ZoneInfo
 HTML = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
 HK = timezone(timedelta(hours=8))
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
-CRYPTO = {'BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'ADA', 'BNB'}
+CRYPTO = {'BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'ADA', 'BNB', 'AAVE', 'ALGO', 'AVAX', 'BLUR', 'CRV', 'ENA',
+          'HYPE', 'ICP', 'ONDO', 'PNUT', 'POL', 'TAO', 'TON', 'UNI', 'WBTC', 'WLFI', 'XMR', 'ZEC',
+          'BITCOIN', 'USDT', 'USDD', 'MUSD', 'USD1'}
+# Junk tickers (2026-12-24 audit of 210 unconfirmed: none in consensus/quotes/tv_symbols, all already
+# hidden from stock lists): plain words, private companies, macro/FX/commodity names and foreign
+# listings people write as cashtags. Never price-fetch them; posts/history stay untouched and
+# hide_unknown keeps them off the lists. Ambiguous delisted/small names are NOT here: they stay
+# on the monthly recheck below so a real listing can still come back by itself.
+JUNK_WORDS = {'AND', 'ANY', 'MACRO', 'TICKER', 'BULLSHIT', 'OPENAI', 'NASDAQ', 'SILVER', 'OIL', 'USOIL',
+              'WTIC', 'SHCOMP', 'COMPQ', 'INDU', 'DJTA', 'UST10Y', 'UST2Y', 'UST30Y', 'CNY', 'EUR', 'CHF',
+              'MORE', 'WOW', 'VAULT', 'TANKER', 'LACKER', 'SHELL', 'TSMC', 'SMIC', 'ADYEN', 'BMW', 'BNP'}
+FOREIGN_SUFFIX = re.compile(r'\.(JP|SH|AU|GR|LN|LI|TO|X)$')
+FX_PAIR = re.compile(r'(USD|EUR|GBP|JPY|CNY)[A-Z]{3}|[A-Z]{3}(USD|EUR|GBP)')
+
+
+def is_junk(t):
+    return (t in CRYPTO or t in JUNK_WORDS or t.isdigit() or '-' in t
+            or bool(FOREIGN_SUFFIX.search(t)) or bool(FX_PAIR.fullmatch(t))
+            or (t.endswith('USD') and len(t) > 3))
 EXCH_TV = {'NMS': 'NASDAQ', 'NGM': 'NASDAQ', 'NCM': 'NASDAQ', 'NAS': 'NASDAQ', 'NYQ': 'NYSE', 'NYS': 'NYSE',
            'ASE': 'AMEX', 'PCX': 'AMEX', 'BTS': 'AMEX', 'ASX': 'ASX', 'LSE': 'LSE', 'VAN': 'TSXV', 'TOR': 'TSX'}
 MACRO = [('ES=F', '標普500期貨', None), ('NQ=F', '納指100期貨', None), ('YM=F', '道指期貨', None),
@@ -212,7 +230,7 @@ def hide_unknown(d, ov):
     Yahoo has nothing for. They move to the post's hidden_tickers and come back once a price exists.
     Hand-confirmed overrides (for example a small cap Yahoo lacks) stay as they are."""
     known = set(d['prices'])
-    hide = lambda t: t not in known and (t in CRYPTO or ov.get(t, {}).get('unconfirmed') or not ov.get(t, {}).get('confirmed') or ov[t].get('auto'))
+    hide = lambda t: t not in known and (is_junk(t) or ov.get(t, {}).get('unconfirmed') or not ov.get(t, {}).get('confirmed') or ov[t].get('auto'))
     n = 0
     for p in d['posts']:
         sbt = p.get('stance_by_ticker') if isinstance(p.get('stance_by_ticker'), dict) else {}
@@ -410,21 +428,20 @@ def main():
         del ov[t]  # automatic matches follow the posts, like prices do, and are redone when the rules change
         for key in ('prices', 'intraday', 'quotes', 'tv_symbols'):
             d.get(key, {}).pop(t, None)  # its old symbol lives there too
-    # Automatic 未確認 tickers are rechecked weekly, not every run: there are
-    # hundreds of junk/foreign/crypto tickers with no Yahoo price, and retrying
-    # every one (chart + search + candidate charts) each run burned the whole
-    # deadline before any real price refreshed (prices froze at 2026-12-18,
-    # new tickers like $PAYX/$AME never got a price, 2026-12-24).
+    # Junk tickers are never fetched (is_junk). Remaining automatic 未確認 tickers are rechecked
+    # monthly, not every run: hundreds of junk/foreign/crypto tickers with no Yahoo price burned
+    # the whole deadline before any real price refreshed (prices froze at 2026-12-18, new tickers
+    # like $PAYX/$AME never got a price, 2026-12-24). Monthly still lets a new listing return.
     def recently_missed(t):
         o = ov.get(t, {})
         if not (o.get('auto') and o.get('unconfirmed')):
             return False
         try:
             from datetime import date as _date
-            return (_date.fromisoformat(now.date().isoformat()) - _date.fromisoformat(o.get('checked') or '')).days < 7
+            return (_date.fromisoformat(now.date().isoformat()) - _date.fromisoformat(o.get('checked') or '')).days < 30
         except ValueError:
             return False
-    tickers = sorted(t for t in tickers if t not in CRYPTO and not ov.get(t, {}).get('drop') and
+    tickers = sorted(t for t in tickers if not is_junk(t) and not ov.get(t, {}).get('drop') and
                      (not ov.get(t, {}).get('unconfirmed') or ov[t].get('auto')) and not recently_missed(t))
 
     # Existing prices first (stalest, then most mentioned), then new tickers by
