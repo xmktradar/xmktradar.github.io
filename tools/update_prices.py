@@ -3,8 +3,10 @@
 Covers every ticker mentioned in the embedded posts, so a newly mentioned stock
 gets its price line automatically. Uses Yahoo Finance's public chart API.
 """
+import concurrent.futures
 import http.cookiejar
 import json
+import os
 import re
 import sys
 import time
@@ -56,7 +58,7 @@ jar = http.cookiejar.CookieJar()
 opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
 
 
-def get(url, tries=4):
+def get(url, tries=3):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': 'application/json,text/plain,*/*'})
@@ -66,7 +68,7 @@ def get(url, tries=4):
             if e.code == 404:
                 return None
             if e.code == 429 or e.code >= 500:
-                time.sleep(2 ** i * 2)
+                time.sleep(min(2 ** i * 2, 4))
                 continue
             return None
         except Exception:
@@ -387,6 +389,7 @@ def main():
     stamp = now.strftime('%Y-%m-%d %H:%M')
 
     tickers = set()  # every ticker in the kept posts (stock posts stay 28 days, merge_posts.py)
+    mentions = {}
     for p in d['posts']:
         sbt = p.get('stance_by_ticker') if isinstance(p.get('stance_by_ticker'), dict) else {}
         hid = p.get('hidden_tickers') if isinstance(p.get('hidden_tickers'), dict) else {}
@@ -394,6 +397,7 @@ def main():
             t = str(t).lstrip('$').upper().strip()
             if t and re.fullmatch(r'[A-Z0-9.\-=^_]{1,12}', t):
                 tickers.add(t)
+                mentions[t] = mentions.get(t, 0) + 1
     # Drop data for stocks no post mentions any more, so search and the disclaimer only list live stocks
     # (px/<ticker>.json follows d['prices'] in build_langs.py). A stock mentioned again is re-fetched in full.
     dropped = []
@@ -406,27 +410,69 @@ def main():
         del ov[t]  # automatic matches follow the posts, like prices do, and are redone when the rules change
         for key in ('prices', 'intraday', 'quotes', 'tv_symbols'):
             d.get(key, {}).pop(t, None)  # its old symbol lives there too
+    # Automatic 未確認 tickers are rechecked weekly, not every run: there are
+    # hundreds of junk/foreign/crypto tickers with no Yahoo price, and retrying
+    # every one (chart + search + candidate charts) each run burned the whole
+    # deadline before any real price refreshed (prices froze at 2026-12-18,
+    # new tickers like $PAYX/$AME never got a price, 2026-12-24).
+    def recently_missed(t):
+        o = ov.get(t, {})
+        if not (o.get('auto') and o.get('unconfirmed')):
+            return False
+        try:
+            from datetime import date as _date
+            return (_date.fromisoformat(now.date().isoformat()) - _date.fromisoformat(o.get('checked') or '')).days < 7
+        except ValueError:
+            return False
     tickers = sorted(t for t in tickers if t not in CRYPTO and not ov.get(t, {}).get('drop') and
-                     (not ov.get(t, {}).get('unconfirmed') or ov[t].get('auto')))  # automatic 未確認 retried every run
+                     (not ov.get(t, {}).get('unconfirmed') or ov[t].get('auto')) and not recently_missed(t))
 
-    # Refresh stalest prices first, so a deadline cannot starve the same tickers every run.
-    tickers.sort(key=lambda t: (d['prices'].get(t, {}).get('fetched_hkt') or '', t))
+    # Existing prices first (stalest, then most mentioned), then new tickers by
+    # mentions: a deadline must never starve the visible stocks again.
+    tickers.sort(key=lambda t: (0 if t in d['prices'] else 1,
+                                d['prices'].get(t, {}).get('fetched_hkt') or '',
+                                -mentions.get(t, 0), t))
+    top_intraday = set(sorted(tickers, key=lambda t: -mentions.get(t, 0))[:100])
 
     missing, ok = [], 0
-    deadline = time.time() + 8 * 60  # 2026-12-21: 20m here + Stock pages overrun starved Publish; remaining tickers keep last prices
+    budget = int(os.environ.get('PRICE_DEADLINE_SECONDS') or 8 * 60)
+    deadline = time.time() + budget  # 2026-12-21: cap here so Stock pages/Publish are not starved
     attempted = 0
     matched, gave_up = [], []
     sym_of = {}
-    for t in tickers:
-        if time.time() > deadline:
-            print(f'price deadline reached after {attempted}/{len(tickers)} tickers; keeping last prices for the rest')
-            break
-        attempted += 1
+
+    # Fetch daily closes in parallel; the sequential 3-calls-plus-sleep loop
+    # could not cover ~2,500 tickers inside the cap.
+    def fetch_daily(t):
         sym = ov.get(t, {}).get('symbol') or d['prices'].get(t, {}).get('symbol') or t
-        sym_of[t] = sym
-        daily = chart(sym, '1y', '1d')
-        time.sleep(0.3)
-        mine = t not in ov or ov[t].get('auto')  # never second-guess a hand-written override
+        return t, sym, chart(sym, '1y', '1d')
+    daily_of = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for i in range(0, len(tickers), 200):
+            if time.time() > deadline and attempted:
+                break
+            for t, sym, daily in pool.map(fetch_daily, tickers[i:i + 200]):
+                attempted += 1
+                sym_of[t] = sym
+                daily_of[t] = daily
+    if attempted < len(tickers):
+        print(f'price deadline reached after {attempted}/{len(tickers)} tickers; keeping last prices for the rest')
+    def fetch_intra(t):
+        out = {}
+        for key, rng, iv in (('1d', '1d', '5m'), ('5d', '5d', '30m')):
+            r = chart(sym_of[t], rng, iv)
+            if r and r[1]:
+                out[key] = [[ts * 1000, round(v, 4)] for ts, v in r[1]]
+        return t, out
+    intra_of = {}
+    intra_tickers = [t for t in tickers[:attempted] if t in top_intraday and daily_of.get(t) and daily_of[t][1]]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        for t, out in pool.map(fetch_intra, intra_tickers):
+            intra_of[t] = out
+    for t in tickers[:attempted]:
+        sym = sym_of[t]
+        daily = daily_of.get(t)
+        mine = (t not in ov or ov[t].get('auto')) and t not in d['prices']  # lookup only for new tickers
         if (not daily or not daily[1]) and mine:
             r = lookup(t)
             if isinstance(r, tuple):
@@ -457,12 +503,7 @@ def main():
                           'instrument_type': meta.get('instrumentType') or old.get('instrument_type'),
                           'exchange': meta.get('fullExchangeName') or old.get('exchange'), 'currency': meta.get('currency') or old.get('currency'),
                           'as_of': c[-1][0], 'first_date': c[0][0], 'fetched_hkt': stamp, 'symbol': sym, 'c': c}
-        intra = {}
-        for key, rng, iv in (('1d', '1d', '5m'), ('5d', '5d', '30m')):
-            r = chart(sym, rng, iv)
-            time.sleep(0.3)
-            if r and r[1]:
-                intra[key] = [[ts * 1000, round(v, 4)] for ts, v in r[1]]
+        intra = intra_of.get(t) or {}
         if intra:
             intra['fetched_hkt'] = stamp
             d['intraday'][t] = intra
