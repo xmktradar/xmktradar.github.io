@@ -228,8 +228,28 @@ def switch(cur):
     return f'<nav class="lang-sw" aria-label="Language">{links}</nav>'
 
 
+BRAND_LD = ('"name":"The Crowd Tape","alternateName":["Crowd Tape","thecrowdtape.com"],'
+            '"url":"https://thecrowdtape.com/"')
+SAME_AS = ('"sameAs":["https://www.threads.com/@thecrowdtape",'
+           '"https://www.facebook.com/profile.php?id=61597515485092",'
+           '"https://x.com/thecrowdtape"],')
+
+
+def brand_schema(s):
+    """Brand entity signals (2026-12-24: brand query returned stock pages, not
+    the homepage). Enrich the master WebSite/Organization JSON-LD with
+    alternateName + sameAs so Google can tie the name to this site. Idempotent."""
+    if 'alternateName' not in s:
+        s = s.replace('"name":"The Crowd Tape","url":"https://thecrowdtape.com/"', BRAND_LD)
+    if 'sameAs' not in s:
+        s = s.replace('"@type":"Organization","@id":"https://thecrowdtape.com/#org",',
+                      '"@type":"Organization","@id":"https://thecrowdtape.com/#org",' + SAME_AS, 1)
+    return s
+
+
 def add_chrome(s, cur):
     """Head tags and the switch; safe to run again on a page that already has them."""
+    s = brand_schema(s)
     s = re.sub(re.escape(MARK) + '.*?' + re.escape(MARK), '', s, flags=re.S)
     s = re.sub(r'<link rel="canonical"[^>]*>', '', s)
     s = s.replace('</head>', head_tags(cur) + '</head>', 1)
@@ -730,8 +750,8 @@ def sitemap(gen):
         sm = sm.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">')
     alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[k][0]}" href="{SITE}{k}/"/>' for k in LANGS)
-    rows = ''.join(f'\n  <url><loc>{SITE}{k}/</loc><lastmod>{gen}</lastmod><changefreq>hourly</changefreq>{alt}</url>' for k in LANGS)
-    sm = sm.replace('</urlset>', rows[1:] + '\n</urlset>')
+    rows = ''.join(f'\n  <url><loc>{SITE}{k}/</loc><lastmod>{gen}</lastmod><changefreq>hourly</changefreq><priority>1.0</priority>{alt}</url>' for k in LANGS)
+    sm = re.sub(r'(<urlset[^>]*>)', lambda m: m.group(1) + rows, sm, count=1)
     sm = ensure_sitemap_rows(prune_sitemap_dead(sm), gen)
     open('sitemap.xml', 'w', encoding='utf-8').write(dedupe_sitemap(sm))
 

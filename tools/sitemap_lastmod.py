@@ -76,6 +76,17 @@ def build_time(sm):
 def seed(urls):
     state = {}
     for u in urls:
+        # Brand homepages render consensus by JS, so their static <main> hash can
+        # stay unchanged for months (zh/en lastmod stuck at 2026-10-27 while data
+        # updated every 8h; Google then had no reason to recrawl the brand page,
+        # GSC 2026-12-24: homepage absent for the brand query). Their content
+        # really does change each build, so always stamp the build time.
+        if u in (SITE + 'zh/', SITE + 'en/'):
+            f = file_of(u)
+            h = norm_hash(open(f, 'rb').read()) if os.path.exists(f) else None
+            new_state[u] = [h, now or now_hkt()]
+            changed.append(u)
+            continue
         f = file_of(u)
         if not os.path.exists(f):
             continue
@@ -134,6 +145,17 @@ def main():
     changed = []
     new_state = {}
     for u in urls:
+        # Brand homepages render consensus by JS, so their static <main> hash can
+        # stay unchanged for months (zh/en lastmod stuck at 2026-10-27 while data
+        # updated every 8h; Google then had no reason to recrawl the brand page,
+        # GSC 2026-12-24: homepage absent for the brand query). Their content
+        # really does change each build, so always stamp the build time.
+        if u in (SITE + 'zh/', SITE + 'en/'):
+            f = file_of(u)
+            h = norm_hash(open(f, 'rb').read()) if os.path.exists(f) else None
+            new_state[u] = [h, now or now_hkt()]
+            changed.append(u)
+            continue
         f = file_of(u)
         h = norm_hash(open(f, 'rb').read()) if os.path.exists(f) else None
         old = state.get(u)
@@ -154,6 +176,25 @@ def main():
     # Rows a generator wrote without <lastmod> (e.g. privacy/terms) get one inserted;
     # rows that already have one get it replaced with the real value.
     sm = re.sub(r'<loc>([^<]+)</loc>(?:<lastmod>[^<]*</lastmod>)?', put, sm)
+    # Priority + homes first: brand query must land on the homepage, not a stock
+    # page. Google largely ignores <priority>, but order/priority state intent
+    # for every other crawler and keep the homes visible at the top of the file.
+    def _prio(m):
+        row, u = m.group(0), m.group(1)
+        if '<priority>' in row:
+            return row
+        rel = u[len(SITE):] if u.startswith(SITE) else u
+        pr = '1.0' if rel in ('zh/', 'en/') else '0.8' if re.match(r'(zh|en)/(weekly|newsletter|about)/$', rel) else '0.6' if '/stock/' in rel else '0.5'
+        return row.replace('</url>', f'<priority>{pr}</priority></url>')
+    sm = re.sub(r'<url><loc>([^<]+)</loc>.*?</url>', _prio, sm, flags=re.S)
+    homes = []
+    for lang in ('zh', 'en'):
+        m = re.search(r'\s*<url><loc>' + re.escape(SITE + lang + '/') + r'</loc>.*?</url>', sm, flags=re.S)
+        if m:
+            homes.append(m.group(0).strip())
+            sm = sm[:m.start()] + sm[m.end():]
+    if homes:
+        sm = re.sub(r'(<urlset[^>]*>)', r'\1' + ''.join('\n  ' + h for h in homes), sm, count=1)
     open('sitemap.xml', 'w', encoding='utf-8').write(sm)
     json.dump(new_state, open(STATE, 'w'), indent=0, sort_keys=True)
     json.dump(sorted(changed), open(CHANGED, 'w'), indent=0)
