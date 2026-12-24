@@ -1,22 +1,25 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-24 13:29",
- "generated_hkt": "2026-12-24 13:25",
+ "checked_hkt": "2026-12-24 14:14",
+ "generated_hkt": "2026-12-24 14:09",
  "cutoff_hkt": "2026-12-24T07:50:22+08:00",
- "posts_on_site": 25213,
+ "posts_on_site": 25207,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 146,
- "waiting_with_stock": 47,
+ "waiting_for_summary": 183,
+ "waiting_with_stock": 53,
  "expired_unsummarised_this_run": 0,
- "chitchat_skipped_this_run": 219,
- "pruned_this_run": 10,
+ "chitchat_skipped_this_run": 161,
+ "pruned_this_run": 6,
  "fetch_failed": [
-  "dylan522p（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/dylan522p/statuses?count=100&with_replies=1&since=1798069822）"
+  "BillGates（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/BillGates/statuses?count=100&with_replies=1&since=1798069822）",
+  "SRuhle（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/SRuhle/statuses?count=100&with_replies=1&since=1798069822）",
+  "European_DGI（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/European_DGI/statuses?count=100&with_replies=1&since=1798069822）",
+  "vitaliyk（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/vitaliyk/statuses?count=100&with_replies=1&since=1798069822）"
  ],
  "warnings": [
-  "攞帖失敗：dylan522p",
-  "未分析：146 則新帖等待 Grok 分析"
+  "攞帖失敗：BillGates、SRuhle、European_DGI、vitaliyk",
+  "未分析：183 則新帖等待 Grok 分析"
  ],
  "writeups_applied": [
   "zh/daily 2026-12-18",
@@ -53,5 +56,5 @@
   "en 1280px：今日重點卡有 0 張（應該 3 張）",
   "en 390px：今日重點卡有 0 張（應該 3 張）"
  ],
- "layout_checked_hkt": "2026-12-24 13:44"
+ "layout_checked_hkt": "2026-12-24 14:28"
 }
