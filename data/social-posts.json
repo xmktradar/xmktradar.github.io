@@ -2742,9 +2742,191 @@
       "CDNS"
      ]
     }
+   },
+   "intraday_close": {
+    "post_et": "15:40",
+    "post_hkt": "04:40",
+    "generated_at": "2026-12-23T19:03:03-05:00",
+    "date": "2026-12-23",
+    "date_kst": "2026-12-24",
+    "quotes": {
+     "SPY": {
+      "price": 734.44,
+      "prev_close": 728.7,
+      "chg_pct": 0.79,
+      "time": "2026-12-23T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 677.26,
+      "prev_close": 669.19,
+      "chg_pct": 1.21,
+      "time": "2026-12-23T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 500.17,
+      "prev_close": 497.12,
+      "chg_pct": 0.61,
+      "time": "2026-12-23T16:00:00-05:00"
+     },
+     "KBH": {
+      "price": 39.59,
+      "prev_close": 38.7,
+      "chg_pct": 2.3,
+      "time": "2026-12-23T16:00:02-05:00"
+     },
+     "BMNR": {
+      "price": 13.25,
+      "prev_close": 12.73,
+      "chg_pct": 4.08,
+      "time": "2026-12-23T16:00:02-05:00"
+     },
+     "MU": {
+      "price": 771.03,
+      "prev_close": 773.915,
+      "chg_pct": -0.37,
+      "time": "2026-12-23T16:00:01-05:00"
+     },
+     "TSLA": {
+      "price": 394.02,
+      "prev_close": 392.16,
+      "chg_pct": 0.47,
+      "time": "2026-12-23T16:00:00-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-23T16:00:02-05:00",
+     "hkt": "2026-12-24 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "KBH",
+      "chg_pct": 2.3,
+      "bull": 0,
+      "bear": 4,
+      "accounts": [
+       "OpenOutcrier",
+       "InvestmentGuru_",
+       "TheTranscript_",
+       "wallstengine",
+       "tenet_research",
+       "MarketRebels",
+       "tastyliveshow"
+      ]
+     },
+     {
+      "ticker": "BMNR",
+      "chg_pct": 4.08,
+      "bull": 0,
+      "bear": 2,
+      "accounts": [
+       "zeroshorts",
+       "DougKass",
+       "fundstrat"
+      ]
+     },
+     {
+      "ticker": "MU",
+      "chg_pct": -0.37,
+      "bull": 7,
+      "bear": 1,
+      "accounts": [
+       "CheddarFlow",
+       "InvestmentGuru_",
+       "ftr_investors",
+       "Micro2Macr0",
+       "AndreasSteno",
+       "jukan05",
+       "midascabal",
+       "tenet_research"
+      ]
+     },
+     {
+      "ticker": "TSLA",
+      "chg_pct": 0.47,
+      "bull": 6,
+      "bear": 3,
+      "accounts": [
+       "p_ferragu",
+       "Micro2Macr0",
+       "SawyerMerritt",
+       "elonmusk",
+       "StockSavvyShay",
+       "chriskatje",
+       "zeroshorts",
+       "garyblack00"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Into the close · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.8% · $QQQ +1.2% · $DIA +0.6%\n\n$KBH +2.3%, 4 accounts bearish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #KBH #BMNR",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "收市前回顧 · 截至 16:00 ET（05:00 HKT）\n\n$SPY +0.8% · $QQQ +1.2% · $DIA +0.6%\n\n$KBH +2.3%，網站 4 個帳號看空\n$BMNR +4.1%，網站 2 個帳號看空\n$MU -0.4%，網站 7 個帳號看好\n$TSLA +0.5%，網站 6 個帳號看好\n\n網站新入看好：$META, $GOOG, $FTNT, $SKHY\n網站新入看空：$BMNR, $MSOS, $SNXX\n退出看好：$SPCX, $USAR, $XRX, $ETH\n退出看空：$SMH, $RBLX, $AAOI, $SNPS\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #KBH #BMNR",
+      "url": ""
+     },
+     "en": {
+      "text": "Into the close · As of 16:00 ET (05:00 HKT)\n\n$SPY +0.8% · $QQQ +1.2% · $DIA +0.6%\n\n$KBH +2.3%, 4 accounts bearish on site\n$BMNR +4.1%, 2 accounts bearish on site\n$MU -0.4%, 7 accounts bullish on site\n$TSLA +0.5%, 6 accounts bullish on site\n\nNewly bullish on site: $META, $GOOG, $FTNT, $SKHY\nNewly bearish on site: $BMNR, $MSOS, $SNXX\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #KBH #BMNR",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "AMZN",
+      "CYPH",
+      "META",
+      "GOOG",
+      "ZCSH",
+      "FTNT",
+      "MP",
+      "AAPL",
+      "CRML",
+      "ASST",
+      "DIS",
+      "ONDS",
+      "RBRK",
+      "SKHY",
+      "UUUU",
+      "HOOD",
+      "JNJ",
+      "NFLX",
+      "RKLB",
+      "TSM",
+      "IBIT",
+      "NET",
+      "VST",
+      "LAES",
+      "LLY",
+      "CRL",
+      "SCHD",
+      "APP"
+     ],
+     "bear": [
+      "KBH",
+      "NKE",
+      "BMNR",
+      "LITE",
+      "SOXX",
+      "MSOS",
+      "SNXX"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-23T14:46:34-05:00",
-  "generated_hkt": "2026-12-24 03:46"
+  "generated_at": "2026-12-23T19:03:03-05:00",
+  "generated_hkt": "2026-12-24 08:03"
  }
 }
