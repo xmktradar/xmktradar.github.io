@@ -1,22 +1,23 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-25 19:09",
- "generated_hkt": "2026-12-25 17:45",
- "cutoff_hkt": "2026-12-25T07:22:58+08:00",
- "posts_on_site": 25347,
+ "checked_hkt": "2026-12-26 01:56",
+ "generated_hkt": "2026-12-26 01:48",
+ "cutoff_hkt": "2026-12-25T17:22:48+08:00",
+ "posts_on_site": 25164,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 0,
- "waiting_with_stock": 0,
+ "waiting_for_summary": 76,
+ "waiting_with_stock": 19,
  "expired_unsummarised_this_run": 0,
- "chitchat_skipped_this_run": 339,
- "pruned_this_run": 20,
+ "chitchat_skipped_this_run": 249,
+ "pruned_this_run": 277,
  "fetch_failed": [
-  "satyanadella（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/satyanadella/statuses?count=100&with_replies=1&since=1798154578）",
-  "zeroshorts（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/zeroshorts/statuses?count=100&with_replies=1&since=1798154578）"
+  "VitalikButerin（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/VitalikButerin/statuses?count=100&with_replies=1&since=1798190568）",
+  "RichardMoglen（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/RichardMoglen/statuses?count=100&with_replies=1&since=1798190568）"
  ],
  "warnings": [
-  "攞帖失敗：satyanadella、zeroshorts"
+  "攞帖失敗：VitalikButerin、RichardMoglen",
+  "未分析：76 則新帖等待 Grok 分析"
  ],
  "writeups_applied": [
   "zh/daily 2026-12-18",
@@ -53,5 +54,5 @@
   "en 1280px：今日重點卡有 0 張（應該 3 張）",
   "en 390px：今日重點卡有 0 張（應該 3 張）"
  ],
- "layout_checked_hkt": "2026-12-25 18:04"
+ "layout_checked_hkt": "2026-12-26 02:05"
 }
