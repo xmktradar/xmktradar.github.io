@@ -1,23 +1,24 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-26 01:56",
- "generated_hkt": "2026-12-26 01:48",
+ "checked_hkt": "2026-12-26 07:43",
+ "generated_hkt": "2026-12-26 07:35",
  "cutoff_hkt": "2026-12-25T17:22:48+08:00",
- "posts_on_site": 25164,
+ "posts_on_site": 25011,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 76,
- "waiting_with_stock": 19,
+ "waiting_for_summary": 365,
+ "waiting_with_stock": 107,
  "expired_unsummarised_this_run": 0,
- "chitchat_skipped_this_run": 249,
- "pruned_this_run": 277,
+ "chitchat_skipped_this_run": 987,
+ "pruned_this_run": 153,
  "fetch_failed": [
-  "VitalikButerin（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/VitalikButerin/statuses?count=100&with_replies=1&since=1798190568）",
-  "RichardMoglen（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/RichardMoglen/statuses?count=100&with_replies=1&since=1798190568）"
+  "friedberg（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/friedberg/statuses?count=100&with_replies=1&since=1798190568）",
+  "adamfeuerstein（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/adamfeuerstein/statuses?count=100&with_replies=1&since=1798190568）",
+  "themissinglinks（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/themissinglinks/statuses?count=100&with_replies=1&since=1798190568）"
  ],
  "warnings": [
-  "攞帖失敗：VitalikButerin、RichardMoglen",
-  "未分析：76 則新帖等待 Grok 分析"
+  "攞帖失敗：friedberg、adamfeuerstein、themissinglinks",
+  "未分析：365 則新帖等待 Grok 分析"
  ],
  "writeups_applied": [
   "zh/daily 2026-12-18",
@@ -54,5 +55,5 @@
   "en 1280px：今日重點卡有 0 張（應該 3 張）",
   "en 390px：今日重點卡有 0 張（應該 3 張）"
  ],
- "layout_checked_hkt": "2026-12-26 02:05"
+ "layout_checked_hkt": "2026-12-26 07:52"
 }
