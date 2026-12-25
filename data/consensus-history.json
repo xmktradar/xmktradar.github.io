@@ -4137,78 +4137,63 @@
   },
   "2026-12-25": {
    "bull": [
-    "PANW",
-    "SPY",
+    "SPCX",
+    "SPX",
     "AVGO",
-    "NBIS",
-    "CRML",
-    "AMZN",
-    "CRWD",
-    "ONDS",
-    "SKHY",
-    "DIS",
-    "CRWV",
-    "META",
-    "ASML",
-    "AAPL",
-    "GOOGL",
-    "UUUU",
-    "INTC",
-    "NFLX",
-    "UBER",
-    "DELL",
-    "JNJ",
-    "COIN",
-    "SMH",
-    "NDX",
     "APP",
-    "FPS",
-    "FTNT",
-    "LSCC",
-    "NET",
-    "RBRK"
+    "COIN",
+    "PLTR",
+    "DELL",
+    "SMH",
+    "ASST",
+    "ANET",
+    "AREC",
+    "ASTS",
+    "CRML",
+    "MSFT",
+    "UUUU"
    ],
    "bear": [
-    "MSTR",
-    "BMNR",
     "ORCL",
-    "USAR",
-    "KBH"
+    "BMNR"
    ],
    "split": [
-    "SPCX",
+    "SPY",
     "NVDA",
     "ANT",
     "TSLA",
-    "SPX",
     "MU",
-    "VIX",
-    "AMD",
-    "MP",
     "QQQ",
-    "PLTR",
-    "JPM"
+    "GOOGL",
+    "SKHY",
+    "MP",
+    "VIX",
+    "IREN",
+    "USAR",
+    "META",
+    "MSTR",
+    "GPRO"
    ],
    "window": [
-    "2026-12-23T19:30",
-    "2026-12-25T01:47"
+    "2026-12-24T03:30",
+    "2026-12-25T07:22"
    ],
    "top": [
     "NVDA",
+    "SPY",
     "SPCX",
     "ANT",
     "SPX",
-    "TSLA",
     "QQQ",
+    "TSLA",
     "MU",
-    "SPY",
-    "AVGO",
-    "VIX"
+    "META",
+    "AVGO"
    ],
    "src": "live",
-   "updated_hkt": "2026-12-25 07:36"
+   "updated_hkt": "2026-12-25 17:45"
   }
  },
- "updated_hkt": "2026-12-25 07:36",
+ "updated_hkt": "2026-12-25 17:45",
  "note": "consensus tickers per HKT day (bull/bear = 2+ accounts' latest stance in that day's window; split = both sides)"
 }
