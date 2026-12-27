@@ -1,0 +1,850 @@
+{
+ "posts": {
+  "2137090302481510867": {
+   "basis": "宏觀",
+   "en_summary": "The author sees room for both views: $WMT is far less disciplined than in the 1990s, consolidation has reduced competed markets, and a narrower brand/white-label spread has largely exhausted substitution in grocery and clothing, with $NKE showing the result elsewhere; bigger cost pass-through comes from PE-driven B2B/B2C consolidation and tariff-protected consumer durables pricing and underproduction.",
+   "horizon": "長線",
+   "macro": true,
+   "macro_impact": "bearish",
+   "macro_theme": "inflation",
+   "promo": null,
+   "specific": false,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "WMT": "中性",
+    "NKE": "中性"
+   },
+   "ticker_notes": {
+    "WMT": "競爭紀律不及1990年代",
+    "NKE": "反映其餘類別替代渠道收窄的結果"
+   },
+   "tickers": [
+    "WMT",
+    "NKE"
+   ],
+   "zh_summary": "作者認為兩種觀點可以並存：$WMT 已不如1990年代般具紀律，整合令競爭市場減少，品牌與白牌價差收窄使雜貨和服裝的替代渠道大致耗盡，$NKE 等公司反映其餘類別的結果；更大的成本轉嫁來自私募股權推動的企業併購整合，以及受疫情需求和關稅保護的耐用消費品定價與減產。"
+  },
+  "2137088522905616689": {
+   "basis": null,
+   "en_summary": "The author asks whether the other investor could keep a core $QQQ position and run this or a similar strategy with part of the money or in a separate portfolio.",
+   "horizon": null,
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": null,
+   "stance_by_ticker": {
+    "QQQ": "未表態"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "QQQ"
+   ],
+   "zh_summary": "作者提問，對方是否可以保留核心 $QQQ 持倉，再以部分資金或另一個投資組合運行這套或類似策略。"
+  },
+  "2137048760509518049": {
+   "basis": "技術面",
+   "en_summary": "The author asks how the other investor and Claude account for the 2004 change in how $VIX is calculated and whether $TQQQ movement is calculated accurately with its daily reset.",
+   "horizon": null,
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": true,
+   "stance": null,
+   "stance_by_ticker": {
+    "VIX": "未表態",
+    "TQQQ": "未表態"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "VIX",
+    "TQQQ"
+   ],
+   "zh_summary": "作者提問，對方及其 Claude 如何處理 $VIX 於2004年改變計算方式的影響，以及是否準確計算 $TQQQ 每日重置下的走勢。"
+  },
+  "2137048012811870588": {
+   "basis": "消息面",
+   "en_summary": "The author says numerous sources report many Anthropic ($ANT) corporate contracts have been cancelled, sharply cutting 2027 revenues, with Barclays estimating quarterly revenue growth slowed from 47% in Q3 to 14% in Q4; as $NVDA transitions into a frontier lab company, rotation back into Nvidia is expected to return at full strength.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "AI",
+   "promo": null,
+   "specific": true,
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "ANT": "睇淡",
+    "NVDA": "睇好"
+   },
+   "ticker_notes": {
+    "ANT": "企業合約取消，收入增長放慢",
+    "NVDA": "資金料全面輪動回英偉達"
+   },
+   "tickers": [
+    "ANT",
+    "NVDA"
+   ],
+   "zh_summary": "作者稱多個消息來源指不少 Anthropic（$ANT）企業合約已被取消，將大幅削減2027年收入，巴克萊估計其季度收入增長由第三季47%放慢至第四季14%；隨著 $NVDA 轉型為前沿實驗室公司，資金料將全面輪動回英偉達。"
+  },
+  "2137047036969259214": {
+   "basis": "技術面",
+   "en_summary": "The author says a big value proposition of the agent is outperforming through drawdowns, as most people would struggle to hold $TQQQ through a 70% drawdown while the agent gets out earlier and usually performs better than $QQQ through drawdowns.",
+   "horizon": "中線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "TQQQ": "中性",
+    "QQQ": "中性"
+   },
+   "ticker_notes": {
+    "TQQQ": "70%回撤難以持有",
+    "QQQ": "回撤表現通常不及該代理"
+   },
+   "tickers": [
+    "TQQQ",
+    "QQQ"
+   ],
+   "zh_summary": "作者指出該代理的一大價值是跑贏回撤時期表現，因為多數人難以承受持有 $TQQQ 經歷70%回撤，而該代理較早退出，在回撤中通常亦較 $QQQ 表現更好。"
+  },
+  "2137043539783741458": {
+   "basis": "技術面",
+   "en_summary": "The author notes $TQQQ did not exist then and $VIX was calculated differently, so the backtest is not perfectly one-to-one and must be calculated by the LLM; the chart shows it did not outperform in the bull run because low $VIX and frequent new all-time highs prevented higher $TQQQ exposure.",
+   "horizon": "長線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "TQQQ": "中性",
+    "VIX": "中性"
+   },
+   "ticker_notes": {
+    "TQQQ": "牛市配置受低波動限制"
+   },
+   "tickers": [
+    "TQQQ",
+    "VIX"
+   ],
+   "zh_summary": "作者表示當時 $TQQQ 尚不存在且 $VIX 計算方式不同，因此回測並非完全一對一，須由大型語言模型推算；圖表顯示該策略在牛市未有跑贏，因為 $VIX 偏低且頻繁創新高，限制了提高 $TQQQ 配置。"
+  },
+  "2137025912504017175": {
+   "basis": "基本面",
+   "en_summary": "The author likes $QCOM because memory supply relief could boost its core phone business, which is priced for decline, while auto, wearables, robotics and AI feel like free upside and HBC is a genuinely huge edge.",
+   "horizon": "中線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "QCOM": "睇好"
+   },
+   "ticker_notes": {
+    "QCOM": "手機業務定價反映衰退，其他業務屬免費上行"
+   },
+   "tickers": [
+    "QCOM"
+   ],
+   "zh_summary": "作者喜歡 $QCOM，認為記憶體供應緩解可提振其核心手機業務，而該業務現時定價已反映衰退，汽車、穿戴裝置、機械人及人工智能則屬免費上行空間，HBC 亦是真正巨大的優勢。"
+  },
+  "2137021945539600700": {
+   "basis": "基本面",
+   "en_summary": "The author agrees $SPCX could become the ultimate litmus test for the broader AI trade in 2027, arguing the first AI chapter was building capacity and the next is monetizing it, so the market will reward returns on capex rather than spending scale; the quoted post also stresses SpaceX's deal with $ANT and massive spending commitments with $NVDA.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "AI",
+   "promo": null,
+   "specific": false,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "SPCX": "中性",
+    "ANT": "中性",
+    "NVDA": "未表態"
+   },
+   "ticker_notes": {
+    "SPCX": "2027年人工智能變現的試金石"
+   },
+   "tickers": [
+    "SPCX",
+    "ANT",
+    "NVDA"
+   ],
+   "zh_summary": "作者完全同意引文中 $SPCX 可能成為2027年更廣泛人工智能交易終極試金石的看法，指出人工智能首章是建設產能、下一章是變現，市場將日益獎勵資本開支回報而非支出規模；引文亦指 SpaceX 與 $ANT 的交易及其對 $NVDA 的龐大支出承諾至關重要。"
+  },
+  "2137016870029152516": {
+   "basis": "估值",
+   "en_summary": "The author notes Anthropic ($ANT), at $2.100 trillion, is worth more than Oracle, Intel, Netflix, American Express, Disney, McDonald's, Uber, CVS, Starbucks, Robinhood and Spotify combined at about $2 trillion.",
+   "horizon": null,
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "AI",
+   "promo": null,
+   "specific": true,
+   "stance": null,
+   "stance_by_ticker": {
+    "ANT": "未表態",
+    "ORCL": "未表態",
+    "INTC": "未表態",
+    "NFLX": "未表態",
+    "AXP": "未表態",
+    "DIS": "未表態",
+    "MCD": "未表態",
+    "UBER": "未表態",
+    "CVS": "未表態",
+    "SBUX": "未表態",
+    "HOOD": "未表態",
+    "SPOT": "未表態"
+   },
+   "ticker_notes": {
+    "ANT": "市值2.100萬億美元"
+   },
+   "tickers": [
+    "ANT",
+    "ORCL",
+    "INTC",
+    "NFLX",
+    "AXP",
+    "DIS",
+    "MCD",
+    "UBER",
+    "CVS",
+    "SBUX",
+    "HOOD",
+    "SPOT"
+   ],
+   "zh_summary": "作者指出 Anthropic（$ANT）市值達2.100萬億美元，高於 Oracle、Intel、Netflix、American Express、Disney、McDonald's、Uber、CVS、Starbucks、Robinhood 及 Spotify 等11家公司合計約2萬億美元。"
+  },
+  "2137016149351276748": {
+   "basis": "資金面",
+   "en_summary": "Circle's $USDC has fallen below half of Solana's ($SOL) stablecoin market as its supply there dropped 36% in 2026, down to $6.07 billion from $9.48 billion on January 1, out of $12.38 billion in total stablecoins on the chain.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "bearish",
+   "macro_theme": "crypto",
+   "promo": null,
+   "specific": true,
+   "stance": null,
+   "stance_by_ticker": {
+    "USDC": "未表態",
+    "SOL": "未表態"
+   },
+   "ticker_notes": {
+    "USDC": "Solana上供應量下跌36%至60.7億美元"
+   },
+   "tickers": [
+    "USDC",
+    "SOL"
+   ],
+   "zh_summary": "作者報道 Circle 的 $USDC 已跌至 Solana（$SOL）穩定幣市場的一半以下，其在該鏈的供應量於2026年下跌36%，由1月1日的94.8億美元降至60.7億美元，而該鏈穩定幣總額為123.8億美元。"
+  },
+  "2137014312992751642": {
+   "basis": null,
+   "en_summary": "The author warns many finance gurus have multiple model portfolios and selectively publish whichever is performing well, so retail investors should check how many they run; the author says they have just one portfolio averaging 30-35 stocks, rebalanced monthly and benchmarked to $SPX, which has closely tracked $SPX since May and looks set to outperform by a little over 2 percentage points this year.",
+   "horizon": "中線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": "Bluekurtic model portfolio",
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "SPX": "未表態"
+   },
+   "ticker_notes": {
+    "SPX": "其模型組合年內料跑贏略多於2個百分點"
+   },
+   "tickers": [
+    "SPX"
+   ],
+   "zh_summary": "作者提醒許多財經意見領袖擁有多個模型組合，並選擇性公布當時表現較佳者，散戶應先了解其組合數量再決定；作者稱自己只有一個平均持有30至35隻股票、每月再平衡並以 $SPX 為基準的組合，自5月成立以來緊貼 $SPX，年內料跑贏略多於2個百分點。"
+  },
+  "2137008423543898175": {
+   "basis": null,
+   "en_summary": "The author announces emails have gone out to everyone who requested their present and the $VIX agent is now officially live for everyone, apologizing for the delay to ensure everything was 100% perfect; the quoted post calls it the best Christmas gift of the season, with a link in bio.",
+   "horizon": null,
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": "VIX agent",
+   "specific": false,
+   "stance": null,
+   "stance_by_ticker": {
+    "VIX": "未表態"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "VIX"
+   ],
+   "zh_summary": "作者宣布已向所有索取禮物的人發出電郵，$VIX 代理現正式向所有人開放，並為延遲致歉，稱希望確保一切百分之百完善；引文形容其為今個假期最好的聖誕禮物，連結見個人簡介。"
+  },
+  "2136985209040232626": {
+   "basis": null,
+   "en_summary": "The author says they had no idea $AGLT has tripled in the past month.",
+   "horizon": "短線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": true,
+   "stance": null,
+   "stance_by_ticker": {
+    "AGLT": "未表態"
+   },
+   "ticker_notes": {
+    "AGLT": "過去一個月升至三倍"
+   },
+   "tickers": [
+    "AGLT"
+   ],
+   "zh_summary": "作者表示不知道 $AGLT 在過去一個月已升至三倍，對此感到驚訝。"
+  },
+  "2136979163320103315": {
+   "basis": "消息面",
+   "en_summary": "Aptos ($APT) has added a second post-quantum signature option on devnet, NIST's lattice-based ML-DSA-44, joining the hash-based SLH-DSA already live on Aptos mainnet via AIP-137.",
+   "horizon": null,
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "crypto",
+   "promo": null,
+   "specific": true,
+   "stance": null,
+   "stance_by_ticker": {
+    "APT": "未表態"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "APT"
+   ],
+   "zh_summary": "作者報道 Aptos（$APT）在開發網新增第二種後量子簽名選項，即美國國家標準與技術研究院的格基 ML-DSA-44，與已透過 AIP-137 在 Aptos 主網上線的雜湊型 SLH-DSA 並列。"
+  },
+  "2136979122265948491": {
+   "basis": "基本面",
+   "en_summary": "The author highlights the one growth metric drone investors want to see decline, listing $DPRO, $UAVS, $ONDS and $RCAT.",
+   "horizon": null,
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "DPRO": "睇淡",
+    "UAVS": "睇淡",
+    "ONDS": "睇淡",
+    "RCAT": "睇淡"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "DPRO",
+    "UAVS",
+    "ONDS",
+    "RCAT"
+   ],
+   "zh_summary": "作者指出有一項無人機投資者希望看到下降的增長指標，並列出 $DPRO、$UAVS、$ONDS 及 $RCAT。"
+  },
+  "2136960255862911256": {
+   "basis": "估值",
+   "en_summary": "The author uses $BAC to show the price you pay matters: it took 20 years to climb 1,095%, then another 20 years to go nowhere.",
+   "horizon": "長線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "BAC": "中性"
+   },
+   "ticker_notes": {
+    "BAC": "20年升1,095%後20年原地踏步"
+   },
+   "tickers": [
+    "BAC"
+   ],
+   "zh_summary": "作者以 $BAC 說明買入價格的重要性：該股用20年攀升1,095%，其後20年卻原地踏步。"
+  },
+  "2136956695477989743": {
+   "basis": "基本面",
+   "en_summary": "The author says they are long-term positive because of $QCOM's low-power chips.",
+   "horizon": "長線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "QCOM": "睇好"
+   },
+   "ticker_notes": {
+    "QCOM": "低功耗晶片"
+   },
+   "tickers": [
+    "QCOM"
+   ],
+   "zh_summary": "作者表示因 $QCOM 的低功耗晶片而長期看好該股。"
+  },
+  "2136954119512551599": {
+   "basis": "技術面",
+   "en_summary": "For the first time since 2018, the Magnificent 7 will not trade in unison this year, with $AAPL, $META and $AMZN green and $TSLA, $NVDA, $GOOGL and $MSFT red, the widest divergence among the peers in a long time.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "equities",
+   "promo": null,
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "AAPL": "未表態",
+    "META": "未表態",
+    "AMZN": "未表態",
+    "TSLA": "未表態",
+    "NVDA": "未表態",
+    "GOOGL": "未表態",
+    "MSFT": "未表態"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "AAPL",
+    "META",
+    "AMZN",
+    "TSLA",
+    "NVDA",
+    "GOOGL",
+    "MSFT"
+   ],
+   "zh_summary": "作者指出自2018年以來首次，七巨頭今年將不會同步交易：$AAPL、$META 及 $AMZN 上升，$TSLA、$NVDA、$GOOGL 及 $MSFT 下跌，彼此分化為長時間以來最闊。"
+  },
+  "2136953807015911891": {
+   "basis": "宏觀",
+   "en_summary": "The author recommends the best article they have read on $BTC since it collapsed a few weeks ago; the quoted piece argues OG Bitcoin's ethos is strengthening as securitized Bitcoin's price is crushed by cryptographic uncertainty, and that Bitcoin should return to its anti-establishment roots amid moves toward government oversight of AI.",
+   "horizon": "長線",
+   "macro": true,
+   "macro_impact": "bullish",
+   "macro_theme": "crypto",
+   "promo": null,
+   "specific": false,
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "BTC": "睇好"
+   },
+   "ticker_notes": {
+    "BTC": "原始比特幣精神重新增強"
+   },
+   "tickers": [
+    "BTC"
+   ],
+   "zh_summary": "作者推薦一篇自 $BTC 數週前崩跌以來讀過的最佳文章；引文認為華爾街證券化比特幣價格受加密不確定性重創之際，原始比特幣精神正重新增強，並主張在政府加強監管人工智能的背景下，比特幣應回歸反建制根源。"
+  },
+  "2137107568766148677": {
+   "basis": "資金面",
+   "en_summary": "The author explains poorly handled ex-dividend adjustments for tokenized leveraged and inverse ETFs can make perpetual longs lose and shorts gain for no economic reason, with some single-stock leveraged ETF year-end distributions above 10% of price and inverse ETF December distributions commonly 1%-2%+, citing $SOXL, $TQQQ, $SQQQ, $KORU and $SOXS; Bitget is said to settle this via special funding between longs and shorts from December 12, 2026, covering 37 US leveraged/inverse ETF contracts and 2 Hong Kong leveraged products.",
+   "horizon": null,
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "crypto",
+   "promo": "Bitget",
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "SOXL": "未表態",
+    "TQQQ": "未表態",
+    "SQQQ": "未表態",
+    "KORU": "未表態",
+    "SOXS": "未表態"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "SOXL",
+    "TQQQ",
+    "SQQQ",
+    "KORU",
+    "SOXS"
+   ],
+   "zh_summary": "作者解釋代幣化槓桿及反向 ETF 的除息處理若不完善，會令永續合約多頭憑空虧損、空頭憑空獲利，單股槓桿產品年末分配可逾價格10%，反向產品12月分配亦常見1%至2%以上，並列舉 $SOXL、$TQQQ、$SQQQ、$KORU 及 $SOXS；作者稱 Bitget 自2026年12月12日起以特殊資金費用在多空之間結算，覆蓋37個美股槓桿或反向 ETF 合約及2個港股槓桿產品。"
+  },
+  "2137101927213093317": {
+   "basis": "估值",
+   "en_summary": "UBS is cited as saying the market values Amazon's storefront, not its economic ecosystem: at the average of $WMT and $COST multiples, $AMZN retail would imply about $2.4 trillion, or roughly 80% of enterprise value, and generated over $40 billion of free cash flow in 2025 despite about $30 billion of capex; Amazon appeared in 39% of December AI shopping responses, down from 53% in September/October, while advertising has driven about 50%-90% of North America EBIT growth since 2020.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "bullish",
+   "macro_theme": "AI",
+   "promo": null,
+   "specific": true,
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "AMZN": "睇好",
+    "WMT": "未表態",
+    "COST": "未表態"
+   },
+   "ticker_notes": {
+    "AMZN": "零售估值約2.4萬億美元，自由現金流逾400億美元"
+   },
+   "tickers": [
+    "AMZN",
+    "WMT",
+    "COST"
+   ],
+   "zh_summary": "作者引述瑞銀指市場只為 Amazon 店面而非其經濟生態估值，若 $AMZN 零售業務按 $WMT 與 $COST 的平均倍數交易，估值約2.4萬億美元，相當於其企業價值約80%，且零售業務2025年在約300億美元資本開支下仍產生逾400億美元自由現金流；瑞銀亦指人工智能購物回應中 Amazon 出現比例由9月至10月的53%降至12月的39%，廣告自2020年以來佔北美 EBIT 增長約50%至90%。"
+  },
+  "2137100335197913296": {
+   "basis": "基本面",
+   "en_summary": "Needham is cited as arguing AI mainly replaces human work rather than EDA tools, while ASIC and customer-owned tooling will create new EDA customers late in the cycle after three rangebound years left valuations coiled; it names Synopsys ($SNPS) its Top Pick for 2027 and adds it to its Conviction List replacing $BESI, with Cadence ($CDNS) a close second, seeing $SNPS's discount to $CDNS as downside protection and re-rating upside.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "bullish",
+   "macro_theme": "AI",
+   "promo": null,
+   "specific": true,
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "SNPS": "睇好",
+    "CDNS": "睇好",
+    "BESI": "中性",
+    "NVDA": "未表態"
+   },
+   "ticker_notes": {
+    "SNPS": "2027年首選，估值較Cadence有折讓",
+    "CDNS": "緊隨Synopsys之後"
+   },
+   "tickers": [
+    "SNPS",
+    "CDNS",
+    "BESI",
+    "NVDA"
+   ],
+   "zh_summary": "作者引述 Needham 指人工智能主要取代人類而非電子設計自動化工具的工作，ASIC 及客戶自有工具普及將帶來新客戶，且行業處於週期後段，三年橫行令估值如壓縮彈簧；Needham 將 Synopsys（$SNPS）列為2027年首選並加入信念名單取代 $BESI，Cadence（$CDNS）緊隨其後，並認為 $SNPS 相對 $CDNS 的估值折讓提供下行保護及重估上行空間。"
+  },
+  "2137096499842424980": {
+   "basis": "宏觀",
+   "en_summary": "China may ban rare earth exports over the US chip bill and MP Materials ($MP) spikes every time, but in 4 of 7 cases it was down three months later.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "bearish",
+   "macro_theme": "geopolitics",
+   "promo": null,
+   "specific": true,
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "MP": "睇淡"
+   },
+   "ticker_notes": {
+    "MP": "7次急升中有4次三個月後下跌"
+   },
+   "tickers": [
+    "MP"
+   ],
+   "zh_summary": "作者指出中國可能因美國晶片法案禁止稀土出口，MP Materials（$MP）每次都會急升，但7次中有4次在三個月後下跌。"
+  },
+  "2137093983654596614": {
+   "basis": null,
+   "en_summary": "The author replies that they will make sure to answer this in their post tomorrow.",
+   "horizon": null,
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": null,
+   "stance_by_ticker": {},
+   "ticker_notes": {},
+   "tickers": [],
+   "zh_summary": "作者回覆稱會確保在明天的帖文中回答該問題。"
+  },
+  "2137091844999901616": {
+   "basis": null,
+   "en_summary": "The author jokes that asking AI to settle a debate between you and your wife may seem like a genius idea, but promises it is not.",
+   "horizon": null,
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": null,
+   "stance_by_ticker": {},
+   "ticker_notes": {},
+   "tickers": [],
+   "zh_summary": "作者笑言，請人工智能裁決自己與妻子之間的爭論看似聰明，但保證並非好主意。"
+  },
+  "2137089450912170246": {
+   "basis": "宏觀",
+   "en_summary": "The author analyzes Trump saying he will sign the Export Controls Modernization Act of 2026 (S.6088), shifting his China leverage from deciding to implementing export controls, with investors to watch implementation aggressiveness and tighter proposals; less advanced AI chip licenses can still be approved case by case with at least 15 days' notice to Congress, equipment rules can be delayed up to 90 days to late August 2027 past the July 10 US-China truce expiry, and Rep. Bill Foster plans tighter legislation in January.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "policy",
+   "promo": null,
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "ticker_notes": {},
+   "tickers": [],
+   "zh_summary": "作者分析特朗普表示將簽署《2026年出口管制現代化法案》（S.6088），意味其對中國的籌碼由決定權轉向執行權，投資者應關注美國執行力度及更嚴格提案；法案容許逐案批准較不先進人工智能晶片出口許可但須至少提前15天通知國會，設備規則期限可延最多90天至2027年8月下旬，晚於7月10日美中貿易休戰到期日，眾議員 Bill Foster 亦計劃1月提出更嚴格法案。"
+  },
+  "2137089432662773819": {
+   "basis": "宏觀",
+   "en_summary": "The author analyzes Trump saying he will sign the Export Controls Modernization Act of 2026 (S.6088), shifting his China leverage from deciding to implementing export controls, with implementation strength and tighter proposals as the key variables; the Commerce Department can still approve less advanced AI chip licenses case by case with at least 15 days' notice to Congress, equipment rules can be delayed up to 90 days to late August 2027 past the July 10 US-China truce expiry, and Rep. Bill Foster plans tighter legislation in January.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "policy",
+   "promo": null,
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "ticker_notes": {},
+   "tickers": [],
+   "zh_summary": "作者分析特朗普表示將簽署《2026年出口管制現代化法案》（S.6088），意味其對中國的談判籌碼由決定權轉向執行權，後續變數為執行力道及更嚴格提案；商務部仍可逐案核發次一級人工智能晶片出口許可但須至少提前15天通知國會，設備管制新規期限可延最多90天至2027年8月下旬，晚於7月10日美中貿易休戰到期日，眾議員 Bill Foster 亦計劃1月提出更嚴格法案。"
+  },
+  "2137086293201019167": {
+   "basis": "基本面",
+   "en_summary": "The author says they do not want to be right, but what Amazon ($AMZN) is doing with DSPs and the leaks indicate it is planning to cut delivery workers in the midterm.",
+   "horizon": "中線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "AMZN": "中性"
+   },
+   "ticker_notes": {
+    "AMZN": "似乎計劃中期削減配送工人"
+   },
+   "tickers": [
+    "AMZN"
+   ],
+   "zh_summary": "作者表示不希望自己判斷正確，但從 Amazon（$AMZN）對配送服務夥伴的做法及洩露消息看，該公司似乎計劃在中期削減配送工人。"
+  },
+  "2137085254951137430": {
+   "basis": "宏觀",
+   "en_summary": "The author argues healthcare leverage depends on market dominance and actual hospital costs are unknown, with the same joint implant costing 2x to 4x across hospitals, while hospitals and payers drive narratives more than numbers, making it hard to know if tax revenue will cover care, so insight from all stakeholders should be captured before implementing a plan.",
+   "horizon": "長線",
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "policy",
+   "promo": null,
+   "specific": true,
+   "stance": null,
+   "stance_by_ticker": {},
+   "ticker_notes": {},
+   "tickers": [],
+   "zh_summary": "作者認為醫療槓桿取決於市場支配地位，醫院實際成本不明，同一關節植入物在不同醫院成本可相差2至4倍，醫院與付款方均以敘事多於數字主導，令稅收能否覆蓋醫療開支難以判斷，因此實施改革前應先盡量收集各持份者資訊。"
+  },
+  "2137084575650369776": {
+   "basis": "技術面",
+   "en_summary": "The author asks how the other investor adjusted $VIX levels before 2004.",
+   "horizon": null,
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": true,
+   "stance": null,
+   "stance_by_ticker": {
+    "VIX": "未表態"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "VIX"
+   ],
+   "zh_summary": "作者提問對方如何調整2004年以前的 $VIX 水平。"
+  },
+  "2137084310666789243": {
+   "basis": "技術面",
+   "en_summary": "The author says tests going that far back are under way and more information will follow, while this version uses 2010 for analytical integrity without synthetically calculating $VIX or $TQQQ levels.",
+   "horizon": "長線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": true,
+   "stance": null,
+   "stance_by_ticker": {
+    "VIX": "未表態",
+    "TQQQ": "未表態"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "VIX",
+    "TQQQ"
+   ],
+   "zh_summary": "作者表示正進行追溯至該時期的測試並將公布更多資料，此版本採用2010年起數據，以保持分析完整性，無須合成推算 $VIX 或 $TQQQ 水平。"
+  },
+  "2137081095585972640": {
+   "basis": null,
+   "en_summary": "The author replies with a laughing emoji and tags SpaceX.",
+   "horizon": null,
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": null,
+   "stance_by_ticker": {},
+   "ticker_notes": {},
+   "tickers": [],
+   "zh_summary": "作者以笑臉表情回覆並標記 SpaceX。"
+  },
+  "2137066015817351596": {
+   "basis": "技術面",
+   "en_summary": "As of the October 6 record day, $SPX members are sorted into Leaders within 10% of their 10-year highs, the Broken 20%-40% off their tops, and the Busted off more than 40%.",
+   "horizon": "長線",
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "equities",
+   "promo": null,
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "SPX": "中性"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "SPX"
+   ],
+   "zh_summary": "作者表示截至10月6日記錄日，$SPX 成分股被分為距10年高位10%以內的領先者、較高位下跌20%至40%的受損者，以及下跌逾40%的破裂者。"
+  },
+  "2137060922883784946": {
+   "basis": "基本面",
+   "en_summary": "After 4,590 miles, the author calls Tesla ($TSLA) FSD V14 to V15 a very large, transformative step, with driving now more or less perfect, defects very hard to detect and possibly no further interventions, outperforming 99.9% of human drivers 99.9999% of the time with no complaints; the quoted recap covers 10 days all on FSD, 35 new superchargers for a total of 1,353, and $7.93 total fuel cost.",
+   "horizon": "中線",
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": true,
+   "stance": "睇好",
+   "stance_by_ticker": {
+    "TSLA": "睇好"
+   },
+   "ticker_notes": {
+    "TSLA": "FSD V15表現近乎完美"
+   },
+   "tickers": [
+    "TSLA"
+   ],
+   "zh_summary": "作者稱行駛4,590英里後認為 Tesla（$TSLA）全自動駕駛由V14升級至V15是巨大進步，駕駛表現近乎完美、缺陷極難察覺，或不再需要介入，並稱其99.9999%時間勝過99.9%人類駕駛者，測試期間毫無投訴；引文記錄10天全程使用全自動駕駛、新增35個超級充電站至合共1,353個，燃料成本僅7.93美元。"
+  },
+  "2137058949031457169": {
+   "basis": "估值",
+   "en_summary": "The author promotes an AI newsletter piece on the race to $1 trillion, with VCs betting beyond SpaceX ($SPCX), Anthropic ($ANT) and OpenAI on the next trillion-dollar AI startups as the 3x math gets harder.",
+   "horizon": "長線",
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "AI",
+   "promo": "Michael Parekh Substack (AI-RTZ)",
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "SPCX": "中性",
+    "ANT": "中性"
+   },
+   "ticker_notes": {},
+   "tickers": [
+    "SPCX",
+    "ANT"
+   ],
+   "zh_summary": "作者推廣其人工智能通訊文章，探討在 SpaceX（$SPCX）、Anthropic（$ANT）及 OpenAI 之外，創投押注下一批萬億美元級人工智能初創公司的競賽，並指3倍回報的數學變得更困難。"
+  },
+  "2137047873019854938": {
+   "basis": "基本面",
+   "en_summary": "SpaceX ($SPCX) also sells compute spot at huge prices, but the author does not think spot compute prices will remain this high, while praising its data centre building ability.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "bearish",
+   "macro_theme": "AI",
+   "promo": null,
+   "specific": false,
+   "stance": "中性",
+   "stance_by_ticker": {
+    "SPCX": "中性"
+   },
+   "ticker_notes": {
+    "SPCX": "即時運算價格料難維持高位，但建數據中心能力強"
+   },
+   "tickers": [
+    "SPCX"
+   ],
+   "zh_summary": "作者指出 SpaceX（$SPCX）亦以高價出售即時運算，但認為即時運算價格不會維持如此高水平，同時肯定其建設數據中心的能力。"
+  },
+  "2137045524591042965": {
+   "basis": "宏觀",
+   "en_summary": "The author argues goods pricing power is not driving a new inflation regime: in November 2026 goods added just 0.17 percentage points to the 2.35% Dallas Fed Trimmed Mean PCE rate, services added 2.18 points including 1.07 from housing, and goods-only trimmed mean PCE fell 0.08% on the month; underlying inflation is back inside its pre-GFC range, so hiking to force a healthy economy back to secular-stagnation inflation is a policy mistake.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "bullish",
+   "macro_theme": "inflation",
+   "promo": null,
+   "specific": true,
+   "stance": "睇好",
+   "stance_by_ticker": {},
+   "ticker_notes": {},
+   "tickers": [],
+   "zh_summary": "作者以數據反駁商品定價權推動新通脹制度的說法：2026年11月商品僅為2.35%的達拉斯聯儲截尾平均個人消費支出通脹貢獻0.17個百分點，服務貢獻2.18個百分點，其中住屋佔1.07個百分點，商品截尾平均通脹按月下跌0.08%；作者認為潛在通脹已回到金融危機前範圍，加息迫使健康經濟回到長期停滯式通脹是政策錯誤。"
+  },
+  "2137043760143814680": {
+   "basis": "消息面",
+   "en_summary": "Grok 4.8 is beating Neon on several benchmarks, but if the Neon 2 numbers are right, the 3.6T version will probably be needed to match Neon 2.",
+   "horizon": "短線",
+   "macro": true,
+   "macro_impact": "neutral",
+   "macro_theme": "AI",
+   "promo": null,
+   "specific": true,
+   "stance": "中性",
+   "stance_by_ticker": {},
+   "ticker_notes": {},
+   "tickers": [],
+   "zh_summary": "作者表示 Grok 4.8 在多項基準測試勝過 Neon，但若 Neon 2 的數字正確，可能需要3.6T版本才能與 Neon 2 匹敵。"
+  },
+  "2137043325933035796": {
+   "basis": "消息面",
+   "en_summary": "The author revisits a quote from five months ago in which David Sacks accused Anthropic ($ANT) of trying to put a dagger through the American open-source ecosystem to avoid competition, citing Cursor post-training Composer 2 using Kimi K2.5 and arguing public-domain use does not send data back to China.",
+   "horizon": "中線",
+   "macro": true,
+   "macro_impact": "bearish",
+   "macro_theme": "AI",
+   "promo": null,
+   "specific": false,
+   "stance": "睇淡",
+   "stance_by_ticker": {
+    "ANT": "睇淡"
+   },
+   "ticker_notes": {
+    "ANT": "被指試圖摧毀美國開源生態"
+   },
+   "tickers": [
+    "ANT"
+   ],
+   "zh_summary": "作者重提5個月前的引文，當中 David Sacks 指 Anthropic（$ANT）試圖摧毀美國開源生態以消除競爭，並以 Cursor 利用 Kimi K2.5 後訓練 Composer 2 為例，辯稱使用公共領域模型不代表數據回流中國。"
+  },
+  "2137043077864755611": {
+   "basis": null,
+   "en_summary": "The author replies it is hard to know because the other person posts too much on their feed.",
+   "horizon": null,
+   "macro": false,
+   "macro_impact": null,
+   "macro_theme": null,
+   "promo": null,
+   "specific": false,
+   "stance": null,
+   "stance_by_ticker": {},
+   "ticker_notes": {},
+   "tickers": [],
+   "zh_summary": "作者回覆稱難以知道，因為對方在其動態消息中發布了太多帖文。"
+  }
+ }
+}
