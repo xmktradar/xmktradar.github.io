@@ -1640,9 +1640,160 @@
      ],
      "bear": []
     }
+   },
+   "intraday_3": {
+    "post_et": "13:30",
+    "post_hkt": "02:30",
+    "generated_at": "2026-12-28T18:27:46-05:00",
+    "date": "2026-12-28",
+    "date_kst": "2026-12-29",
+    "quotes": {
+     "SPY": {
+      "price": 738.58,
+      "prev_close": 740.23,
+      "chg_pct": -0.22,
+      "time": "2026-12-28T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 678.67,
+      "prev_close": 680.84,
+      "chg_pct": -0.32,
+      "time": "2026-12-28T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 504.08,
+      "prev_close": 504.53,
+      "chg_pct": -0.09,
+      "time": "2026-12-28T16:00:00-05:00"
+     },
+     "MU": {
+      "price": 746.26,
+      "prev_close": 760.04,
+      "chg_pct": -1.81,
+      "time": "2026-12-28T16:00:00-05:00"
+     },
+     "ANT": {
+      "price": 154.16,
+      "prev_close": 157.05,
+      "chg_pct": -1.84,
+      "time": "2026-12-28T16:00:01-05:00"
+     },
+     "AAPL": {
+      "price": 343.76,
+      "prev_close": 345.67,
+      "chg_pct": -0.55,
+      "time": "2026-12-28T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-28T16:00:01-05:00",
+     "hkt": "2026-12-29 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "MU",
+      "chg_pct": -1.81,
+      "bull": 2,
+      "bear": 1,
+      "accounts": [
+       "TheProfInvestor",
+       "StockSavvyShay",
+       "CyclesFan",
+       "InvestmentGuru_",
+       "DeItaone",
+       "TradexWhisperer",
+       "damnang2",
+       "jukan05"
+      ]
+     },
+     {
+      "ticker": "ANT",
+      "chg_pct": -1.84,
+      "bull": 1,
+      "bear": 5,
+      "accounts": [
+       "TedHZhang",
+       "Mr_Derivatives",
+       "SamanthaLaDuc",
+       "wliang",
+       "MrMikeInvesting",
+       "DavidSacks",
+       "wallstengine",
+       "TradexWhisperer"
+      ]
+     },
+     {
+      "ticker": "QQQ",
+      "chg_pct": -0.32,
+      "bull": 1,
+      "bear": 2,
+      "accounts": [
+       "CyclesFan",
+       "JonkooTrades",
+       "MikeZaccardi",
+       "tenet_research",
+       "RichardMoglen",
+       "MrZackMorris",
+       "EliteOptions2",
+       "RedDogT3"
+      ]
+     },
+     {
+      "ticker": "AAPL",
+      "chg_pct": -0.55,
+      "bull": 1,
+      "bear": 1,
+      "accounts": [
+       "aeberman12",
+       "Geiger_Capital",
+       "MikeZaccardi"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Early afternoon · As of 16:00 ET (05:00 HKT)\n\n$SPY -0.2% · $QQQ -0.3% · $DIA -0.1%\n\n$MU -1.8%, 2 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #MU #ANT",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "午后觀察 · 截至 16:00 ET（05:00 HKT）\n\n$SPY -0.2% · $QQQ -0.3% · $DIA -0.1%\n\n$MU -1.8%，網站 2 個帳號看好\n$ANT -1.8%，網站 5 個帳號看空\n$QQQ -0.3%，網站 2 個帳號看空\n$AAPL -0.6%，網站 1 個帳號看好\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #MU #ANT",
+      "url": null
+     },
+     "en": {
+      "text": "Early afternoon · As of 16:00 ET (05:00 HKT)\n\n$SPY -0.2% · $QQQ -0.3% · $DIA -0.1%\n\n$MU -1.8%, 2 accounts bullish on site\n$ANT -1.8%, 5 accounts bearish on site\n$QQQ -0.3%, 2 accounts bearish on site\n$AAPL -0.6%, 1 account bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #MU #ANT",
+      "url": null
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "TSLA",
+      "META",
+      "AMZN",
+      "PLTR",
+      "CIFR",
+      "GOOGL",
+      "SKHY",
+      "ONDS",
+      "ANSS",
+      "IREN"
+     ],
+     "bear": []
+    }
    }
   },
-  "generated_at": "2026-12-28T18:27:42-05:00",
+  "generated_at": "2026-12-28T18:27:46-05:00",
   "generated_hkt": "2026-12-29 07:27"
  }
 }
