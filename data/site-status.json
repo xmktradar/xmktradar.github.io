@@ -1,21 +1,22 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-28 19:31",
- "generated_hkt": "2026-12-28 19:08",
- "cutoff_hkt": "2026-12-28T06:43:09+08:00",
- "posts_on_site": 25201,
+ "checked_hkt": "2026-12-29 04:31",
+ "generated_hkt": "2026-12-29 04:24",
+ "cutoff_hkt": "2026-12-28T19:03:19+08:00",
+ "posts_on_site": 25277,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 0,
- "waiting_with_stock": 0,
+ "waiting_for_summary": 257,
+ "waiting_with_stock": 105,
  "expired_unsummarised_this_run": 0,
- "chitchat_skipped_this_run": 514,
- "pruned_this_run": 35,
+ "chitchat_skipped_this_run": 515,
+ "pruned_this_run": 117,
  "fetch_failed": [
-  "Bob_McNally（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/Bob_McNally/statuses?count=100&with_replies=1&since=1798411389）"
+  "bgurley（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/bgurley/statuses?count=100&with_replies=1&since=1798455799）"
  ],
  "warnings": [
-  "攞帖失敗：Bob_McNally"
+  "攞帖失敗：bgurley",
+  "未分析：257 則新帖等待 Grok 分析"
  ],
  "writeups_applied": [
   "zh/daily 2026-12-18",
@@ -52,5 +53,5 @@
   "en 1280px：今日重點卡有 0 張（應該 3 張）",
   "en 390px：今日重點卡有 0 張（應該 3 張）"
  ],
- "layout_checked_hkt": "2026-12-28 19:26"
+ "layout_checked_hkt": "2026-12-29 04:43"
 }
