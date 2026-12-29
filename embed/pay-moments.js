@@ -15,7 +15,7 @@
   };
   var zh = (document.documentElement.lang || '').toLowerCase().indexOf('zh') === 0;
   var weeklyHref = zh ? '/zh/weekly/' : '/en/weekly/';
-  var weeklyCta = t('訂週報・潛力觀察（每月 USD 5，隨時取消）', 'Weekly brief and names to watch (USD 5/month, cancel any time)');
+  var weeklyCta = t('訂週報・潛力觀察（每月 USD 1.99，隨時取消）', 'Weekly brief and names to watch (USD 1.99/month, cancel any time)');
 
   function t(zhText, enText) { return zh ? zhText : enText; }
   function read(key, fallback) {
@@ -252,7 +252,7 @@
     foot.innerHTML = t('以上是今日免費名單。想看歷史變化、全部已結算成績，以及星期一潛力觀察名單（最多八檔）？',
         'That is today’s free list. Want the history, the full settled track record, and Monday’s names to watch (at most eight)?')
       + ' <a href="' + weeklyHref + '">'
-      + t('每月 USD 5，約每日 USD 0.17，查看訂閱頁', 'USD 5/month, about USD 0.17 a day — see the subscribe page')
+      + t('每月 USD 1.99，約每日 USD 0.07，查看訂閱頁', 'USD 1.99/month, about USD 0.07 a day — see the subscribe page')
       + '</a> · '
       + t('不是投資建議。', 'Not investment advice.');
     if (view.lastChild !== foot) view.appendChild(foot);

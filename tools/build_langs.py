@@ -57,7 +57,8 @@ SWITCH_CSS = ('.lang-sw{display:flex;gap:4px;margin:6px 0 2px}.lang-sw a{font:60
               'border-color:var(--accent);background:var(--accent-soft)}'
               # English labels run longer than Chinese: let event tags wrap on phones
               '#dive>.lang-sw{position:static;justify-content:flex-start;margin:8px 16px 4px;clear:both}'
-              '@media(max-width:600px){.flag{white-space:normal;max-width:100%;flex-wrap:wrap}.tk:has(.flag){white-space:normal!important;max-width:100%}html:not([lang^=zh]) td:not(:first-child) .note{white-space:normal}}')
+              '@media(max-width:600px){.flag{white-space:normal;max-width:100%;flex-wrap:wrap}.tk:has(.flag){white-space:normal!important;max-width:100%}html:not([lang^=zh]) td:not(:first-child) .note{white-space:normal}}'
+              '/* alignment 2026-12-29 */''body p,body li{text-align:left!important;text-justify:auto}''nav,.site-nav,.lang-sw{align-items:center!important}.site-nav a,.lang-sw a{display:inline-flex;align-items:center;min-height:32px;line-height:1.2}''table{table-layout:fixed;max-width:100%}th,td{vertical-align:middle}td:not(:first-child),th:not(:first-child){text-align:center}''input[type=email],button{min-height:44px}img{max-width:100%}')
 
 
 CJ = '\u3000-\u303f\u3400-\u9fff\uff00-\uffef'

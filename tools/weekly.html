@@ -127,6 +127,20 @@ h1{font-weight:700;font-size:clamp(30px,5vw,44px)!important;line-height:1.12!imp
 .book-mail button{min-height:44px}
 .wk-sample-more{margin:8px 0 14px}.wk-sample-more>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .wk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}.wk-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}.wk-card b{display:block;margin-bottom:4px}.wk-card p{margin:0;font-size:14px;line-height:1.55}@media(max-width:420px){.wk-cards{grid-template-columns:1fr}}
+
+/* Alignment system 2026-12-29: one left axis, balanced grids, numeric tables */
+body p,body li,.lead,.trust-line,.wk-anchors{text-align:left!important;text-justify:auto}
+header{align-items:center}.site-nav,.lang{align-items:center}.site-nav a,.lang a{display:inline-flex;align-items:center;min-height:32px;line-height:1.2}
+.wk-ex-label{vertical-align:baseline;margin-left:8px}
+.wk-sum{table-layout:fixed}.wk-sum th:first-child,.wk-sum td:first-child{width:34%}
+.wk-sum th:not(:first-child),.wk-sum td:not(:first-child){text-align:center;vertical-align:middle;overflow-wrap:normal}
+.wk-cards{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.wk-card{padding:14px 16px;text-align:left}
+.lead-cta a.btn,.wk-row a.btn{width:100%;justify-content:center;text-align:center}
+.ct-news input[type=email],.ct-news button[type=submit],.book-mail input,.book-mail button{width:100%;max-width:420px;min-height:44px;border-radius:999px}
+.ct-news button[type=submit]{flex:1 1 160px}
+img,table{max-width:100%}
+@media(max-width:560px){.wk-sum{font-size:13px}.wk-sum th,.wk-sum td{padding:6px 4px}}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
