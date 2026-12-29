@@ -132,7 +132,7 @@ def main():
     todo = [acc['handle'] for acc in accounts]
     # Round 1 all accounts; if coverage guard trips, retry only failed
     # accounts twice with cooldowns (upstream 403s are intermittent).
-    for rnd, (tries, pause, cooldown) in enumerate([(4, 0.6, 0), (2, 1.0, 30), (2, 1.0, 60)]):
+    for rnd, (tries, pause, cooldown) in enumerate([(2, 0.6, 0), (2, 1.0, 30), (3, 1.0, 60)]  # bounded: systemic outage must not eat the 90-min job cap):
         if rnd:
             if not fetch_guard_failed(len(failed), len(accounts)):
                 break
