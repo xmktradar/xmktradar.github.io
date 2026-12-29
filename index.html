@@ -2810,4 +2810,29 @@ apply();
   </div>
 </div>
 <script src="/assets/share.js"></script>
+<style id="ct-align2">
+/* alignment 2026-12-29 v2: final override, one axis */
+header.top .ap-bar{flex-wrap:wrap!important;align-items:center!important;row-gap:6px}
+header.top nav.tabs{order:2!important;flex:1 1 auto!important;min-width:0;flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;scrollbar-width:none}
+header.top .ap-r{order:3!important;margin-left:auto!important;flex:none!important}
+@media(max-width:900px){header.top nav.tabs{order:3!important;flex:1 1 100%!important;flex-wrap:wrap!important;overflow:visible!important;justify-content:flex-start!important;padding:2px 0 10px}
+header.top .ap-r{order:2!important}}
+.ap-hero .wrap>*{max-width:880px!important;margin-left:auto!important;margin-right:auto!important;text-align:left!important}
+.ap-hero .ap-h{text-wrap:balance;overflow-wrap:normal}
+html[lang="en"] .ap-hero .ap-h{font-size:clamp(34px,4.6vw,60px)!important}
+.ap-hero .ap-sub{max-width:880px!important}
+.ap-hero .ap-cta{justify-content:flex-start!important}
+.ap-hero .ap-live{width:100%;box-sizing:border-box}
+.ap-cards{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important;padding:0!important;margin:0!important;list-style:none}
+.ap-card{grid-column:span 2;padding:16px!important;box-sizing:border-box;text-align:left!important;overflow-wrap:anywhere}
+.ap-card:nth-child(4),.ap-card:nth-child(5){grid-column:span 3}
+.ap-card .ap-live-tk,.ap-card .ap-live-side,.ap-card .ap-live-counts{display:block}
+@media(max-width:640px){.ap-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ap-card{grid-column:span 1!important}.ap-card:nth-child(5){grid-column:span 2!important}}
+.donate{display:grid!important;grid-template-columns:minmax(0,1fr) 220px;gap:8px 24px;align-items:center;max-width:880px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+.donate .donate-qrs{max-width:220px!important;width:220px;margin:0!important;justify-self:end}
+.donate .donate-note{grid-column:1/-1}
+@media(max-width:640px){.donate{grid-template-columns:minmax(0,1fr)}.donate .donate-qrs{justify-self:center}}
+.foot,.promo-foot{max-width:880px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;text-align:left!important}
+body p,body li{text-align:left!important;text-justify:auto!important}
+</style>
 </body></html>

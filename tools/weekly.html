@@ -323,5 +323,26 @@ document.addEventListener("click",function(e){
 });
 </script>
 <script>(function(){var f=document.getElementById("referral-form");if(!f)return;var msg=document.getElementById("referral-msg");f.addEventListener("submit",function(e){e.preventDefault();var d=Object.fromEntries(new FormData(f));if(d.website)return;msg.hidden=false;msg.textContent=f.getAttribute("data-loading");fetch("https://crowdtape-newsletter.vercel.app/api/referral",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:String(d.email||"").trim()})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){var code=x.j&&(x.j.code||x.j.referral_code||x.j.referralCode);msg.textContent=(x.ok&&code)?(f.getAttribute("data-code")+code):f.getAttribute("data-fail");}).catch(function(){msg.textContent=f.getAttribute("data-fail");});});})();</script>
+<style id="ct-align2">
+/* alignment 2026-12-29 v2 weekly */
+body p,body li,.lead,.trust-line,.lead-cta{text-align:left!important;text-justify:auto!important}
+.wk-cards{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important}
+.wk-card{grid-column:span 2;padding:16px!important;box-sizing:border-box;text-align:left!important}
+.wk-card:nth-child(4),.wk-card:nth-child(5){grid-column:span 3}
+@media(max-width:560px){.wk-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wk-card{grid-column:span 1!important}.wk-card:nth-child(5){grid-column:span 2!important}}
+.wk-ex-label{vertical-align:middle!important;line-height:1.5!important;position:relative;top:-2px}
+.wk-row{grid-template-columns:84px minmax(0,1fr)!important;column-gap:12px!important}
+.wk-row .wk-meta{grid-column:1/-1!important;padding-left:0!important}
+.wk-sum{table-layout:fixed!important;width:100%!important}
+.wk-sum th:nth-child(1),.wk-sum td:nth-child(1){width:22%!important;text-align:left!important}
+.wk-sum th:not(:first-child),.wk-sum td:not(:first-child){text-align:right!important;font-variant-numeric:tabular-nums;vertical-align:middle!important}
+.wk-sum:has(th:nth-child(3):last-child) th:nth-child(1),.wk-sum:has(th:nth-child(3):last-child) td:nth-child(1){width:52%!important}
+.wk-sum:has(th:nth-child(3):last-child) th:nth-child(2),.wk-sum:has(th:nth-child(3):last-child) td:nth-child(2){width:20%!important;text-align:center!important;overflow-wrap:normal!important;word-break:keep-all!important}
+.wk-sum:has(th:nth-child(3):last-child) th:nth-child(3),.wk-sum:has(th:nth-child(3):last-child) td:nth-child(3){width:28%!important;text-align:center!important;overflow-wrap:normal!important;word-break:keep-all!important}
+.ct-paid input,.book-mail input,.ct-news input[type=email]{width:100%!important;max-width:none!important;box-sizing:border-box!important;min-height:48px;border-radius:999px!important;padding:12px 18px!important}
+.ct-paid button,.book-mail button,.ct-news button[type=submit]{width:100%!important;max-width:none!important;min-height:48px!important;border-radius:999px!important;padding:12px 24px!important;font-weight:700}
+.ct-paid label,.book-mail label{display:block;width:100%}
+header{align-items:center!important}.site-nav,.lang{align-items:center!important}
+</style>
 </body>
 </html>
