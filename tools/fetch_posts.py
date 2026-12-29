@@ -17,6 +17,13 @@ STATUS = 'https://api.fxtwitter.com/2/status/{}'
 BACKFILL = 800  # older site posts per run that get their original text (English page)
 UA = 'TheCrowdTape/1.0 (+https://thecrowdtape.com/)'
 PENDING = 'data/pending-posts.json'
+FETCH_FAILED_MAX = 50
+FETCH_FAILED_RATIO = 0.10
+
+
+def fetch_guard_failed(failed_count, account_count):
+    """True when coverage loss is too large to publish (2026-12-29: 353/499)."""
+    return failed_count > FETCH_FAILED_MAX or (account_count > 0 and failed_count / account_count > FETCH_FAILED_RATIO)
 
 
 def get(url, tries=4):
@@ -87,6 +94,33 @@ def normalize(st, tracked):
     return p
 
 
+def fetch_account(h, cutoff, since, have, got, tries=4):
+    cursor, pages = None, 0
+    while pages < 5:
+        q = {'count': 100, 'with_replies': '1'}
+        q.update({'cursor': cursor} if cursor else {'since': since})
+        r = get(API.format(urllib.parse.quote(h)) + '?' + urllib.parse.urlencode(q), tries=tries)
+        pages += 1
+        rows = r.get('results') or []
+        old = False
+        for e in rows:
+            for st in (e.get('statuses') if e.get('type') == 'thread' else [e]):
+                if not st or not st.get('id'):
+                    continue
+                p = normalize(st, h)
+                if not p['reposted_by'] and p['handle'].lower() != h.lower():
+                    continue
+                if parse_iso(p['time_utc']) <= cutoff:
+                    old = True
+                    continue
+                if p['url'].lower() in have:
+                    continue
+                got.setdefault(p['url'].lower(), p)
+        cursor = (r.get('cursor') or {}).get('bottom')
+        if old or not rows or not cursor:
+            break
+
+
 def main():
     d = load()
     cutoff = parse_iso(d['meta']['cutoff_hkt'])
@@ -95,37 +129,23 @@ def main():
     accounts = [a for a in d['tracked']['accounts'] if a.get('platform', 'x') == 'x']
     pending = read_json(PENDING, {'posts': []})['posts']
     got, failed = {}, []
-    for acc in accounts:
-        h = acc['handle']
-        cursor, pages = None, 0
-        try:
-            while pages < 5:
-                q = {'count': 100, 'with_replies': '1'}
-                q.update({'cursor': cursor} if cursor else {'since': since})
-                r = get(API.format(urllib.parse.quote(h)) + '?' + urllib.parse.urlencode(q))
-                pages += 1
-                rows = r.get('results') or []
-                old = False
-                for e in rows:
-                    for st in (e.get('statuses') if e.get('type') == 'thread' else [e]):
-                        if not st or not st.get('id'):
-                            continue
-                        p = normalize(st, h)
-                        # A thread also holds other people's replies; keep only the account's own posts and reposts.
-                        if not p['reposted_by'] and p['handle'].lower() != h.lower():
-                            continue
-                        if parse_iso(p['time_utc']) <= cutoff:
-                            old = True
-                            continue
-                        if p['url'].lower() in have:
-                            continue
-                        got.setdefault(p['url'].lower(), p)
-                cursor = (r.get('cursor') or {}).get('bottom')
-                if old or not rows or not cursor:
-                    break
-        except Exception as e:  # one account failing must not stop the run
-            failed.append(f'{h}（{e}）')
-        time.sleep(0.6)
+    todo = [acc['handle'] for acc in accounts]
+    # Round 1 all accounts; if coverage guard trips, retry only failed
+    # accounts twice with cooldowns (upstream 403s are intermittent).
+    for rnd, (tries, pause, cooldown) in enumerate([(4, 0.6, 0), (2, 1.0, 30), (2, 1.0, 60)]):
+        if rnd:
+            if not fetch_guard_failed(len(failed), len(accounts)):
+                break
+            notice(f'攞帖守門：失敗 {len(failed)}/{len(accounts)} 超過 {FETCH_FAILED_MAX} 個或 {FETCH_FAILED_RATIO:.0%}，{cooldown} 秒後重攞失敗帳號（第 {rnd + 1} 輪）', 'warning')
+            time.sleep(cooldown)
+            todo = [f.split('（')[0] for f in failed]
+            failed = []
+        for h in todo:
+            try:
+                fetch_account(h, cutoff, since, have, got, tries=tries)
+            except Exception as e:  # one account failing must not stop the round
+                failed.append(f'{h}（{e}）')
+            time.sleep(pause)
     for p in pending:
         if p['url'].lower() not in have:
             got.setdefault(p['url'].lower(), p)
@@ -134,8 +154,11 @@ def main():
     notice(f'攞帖：{len(accounts)} 個 X 帳號，新帖 {len(posts)} 則（包括上次未分析 {len(pending)} 則），失敗 {len(failed)} 個')
     if failed:
         notice('攞帖失敗：' + '、'.join(failed[:20]), 'warning')
-    if len(failed) > len(accounts) * 0.8:
-        raise SystemExit('大部分帳號都攞唔到帖，停止更新')
+    if fetch_guard_failed(len(failed), len(accounts)):
+        # Fail the step: workflow must not publish a shrunken-consensus site;
+        # previous live site stays up. Alert via ::error:: in notice + exit.
+        notice(f'攞帖守門觸發：失敗 {len(failed)}/{len(accounts)}（>{FETCH_FAILED_MAX} 或 >{FETCH_FAILED_RATIO:.0%}），停止發布，保留舊站', 'error')
+        raise SystemExit(f'fetch guard: {len(failed)}/{len(accounts)} accounts failed; refusing to publish')
     backfill_text(d)
 
 
