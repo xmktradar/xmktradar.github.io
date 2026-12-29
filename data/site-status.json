@@ -1,25 +1,22 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-29 12:56",
- "generated_hkt": "2026-12-29 12:51",
+ "checked_hkt": "2026-12-29 13:32",
+ "generated_hkt": "2026-12-29 13:27",
  "cutoff_hkt": "2026-12-29T07:13:03+08:00",
- "posts_on_site": 25639,
+ "posts_on_site": 25631,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 58,
- "waiting_with_stock": 16,
+ "waiting_for_summary": 107,
+ "waiting_with_stock": 26,
  "expired_unsummarised_this_run": 0,
- "chitchat_skipped_this_run": 145,
- "pruned_this_run": 13,
+ "chitchat_skipped_this_run": 237,
+ "pruned_this_run": 8,
  "fetch_failed": [
-  "DavidSacks（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/DavidSacks/statuses?count=100&with_replies=1&since=1798499583）",
-  "elonmusk（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/elonmusk/statuses?count=100&with_replies=1&since=1798499583）",
-  "bearlyai（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/bearlyai/statuses?count=100&with_replies=1&since=1798499583）",
-  "JeffDean（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/JeffDean/statuses?count=100&with_replies=1&since=1798499583）"
+  "cobraalerts（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/cobraalerts/statuses?count=100&with_replies=1&since=1798499583）"
  ],
  "warnings": [
-  "攞帖失敗：DavidSacks、elonmusk、bearlyai、JeffDean",
-  "未分析：58 則新帖等待 Grok 分析"
+  "攞帖失敗：cobraalerts",
+  "未分析：107 則新帖等待 Grok 分析"
  ],
  "writeups_applied": [
   "zh/daily 2026-12-18",
