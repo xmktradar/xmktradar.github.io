@@ -79,7 +79,22 @@ section.promo-foot aside.donate .donate-note{grid-column:1/-1!important}
 section.promo-foot aside.contact{width:100%!important;max-width:none!important;margin:12px 0!important;box-sizing:border-box!important}
 @media(max-width:640px){section.promo-foot aside.donate{grid-template-columns:minmax(0,1fr)!important}section.promo-foot aside.donate .donate-qrs{justify-self:center!important}}
 .wrap.foot{display:block!important;text-align:left!important}
-body p,body li{text-align:left!important;text-justify:auto!important}'''
+body p,body li{text-align:left!important;text-justify:auto!important}
+/* alignment final 2026-12-29 */
+.ap-hero .ap-cta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;max-width:none!important;width:100%!important}
+.ap-hero .ap-cta .ap-btn{display:flex!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;padding-inline:18px!important}
+@media(max-width:760px){.ap-hero .ap-cta{grid-template-columns:1fr!important}}
+.hl-big,.hl-big .v,.hl-big .l{text-align:left!important}
+.hl-big .v,.hl-big .l{display:block!important}
+.hl-big.inline{justify-content:flex-start!important}
+section.promo-foot.wrap,.wrap.foot{max-width:1180px!important;margin-inline:auto!important;box-sizing:border-box!important}
+section.promo-foot aside.donate{grid-template-columns:minmax(0,1fr) 260px!important}
+section.promo-foot aside.donate .donate-body{max-width:none!important;width:100%!important}
+section.promo-foot aside.donate .donate-qrs{width:260px!important;max-width:260px!important;justify-self:end!important}
+section.promo-foot aside.donate .donate-qr{width:100%!important;box-sizing:border-box!important}
+section.promo-foot aside.donate .donate-qr img{width:100%!important;max-width:220px!important}
+@media(max-width:640px){section.promo-foot aside.donate{grid-template-columns:minmax(0,1fr)!important}section.promo-foot aside.donate .donate-qrs{justify-self:center!important}}
+'''
 SWITCH_CSS = ('.lang-sw{display:flex;gap:4px;margin:6px 0 2px}.lang-sw a{font:600 12.5px/1 var(--f-body);'
               'padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);'
               'text-decoration:none;background:var(--surface)}.lang-sw a[aria-current]{color:var(--accent);'
