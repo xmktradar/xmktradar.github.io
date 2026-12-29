@@ -171,6 +171,17 @@ def ours(p, hs):
 
 
 def main():
+    # Fetch coverage guard (2026-12-29: 353/499 failed yet site published).
+    # fetch_posts.py already retries failed accounts and exits non-zero, but
+    # the workflow Fetch step is continue-on-error, so enforce here in a
+    # required step: >50 or >10% failed -> stop, previous live site stays.
+    fetched = read_json(work('new_posts.json'), None)
+    if fetched is not None:
+        failed = len(fetched.get('failed') or [])
+        accounts = int(fetched.get('accounts') or 0)
+        if failed > 50 or (accounts and failed / accounts > 0.10):
+            notice(f'攞帖守門觸發：失敗 {failed}/{accounts}（>50 或 >10%），停止發布，保留舊站', 'error')
+            raise SystemExit(f'fetch guard: {failed}/{accounts} accounts failed; refusing to publish')
     d = load()
     hs = known(d)
     strangers = [p for p in d['posts'] if not ours(p, hs)]
