@@ -28,10 +28,12 @@ def get(url, tries=4):
                     return {'results': [], 'cursor': {}}
                 return json.loads(r.read().decode('utf-8', 'replace'))
         except urllib.error.HTTPError as e:
-            if e.code == 404:
-                return {'results': [], 'cursor': {}, 'missing': True}
-            if e.code == 429 or e.code >= 500:
-                time.sleep(3 * 2 ** i)
+            if e.code in (403, 404, 429) or e.code >= 500:
+                # fxtwitter upstream intermittently 403/404/500s valid accounts
+                # (2026-12-29: 353 failed); retry with backoff before giving up.
+                if i == tries - 1 and e.code == 404:
+                    return {'results': [], 'cursor': {}, 'missing': True}
+                time.sleep(2 * 2 ** i)
                 continue
             raise
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
@@ -123,7 +125,7 @@ def main():
                     break
         except Exception as e:  # one account failing must not stop the run
             failed.append(f'{h}（{e}）')
-        time.sleep(0.3)
+        time.sleep(0.6)
     for p in pending:
         if p['url'].lower() not in have:
             got.setdefault(p['url'].lower(), p)
