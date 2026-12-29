@@ -2056,9 +2056,164 @@
       "MSTR"
      ]
     }
+   },
+   "intraday_4": {
+    "post_et": "14:45",
+    "post_hkt": "03:45",
+    "generated_at": "2026-12-28T23:59:06-05:00",
+    "date": "2026-12-28",
+    "date_kst": "2026-12-29",
+    "quotes": {
+     "SPY": {
+      "price": 738.58,
+      "prev_close": 740.23,
+      "chg_pct": -0.22,
+      "time": "2026-12-28T16:00:00-05:00"
+     },
+     "QQQ": {
+      "price": 678.67,
+      "prev_close": 680.84,
+      "chg_pct": -0.32,
+      "time": "2026-12-28T16:00:00-05:00"
+     },
+     "DIA": {
+      "price": 504.08,
+      "prev_close": 504.53,
+      "chg_pct": -0.09,
+      "time": "2026-12-28T16:00:00-05:00"
+     },
+     "UUUU": {
+      "price": 7.14,
+      "prev_close": 6.75,
+      "chg_pct": 5.78,
+      "time": "2026-12-28T16:00:00-05:00"
+     },
+     "CIFR": {
+      "price": 7.28,
+      "prev_close": 6.89,
+      "chg_pct": 5.66,
+      "time": "2026-12-28T16:00:01-05:00"
+     },
+     "HPQ": {
+      "price": 32.7,
+      "prev_close": 32.94,
+      "chg_pct": -0.73,
+      "time": "2026-12-28T16:00:03-05:00"
+     },
+     "LITE": {
+      "price": 633.54,
+      "prev_close": 632.33,
+      "chg_pct": 0.19,
+      "time": "2026-12-28T16:00:01-05:00"
+     }
+    },
+    "quote_time": {
+     "et": "2026-12-28T16:00:03-05:00",
+     "hkt": "2026-12-29 05:00"
+    },
+    "quote_source": "Yahoo Finance",
+    "quotes_ok": true,
+    "fallback": false,
+    "hot": [
+     {
+      "ticker": "UUUU",
+      "chg_pct": 5.78,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "wliang",
+       "themissinglinks",
+       "wallstengine",
+       "tenet_research",
+       "InvestorsLive"
+      ]
+     },
+     {
+      "ticker": "CIFR",
+      "chg_pct": 5.66,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "wliang",
+       "Mr_Derivatives",
+       "Jake__Wujastyk"
+      ]
+     },
+     {
+      "ticker": "HPQ",
+      "chg_pct": -0.73,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "InvestmentGuru_",
+       "michaelsikand",
+       "KawzInvests"
+      ]
+     },
+     {
+      "ticker": "LITE",
+      "chg_pct": 0.19,
+      "bull": 2,
+      "bear": 0,
+      "accounts": [
+       "aleabitoreddit",
+       "TheProfInvestor",
+       "tenet_research"
+      ]
+     }
+    ],
+    "x": {
+     "en": {
+      "text": "Afternoon tape · As of 16:00 ET (05:00 HKT)\n\n$SPY -0.2% · $QQQ -0.3% · $DIA -0.1%\n\n$UUUU +5.8%, 2 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #UUUU #CIFR",
+      "url": ""
+     }
+    },
+    "threads": {
+     "zh": {
+      "text": "尾盤前 · 截至 16:00 ET（05:00 HKT）\n\n$SPY -0.2% · $QQQ -0.3% · $DIA -0.1%\n\n$UUUU +5.8%，網站 2 個帳號看好\n$CIFR +5.7%，網站 2 個帳號看好\n$HPQ -0.7%，網站 2 個帳號看好\n$LITE +0.2%，網站 2 個帳號看好\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #UUUU #CIFR",
+      "url": ""
+     },
+     "en": {
+      "text": "Afternoon tape · As of 16:00 ET (05:00 HKT)\n\n$SPY -0.2% · $QQQ -0.3% · $DIA -0.1%\n\n$UUUU +5.8%, 2 accounts bullish on site\n$CIFR +5.7%, 2 accounts bullish on site\n$HPQ -0.7%, 2 accounts bullish on site\n$LITE +0.2%, 2 accounts bullish on site\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #UUUU #CIFR",
+      "url": ""
+     }
+    },
+    "has_link": {
+     "x": false,
+     "threads": {
+      "zh": false,
+      "en": false
+     }
+    },
+    "snapshot": {
+     "bull": [
+      "TSLA",
+      "CRML",
+      "MP",
+      "USAR",
+      "AVGO",
+      "IREN",
+      "AMD",
+      "GPRO",
+      "UUUU",
+      "CIFR",
+      "HPQ",
+      "LITE",
+      "ONDS",
+      "RKLB",
+      "ANSS",
+      "APP",
+      "MRVL",
+      "UUP",
+      "VEU"
+     ],
+     "bear": [
+      "MSTR"
+     ]
+    }
    }
   },
-  "generated_at": "2026-12-28T23:59:02-05:00",
+  "generated_at": "2026-12-28T23:59:06-05:00",
   "generated_hkt": "2026-12-29 12:59"
  }
 }
