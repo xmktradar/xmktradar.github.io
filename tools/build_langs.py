@@ -329,6 +329,44 @@ def brand_schema(s):
     return s
 
 
+def improve_home(s, lang):
+    """2026-12-29 review: honest proof, paid value, email taste, share CTA.
+    Idempotent; runs every rebuild so generated pages keep it."""
+    if 'ct-proof-note' in s:
+        return s
+    if lang == 'en':
+        proof = ('<p class="wk-sum-note ct-proof-note">Honest read: this is one week '
+                 '(74 entries). Averaging -0.8% vs $QQQ does not prove an edge, and one '
+                 'week is a small sample with wide variance. We publish it anyway, '
+                 'wins and losses, so you can judge the record yourself.</p>')
+        paid = ('<p class="wk-paywall ct-paid-value">Paid unlocks the full settled list '
+                'with the account count behind every name, plus the Monday brief with '
+                'your holdings checked against the crowd. Free shows 2 names. '
+                'US$1.99/month, 14-day free trial.</p>'
+                '<p class="ct-taste"><a href="#ct-news-home">Not ready to pay? Get the free '
+                'pre-market email taste first</a> · '
+                '<button type="button" class="ct-share-card" '
+                'onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);this.textContent=\'Link copied\'}">'
+                'Share this card</button></p>')
+    else:
+        proof = ('<p class="wk-sum-note ct-proof-note">老實講：這只是一週樣本（74 次列入），'
+                 '平均相對 $QQQ -0.8%，不證明有優勢，單週波動也大。我們照樣公開，'
+                 '贏輸都寫，你自己判斷這份紀錄值不值得信。</p>')
+        paid = ('<p class="wk-paywall ct-paid-value">付費解鎖完整已結算名單，每檔附背後帳號數，'
+                '加星期一簡報逐檔對照你的持倉。免費只看 2 檔。每月 USD 1.99，14 日免費試用。</p>'
+                '<p class="ct-taste"><a href="#ct-news-home">未想付費？先免費訂閱開市前電郵試味</a> · '
+                '<button type="button" class="ct-share-card" '
+                'onclick="if(navigator.share){navigator.share({title:document.title,url:location.href})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);this.textContent=\'已複製連結\'}">'
+                '分享這張成績卡</button></p>')
+    # proof note right after settled table note, before free rows
+    s, n = re.subn(r'(<div class="wk-free-rows">)', proof + r'\1', s, count=1)
+    # paid value + taste/share after existing paywall paragraph
+    s, m = re.subn(r'(<p class="wk-paywall">.*?</p>)', r'\1' + paid, s, count=1, flags=re.S)
+    # safe weight trim: lazy-load images below the fold
+    s = re.sub(r'<img (?![^>]*loading=)', '<img loading="lazy" decoding="async" ', s)
+    return s
+
+
 def add_chrome(s, cur):
     """Head tags and the switch; safe to run again on a page that already has them."""
     s = brand_schema(s)
@@ -770,6 +808,7 @@ def build(lang, master):
         s = re.sub(OG_HOST + r'(og/[\d-]+)(\.png)', og_for, s)
     s = twitter_text(s)
     s = re.sub(r'''(["'(])assets/''', r'\1/assets/', s)
+    s = improve_home(s, lang)
     s = add_chrome(s, lang)
     s = localize_news(s, lang)
     if stock and '<!-- stock-index -->' not in s and '<!-- account-index -->' not in s:
@@ -874,6 +913,7 @@ def main():
     if sys.argv[1:] == ['--extract']:
         return extract()
     master = open('index.html', encoding='utf-8').read()
+    master = improve_home(master, 'zh')
     master = add_chrome(master, None)
     open('index.html', 'w', encoding='utf-8').write(master)
     n_px = write_px(json.loads(BLOCK.search(master).group(2).replace('<\\/', '</')))
