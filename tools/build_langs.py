@@ -94,6 +94,24 @@ section.promo-foot aside.donate .donate-qrs{width:260px!important;max-width:260p
 section.promo-foot aside.donate .donate-qr{width:100%!important;box-sizing:border-box!important}
 section.promo-foot aside.donate .donate-qr img{width:100%!important;max-width:220px!important}
 @media(max-width:640px){section.promo-foot aside.donate{grid-template-columns:minmax(0,1fr)!important}section.promo-foot aside.donate .donate-qrs{justify-self:center!important}}
+
+/* alignment v5 2026-12-29 donate/footer axis: aside#donate is sibling of section.promo-foot, not inside it */
+body>aside#donate.donate,aside#donate.donate{width:calc(100% - 32px)!important;max-width:1148px!important;margin:12px auto!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(0,1fr) 260px!important;gap:8px 24px!important;align-items:center!important}
+aside#donate.donate>.donate-body{max-width:none!important;width:100%!important;min-width:0!important}
+aside#donate.donate>.donate-qrs{width:260px!important;max-width:260px!important;margin:0!important;justify-self:end!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+aside#donate.donate .donate-qr{width:100%!important;box-sizing:border-box!important;align-items:center!important;text-align:center!important}
+aside#donate.donate .donate-qr img{width:100%!important;max-width:220px!important;height:auto!important;margin-inline:auto!important}
+section#promo-foot.promo-foot.wrap,footer#foot.wrap.foot{width:100%!important;max-width:1180px!important;margin-inline:auto!important;box-sizing:border-box!important;padding-inline:16px!important}
+@media(max-width:640px){aside#donate.donate{grid-template-columns:minmax(0,1fr)!important}aside#donate.donate>.donate-qrs{justify-self:center!important}}
+/* alignment v5 2026-12-29 weekly table/badge */
+body .wrap table.wk-sum{table-layout:fixed!important;width:100%!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) th,body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) td{width:20%!important;box-sizing:border-box!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) th:first-child,body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) td:first-child{text-align:left!important;padding-left:6px!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) th:not(:first-child),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) td:not(:first-child){text-align:right!important;padding-right:14px!important;font-variant-numeric:tabular-nums!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(1),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(1){width:46%!important;text-align:left!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(2),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(2){width:18%!important;text-align:center!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(3),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(3){width:36%!important;text-align:center!important}
+#holdings-preview h2 .wk-ex-label,.wk-get h2 .wk-ex-label{display:inline-block!important;vertical-align:middle!important;transform:translateY(4px)!important;line-height:1.5!important;margin-left:8px!important}
 '''
 SWITCH_CSS = ('.lang-sw{display:flex;gap:4px;margin:6px 0 2px}.lang-sw a{font:600 12.5px/1 var(--f-body);'
               'padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);'

@@ -186,6 +186,16 @@ table.wk-sum th:first-child,table.wk-sum td:first-child{text-align:left!importan
 #format-preview .wk-card b{display:block!important}
 .lead-cta .btn,a.btn[data-cta="weekly_subscribe"]{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;text-align:left!important;padding-inline:24px!important}
 .wk-vs{justify-content:flex-start!important;text-align:left!important}
+
+/* alignment v5 2026-12-29 weekly table/badge */
+body .wrap table.wk-sum{table-layout:fixed!important;width:100%!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) th,body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) td{width:20%!important;box-sizing:border-box!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) th:first-child,body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) td:first-child{text-align:left!important;padding-left:6px!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) th:not(:first-child),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) td:not(:first-child){text-align:right!important;padding-right:14px!important;font-variant-numeric:tabular-nums!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(1),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(1){width:46%!important;text-align:left!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(2),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(2){width:18%!important;text-align:center!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(3),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(3){width:36%!important;text-align:center!important}
+#holdings-preview h2 .wk-ex-label,.wk-get h2 .wk-ex-label{display:inline-block!important;vertical-align:middle!important;transform:translateY(4px)!important;line-height:1.5!important;margin-left:8px!important}
 </style>
 </head>
 <body>

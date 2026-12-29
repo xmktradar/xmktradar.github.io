@@ -978,6 +978,15 @@ section.promo-foot aside.donate .donate-qrs{width:260px!important;max-width:260p
 section.promo-foot aside.donate .donate-qr{width:100%!important;box-sizing:border-box!important}
 section.promo-foot aside.donate .donate-qr img{width:100%!important;max-width:220px!important}
 @media(max-width:640px){section.promo-foot aside.donate{grid-template-columns:minmax(0,1fr)!important}section.promo-foot aside.donate .donate-qrs{justify-self:center!important}}
+
+/* alignment v5 2026-12-29 donate/footer axis: aside#donate is sibling of section.promo-foot, not inside it */
+body>aside#donate.donate,aside#donate.donate{width:calc(100% - 32px)!important;max-width:1148px!important;margin:12px auto!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(0,1fr) 260px!important;gap:8px 24px!important;align-items:center!important}
+aside#donate.donate>.donate-body{max-width:none!important;width:100%!important;min-width:0!important}
+aside#donate.donate>.donate-qrs{width:260px!important;max-width:260px!important;margin:0!important;justify-self:end!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+aside#donate.donate .donate-qr{width:100%!important;box-sizing:border-box!important;align-items:center!important;text-align:center!important}
+aside#donate.donate .donate-qr img{width:100%!important;max-width:220px!important;height:auto!important;margin-inline:auto!important}
+section#promo-foot.promo-foot.wrap,footer#foot.wrap.foot{width:100%!important;max-width:1180px!important;margin-inline:auto!important;box-sizing:border-box!important;padding-inline:16px!important}
+@media(max-width:640px){aside#donate.donate{grid-template-columns:minmax(0,1fr)!important}aside#donate.donate>.donate-qrs{justify-self:center!important}}
 </style>
 </head>
 <body>
