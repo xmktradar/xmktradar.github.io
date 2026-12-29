@@ -122,6 +122,16 @@ body table.wk-sum th:nth-child(n+2),body table.wk-sum td:nth-child(n+2){text-ali
 body table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(n+2),body table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(n+2){text-align:center!important;padding-right:6px!important}
 #holdings-preview h2 .wk-ex-label,.wk-get h2 .wk-ex-label{display:inline-block!important;vertical-align:middle!important;transform:translateY(7px)!important;line-height:1.2!important;margin-left:8px!important}
 '''
+ALIGN7_CSS = '''/* alignment v7 2026-12-29 real DOM + end-of-body: footer cards are div#m-rest children, not body children */
+html body div#m-rest>aside#donate.donate,html body div#m-rest>aside#contact.contact,html body div#m-rest>form#ct-news-home.ct-news{width:calc(100% - 32px)!important;max-width:1148px!important;margin:12px auto!important;box-sizing:border-box!important}
+html body div.wrap main table.wk-sum,html body div#m-rest table.wk-sum{table-layout:fixed!important;width:100%!important}
+html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(5)) th,html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(5)) td,html body div#m-rest table.wk-sum:has(>thead>tr>th:nth-child(5)) th,html body div#m-rest table.wk-sum:has(>thead>tr>th:nth-child(5)) td{width:20%!important;box-sizing:border-box!important}
+html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(5)) th:first-child,html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(5)) td:first-child,html body div#m-rest table.wk-sum:has(>thead>tr>th:nth-child(5)) th:first-child,html body div#m-rest table.wk-sum:has(>thead>tr>th:nth-child(5)) td:first-child{text-align:left!important;padding-left:6px!important}
+html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(5)) th:not(:first-child),html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(5)) td:not(:first-child),html body div#m-rest table.wk-sum:has(>thead>tr>th:nth-child(5)) th:not(:first-child),html body div#m-rest table.wk-sum:has(>thead>tr>th:nth-child(5)) td:not(:first-child){text-align:right!important;padding-right:14px!important;font-variant-numeric:tabular-nums!important}
+html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(1),html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(1){width:46%!important;text-align:left!important;box-sizing:border-box!important}
+html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(2),html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(2){width:18%!important;text-align:center!important;box-sizing:border-box!important}
+html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(3),html body div.wrap main table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(3){width:36%!important;text-align:center!important;box-sizing:border-box!important}
+html body div.wrap main section#holdings-preview.wk-get h2 span.wk-ex-label,html body div.wrap main section.wk-get h2 span.wk-ex-label{display:inline-block!important;vertical-align:middle!important;transform:translateY(7px)!important;line-height:1.2!important;margin-left:8px!important}'''
 SWITCH_CSS = ('.lang-sw{display:flex;gap:4px;margin:6px 0 2px}.lang-sw a{font:600 12.5px/1 var(--f-body);'
               'padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);'
               'text-decoration:none;background:var(--surface)}.lang-sw a[aria-current]{color:var(--accent);'
@@ -325,7 +335,11 @@ def add_chrome(s, cur):
     s = re.sub(re.escape(MARK) + '.*?' + re.escape(MARK), '', s, flags=re.S)
     s = re.sub(r'<link rel="canonical"[^>]*>', '', s)
     s = re.sub(r'<style id="ct-align3">.*?</style>\n?', '', s, flags=re.S)
-    s = s.replace('</head>', head_tags(cur) + '<style id="ct-align3">\n' + ALIGN3_CSS + '\n</style></head>', 1)
+    s = re.sub(r'<style id="ct-align7">.*?</style>\n?', '', s, flags=re.S)
+    s = s.replace('</head>', head_tags(cur) + '<style id="ct-align3">\n' + ALIGN3_CSS + '\n' + ALIGN7_CSS + '\n</style></head>', 1)
+    # alignment v7: repeat at end of body so it wins over body-injected
+    # styles (apple-home/book-mode/ct-share) regardless of head order
+    s = s.replace('</body>', '<style id="ct-align7">\n' + ALIGN7_CSS + '\n</style></body>', 1)
     s = re.sub(r'<nav class="lang-sw".*?</nav>', '', s, flags=re.S)
     if '<span class="ap-lang">' in s:  # Apple-style top bar (2026-10-27): the switch sits in the bar
         return s.replace('<span class="ap-lang">', '<span class="ap-lang">' + switch(cur), 1)
