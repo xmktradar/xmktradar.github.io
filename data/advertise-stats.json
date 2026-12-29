@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-13",
- "note": "Mixed-date snapshot; each figure on the page carries its own as-of date. GA4 property 557682506 figures (monthly_users, monthly_views, lang_views_pct, top_countries): last 30 days to 2026-10-20, snapshot 2026-10-21, not refreshed on 2026-12-13 (no GA access). x_followers 50 read live from the X API on 2026-10-21, not refreshed on 2026-12-13 (X public page not readable, WoopSocial has no X account analytics). x_impressions_7d from the X analytics screenshot of 2026-10-20. threads_followers 10 from WoopSocial account analytics for Threads @thecrowdtape on 2026-12-13. facebook_followers 7 from the public Facebook page checked on 2026-12-13. Metrics with no real data are left out and hidden on the page.",
+ "updated": "2026-12-29",
+ "note": "Mixed-date snapshot; each figure on the page carries its own as-of date. GA4 figures (monthly_users, monthly_views, lang_views_pct, top_countries): last 30 days to 2026-10-20, snapshot 2026-10-21, not refreshed on 2026-12-29 (no GA access); kept with their date, not presented as current. x_followers 50 and x_impressions_7d ~5.6K are 2026-10-21 / 2026-10-20 snapshots, not refreshed on 2026-12-29. threads_followers 14 for Threads @thecrowdtape checked 2026-12-29. facebook_followers 1 is the current Facebook Page (61597515485092) checked 2026-12-29; the old Page figure of 7 (2026-12-13) no longer applies. Metrics with no real data are left out and hidden on the page.",
  "monthly_users": 761,
  "monthly_views": 1349,
  "monthly_as_of": "2026-10-21",
@@ -20,8 +20,8 @@
   "value": "~5.6K",
   "as_of": "2026-10-20"
  },
- "threads_followers": 10,
- "threads_followers_as_of": "2026-12-13",
- "facebook_followers": 7,
- "facebook_followers_as_of": "2026-12-13"
+ "threads_followers": 14,
+ "threads_followers_as_of": "2026-12-29",
+ "facebook_followers": 1,
+ "facebook_followers_as_of": "2026-12-29"
 }
