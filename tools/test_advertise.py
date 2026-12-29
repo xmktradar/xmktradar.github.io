@@ -34,8 +34,8 @@ ROW = {
         'updated': '以下數字唔係即時流量，每項標明截至日期；未有新數字前，唔好當今日表現。',
         'monthly': '<span>每月訪客（近 30 日）（截至 2026-10-21）</span><b>761 人，1349 次瀏覽</b>',
         'followers': '<span>X 追蹤人數（截至 2026-10-21）</span><b>50</b>',
-        'threads': '<span>Threads 追蹤人數（截至 2026-12-13）</span><b>10</b>',
-        'facebook': '<span>Facebook 追蹤人數（截至 2026-12-13）</span><b>7</b>',
+        'threads': '<span>Threads 追蹤人數（截至 2026-12-29）</span><b>14</b>',
+        'facebook': '<span>Facebook 追蹤人數（截至 2026-12-29）</span><b>1</b>',
         'impress': '<span>X 近 7 日曝光（截至 2026-10-20）</span><b>~5.6K</b>',
         'countries': '中國、美國、台灣、香港',
         'countries_head': '主要國家同地區（截至 2026-10-21）',
@@ -50,8 +50,8 @@ ROW = {
         'updated': 'The figures below are not live traffic; each one is dated. Until newer figures are published, do not treat them as today\'s performance.',
         'monthly': '<span>Monthly visitors (last 30 days, as of 2026-10-21)</span><b>761 users, 1349 page views</b>',
         'followers': '<span>X followers (as of 2026-10-21)</span><b>50</b>',
-        'threads': '<span>Threads followers (as of 2026-12-13)</span><b>10</b>',
-        'facebook': '<span>Facebook followers (as of 2026-12-13)</span><b>7</b>',
+        'threads': '<span>Threads followers (as of 2026-12-29)</span><b>14</b>',
+        'facebook': '<span>Facebook followers (as of 2026-12-29)</span><b>1</b>',
         'impress': '<span>X impressions, past 7 days (as of 2026-10-20)</span><b>~5.6K</b>',
         'countries': 'China, United States, Taiwan, Hong Kong',
         'countries_head': 'Top countries and regions (as of 2026-10-21)',
@@ -86,7 +86,7 @@ def assert_page(lang, html):
     assert want['note'] in html
     assert want['zh'] in html and want['en'] in html
     assert '761' in html and '1349' in html and '~5.6K' in html
-    assert '2026-10-21' in html and '2026-10-20' in html and '2026-12-13' in html
+    assert '2026-10-21' in html and '2026-10-20' in html and '2026-12-29' in html
     assert '81%' in html and '15%' in html and '4%' in html
     blocks = re.findall(r'<ul class="stats">(.*?)</ul>', html, flags=re.S)
     assert len(blocks) == 2, (lang, len(blocks))
@@ -118,16 +118,16 @@ def assert_page(lang, html):
 
 def test_real_pages():
     stats = advertise.load_stats()
-    assert stats['updated'] == '2026-12-13'
+    assert stats['updated'] == '2026-12-29'
     assert stats['monthly_users'] == 761
     assert stats['monthly_views'] == 1349
     assert stats['monthly_as_of'] == '2026-10-21'
     assert stats['x_followers'] == 50
     assert stats['x_followers_as_of'] == '2026-10-21'
-    assert stats['threads_followers'] == 10
-    assert stats['threads_followers_as_of'] == '2026-12-13'
-    assert stats['facebook_followers'] == 7
-    assert stats['facebook_followers_as_of'] == '2026-12-13'
+    assert stats['threads_followers'] == 14
+    assert stats['threads_followers_as_of'] == '2026-12-29'
+    assert stats['facebook_followers'] == 1
+    assert stats['facebook_followers_as_of'] == '2026-12-29'
     assert stats['x_impressions_7d'] == {'value': '~5.6K', 'as_of': '2026-10-20'}
     assert stats['lang_views_pct'] == {'zh': 81, 'en': 15}
     assert stats['top_countries'] == ['China', 'United States', 'Taiwan', 'Hong Kong']
