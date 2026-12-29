@@ -112,6 +112,15 @@ body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(1
 body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(2),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(2){width:18%!important;text-align:center!important}
 body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(3),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(3){width:36%!important;text-align:center!important}
 #holdings-preview h2 .wk-ex-label,.wk-get h2 .wk-ex-label{display:inline-block!important;vertical-align:middle!important;transform:translateY(4px)!important;line-height:1.5!important;margin-left:8px!important}
+
+/* alignment v6 2026-12-29 footer one axis: donate/contact/news all 1148 (1180 wrap - 32) */
+body>aside#donate.donate,body>aside#contact.contact,body>form.ct-news{width:calc(100% - 32px)!important;max-width:1148px!important;margin:12px auto!important;box-sizing:border-box!important}
+/* alignment v6 2026-12-29 weekly brute-force table/badge */
+body table.wk-sum{table-layout:fixed!important;width:100%!important}
+body table.wk-sum th:nth-child(1),body table.wk-sum td:nth-child(1){text-align:left!important}
+body table.wk-sum th:nth-child(n+2),body table.wk-sum td:nth-child(n+2){text-align:right!important;padding-right:14px!important;font-variant-numeric:tabular-nums!important}
+body table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(n+2),body table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(n+2){text-align:center!important;padding-right:6px!important}
+#holdings-preview h2 .wk-ex-label,.wk-get h2 .wk-ex-label{display:inline-block!important;vertical-align:middle!important;transform:translateY(7px)!important;line-height:1.2!important;margin-left:8px!important}
 '''
 SWITCH_CSS = ('.lang-sw{display:flex;gap:4px;margin:6px 0 2px}.lang-sw a{font:600 12.5px/1 var(--f-body);'
               'padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);'
