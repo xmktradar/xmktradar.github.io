@@ -913,7 +913,86 @@ header.top .meta .social .social-row{flex-wrap:wrap;row-gap:6px}/* narrow phones
   html.m-pin #m-rest>nav.tabs .tab-cap,html.m-pin #m-rest>nav.tabs .tab-rng{display:none}
 }
 </style>
-<style>.lang-sw{display:flex;gap:4px;margin:6px 0 2px}.lang-sw a{font:600 12.5px/1 var(--f-body);padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);text-decoration:none;background:var(--surface)}.lang-sw a[aria-current]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}#dive>.lang-sw{position:static;justify-content:flex-start;margin:8px 16px 4px;clear:both}@media(max-width:600px){.flag{white-space:normal;max-width:100%;flex-wrap:wrap}.tk:has(.flag){white-space:normal!important;max-width:100%}html:not([lang^=zh]) td:not(:first-child) .note{white-space:normal}}</style>
+<style>/*alignment20261229*/body p,body li{text-align:left!important;text-justify:auto}nav,.site-nav,.lang-sw{align-items:center!important}.site-nav a,.lang-sw a{display:inline-flex;align-items:center;min-height:32px;line-height:1.2}table{max-width:100%}th,td{vertical-align:middle}input[type=email],button{min-height:44px}img{max-width:100%}</style>
+<style id="ct-align-fix">
+header,nav,.site-nav{align-items:center!important}
+.ap-cta{justify-content:flex-start!important}
+.ap-btn{min-width:220px;text-align:center;box-sizing:border-box}
+.ap-hero,.ap-hero p,.hero,.hero p{text-align:left!important}
+p{text-align:left}
+</style>
+<style>.lang-sw{display:flex;gap:4px;margin:6px 0 2px}.lang-sw a{font:600 12.5px/1 var(--f-body);padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);text-decoration:none;background:var(--surface)}.lang-sw a[aria-current]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}#dive>.lang-sw{position:static;justify-content:flex-start;margin:8px 16px 4px;clear:both}@media(max-width:600px){.flag{white-space:normal;max-width:100%;flex-wrap:wrap}.tk:has(.flag){white-space:normal!important;max-width:100%}html:not([lang^=zh]) td:not(:first-child) .note{white-space:normal}}/* alignment 2026-12-29 */body p,body li{text-align:left!important;text-justify:auto}nav,.site-nav,.lang-sw{align-items:center!important}.site-nav a,.lang-sw a{display:inline-flex;align-items:center;min-height:32px;line-height:1.2}table{table-layout:fixed;max-width:100%}th,td{vertical-align:middle}td:not(:first-child),th:not(:first-child){text-align:center}input[type=email],button{min-height:44px}img{max-width:100%}</style>
+<style id="ct-align3">
+/* alignment v3 2026-12-29: real DOM, one left axis (wrap 1180) */
+header.top .wrap.ap-bar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:0 16px!important;padding-block:8px!important}
+header.top .ap-slim{display:contents!important}
+header.top .ap-logo{order:1!important;flex:none!important}
+header.top .ap-r{order:2!important;margin-left:auto!important;flex:none!important;display:flex!important;align-items:center!important}
+header.top nav.tabs{order:3!important;flex:1 1 100%!important;width:100%!important;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;padding:4px 0 2px!important}
+.ap-hero{text-align:left!important}
+.ap-hero>.wrap{display:block!important}
+.ap-hero .ap-eyebrow,.ap-hero .ap-h,.ap-hero .ap-sub{max-width:880px!important;margin-left:0!important;margin-right:auto!important;text-align:left!important}
+.ap-hero .ap-cta{display:flex!important;justify-content:flex-start!important;flex-wrap:wrap!important;max-width:880px!important;margin-left:0!important}
+.ap-hero #hero-live.ap-live{width:100%!important;max-width:none!important;margin:22px 0 0!important;box-sizing:border-box!important;text-align:left!important}
+#hero-live ol.ap-cards{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important;padding:0!important;margin:0!important;list-style:none!important;width:100%!important;box-sizing:border-box!important}
+#hero-live ol.ap-cards>li.ap-card{grid-column:span 2!important;padding:16px!important;box-sizing:border-box!important;text-align:left!important;min-width:0!important}
+#hero-live ol.ap-cards>li.ap-card:nth-child(4),#hero-live ol.ap-cards>li.ap-card:nth-child(5){grid-column:span 3!important}
+@media(max-width:640px){#hero-live ol.ap-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}#hero-live ol.ap-cards>li.ap-card{grid-column:span 1!important}#hero-live ol.ap-cards>li.ap-card:nth-child(5){grid-column:span 2!important}}
+section.promo-foot.wrap{display:block!important}
+section.promo-foot nav.wrap.ap-promo{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important;width:100%!important;max-width:none!important;padding-inline:0!important;box-sizing:border-box!important}
+@media(max-width:640px){section.promo-foot nav.wrap.ap-promo{grid-template-columns:1fr!important}}
+section.promo-foot aside.donate{display:grid!important;grid-template-columns:minmax(0,1fr) 220px!important;gap:8px 24px!important;align-items:center!important;width:100%!important;max-width:none!important;margin:12px 0!important;box-sizing:border-box!important}
+section.promo-foot aside.donate .donate-tag{grid-column:1/-1!important;justify-self:start!important}
+section.promo-foot aside.donate .donate-qrs{width:220px!important;max-width:220px!important;margin:0!important;justify-self:end!important}
+section.promo-foot aside.donate .donate-qr img{width:100%!important;max-width:180px!important;height:auto!important}
+section.promo-foot aside.donate .donate-note{grid-column:1/-1!important}
+section.promo-foot aside.contact{width:100%!important;max-width:none!important;margin:12px 0!important;box-sizing:border-box!important}
+@media(max-width:640px){section.promo-foot aside.donate{grid-template-columns:minmax(0,1fr)!important}section.promo-foot aside.donate .donate-qrs{justify-self:center!important}}
+.wrap.foot{display:block!important;text-align:left!important}
+body p,body li{text-align:left!important;text-justify:auto!important}
+/* alignment final 2026-12-29 */
+.ap-hero .ap-cta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;max-width:none!important;width:100%!important}
+.ap-hero .ap-cta .ap-btn{display:flex!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;min-width:0!important;width:100%!important;box-sizing:border-box!important;padding-inline:18px!important}
+@media(max-width:760px){.ap-hero .ap-cta{grid-template-columns:1fr!important}}
+.hl-big,.hl-big .v,.hl-big .l{text-align:left!important}
+.hl-big .v,.hl-big .l{display:block!important}
+.hl-big.inline{justify-content:flex-start!important}
+section.promo-foot.wrap,.wrap.foot{max-width:1180px!important;margin-inline:auto!important;box-sizing:border-box!important}
+section.promo-foot aside.donate{grid-template-columns:minmax(0,1fr) 260px!important}
+section.promo-foot aside.donate .donate-body{max-width:none!important;width:100%!important}
+section.promo-foot aside.donate .donate-qrs{width:260px!important;max-width:260px!important;justify-self:end!important}
+section.promo-foot aside.donate .donate-qr{width:100%!important;box-sizing:border-box!important}
+section.promo-foot aside.donate .donate-qr img{width:100%!important;max-width:220px!important}
+@media(max-width:640px){section.promo-foot aside.donate{grid-template-columns:minmax(0,1fr)!important}section.promo-foot aside.donate .donate-qrs{justify-self:center!important}}
+
+/* alignment v5 2026-12-29 donate/footer axis: aside#donate is sibling of section.promo-foot, not inside it */
+body>aside#donate.donate,aside#donate.donate{width:calc(100% - 32px)!important;max-width:1148px!important;margin:12px auto!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(0,1fr) 260px!important;gap:8px 24px!important;align-items:center!important}
+aside#donate.donate>.donate-body{max-width:none!important;width:100%!important;min-width:0!important}
+aside#donate.donate>.donate-qrs{width:260px!important;max-width:260px!important;margin:0!important;justify-self:end!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+aside#donate.donate .donate-qr{width:100%!important;box-sizing:border-box!important;align-items:center!important;text-align:center!important}
+aside#donate.donate .donate-qr img{width:100%!important;max-width:220px!important;height:auto!important;margin-inline:auto!important}
+section#promo-foot.promo-foot.wrap,footer#foot.wrap.foot{width:100%!important;max-width:1180px!important;margin-inline:auto!important;box-sizing:border-box!important;padding-inline:16px!important}
+@media(max-width:640px){aside#donate.donate{grid-template-columns:minmax(0,1fr)!important}aside#donate.donate>.donate-qrs{justify-self:center!important}}
+/* alignment v5 2026-12-29 weekly table/badge */
+body .wrap table.wk-sum{table-layout:fixed!important;width:100%!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) th,body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) td{width:20%!important;box-sizing:border-box!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) th:first-child,body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) td:first-child{text-align:left!important;padding-left:6px!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) th:not(:first-child),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(5)) td:not(:first-child){text-align:right!important;padding-right:14px!important;font-variant-numeric:tabular-nums!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(1),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(1){width:46%!important;text-align:left!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(2),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(2){width:18%!important;text-align:center!important}
+body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(3),body .wrap table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(3){width:36%!important;text-align:center!important}
+#holdings-preview h2 .wk-ex-label,.wk-get h2 .wk-ex-label{display:inline-block!important;vertical-align:middle!important;transform:translateY(4px)!important;line-height:1.5!important;margin-left:8px!important}
+
+/* alignment v6 2026-12-29 footer one axis: donate/contact/news all 1148 (1180 wrap - 32) */
+body>aside#donate.donate,body>aside#contact.contact,body>form.ct-news{width:calc(100% - 32px)!important;max-width:1148px!important;margin:12px auto!important;box-sizing:border-box!important}
+/* alignment v6 2026-12-29 weekly brute-force table/badge */
+body table.wk-sum{table-layout:fixed!important;width:100%!important}
+body table.wk-sum th:nth-child(1),body table.wk-sum td:nth-child(1){text-align:left!important}
+body table.wk-sum th:nth-child(n+2),body table.wk-sum td:nth-child(n+2){text-align:right!important;padding-right:14px!important;font-variant-numeric:tabular-nums!important}
+body table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) th:nth-child(n+2),body table.wk-sum:has(>thead>tr>th:nth-child(3):last-child) td:nth-child(n+2){text-align:center!important;padding-right:6px!important}
+#holdings-preview h2 .wk-ex-label,.wk-get h2 .wk-ex-label{display:inline-block!important;vertical-align:middle!important;transform:translateY(7px)!important;line-height:1.2!important;margin-left:8px!important}
+
+</style>
 <style>/* Long lists used to scroll inside their own box (2026-10-11); on phones that trapped the finger,
    so since 2026-10-21 they show the first items plus a 再顯示 N 項 button (clampLists). Only the heatmap still scrolls.
    !important beats the phone .stack rule, which turns overflow and max-height off. */
@@ -1463,7 +1542,7 @@ header.ap-top .site-nav a.nav-donate{background:var(--accent)!important;color:#f
  <section class="panel" style="margin:12px 0"><h2>一分鐘結論</h2><div class="ap-vs" aria-label="看好對看淡帳號數"><div><b class="up">0</b><span>個帳號看好</span></div><div class="ap-vs-x">vs</div><div><b class="dn">0</b><span>個帳號看淡</span></div></div><div class="ap-vs-bar" aria-hidden="true"><i class="up" style="width:0%"></i><i class="dn" style="width:0%"></i></div><p class="note">樣本不足。以各帳號最新表態計，共 2 個帳號提及過。</p></section>
   <section class="c4 panel"><h2>追蹤帳號的觀點分布 <span class="sub">2 個帳號提及過・以最新一則計</span></h2><div class="bar" title="看好 0・中性 0・未表態 2・看淡 0"><span class="b" style="width:0%"></span><span class="m" style="width:0%"></span><span class="u" style="width:100%"></span><span class="r" style="width:0%"></span></div><div style="margin-top:10px"><div class="legend"><span><i class="sw b"></i>看好</span><span><i class="sw m"></i>中性</span><span><i class="sw u"></i>未表態</span><span><i class="sw r"></i>看淡</span></div></div>
    <div class="kpis k4" style="margin-top:12px"><div class="kpi"><div class="l">看好</div><div class="v up">0</div></div><div class="kpi"><div class="l">中性</div><div class="v">0</div></div><div class="kpi"><div class="l">未表態</div><div class="v">2</div></div><div class="kpi"><div class="l">看淡</div><div class="v dn">0</div></div></div>
-<aside class="ct-ledger" aria-label="已結算成績"><style>.ct-ledger{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);font-size:14px;line-height:1.55}.ct-ledger p{margin:0 0 6px}.ct-ledger p:last-child{margin:0}.ct-ledger .up{color:#127a3a;font-weight:700}.ct-ledger .dn{color:#c2410c;font-weight:700}.ct-ledger a.ct-ledger-btn{display:inline-flex;box-sizing:border-box;margin:6px 0 0;padding:8px 12px;border-radius:999px;background:#0071e3;color:#fff;font-weight:700;text-decoration:none}@media (prefers-color-scheme:dark){.ct-ledger .up{color:#3dd68c}.ct-ledger .dn{color:#ff7a59}}</style><p>未有已結算紀錄。</p><p>XNCR 未有已結算紀錄。如果你持有，下一次轉成共同看好或共同看淡，星期一先寫。 <a class="ct-ledger-btn" href="/zh/weekly/">訂週報・潛力觀察（每月 USD 5）</a></p><p>不是投資建議。</p></aside>
+<aside class="ct-ledger" aria-label="已結算成績"><style>.ct-ledger{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);font-size:14px;line-height:1.55}.ct-ledger p{margin:0 0 6px}.ct-ledger p:last-child{margin:0}.ct-ledger .up{color:#127a3a;font-weight:700}.ct-ledger .dn{color:#c2410c;font-weight:700}.ct-ledger a.ct-ledger-btn{display:inline-flex;box-sizing:border-box;margin:6px 0 0;padding:8px 12px;border-radius:999px;background:#0071e3;color:#fff;font-weight:700;text-decoration:none}@media (prefers-color-scheme:dark){.ct-ledger .up{color:#3dd68c}.ct-ledger .dn{color:#ff7a59}}</style><p>未有已結算紀錄。</p><p>XNCR 未有已結算紀錄。如果你持有，下一次轉成共同看好或共同看淡，星期一先寫。 <a class="ct-ledger-btn" href="/zh/weekly/">訂週報・潛力觀察（每月 USD 1.99）</a></p><p>不是投資建議。</p></aside>
 
    <div class="sx-avs sd-avs"><span class="g"><span class="lb ">未表態 2</span><a href="#sv-RichardMoglen" onclick="var c=document.getElementById('sv-RichardMoglen');if(c){var d=c.closest('details');if(d)d.open=true}"><img loading="lazy" alt="" title="@RichardMoglen" class="sx-av" src="/av/5867f4be3b19.jpg" loading="lazy"></a><a href="#sv-JonahLupton" onclick="var c=document.getElementById('sv-JonahLupton');if(c){var d=c.closest('details');if(d)d.open=true}"><img loading="lazy" alt="" title="@JonahLupton" class="sx-av" src="/av/c20963877bfb.jpg" loading="lazy"></a></span></div><p class="note" style="margin-bottom:0">點頭像查看該帳號的最新觀點</p></section>
   <section class="c8 panel"><h2>共識與分歧 <span class="sub">近 14 天的推論依據（分析師標示）與觀點</span></h2><div class="grid" style="gap:12px">
