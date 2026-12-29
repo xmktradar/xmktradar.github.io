@@ -731,6 +731,19 @@ def build(lang, master):
     s = s.replace('href="/zh/feed.xml"', f'href="/{lang}/feed.xml"', 1)
     s = s.replace('href="/zh/weekly/#', f'href="/{lang}/weekly/#')
     s = s.replace('href="/zh/weekly/"', f'href="/{lang}/weekly/"')
+    # Hero subscribe goes straight to Stripe (no extra /weekly/ click).
+    # Only the ap-btn-ghost anchor with an exact weekly/Stripe href matches;
+    # the settled-sample anchor keeps its /weekly/#settled-sample href.
+    hero_cta = ('<a class="ap-btn ap-btn-ghost" data-cta="hero_subscribe" '
+                'href="https://buy.stripe.com/cNi14n728cpmb1mfw92cg04" '
+                f"onclick=\"if(window.gtag)gtag('event','cta_click',{{cta:'hero_subscribe',lang:'{lang}'}})\">")
+    s, hero_n = re.subn(
+        r'<a class="ap-btn ap-btn-ghost"(?: data-cta="hero_subscribe")? '
+        r'href="(?:/(?:zh|en)/weekly/|https://buy\.stripe\.com/[^"]+)"'
+        r'(?: onclick="[^"]*")?>',
+        hero_cta, s, count=1)
+    if hero_n != 1:
+        raise SystemExit(f'{lang}/index.html: hero subscribe CTA not found for Stripe rewrite')
     if lang == 'en':
         # hkWhy's Chinese replacements are dead on /en/ (it returns first) and
         # would make a source search for 買進 / 本益比 fail the English page.
