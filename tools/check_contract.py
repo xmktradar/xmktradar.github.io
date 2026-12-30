@@ -261,7 +261,9 @@ def main():
         # partially loaded post-shard set (2026-12-16 zh 28/13 vs en 13/6 because
         # en has more shards and painted earlier). It must gate on heroCovered().
         hero = re.search(r'function paintHeroLive\(\)\{(.{0,600}?)consGroups', s, re.S)
-        if not hero or 'heroCovered()' not in hero.group(1):
+        # postsReady() (all shards loaded) is a stricter gate than heroCovered()
+        # (daily window covered); either prevents partial-shard counts.
+        if not hero or ('heroCovered()' not in hero.group(1) and 'postsReady()' not in hero.group(1)):
             errs.append(rel + ': paintHeroLive must gate on heroCovered() before consGroups; '
                               'partial shard loads paint inconsistent zh/en counts')
         # Stock dive must carry the one-minute conclusion + vs big numbers.
