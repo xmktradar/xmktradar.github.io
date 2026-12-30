@@ -244,6 +244,11 @@ def main():
         # Stock dive must carry the one-minute conclusion + vs big numbers.
         if '一分鐘結論' not in s and 'One-minute conclusion' not in s:
             errs.append(rel + ': stock dive one-minute conclusion missing')
+        # 2026-12-30: conclusion panel has no c-span class; without the v11
+        # full-row guard the 12-col grid squeezes it to 1 column and clips
+        # the vs big numbers.
+        if 'alignment v11' not in s or 'section.panel:has(>.ap-vs)' not in s:
+            errs.append(rel + ': stock dive conclusion full-row guard (alignment v11) missing')
         for name in GLOBALS:
             if not re.search(r'(^|\n)\s*(async\s+)?function\s+%s\s*\(|(^|\n)\s*(const|let|var)\s+%s\s*=' % (name, name), s):
                 errs.append('%s: top-level %s() not found; the app must be inline top-level code, not wrapped in a function' % (rel, name))
