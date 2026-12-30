@@ -1,29 +1,19 @@
 {
  "note": "Written by GitHub Actions on every update. Actions Site Check reads this.",
- "checked_hkt": "2026-12-30 08:45",
- "generated_hkt": "2026-12-30 08:39",
+ "checked_hkt": "2026-12-30 09:38",
+ "generated_hkt": "2026-12-30 09:34",
  "cutoff_hkt": "2026-12-29T16:00:03+08:00",
- "posts_on_site": 25311,
+ "posts_on_site": 25256,
  "added_this_run": 0,
  "added_without_en_summary": 0,
- "waiting_for_summary": 968,
- "waiting_with_stock": 412,
+ "waiting_for_summary": 1250,
+ "waiting_with_stock": 518,
  "expired_unsummarised_this_run": 0,
- "chitchat_skipped_this_run": 976,
- "pruned_this_run": 344,
- "fetch_failed": [
-  "JoeSquawk（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/JoeSquawk/statuses?count=100&with_replies=1&since=1798531203）",
-  "jposhaughnessy（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/jposhaughnessy/statuses?count=100&with_replies=1&cursor=DAAHCgABHav0p5C__-sLAAIAAAATMjEzNzkyNDc5MTExODIyNTQ5NggAAwAAAAIAAA）",
-  "KellyCNBC（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/KellyCNBC/statuses?count=100&with_replies=1&since=1798531203）",
-  "tenet_research（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/tenet_research/statuses?count=100&with_replies=1&since=1798531203）",
-  "TaoRay（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/TaoRay/statuses?count=100&with_replies=1&since=1798531203）",
-  "AyusoValue（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/AyusoValue/statuses?count=100&with_replies=1&since=1798531203）",
-  "BarbarianCap（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/BarbarianCap/statuses?count=100&with_replies=1&since=1798531203）",
-  "BrianSozzi（fxtwitter 冇回應：https://api.fxtwitter.com/2/profile/BrianSozzi/statuses?count=100&with_replies=1&since=1798531203）"
- ],
+ "chitchat_skipped_this_run": 1214,
+ "pruned_this_run": 55,
+ "fetch_failed": [],
  "warnings": [
-  "攞帖失敗：JoeSquawk、jposhaughnessy、KellyCNBC、tenet_research、TaoRay、AyusoValue、BarbarianCap、BrianSozzi",
-  "未分析：968 則新帖等待 Grok 分析"
+  "未分析：1250 則新帖等待 Grok 分析"
  ],
  "writeups_applied": [
   "zh/daily 2026-12-18",
@@ -53,5 +43,12 @@
    "highlights": "2026-12-18",
    "briefing": "2026-12-18"
   }
- }
+ },
+ "layout_warnings": [
+  "zh 1280px：今日重點卡有 0 張（應該 3 張）",
+  "zh 390px：今日重點卡有 0 張（應該 3 張）",
+  "en 1280px：今日重點卡有 0 張（應該 3 張）",
+  "en 390px：今日重點卡有 0 張（應該 3 張）"
+ ],
+ "layout_checked_hkt": "2026-12-30 09:51"
 }

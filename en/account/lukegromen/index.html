@@ -1011,6 +1011,39 @@ html body section#settled-summary p.ct-taste{display:flex!important;flex-wrap:wr
 html body section#settled-summary p.ct-taste>a{font-size:14.5px!important}
 html body section#settled-summary button.ct-share-card{width:auto!important;min-width:0!important;max-width:none!important;padding:8px 16px!important;margin:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;font-size:13.5px!important;line-height:1.3!important;cursor:pointer!important}
 @media(max-width:640px){html body section#settled-summary .wk-paywall a[href*="buy.stripe.com"]{width:100%!important;justify-content:center!important;box-sizing:border-box!important}}
+/* alignment v10 2026-12-30 mobile: restore m-pin fixed nav (v3 display:contents broke it), cards full-width, pagination below header */
+@media(max-width:734px){
+html.m-pin body header.top .ap-slim{display:flex!important;position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:70!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;box-sizing:border-box!important;min-height:calc(48px + env(safe-area-inset-top,0px))!important;padding:env(safe-area-inset-top,0px) 10px 0!important;background:var(--navbg,#fbfbfd)!important;border-bottom:1px solid var(--line,#e3e3e8)!important;overflow:visible!important}
+html.m-pin body header.top .wrap.ap-bar{height:0!important;min-height:0!important;padding:0!important;overflow:visible!important}
+html.m-pin body .ap-slim .ap-logo{order:0!important;flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;gap:6px!important;overflow:hidden!important}
+html.m-pin body .ap-slim .ap-logo .brand{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:17px!important}
+html.m-pin body .ap-slim .ap-r{order:0!important;flex:0 0 auto!important;margin-left:auto!important;display:flex!important;align-items:center!important;gap:2px!important}
+html.m-pin body #m-rest>nav.tabs{display:flex!important;flex-wrap:wrap!important;gap:8px!important;width:auto!important;flex:none!important;overflow:visible!important;padding:8px 16px 10px!important;justify-content:flex-start!important;position:relative!important;z-index:1!important}
+html body .bk-top{position:static!important;z-index:auto!important;margin-top:14px!important;scroll-margin-top:calc(var(--slim-h,48px) + 8px)!important;flex-wrap:wrap!important}
+html body #view{scroll-margin-top:calc(var(--slim-h,48px) + 8px)!important}
+html,body{overflow-x:hidden!important;max-width:100%!important}
+.ap-hero>.wrap,.wrap{box-sizing:border-box!important;max-width:100%!important}
+#hero-live ol.ap-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#hero-live ol.ap-cards>li.ap-card{grid-column:span 1!important;min-width:0!important;overflow:visible!important;padding:14px!important}
+#hero-live ol.ap-cards>li.ap-card:nth-child(5){grid-column:span 2!important}
+#hero-live .ap-card .ap-live-tk,#hero-live .ap-card .ap-live-side,#hero-live .ap-card .ap-live-counts{display:block!important;min-width:0!important;overflow-wrap:anywhere!important;line-height:1.35!important}
+.ap-vs{gap:16px!important}.ap-vs b{font-size:48px!important}
+}
+@media(max-width:560px){
+#hero-live ol.ap-cards{grid-template-columns:minmax(0,1fr)!important}
+#hero-live ol.ap-cards>li.ap-card,#hero-live ol.ap-cards>li.ap-card:nth-child(4),#hero-live ol.ap-cards>li.ap-card:nth-child(5){grid-column:span 1!important;width:100%!important}
+}
+/* alignment v12 2026-12-30 stock conclusion: v11 required #dive ancestor, but static stock pages strip ids and have no #dive, so lower duplicate card stayed 1-column narrow overflowing; match any grid */
+html body .grid>section.panel:has(>.ap-vs){grid-column:1/-1!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important}
+html body .grid>section.panel:has(>.ap-vs) .ap-vs{flex-wrap:wrap!important;gap:12px 28px!important;min-width:0!important}
+html body .grid>section.panel:has(>.ap-vs) .ap-vs>div{min-width:0!important}
+html body .grid>section.panel:has(>.ap-vs) .ap-vs b{font-size:clamp(44px,8vw,64px)!important;white-space:nowrap!important}
+html body .grid>section.panel:has(>.ap-vs) .ap-vs span{display:block!important;white-space:nowrap!important}
+html body .ct-concl{box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1148px!important;margin:8px auto 0!important;overflow:visible!important}
+html body .ct-concl .ct-vs{flex-wrap:wrap!important;gap:12px 28px!important}
+html body .ct-concl .ct-vs b{font-size:clamp(44px,8vw,56px)!important;white-space:nowrap!important}
+html body .ct-concl .ct-vs span{display:block!important;white-space:nowrap!important}
+
 </style>
 <style id="apple-home">/* Apple-style homepage (Tim, 2026-10-27) */
 /* Apple-style theme (2026-10-27): white/#f5f5f7 in light mode, black in dark mode (follows the phone/computer setting),
@@ -1244,7 +1277,7 @@ header.ap-top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hd-t
 
 <p class="ac-sum">Clearly bullish on 1 and bearish on 1 stocks in the last 28 days.</p>
 <p class="ac-note" role="note">Shows only the price change since the stance. It does not measure the account's accuracy. Not investment advice.</p>
-<ul class="ac-list"><li class="ac-row"><div class="ac-top"><a class="ac-tk" href="/en/stock/DXY/">$DXY</a> <span class="pill bull">Bullish</span> <span class="ac-prev">was Neutral</span></div><p class="ac-meta">Bullish since 2026-12-23 · <span class="ac-px"><span class="ac-pct up">since then +0.6%</span> <small>106.16 → 106.77</small></span></p><p class="ac-why"><b>Reason: </b>De-dollarization will paradoxically squeeze the dollar higher; a rising DXY does not mean the USA is winning.</p><p class="ac-link"><a href="https://x.com/LukeGromen/status/2135427761426817339" target="_blank" rel="noopener">Original post ↗</a></p></li><li class="ac-row"><div class="ac-top"><a class="ac-tk" href="/en/stock/QQQ/">$QQQ</a> <span class="pill bear">Bearish</span></div><p class="ac-meta">Bearish since 2026-12-17 · <span class="ac-px"><span class="ac-pct up">since then +5.6%</span> <small>638.94 → 674.72</small></span></p><p class="ac-why"><b>Reason: </b>The post compares the Nasdaq-100 ($QQQ) with Bitcoin ($BTC) and says $BTC is warning what may happen to $QQQ, including sharp volatility, if the dollar keeps rising. No individual stocks mentioned.</p><p class="ac-link"><a href="https://x.com/LukeGromen/status/2133343321632411805" target="_blank" rel="noopener">Original post ↗</a></p></li></ul>
+<ul class="ac-list"><li class="ac-row"><div class="ac-top"><a class="ac-tk" href="/en/stock/DXY/">$DXY</a> <span class="pill bull">Bullish</span> <span class="ac-prev">was Neutral</span></div><p class="ac-meta">Bullish since 2026-12-23 · <span class="ac-px"><span class="ac-pct up">since then +0.6%</span> <small>106.16 → 106.78</small></span></p><p class="ac-why"><b>Reason: </b>De-dollarization will paradoxically squeeze the dollar higher; a rising DXY does not mean the USA is winning.</p><p class="ac-link"><a href="https://x.com/LukeGromen/status/2135427761426817339" target="_blank" rel="noopener">Original post ↗</a></p></li><li class="ac-row"><div class="ac-top"><a class="ac-tk" href="/en/stock/QQQ/">$QQQ</a> <span class="pill bear">Bearish</span></div><p class="ac-meta">Bearish since 2026-12-17 · <span class="ac-px"><span class="ac-pct up">since then +5.6%</span> <small>638.94 → 674.72</small></span></p><p class="ac-why"><b>Reason: </b>The post compares the Nasdaq-100 ($QQQ) with Bitcoin ($BTC) and says $BTC is warning what may happen to $QQQ, including sharp volatility, if the dollar keeps rising. No individual stocks mentioned.</p><p class="ac-link"><a href="https://x.com/LukeGromen/status/2133343321632411805" target="_blank" rel="noopener">Original post ↗</a></p></li></ul>
 <!-- donate-box --><style>.ct-donate{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;box-sizing:border-box;max-width:100%;margin:16px 0;padding:12px 14px;border-radius:16px;background:var(--accent-soft,#f8ecda);font-size:14px;line-height:1.45;color:var(--ink,#3b2f24)}.ct-donate p{flex:1 1 220px;min-width:0;margin:0;overflow-wrap:anywhere}.ct-donate a{flex:0 0 auto;display:inline-block;padding:8px 16px;border-radius:999px;background:var(--accent,#a5672c);color:#fff!important;font-weight:600;text-decoration:none;white-space:nowrap}.ct-donate.k-stock{margin:16px}</style><aside class="ct-donate k-account" aria-label="Support with PayPal"><p>This page is free and updates every 8 hours. If it helps you, you can buy us a coffee ☕</p><a href="https://www.paypal.com/qrcodes/p2pqrc/3KT8QNVNRWJMA" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','donate_click',{method:'paypal',page:'account',lang:'en'})">Support with PayPal</a></aside><!-- /donate-box --><p class="ac-px-note">Start = last daily close before the post; end = latest daily close (Yahoo Finance). Not a live quote.</p>
 </div>
 <div class="open-live"><a href="/en/#account/LukeGromen">Open the interactive page (all posts)</a></div>
