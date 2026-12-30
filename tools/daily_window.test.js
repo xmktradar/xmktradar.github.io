@@ -37,7 +37,7 @@ test('viewDaily uses priorDailyRange (same hours yesterday)', () => {
 test('range label says the windows match only when the brief end equals the window end', () => {
   assert.equal(F.rangeSrcNote('writer', '09:15', '09:15'), '與今日市場分析相同');
   assert.equal(F.rangeSrcNote('writer', '09:15', '11:00'), '今日市場分析截至 09:15 HKT，本頁統計至 11:00 HKT');
-  assert.equal(F.rangeSrcNote('cycle', '09:15', '11:00'), '今個抓帖周期');
+  assert.equal(F.rangeSrcNote('cycle', '09:15', '11:00'), '這個抓帖周期');
   assert.equal(F.rangeSrcNote('writer', '', '11:00'), '與今日市場分析相同');
   assert.equal(F.rangeSrcNote('writer', '09:15', ''), '與今日市場分析相同');
   assert.match(src, /rangeSrcNote\(w\.src,briefAsOf\(w,sm\),w\.to&&w\.to\.length>10\?w\.to\.slice\(11,16\):''\)/);
