@@ -205,23 +205,7 @@ test('historyMarkup: en table; ledger embeds history before the pay CTA', () => 
 });
 
 
-const { conclusionMarkup, stripDuplicateConclusion, tickerSearchMarkup } = require('./stock_pages.js');
-
-test('conclusionMarkup: zh verdict, counts, window, search form', () => {
-  const html = conclusionMarkup('zh', 'NVDA', { bull: 5, bear: 1, neu: 2, none: 3, mentions: 11, from: '2026-11-14', to: '2026-12-12' });
-  assert.match(html, /一分鐘結論/);
-  assert.match(html, /\$NVDA 目前<span class="up">共同看多<\/span>：5 個帳號看多、1 個看空、2 個中性、3 個未表態（共 11 個帳號提及，資料窗 2026-11-14 至 2026-12-12 HKT）/);
-  assert.match(html, /唔係買賣建議/);
-  assert.match(html, /class="ct-tksearch"/);
-  assert.match(html, /搜尋其他股票代號/);
-});
-
-test('conclusionMarkup: en bearish / split / thin sample, no invented numbers', () => {
-  assert.match(conclusionMarkup('en', 'XYZ', { bull: 0, bear: 3, neu: 0, none: 1, mentions: 4, from: '2026-12-01', to: '2026-12-12' }), /jointly bearish<\/span>: 0 accounts bullish, 3 bearish/);
-  assert.match(conclusionMarkup('en', 'XYZ', { bull: 2, bear: 2 }), /split between bullish and bearish/);
-  assert.match(conclusionMarkup('zh', 'XYZ', { bull: 1, bear: 0 }), /樣本不足，未形成共識/);
-  assert.match(conclusionMarkup('en', 'XYZ', {}), /not enough stances/);
-});
+const { tickerSearchMarkup } = require('./stock_pages.js');
 
 test('tickerSearchMarkup: normalises ticker, falls back to homepage view', () => {
   const html = tickerSearchMarkup('en');
@@ -263,12 +247,10 @@ test('relatedTickers: few sector peers are topped up, no duplicates, never self'
   assert.ok(!peers.includes('AAA'));
 });
 
-test('stripDuplicateConclusion: removes lower dive panel, keeps other panels', () => {
-  const dup = '<div class="grid">\n <section class="c12 panel" style="margin:12px 0"><h2>一分鐘結論</h2><div class="ap-vs" aria-label="看好對看淡帳號數"><div><b class="up">23</b></div></div><p class="note">部分一致。</p></section>\n  <section class="c4 panel"><h2>追蹤帳號的觀點分布</h2></section></div>';
-  const out = stripDuplicateConclusion(dup);
-  assert.doesNotMatch(out, /一分鐘結論|ap-vs/);
-  assert.match(out, /追蹤帳號的觀點分布/);
-  const dupEn = '<section class="c12 panel" style="margin:12px 0"><h2>One-minute conclusion</h2><div class="ap-vs"><div><b>30</b></div></div></section><section class="c4 panel"><h2>Stance mix</h2></section>';
-  assert.doesNotMatch(stripDuplicateConclusion(dupEn), /One-minute conclusion|ap-vs/);
-  assert.match(stripDuplicateConclusion(dupEn), /Stance mix/);
+test('stock conclusion: top duplicate removed, in-content panel kept full-row', () => {
+  const src = fs.readFileSync(path.join(__dirname, 'stock_pages.js'), 'utf8');
+  assert.doesNotMatch(src, /conclusionMarkup|stripDuplicateConclusion|ct-concl/);
+  assert.match(src, /<main class="stock-static"><div class="ct-tksearch-wrap"/);
+  assert.match(src, /alignment v12 stock static: in-content one-minute conclusion panel full row/);
+  assert.match(src, /main\.stock-static \.grid>section\.panel:has\(>\.ap-vs\)\{grid-column:1\/-1!important/);
 });

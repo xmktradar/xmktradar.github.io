@@ -311,42 +311,6 @@ function ledgerMarkup(lang, ticker, ft) {
   const body = lines.length ? lines.join('') : `<p>${empty}</p>`;
   return `<aside class="ct-ledger" aria-label="${label}"><style>.ct-ledger{margin:12px 0;padding:10px 12px;border-radius:12px;background:var(--surface,#fff);font-size:14px;line-height:1.55}.ct-ledger p{margin:0 0 6px}.ct-ledger p:last-child{margin:0}.ct-ledger .up{color:#127a3a;font-weight:700}.ct-ledger .dn{color:#c2410c;font-weight:700}.ct-ledger a.ct-ledger-btn{display:inline-flex;box-sizing:border-box;margin:6px 0 0;padding:8px 12px;border-radius:999px;background:#0071e3;color:#fff;font-weight:700;text-decoration:none}@media (prefers-color-scheme:dark){.ct-ledger .up{color:#3dd68c}.ct-ledger .dn{color:#ff7a59}}</style>${body}${historyMarkup(lang, ticker, ft)}${pay}<p>${note}</p></aside>`;
 }
-// One-minute conclusion at the top of every stock page: verdict + counts from the
-// same stats the title/meta use, so it refreshes on every rebuild. No new numbers.
-function conclusionMarkup(lang, ticker, stats) {
-  const s = stats || {};
-  const bull = s.bull || 0, bear = s.bear || 0, neu = s.neu || 0, none = s.none || 0;
-  const mentions = s.mentions != null ? s.mentions : bull + bear + neu + none;
-  const from = s.from || '', to = s.to || '';
-  let verdict, cls;
-  if (bull >= 2 && bull > bear) { verdict = lang === 'zh' ? '共同看多' : 'jointly bullish'; cls = 'up'; }
-  else if (bear >= 2 && bear > bull) { verdict = lang === 'zh' ? '共同看空' : 'jointly bearish'; cls = 'dn'; }
-  else if (bull && bear) { verdict = lang === 'zh' ? '好淡分歧' : 'split between bullish and bearish'; cls = ''; }
-  else { verdict = lang === 'zh' ? '樣本不足，未形成共識' : 'not enough stances for a consensus yet'; cls = ''; }
-  const t = esc(ticker);
-  const head = lang === 'zh' ? '一分鐘結論' : 'One-minute conclusion';
-  const line = lang === 'zh'
-    ? `$${t} 目前<span class="${cls}">${verdict}</span>：${bull} 個帳號看多、${bear} 個看空、${neu} 個中性、${none} 個未表態（共 ${mentions} 個帳號提及${from && to ? `，資料窗 ${esc(from)} 至 ${esc(to)} HKT` : ''}）。`
-    : `$${t} is currently <span class="${cls}">${verdict}</span>: ${bull} accounts bullish, ${bear} bearish, ${neu} neutral, ${none} with no stated stance (${mentions} accounts mentioning it${from && to ? `, data window ${esc(from)} to ${esc(to)} HKT` : ''}).`;
-  const note = lang === 'zh'
-    ? '每個帳號只計最新立場，約每 8 小時更新。這個是群眾在說什麼，不是買賣建議；向下看每個帳號的理由與原帖。'
-    : 'Each account counts once, by its latest stance, refreshed about every 8 hours. This is what the crowd is saying, not a buy or sell signal; scroll down for each account\u2019s reasoning and original posts.';
-  const tot=Math.max(1,bull+bear);
-  const vs=`<div class="ct-vs"><div><b class="up">${bull}</b><span>${lang==='zh'?'個帳號看好':'accounts bullish'}</span></div><div class="ct-vs-x">vs</div><div><b class="dn">${bear}</b><span>${lang==='zh'?'個帳號看淡':'accounts bearish'}</span></div></div><div class="ct-bar" aria-hidden="true"><i class="up" style="width:${Math.round(bull/tot*100)}%"></i><i class="dn" style="width:${Math.round(bear/tot*100)}%"></i></div>`;
-  return `<section class="ct-concl" aria-label="${head}"><style>.ct-concl{box-sizing:border-box;width:calc(100% - 32px);max-width:1148px;margin:8px auto 0;padding:14px 16px;overflow:visible;border-radius:16px;background:var(--panel,#fff);font-size:15px;line-height:1.55}.ct-concl h2{margin:0 0 6px;font-size:17px}.ct-concl p{margin:0 0 6px}.ct-concl p:last-child{margin:0;color:var(--mut);font-size:13.5px}.ct-concl .up{color:#127a3a;font-weight:700}.ct-concl .dn{color:#c2410c;font-weight:700}.ct-vs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;text-align:center;margin:4px 0 10px}.ct-vs>div{min-width:0}.ct-vs b{display:block;font-size:clamp(44px,8vw,56px);line-height:1;white-space:nowrap}.ct-vs span{display:block;font-size:13px;color:var(--mut);white-space:nowrap}.ct-vs-x{font-weight:700;color:var(--mut)}.ct-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:0 auto 12px;max-width:520px}.ct-bar i.up{background:#127a3a}.ct-bar i.dn{background:#c2410c}@media (prefers-color-scheme:dark){.ct-concl .up{color:#3dd68c}.ct-concl .dn{color:#ff7a59}}</style><h2>${head}</h2>${vs}<p>${line}</p><p>${note}</p>${tickerSearchMarkup(lang)}</section>`;
-}
-
-
-// The rendered dive body carries its own one-minute conclusion panel
-// (section.panel > .ap-vs). Static pages already show conclusionMarkup()
-// full-width at the top, so strip the body's duplicate panel; otherwise
-// the same 23 vs 3 card appears twice and the lower one can clip in the grid.
-function stripDuplicateConclusion(body) {
-  return String(body || '').replace(
-    /<section class="[^"]*\bpanel\b[^"]*"[^>]*>\s*<h2>(?:一分鐘結論|One-minute conclusion)<\/h2>\s*<div class="ap-vs"[\s\S]*?<\/section>\s*/g,
-    '');
-}
-
 // Ticker search: jump to that stock page when one exists, else the interactive
 // homepage view for the ticker. No ticker list is embedded (854 pages stay lean).
 function tickerSearchMarkup(lang) {
@@ -717,7 +681,7 @@ background:var(--accent);color:#fff;text-decoration:none}
 .tv-chart .px-sec{border:0;padding:0;background:transparent;box-shadow:none}
 .tv-chart .px-chart{max-height:140px}
 ${NL_CSS}
-/* alignment v12 stock static: duplicate conclusion stripped from body (stripDuplicateConclusion); CSS kept as fallback full-row guard */
+/* alignment v12 stock static: in-content one-minute conclusion panel full row (top duplicate removed) */
 main.stock-static .grid>section.panel:has(>.ap-vs){grid-column:1/-1!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important}
 main.stock-static .grid>section.panel:has(>.ap-vs) .ap-vs{flex-wrap:wrap!important;gap:12px 28px!important;min-width:0!important}
 main.stock-static .grid>section.panel:has(>.ap-vs) .ap-vs>div{min-width:0!important}
@@ -735,7 +699,7 @@ header.ap-top .site-nav a.nav-donate{background:var(--accent)!important;color:#f
 </head>
 <body>
 <header class="top ap-top"><div class="wrap ap-bar">${logo}<nav class="site-nav" aria-label="${esc(T[lang].promo)}"><a class="ap-tools" href="/${lang}/tools/">${esc(T[lang].tools)}</a><a class="nav-donate ap-don" href="/${lang}/support/">${esc(T[lang].support)}</a>${saveBtn}</nav><div class="ap-r"><nav class="lang-sw" aria-label="Language">${sw}</nav></div></div></header>
-<main class="stock-static">${conclusionMarkup(lang, t, stats)}<nav class="money-bar" aria-label="${esc(T[lang].promo)}"><span class="pj-tag">${esc(T[lang].promo)}</span><a href="/${lang}/tools/">${esc(T[lang].tools)}</a><a href="/${lang}/support/">${esc(T[lang].support)}</a><a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview" data-placement="money-bar">TradingView</a><a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover" data-placement="money-bar">Stock Rover</a><a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat" data-placement="money-bar">OptionStrat</a>${futuLink(lang, 'money-bar', false)}</nav><p class="advice" role="note">${esc(T[lang].advice)}</p>${body}
+<main class="stock-static"><div class="ct-tksearch-wrap" style="box-sizing:border-box;width:calc(100% - 32px);max-width:1148px;margin:8px auto 0">${tickerSearchMarkup(lang)}</div><nav class="money-bar" aria-label="${esc(T[lang].promo)}"><span class="pj-tag">${esc(T[lang].promo)}</span><a href="/${lang}/tools/">${esc(T[lang].tools)}</a><a href="/${lang}/support/">${esc(T[lang].support)}</a><a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview" data-placement="money-bar">TradingView</a><a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover" data-placement="money-bar">Stock Rover</a><a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat" data-placement="money-bar">OptionStrat</a>${futuLink(lang, 'money-bar', false)}</nav><p class="advice" role="note">${esc(T[lang].advice)}</p>${body}
 <p class="tv-line"><span class="pj-tag">${esc(T[lang].promo)}</span> <a href="${esc(tvHref)}" rel="sponsored noopener" target="_blank" data-tool="tradingview" data-ticker="${esc(t)}">${esc(T[lang].tv)}</a></p>
 ${stockFooterCta(lang, t)}
 <aside class="aff-article" data-tool="stockrover" style="margin:12px 16px 0;padding:14px 16px;border:1px dashed var(--line-strong);border-radius:14px;background:var(--panel)">
@@ -1010,7 +974,7 @@ if (require.main === module) {
         const tk = decodeURIComponent(k);
         return names.includes(tk) ? `href="/${lang}/stock/${slug(tk)}/"` : `href="/${lang}/#stock/${k}"`;
       }).replace(/href="#(account\/[^"]+)"/g, `href="/${lang}/#$1"`);
-      body = stripDuplicateConclusion(body);
+      // Keep the dive body's in-content one-minute conclusion panel; shell CSS (alignment v12) makes it full-row.
       body = avatars(body, seen);
       const svg = buildPxChartFromFile(root, pg.t, T[lang].pxCap, T[lang].pxAria(pg.t));
       // Iframe fills the old chart slot. The SVG stays under it when the px file exists.
@@ -1133,4 +1097,4 @@ if (require.main === module) {
 })().catch(e => { console.log('::warning::股票網頁生成失敗，保留舊頁先發布：' + String((e && e.stack) || e).split('\n').slice(0, 3).join(' | ')); process.exit(0); });
 }
 
-module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, settledHistory, historyMarkup, ledgerMarkup, conclusionMarkup, stripDuplicateConclusion, tickerSearchMarkup, relatedTickers, relatedBlock, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };
+module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, settledHistory, historyMarkup, ledgerMarkup, tickerSearchMarkup, relatedTickers, relatedBlock, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };
