@@ -94,13 +94,15 @@ def normalize(st, tracked):
     return p
 
 
-def fetch_account(h, cutoff, since, have, got, tries=4):
+def fetch_account(h, cutoff, since, have, got, tries=4, count=100, with_replies='1', use_since=True):
     cursor, pages = None, 0
     while pages < 5:
-        q = {'count': 100, 'with_replies': '1'}
-        q.update({'cursor': cursor} if cursor else {'since': since})
+        q = {'count': count, 'with_replies': with_replies}
+        q.update({'cursor': cursor} if cursor else ({'since': since} if use_since else {}))
         r = get(API.format(urllib.parse.quote(h)) + '?' + urllib.parse.urlencode(q), tries=tries)
         pages += 1
+        if r.get('missing'):
+            return 'missing'
         rows = r.get('results') or []
         old = False
         for e in rows:
@@ -133,20 +135,30 @@ def main():
     # Round 1 all accounts; if coverage guard trips, retry only failed
     # accounts twice with cooldowns (upstream 403s are intermittent).
     # bounded: systemic outage must not eat the 90-min job cap
-    for rnd, (tries, pause, cooldown) in enumerate([(2, 0.6, 0), (2, 1.0, 30), (3, 1.0, 60)]):
+    # Zero-failure policy (2026-12-30): retry ANY failed account, not only
+    # when guard trips. Variants shrink page / drop replies / drop since,
+    # which dodge intermittent upstream 403s on heavy profiles.
+    rounds = [(2,0.6,0,100,'1',True),(3,1.0,15,100,'1',True),(3,1.0,30,20,'1',True),
+              (3,1.5,45,20,'0',True),(4,2.0,60,5,'0',False),(4,2.0,90,20,'1',False),
+              (5,3.0,120,100,'1',True),(5,3.0,180,5,'0',False)]
+    missing = []
+    for rnd, (tries, pause, cooldown, count, wr, use_since) in enumerate(rounds):
         if rnd:
-            if not fetch_guard_failed(len(failed), len(accounts)):
+            if not failed:
                 break
-            notice(f'攞帖守門：失敗 {len(failed)}/{len(accounts)} 超過 {FETCH_FAILED_MAX} 個或 {FETCH_FAILED_RATIO:.0%}，{cooldown} 秒後重攞失敗帳號（第 {rnd + 1} 輪）', 'warning')
+            notice(f'攞帖重試：失敗 {len(failed)}/{len(accounts)}，{cooldown} 秒後重攞（第 {rnd + 1} 輪，count={count} replies={wr}）', 'warning')
             time.sleep(cooldown)
             todo = [f.split('（')[0] for f in failed]
             failed = []
         for h in todo:
             try:
-                fetch_account(h, cutoff, since, have, got, tries=tries)
-            except Exception as e:  # one account failing must not stop the round
+                if fetch_account(h, cutoff, since, have, got, tries=tries, count=count, with_replies=wr, use_since=use_since) == 'missing':
+                    missing.append(h)
+            except Exception as e:
                 failed.append(f'{h}（{e}）')
             time.sleep(pause)
+    if missing:
+        notice('攞帖帳號不存在/私人（404重試後確認，唔計失敗）：' + '、'.join(missing), 'warning')
     for p in pending:
         if p['url'].lower() not in have:
             got.setdefault(p['url'].lower(), p)
