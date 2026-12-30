@@ -104,6 +104,29 @@ def seo_errors(root=ROOT):
         if stock['zh'] != stock['en']:
             only = sorted(stock['zh'] ^ stock['en'])[:10]
             errs.append('sitemap.xml: zh/en stock rows differ, e.g. %s' % ', '.join(only))
+
+    # Ahrefs 2026-12-09: meta length, X card, x-default, OG completeness.
+    for rel, needles in (
+        ('tools/stock_pages.js', ('twitter:title', 'og:site_name', 'og:locale', 'hreflang="x-default"')),
+        ('tools/account_pages.js', ('twitter:title', 'og:site_name', 'og:locale', 'hreflang="x-default"')),
+        ('tools/earnings_pages.py', ('twitter:card', 'twitter:title', 'og:site_name', 'hreflang="x-default"')),
+        ('tools/build_langs.py', ('def seo_home', 'hreflang="x-default"')),
+    ):
+        p = os.path.join(root, rel)
+        txt = open(p, encoding='utf-8').read() if os.path.exists(p) else ''
+        for n in needles:
+            if n not in txt:
+                errs.append('%s: Ahrefs SEO guard missing %s' % (rel, n))
+    for rel in ('zh/index.html', 'en/index.html'):
+        p = os.path.join(root, rel)
+        if os.path.exists(p):
+            h = open(p, encoding='utf-8').read(20000)
+            t = re.search(r'<title>([^<]*)</title>', h)
+            d = re.search(r'name="description" content="([^"]*)"', h)
+            if not t or len(t.group(1)) > 60:
+                errs.append('%s: title length %s > 60' % (rel, len(t.group(1)) if t else 0))
+            if not d or not 120 <= len(d.group(1)) <= 160:
+                errs.append('%s: description length %s outside 120-160' % (rel, len(d.group(1)) if d else 0))
         missing = [u for u in locs if u.startswith(SITE + '/') and not exists(u[len(SITE):])]
         if missing:
             errs.append('sitemap.xml lists missing pages: %s%s'

@@ -48,8 +48,8 @@ const T = {
     menName: '提及帳號',
     dsName: t => `X 帳號對 $${t} 的看多／看空統計`,
     dsDesc: (t, s) => `追蹤帳號對 $${t} 的最新立場，資料窗 ${s.from} 至 ${s.to}（香港時間）。看多帳號 ${s.bull}、看空帳號 ${s.bear}、提及帳號 ${s.mentions}。不構成投資建議。`,
-    title: (t, nm, c) => `${t}${nm ? `（${nm}）` : ''} 股價／討論：看多 ${c.bull}・看空 ${c.bear}・中性 ${c.neu}｜The Crowd Tape`,
-    desc: (t, n, c) => `過去 28 天有 ${n} 個追蹤帳號提及 $${t}：看多 ${c.bull}、中性 ${c.neu}、看空 ${c.bear}、未表態 ${c.none}。查看每個帳號的最新觀點、理由與原帖，每 8 小時更新，不構成投資建議。`,
+    title: (t, nm, c) => `${t} 股價／討論：看多 ${c.bull}・看空 ${c.bear}｜The Crowd Tape`,
+    desc: (t, n, c) => `過去 28 天有 ${n} 個追蹤帳號提及 $${t}：看多 ${c.bull}、中性 ${c.neu}、看空 ${c.bear}、未表態 ${c.none}。查看每個帳號的最新觀點、表態理由、原帖連結與股價對照，每 8 小時自動更新一次，免費查看，今日共識與分歧一目了然、隨時查看，不構成投資建議。`,
     related: '相關股票',
     hot: '熱門個股',
     hotNote: '近 7 日提及次數',
@@ -641,7 +641,11 @@ ${ga}
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="article">
 <meta property="og:image" content="${SITE}og/latest${lang === 'zh' ? '' : '-' + lang}.png">
+<meta property="og:site_name" content="The Crowd Tape">
+<meta property="og:locale" content="${lang === 'zh' ? 'zh_HK' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(meta.title)}">
+<meta name="twitter:description" content="${esc(meta.desc)}">
 <meta name="twitter:image" content="${SITE}og/latest${lang === 'zh' ? '' : '-' + lang}.png">
 <link rel="canonical" href="${url}">${alt}
 <script type="application/ld+json">${jsonLd(graph(lang, t, url, meta, stats))}</script>
@@ -1037,11 +1041,11 @@ if (require.main === module) {
   const smList = list.filter(([t]) => keep.has(t) && Object.keys(LANGS).every(k => pageExists(k, t)));
   console.log(`sitemap: ${smList.length} stock tickers kept, ${list.length - smList.length} left out (<2 mentions / 30d)`);
   const rows = smList.map(([t]) => {
-    const alt = Object.entries(LANGS).map(([k, h]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${k}/stock/${slug(t)}/"/>`).join('');
+    const alt = Object.entries(LANGS).map(([k, h]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${k}/stock/${slug(t)}/"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}zh/stock/${slug(t)}/"/>`;
     return Object.keys(LANGS).map(k => `  <url><loc>${SITE}${k}/stock/${slug(t)}/</loc><lastmod>${gen}</lastmod><changefreq>daily</changefreq>${alt}</url>`).join('\n');
   }).join('\n');
   sm = sm.replace(/\s*<url><loc>[^<]*\/embed\/<\/loc>[\s\S]*?<\/url>/g, '');
-  const ealt = Object.entries(LANGS).map(([k, h]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${k}/embed/"/>`).join('');
+  const ealt = Object.entries(LANGS).map(([k, h]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${k}/embed/"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}en/embed/"/>`;
   const erows = Object.keys(LANGS).map(k => `  <url><loc>${SITE}${k}/embed/</loc><lastmod>${gen}</lastmod><changefreq>daily</changefreq>${ealt}</url>`).join('\n');
   sm = dedupeSitemap(sm.replace('</urlset>', rows + '\n' + erows + '\n</urlset>'));
   fs.writeFileSync('sitemap.xml', sm);

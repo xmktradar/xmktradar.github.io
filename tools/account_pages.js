@@ -50,8 +50,8 @@ const T = {
     note: '只計算表態後的股價變化，不代表帳號準確度，不構成投資建議。',
     pxNote: '起點為發帖前最後一個收市價，終點為最新收市價（Yahoo Finance），非即時報價。',
     advice: '不構成投資建議。本頁只整理公開貼文，供參考。',
-    title: (nm, h) => `${nm}（@${h}）最近看多、看空哪些股票？｜The Crowd Tape`,
-    desc: (h, b, r, ts) => `過去 28 天 @${h} 明確看多 ${b} 檔、看空 ${r} 檔股票：${ts}。查看每檔股票的立場、理由、原帖及表態後股價變化，每 8 小時更新，不構成投資建議。`,
+    title: (nm, h) => `@${h} 最近看多、看空哪些股票？｜The Crowd Tape`,
+    desc: (h, b, r, ts) => `過去 28 天 @${h} 明確看多 ${b} 檔、看空 ${r} 檔股票：${ts}。查看每檔股票的最新立場、表態理由、原帖連結及表態後股價變化，每 8 小時自動更新一次，免費查看，不構成投資建議。`,
     upd: '更新時間',
   },
   en: {
@@ -265,7 +265,11 @@ ${ga}
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="${og}">
+<meta property="og:site_name" content="The Crowd Tape">
+<meta property="og:locale" content="${lang === 'zh' ? 'zh_HK' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(meta.title)}">
+<meta name="twitter:description" content="${esc(meta.desc)}">
 <meta name="twitter:image" content="${og}">
 <link rel="canonical" href="${url}">${alt}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/<\//g, '<\\/')}</script>
@@ -390,7 +394,7 @@ if (require.main === module) {
   const stamp = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Hong_Kong' }).replace(' ', 'T') + '+08:00';
   const rows = accs.map(h => {
     const s = hSlug(h);
-    const alt = Object.entries(LANGS).map(([k, hl]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${SITE}${k}/account/${s}/"/>`).join('');
+    const alt = Object.entries(LANGS).map(([k, hl]) => `<xhtml:link rel="alternate" hreflang="${hl}" href="${SITE}${k}/account/${s}/"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}zh/account/${s}/"/>`;
     return Object.keys(LANGS).map(k => `  <url><loc>${SITE}${k}/account/${s}/</loc><lastmod>${stamp}</lastmod><changefreq>daily</changefreq>${alt}</url>`).join('\n');
   }).join('\n');
   sm = dedupeSitemap(sm.replace('</urlset>', (rows ? rows + '\n' : '') + '</urlset>'));

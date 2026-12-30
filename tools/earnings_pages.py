@@ -369,7 +369,7 @@ def aff_listeners():
 
 
 def shell(lang, title, desc, canon_path, body, alt_paths=None, ld=None):
-    alt = ''.join(f'<link rel="alternate" hreflang="{LANGS[k]}" href="{SITE}{k}/{canon_path}">' for k in LANGS)
+    alt = ''.join(f'<link rel="alternate" hreflang="{LANGS[k]}" href="{SITE}{k}/{canon_path}">' for k in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}zh/{canon_path}">'
     cur = ' aria-current="page"'
     switch = ''.join(
         f'<a href="/{k}/{canon_path}" hreflang="{LANGS[k]}"{cur if k == lang else ""}>{"中" if k == "zh" else "EN"}</a>'
@@ -389,6 +389,9 @@ def shell(lang, title, desc, canon_path, body, alt_paths=None, ld=None):
 {alt}
 <meta property="og:type" content="article"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{SITE}{lang}/{canon_path}"><meta property="og:image" content="{SITE}og/ig-{lang}.png">
+<meta property="og:site_name" content="The Crowd Tape"><meta property="og:locale" content="{'zh_HK' if lang == 'zh' else 'en_US'}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{SITE}og/ig-{lang}.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <style>{CSS}</style>
@@ -776,7 +779,7 @@ def sitemap(tickers):
                if all(os.path.exists(f'{k}/earnings/{tk}/index.html') for k in LANGS)]
     rows = []
     for sub in [''] + [f'{tk}/' for tk in tickers]:
-        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[k]}" href="{SITE}{k}/earnings/{sub}"/>' for k in LANGS)
+        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[k]}" href="{SITE}{k}/earnings/{sub}"/>' for k in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}zh/earnings/{sub}"/>'
         for k in LANGS:
             rows.append(f'\n  <url><loc>{SITE}{k}/earnings/{sub}</loc><lastmod>{last}</lastmod><changefreq>daily</changefreq>{alt}</url>')
     sm = sm.replace('</urlset>', ''.join(rows) + '\n</urlset>')

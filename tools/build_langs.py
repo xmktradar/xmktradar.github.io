@@ -663,6 +663,29 @@ def og_locale(s, lang):
     return s
 
 
+SEO_HOME = {
+    'zh': ('The Crowd Tape｜500 個美股帳號共同看好／看淡',
+           'The Crowd Tape 每 8 小時整理 X 上 500 個美股、宏觀分析與市場快訊帳號的最新觀點，列出共同看好、共同看淡與好淡分歧的股票，附每個帳號的立場、表態理由與原始帖文連結，免費查看，今日市場共識一目了然、隨時查看，不構成投資建議。'),
+    'en': ('The Crowd Tape | 500 US-stock accounts, bullish or bearish?',
+           'Every 8 hours The Crowd Tape tallies 500 US-stock accounts on X: jointly bullish, jointly bearish and split names, with counts and posts. Free.'),
+}
+
+def seo_home(s, lang):
+    """Ahrefs 2026-12-09: title too long / description too short or long.
+    Keep homepage title <=60 and description 120-160 chars, OG/Twitter in sync."""
+    title, desc = SEO_HOME[lang]
+    s = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', s, count=1)
+    for pat in (r'(<meta name="description" content=")[^"]*',
+                r'(<meta property="og:description" content=")[^"]*',
+                r'(<meta name="twitter:description" content=")[^"]*'):
+        s = re.sub(pat, lambda m: m.group(1) + desc, s, count=1)
+    for pat in (r'(<meta property="og:title" content=")[^"]*',
+                r'(<meta name="twitter:title" content=")[^"]*'):
+        s = re.sub(pat, lambda m: m.group(1) + title, s, count=1)
+    if 'og:site_name' not in s:
+        s = s.replace('<meta property="og:type"', '<meta property="og:site_name" content="The Crowd Tape">\n<meta property="og:type"', 1)
+    return s
+
 def twitter_text(s):
     """One twitter:title and one twitter:description, copied from this page's og:title and
     og:description, immediately after og:description and before twitter:card."""
@@ -761,10 +784,10 @@ def prune_sitemap_dead(sm):
 
 def ensure_sitemap_rows(sm, gen):
     """Static pages no generator lists: alerts + tools compare (both languages)."""
-    for sub in ('alerts/', 'tools/compare/stock-analysis-vs-simply-wall-st-vs-tipranks/'):
+    for sub in ('alerts/', 'board/', 'tools/compare/stock-analysis-vs-simply-wall-st-vs-tipranks/'):
         if not all(os.path.exists(f'{k}/{sub}index.html') for k in LANGS):
             continue
-        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[k][0]}" href="{SITE}{k}/{sub}"/>' for k in LANGS)
+        alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{LANGS[k][0]}" href="{SITE}{k}/{sub}"/>' for k in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}zh/{sub}"/>'
         for k in LANGS:
             if f'<loc>{SITE}{k}/{sub}</loc>' not in sm:
                 row = f'\n  <url><loc>{SITE}{k}/{sub}</loc><lastmod>{gen}</lastmod><changefreq>monthly</changefreq>{alt}</url>'
@@ -847,6 +870,7 @@ def build(lang, master):
             latest = f'og/latest-{lang}{ext}'
             return SITE + latest if os.path.exists(latest) else SITE + stem + ext
         s = re.sub(OG_HOST + r'(og/[\d-]+)(\.png)', og_for, s)
+    s = seo_home(s, lang)
     s = twitter_text(s)
     s = re.sub(r'''(["'(])assets/''', r'\1/assets/', s)
     s = improve_home(s, lang)
