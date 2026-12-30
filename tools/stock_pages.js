@@ -706,6 +706,12 @@ background:var(--accent);color:#fff;text-decoration:none}
 .tv-chart .px-sec{border:0;padding:0;background:transparent;box-shadow:none}
 .tv-chart .px-chart{max-height:140px}
 ${NL_CSS}
+/* alignment v12 stock static: lower duplicate conclusion card full row (no #dive on static pages) */
+main.stock-static .grid>section.panel:has(>.ap-vs){grid-column:1/-1!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important}
+main.stock-static .grid>section.panel:has(>.ap-vs) .ap-vs{flex-wrap:wrap!important;gap:12px 28px!important;min-width:0!important}
+main.stock-static .grid>section.panel:has(>.ap-vs) .ap-vs>div{min-width:0!important}
+main.stock-static .grid>section.panel:has(>.ap-vs) .ap-vs b{font-size:clamp(44px,8vw,64px)!important;white-space:nowrap!important}
+main.stock-static .grid>section.panel:has(>.ap-vs) .ap-vs span{display:block!important;white-space:nowrap!important}
 .sx-avs .lb.b{color:var(--bull-ink)}.sx-avs .lb.r{color:var(--bear-ink)}.av-h{display:none!important}
 </style>
 ${apple}${apple ? `<style>header.ap-top{background:var(--navbg)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}

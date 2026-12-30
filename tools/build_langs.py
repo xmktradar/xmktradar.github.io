@@ -162,12 +162,12 @@ html,body{overflow-x:hidden!important;max-width:100%!important}
 #hero-live ol.ap-cards{grid-template-columns:minmax(0,1fr)!important}
 #hero-live ol.ap-cards>li.ap-card,#hero-live ol.ap-cards>li.ap-card:nth-child(4),#hero-live ol.ap-cards>li.ap-card:nth-child(5){grid-column:span 1!important;width:100%!important}
 }
-/* alignment v11 2026-12-30 stock dive: one-minute conclusion panel has no c-span class, grid squeezed it to 1 column clipping big numbers; span full row */
-html body #dive .grid>section.panel:has(>.ap-vs){grid-column:1/-1!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important}
-html body #dive .ap-vs{flex-wrap:wrap!important;gap:12px 28px!important;min-width:0!important}
-html body #dive .ap-vs>div{min-width:0!important}
-html body #dive .ap-vs b{font-size:clamp(44px,8vw,64px)!important;white-space:nowrap!important}
-html body #dive .ap-vs span{display:block!important;white-space:nowrap!important}
+/* alignment v12 2026-12-30 stock conclusion: v11 required #dive ancestor, but static stock pages strip ids and have no #dive, so lower duplicate card stayed 1-column narrow overflowing; match any grid */
+html body .grid>section.panel:has(>.ap-vs){grid-column:1/-1!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important}
+html body .grid>section.panel:has(>.ap-vs) .ap-vs{flex-wrap:wrap!important;gap:12px 28px!important;min-width:0!important}
+html body .grid>section.panel:has(>.ap-vs) .ap-vs>div{min-width:0!important}
+html body .grid>section.panel:has(>.ap-vs) .ap-vs b{font-size:clamp(44px,8vw,64px)!important;white-space:nowrap!important}
+html body .grid>section.panel:has(>.ap-vs) .ap-vs span{display:block!important;white-space:nowrap!important}
 html body .ct-concl{box-sizing:border-box!important;width:calc(100% - 32px)!important;max-width:1148px!important;margin:8px auto 0!important;overflow:visible!important}
 html body .ct-concl .ct-vs{flex-wrap:wrap!important;gap:12px 28px!important}
 html body .ct-concl .ct-vs b{font-size:clamp(44px,8vw,56px)!important;white-space:nowrap!important}
