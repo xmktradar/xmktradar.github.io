@@ -205,7 +205,7 @@ test('historyMarkup: en table; ledger embeds history before the pay CTA', () => 
 });
 
 
-const { conclusionMarkup, tickerSearchMarkup } = require('./stock_pages.js');
+const { conclusionMarkup, stripDuplicateConclusion, tickerSearchMarkup } = require('./stock_pages.js');
 
 test('conclusionMarkup: zh verdict, counts, window, search form', () => {
   const html = conclusionMarkup('zh', 'NVDA', { bull: 5, bear: 1, neu: 2, none: 3, mentions: 11, from: '2026-11-14', to: '2026-12-12' });
@@ -261,4 +261,14 @@ test('relatedTickers: few sector peers are topped up, no duplicates, never self'
   assert.equal(peers.length, 6);
   assert.equal(new Set(peers).size, 6);
   assert.ok(!peers.includes('AAA'));
+});
+
+test('stripDuplicateConclusion: removes lower dive panel, keeps other panels', () => {
+  const dup = '<div class="grid">\n <section class="c12 panel" style="margin:12px 0"><h2>一分鐘結論</h2><div class="ap-vs" aria-label="看好對看淡帳號數"><div><b class="up">23</b></div></div><p class="note">部分一致。</p></section>\n  <section class="c4 panel"><h2>追蹤帳號的觀點分布</h2></section></div>';
+  const out = stripDuplicateConclusion(dup);
+  assert.doesNotMatch(out, /一分鐘結論|ap-vs/);
+  assert.match(out, /追蹤帳號的觀點分布/);
+  const dupEn = '<section class="c12 panel" style="margin:12px 0"><h2>One-minute conclusion</h2><div class="ap-vs"><div><b>30</b></div></div></section><section class="c4 panel"><h2>Stance mix</h2></section>';
+  assert.doesNotMatch(stripDuplicateConclusion(dupEn), /One-minute conclusion|ap-vs/);
+  assert.match(stripDuplicateConclusion(dupEn), /Stance mix/);
 });

@@ -336,6 +336,17 @@ function conclusionMarkup(lang, ticker, stats) {
   return `<section class="ct-concl" aria-label="${head}"><style>.ct-concl{box-sizing:border-box;width:calc(100% - 32px);max-width:1148px;margin:8px auto 0;padding:14px 16px;overflow:visible;border-radius:16px;background:var(--panel,#fff);font-size:15px;line-height:1.55}.ct-concl h2{margin:0 0 6px;font-size:17px}.ct-concl p{margin:0 0 6px}.ct-concl p:last-child{margin:0;color:var(--mut);font-size:13.5px}.ct-concl .up{color:#127a3a;font-weight:700}.ct-concl .dn{color:#c2410c;font-weight:700}.ct-vs{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;text-align:center;margin:4px 0 10px}.ct-vs>div{min-width:0}.ct-vs b{display:block;font-size:clamp(44px,8vw,56px);line-height:1;white-space:nowrap}.ct-vs span{display:block;font-size:13px;color:var(--mut);white-space:nowrap}.ct-vs-x{font-weight:700;color:var(--mut)}.ct-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:0 auto 12px;max-width:520px}.ct-bar i.up{background:#127a3a}.ct-bar i.dn{background:#c2410c}@media (prefers-color-scheme:dark){.ct-concl .up{color:#3dd68c}.ct-concl .dn{color:#ff7a59}}</style><h2>${head}</h2>${vs}<p>${line}</p><p>${note}</p>${tickerSearchMarkup(lang)}</section>`;
 }
 
+
+// The rendered dive body carries its own one-minute conclusion panel
+// (section.panel > .ap-vs). Static pages already show conclusionMarkup()
+// full-width at the top, so strip the body's duplicate panel; otherwise
+// the same 23 vs 3 card appears twice and the lower one can clip in the grid.
+function stripDuplicateConclusion(body) {
+  return String(body || '').replace(
+    /<section class="[^"]*\bpanel\b[^"]*"[^>]*>\s*<h2>(?:一分鐘結論|One-minute conclusion)<\/h2>\s*<div class="ap-vs"[\s\S]*?<\/section>\s*/g,
+    '');
+}
+
 // Ticker search: jump to that stock page when one exists, else the interactive
 // homepage view for the ticker. No ticker list is embedded (854 pages stay lean).
 function tickerSearchMarkup(lang) {
@@ -706,7 +717,7 @@ background:var(--accent);color:#fff;text-decoration:none}
 .tv-chart .px-sec{border:0;padding:0;background:transparent;box-shadow:none}
 .tv-chart .px-chart{max-height:140px}
 ${NL_CSS}
-/* alignment v12 stock static: lower duplicate conclusion card full row (no #dive on static pages) */
+/* alignment v12 stock static: duplicate conclusion stripped from body (stripDuplicateConclusion); CSS kept as fallback full-row guard */
 main.stock-static .grid>section.panel:has(>.ap-vs){grid-column:1/-1!important;min-width:0!important;box-sizing:border-box!important;overflow:visible!important}
 main.stock-static .grid>section.panel:has(>.ap-vs) .ap-vs{flex-wrap:wrap!important;gap:12px 28px!important;min-width:0!important}
 main.stock-static .grid>section.panel:has(>.ap-vs) .ap-vs>div{min-width:0!important}
@@ -999,6 +1010,7 @@ if (require.main === module) {
         const tk = decodeURIComponent(k);
         return names.includes(tk) ? `href="/${lang}/stock/${slug(tk)}/"` : `href="/${lang}/#stock/${k}"`;
       }).replace(/href="#(account\/[^"]+)"/g, `href="/${lang}/#$1"`);
+      body = stripDuplicateConclusion(body);
       body = avatars(body, seen);
       const svg = buildPxChartFromFile(root, pg.t, T[lang].pxCap, T[lang].pxAria(pg.t));
       // Iframe fills the old chart slot. The SVG stays under it when the px file exists.
@@ -1121,4 +1133,4 @@ if (require.main === module) {
 })().catch(e => { console.log('::warning::股票網頁生成失敗，保留舊頁先發布：' + String((e && e.stack) || e).split('\n').slice(0, 3).join(' | ')); process.exit(0); });
 }
 
-module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, settledHistory, historyMarkup, ledgerMarkup, conclusionMarkup, tickerSearchMarkup, relatedTickers, relatedBlock, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };
+module.exports = { avatars, dedupeSitemap, esc, slug, toTop, shell, stockFooterCta, settledHistory, historyMarkup, ledgerMarkup, conclusionMarkup, stripDuplicateConclusion, tickerSearchMarkup, relatedTickers, relatedBlock, tvWidgetSrc, tvMappedSymbol, tvChartLink, tvChartBlock, ensureTvFrameSrc, TV_LOCALE, TV_SYMBOL_404, T };
