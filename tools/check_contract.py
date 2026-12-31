@@ -282,6 +282,33 @@ def main():
         errs.append('post shard counts differ across homepages (partial publish?): %r' % shard_posts)
     if len(set(shard_cutoff.values())) > 1:
         errs.append('data cutoff differs across homepages (partial publish?): %r' % shard_cutoff)
+    # 2026-12-31 health check, source-level guards (generated zh/en copies
+    # only pick these up on the next full rebuild, so do not check PAGES):
+    # 1. weekly focus sentence must stay conditional -- a week with no
+    #    concentrated name printed "0" names before.
+    wk_path = os.path.join(ROOT, 'tools/weekly.py')
+    wk = open(wk_path, encoding='utf-8').read() if os.path.exists(wk_path) else ''
+    if wk.count("'week_focus'") < 2 or 'if focus else' not in wk:
+        errs.append('tools/weekly.py: week_focus sentence must exist (zh+en) and stay '
+                    'conditional on a non-empty focus list')
+    if '有 {focus} 檔。名稱' in wk or 'concentrated on {focus} of them. Names' in wk:
+        errs.append('tools/weekly.py: week_p must not embed the focus count '
+                    'unconditionally (prints 0 in a quiet week)')
+    # 2. Hero cards: a heavily one-sided split (e.g. 16 bullish / 1 bearish)
+    #    must read as leaning, not plain split; definition of jointly
+    #    bullish/bearish (zero opposition) is unchanged.
+    master_path = os.path.join(ROOT, 'index.html')
+    master = open(master_path, encoding='utf-8').read() if os.path.exists(master_path) else ''
+    for needle in ('偏看好・有分歧', '偏看淡・有分歧',
+                   'Leaning bullish, split', 'Leaning bearish, split',
+                   'g.nb>=3*g.nr', 'g.nr>=3*g.nb'):
+        if needle not in master:
+            errs.append('index.html: hero leaning-split label guard missing %s' % needle)
+    i18n_path = os.path.join(ROOT, 'i18n/en.json')
+    i18n = open(i18n_path, encoding='utf-8').read() if os.path.exists(i18n_path) else ''
+    for needle in ('"偏看好・有分歧"', '"偏看淡・有分歧"'):
+        if needle not in i18n:
+            errs.append('i18n/en.json: hero leaning-split translation missing %s' % needle)
     errs += seo_errors()
     if errs:
         fail(errs)

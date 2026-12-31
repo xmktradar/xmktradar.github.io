@@ -619,7 +619,11 @@ def scorecard_html(t, settled=None):
         f'<div class="wk-vs"><div><b class="wk-up">{bulls}</b><span>{"共同看好" if zh else "jointly bullish"}</span></div><div>vs</div><div><b class="wk-dn">{bears}</b><span>{"共同看淡" if zh else "jointly bearish"}</span></div></div>'
         f'<div class="wk-bar" aria-hidden="true"><i class="up" style="width:{round(bulls/tot*100)}%"></i><i class="dn" style="width:{round(bears/tot*100)}%"></i></div>'
     )
-    parts.append(t['week_p'].format(today=shown, bulls=bulls, bears=bears, focus=len(focus)))
+    # Focus sentence only when some name actually clears the focus bar;
+    # a week with none must not print a "0 concentrated names" line
+    # (2026-12-31 health check).
+    focus_txt = t['week_focus'].format(focus=len(focus)) if focus else ''
+    parts.append(t['week_p'].format(today=shown, bulls=bulls, bears=bears, focus=focus_txt))
     parts.append('</section>')
     html = ''.join(parts)
     public = {str(row.get('ticker') or '') for row in pub_rows}
@@ -751,7 +755,8 @@ ZH = {
     'price': '股價', 'vs_qqq': '相對 QQQ', 'vs_spy': '相對 SPY', 'beat': '跑贏', 'miss': '跑輸', 'flat': '持平', 'unchecked': '未核',
     'no_settled': '暫時沒有已結算的星期。',
     'week_h': '這個星期',
-    'week_p': '<p>截至 {today}，本週新列入<span class="wk-up">共同看好</span> {bulls} 檔、<span class="wk-dn">共同看淡</span> {bears} 檔。其中討論較集中的有 {focus} 檔。名稱只寫在星期一電郵，這不是即將爆發的名單。不是投資建議。</p>',
+    'week_p': '<p>截至 {today}，本週新列入<span class="wk-up">共同看好</span> {bulls} 檔、<span class="wk-dn">共同看淡</span> {bears} 檔。{focus}名稱只寫在星期一電郵，這不是即將爆發的名單。不是投資建議。</p>',
+    'week_focus': '其中討論較集中的有 {focus} 檔。',
     'nav_sub': '訂閱', 'anchor_sub': '訂閱', 'anchor_holdings': '持倉對照預覽', 'anchor_sample': '免費看已結算樣本', 'anchor_archive': '已結算存檔', 'book_who': '已訂閱者。',
     'sub_tools_h': '已訂閱者', 'sub_tools_p': '下面的驗證與持倉表格只給已訂閱者。未訂閱請用頁首的訂閱按鈕。',
     'trust_block': '<section class="wk-get" id="before-you-pay"><h2>付費之前，先看證據</h2><ul><li><a href="#track-archive">公開成績紀錄</a>：列出過去幾期的總數，以及少量已結算例子，贏與輸都照樣寫明。全部逐檔成績屬付費內容。</li><li><a href="#settled-sample">已結算樣本</a>：免費看一份已結算舊週的寫法，包括跑輸的結算，不是當時電郵原文。</li><li><a href="#holdings-preview">持倉對照範例</a>：填最多八檔你的持倉，逐檔看群眾共同看好、共同看淡還是分歧，與上星期比有什麼變化。</li><li><a href="#faq-h">取消方法</a>：隨時取消，步驟寫在下面常見問題，不必打電話。</li></ul><p>數據來源：追蹤 500 個美股相關帳號；每期只計那星期有發帖的帳號，所以每期帳號數會變。「共同看好／看淡」即是至少兩個帳號同一方向、零個反對。這個是共識統計，不是投資建議，不叫人買賣。每月 USD 1.99，約每日 USD 0.07，付款由 Stripe 處理。</p></section>',
@@ -893,7 +898,8 @@ EN = {
     'price': 'Price', 'vs_qqq': 'vs QQQ', 'vs_spy': 'vs SPY', 'beat': 'ahead', 'miss': 'behind', 'flat': 'flat', 'unchecked': 'not checked',
     'no_settled': 'No settled week yet.',
     'week_h': 'This week',
-    'week_p': '<p>As of {today}, this week newly listed <span class="wk-up">jointly bullish</span> {bulls} and <span class="wk-dn">jointly bearish</span> {bears}. Discussion was more concentrated on {focus} of them. Names are only in Monday\'s email. This is not a list of stocks about to surge. Not investment advice.</p>',
+    'week_p': '<p>As of {today}, this week newly listed <span class="wk-up">jointly bullish</span> {bulls} and <span class="wk-dn">jointly bearish</span> {bears}. {focus}Names are only in Monday\'s email. This is not a list of stocks about to surge. Not investment advice.</p>',
+    'week_focus': 'Discussion was more concentrated on {focus} of them. ',
     'nav_sub': 'Subscribe', 'anchor_sub': 'Subscribe', 'anchor_holdings': 'Holdings preview', 'anchor_sample': 'See a settled sample', 'anchor_archive': 'Settled archive', 'book_who': 'For subscribers.',
     'sub_tools_h': 'Subscribers', 'sub_tools_p': 'The verify and holdings forms below are for subscribers. To subscribe, use the button at the top of this page.',
     'trust_block': '<section class="wk-get" id="before-you-pay"><h2>See the evidence before you pay</h2><ul><li><a href="#track-archive">Public track record</a>: totals for past issues, plus a few settled examples, wins and losses alike. The full name-by-name record is paid.</li><li><a href="#settled-sample">Settled sample</a>: a free look at one old settled week, including a name that lagged. Not the original email.</li><li><a href="#holdings-preview">Holdings comparison preview</a>: enter up to eight of your holdings and see, name by name, whether the crowd is jointly bullish, jointly bearish or split, and what changed since last week.</li><li><a href="#faq-h">How to cancel</a>: cancel any time; the steps are in the FAQ below, no phone call needed.</li></ul><p>Data source: 500 tracked US-stock accounts; each issue counts only accounts that posted that week, so the account count varies. Jointly bullish/bearish means at least two accounts in the same direction and none against. This is a consensus statistic, not investment advice and not a buy or sell call. USD 1.99 a month, about USD 0.07 a day, payments handled by Stripe.</p></section>',
