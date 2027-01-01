@@ -4590,71 +4590,49 @@
   "2027-01-01": {
    "bull": [
     "SPCX",
-    "PLTR",
     "COIN",
-    "AVGO",
     "IBIT",
-    "AMZN",
     "FCX",
     "CRWD",
-    "IREN",
-    "INTC",
-    "SKHY",
-    "NET",
-    "CCJ",
-    "CIFR",
+    "HOOD",
     "CRCL",
-    "CRDO",
-    "ADTN",
-    "FROG",
-    "LSCC",
-    "RMBS",
-    "SILC",
-    "ZCSH"
+    "CCJ"
    ],
    "bear": [
-    "IWM",
-    "BMNR",
+    "ANT",
     "KNSA"
    ],
    "split": [
     "SPY",
     "NVDA",
     "TSLA",
-    "ANT",
     "QQQ",
     "MSTR",
-    "MSFT",
     "BUG",
-    "MU",
-    "PANW",
-    "HOOD",
+    "MSFT",
     "DDOG",
-    "SMH",
-    "BB",
-    "HACK",
-    "NTSK"
+    "HACK"
    ],
    "window": [
-    "2026-12-31T03:30",
-    "2027-01-01T08:43"
+    "2026-12-31T11:30",
+    "2027-01-01T18:57"
    ],
    "top": [
     "SPY",
-    "SPCX",
     "TSLA",
     "NVDA",
     "QQQ",
+    "SPCX",
     "ANT",
     "GOOGL",
     "SPX",
-    "META",
-    "MU"
+    "MU",
+    "AMZN"
    ],
    "src": "live",
-   "updated_hkt": "2027-01-01 19:16"
+   "updated_hkt": "2027-01-02 03:52"
   }
  },
- "updated_hkt": "2027-01-01 19:16",
+ "updated_hkt": "2027-01-02 03:52",
  "note": "consensus tickers per HKT day (bull/bear = 2+ accounts' latest stance in that day's window; split = both sides)"
 }
