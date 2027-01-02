@@ -309,6 +309,20 @@ def main():
     for needle in ('"偏看好・有分歧"', '"偏看淡・有分歧"'):
         if needle not in i18n:
             errs.append('i18n/en.json: hero leaning-split translation missing %s' % needle)
+    # 2027-01-02 health check guards: analysis split pick must be max-split
+    # (not alphabetical first), attention calibre labelled, weekly shows
+    # generated/cutoff, follow-through replaces its shell directly.
+    for needle in ('Math.min(b.c.bull,b.c.bear)-Math.min(a.c.bull,a.c.bear)',
+                   '不是帳號數', '資料生成', "getElementById('follow')"):
+        if needle not in master:
+            errs.append('index.html: 2027-01-02 health guard missing %s' % needle)
+    sp_path = os.path.join(ROOT, 'tools/stock_pages.js')
+    sp = open(sp_path, encoding='utf-8').read() if os.path.exists(sp_path) else ''
+    for bad in ('星期一先寫', '估值同基本面'):
+        if bad in sp:
+            errs.append('tools/stock_pages.js: Cantonese residue %s (site zh is written Mandarin)' % bad)
+    if 'stats.generated' not in sp:
+        errs.append('tools/stock_pages.js: stock page generated time missing')
     errs += seo_errors()
     if errs:
         fail(errs)

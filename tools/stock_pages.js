@@ -292,14 +292,14 @@ function ledgerMarkup(lang, ticker, ft) {
   let pay;
   if (!picked) {
     pay = lang === 'zh'
-      ? `<p>${esc(ticker)} 未有已結算紀錄。如果你持有，下一次轉成共同看好或共同看淡，星期一先寫。 ${btn}</p>`
+      ? `<p>${esc(ticker)} 未有已結算紀錄。如果你持有，下一次轉成共同看好或共同看淡，將在星期一的週報寫明。 ${btn}</p>`
       : `<p>${esc(ticker)} has no settled result yet. If you hold it, the Monday email covers the next time it turns bullish or bearish together. ${btn}</p>`;
   } else {
     const abs = ledgerPct(Math.abs(picked.xs)).replace('+', '');
     if (lang === 'zh') {
       const word = picked.side === 'bull' ? '看好' : '看淡';
       const beat = picked.xs < 0 ? '跑輸' : picked.xs > 0 ? '跑贏' : '持平';
-      pay = `<p>${esc(ticker)} 上次齊聲${word}${beat} ${abs}。如果你持有，下一次轉成共同看好或共同看淡，星期一先寫。 ${btn}</p>`;
+      pay = `<p>${esc(ticker)} 上次齊聲${word}${beat} ${abs}。如果你持有，下一次轉成共同看好或共同看淡，將在星期一的週報寫明。 ${btn}</p>`;
     } else {
       const word = picked.side === 'bull' ? 'bullish' : 'bearish';
       const beat = picked.xs < 0 ? 'lagged QQQ by' : picked.xs > 0 ? 'beat QQQ by' : 'matched QQQ at';
@@ -661,7 +661,7 @@ header.ap-top .ap-r{display:flex;align-items:center;margin-left:auto}
 header.ap-top .lang-sw{position:static!important;float:none!important;inset:auto!important;display:flex;gap:2px;margin:0!important}
 @media(max-width:734px){header.ap-top{position:fixed;top:0;left:0;right:0;z-index:40;width:100%}header.ap-top .ap-bar{flex-wrap:wrap;align-items:center;gap:2px 8px;row-gap:2px;padding-inline:10px;min-height:44px}header.ap-top .ap-logo{order:1;flex:1 1 auto;height:auto;min-height:44px;min-width:max-content}header.ap-top .ap-logo .brand{white-space:nowrap;overflow:visible;text-overflow:clip}header.ap-top .ap-r{order:2;flex:0 0 auto;margin-left:auto}header.ap-top .site-nav{order:3;flex:1 1 100%;min-width:100%;flex-wrap:wrap;align-items:center;gap:2px 12px}header.ap-top .nav-donate,header.ap-top .ap-don{display:none}main.stock-static{padding-top:var(--stock-hd,104px);scroll-margin-top:0}html{scroll-padding-top:var(--stock-hd,104px)}.ct-ledger,.ct-ledger-btn{scroll-margin-top:calc(var(--stock-hd,104px) + 8px)}main.stock-static :is(h1,h2,h3,p,li,.advice,.ct-ledger,.post,.money-bar){padding-inline-end:56px}main.stock-static :is(.post,.ct-ledger) :is(h1,h2,h3,p,li){padding-inline-end:0}}
 main.stock-static{scroll-margin-top:64px}
-.stock-static{padding-top:8px}.stock-static .back{text-decoration:none;display:inline-block}
+.stock-static{padding-top:8px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}.stock-static .back{text-decoration:none;display:inline-block}
 .advice{margin:8px 16px 0;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:var(--accent-soft);font-size:14px;line-height:1.45}
 .open-live{display:flex;justify-content:center;margin:8px 0 40px}.open-live a{font:600 15px/1 var(--f-body);padding:12px 20px;border-radius:999px;
 background:var(--accent);color:#fff;text-decoration:none}
@@ -703,11 +703,11 @@ header.ap-top .site-nav a.nav-donate{background:var(--accent)!important;color:#f
 </head>
 <body>
 <header class="top ap-top"><div class="wrap ap-bar">${logo}<nav class="site-nav" aria-label="${esc(T[lang].promo)}"><a class="ap-tools" href="/${lang}/tools/">${esc(T[lang].tools)}</a><a class="nav-donate ap-don" href="/${lang}/support/">${esc(T[lang].support)}</a>${saveBtn}</nav><div class="ap-r"><nav class="lang-sw" aria-label="Language">${sw}</nav></div></div></header>
-<main class="stock-static"><div class="ct-tksearch-wrap" style="box-sizing:border-box;width:calc(100% - 32px);max-width:1148px;margin:8px auto 0">${tickerSearchMarkup(lang)}</div><nav class="money-bar" aria-label="${esc(T[lang].promo)}"><span class="pj-tag">${esc(T[lang].promo)}</span><a href="/${lang}/tools/">${esc(T[lang].tools)}</a><a href="/${lang}/support/">${esc(T[lang].support)}</a><a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview" data-placement="money-bar">TradingView</a><a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover" data-placement="money-bar">Stock Rover</a><a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat" data-placement="money-bar">OptionStrat</a>${futuLink(lang, 'money-bar', false)}</nav><p class="advice" role="note">${esc(T[lang].advice)}</p>${body}
+<main class="stock-static"><div class="ct-tksearch-wrap" style="box-sizing:border-box;width:calc(100% - 32px);max-width:1148px;margin:8px auto 0">${tickerSearchMarkup(lang)}</div><nav class="money-bar" aria-label="${esc(T[lang].promo)}"><span class="pj-tag">${esc(T[lang].promo)}</span><a href="/${lang}/tools/">${esc(T[lang].tools)}</a><a href="/${lang}/support/">${esc(T[lang].support)}</a><a href="https://www.tradingview.com/?aff_id=1172819" rel="sponsored noopener" target="_blank" data-tool="tradingview" data-placement="money-bar">TradingView</a><a href="https://www.stockrover.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover" data-placement="money-bar">Stock Rover</a><a href="https://optionstrat.com/thecrowdtape" rel="sponsored nofollow noopener" target="_blank" data-tool="optionstrat" data-placement="money-bar">OptionStrat</a>${futuLink(lang, 'money-bar', false)}</nav><p class="advice" role="note">${esc(T[lang].advice)}${stats.generated ? ` <span class="note">${lang === 'zh' ? '資料生成' : 'Generated'} ${esc(stats.generated)} HKT</span>` : ''}</p>${body}
 <p class="tv-line"><span class="pj-tag">${esc(T[lang].promo)}</span> <a href="${esc(tvHref)}" rel="sponsored noopener" target="_blank" data-tool="tradingview" data-ticker="${esc(t)}">${esc(T[lang].tv)}</a></p>
 ${stockFooterCta(lang, t)}
 <aside class="aff-article" data-tool="stockrover" style="margin:12px 16px 0;padding:14px 16px;border:1px dashed var(--line-strong);border-radius:14px;background:var(--panel)">
-<p style="margin:0 0 6px;font-weight:700">${lang==='zh'?'想核對估值同基本面？用 Stock Rover 試':'Want to check valuation and fundamentals? Try Stock Rover'} <span class="pj-tag">${esc(T[lang].promo)}</span></p>
+<p style="margin:0 0 6px;font-weight:700">${lang==='zh'?'想核對估值與基本面？可試用 Stock Rover':'Want to check valuation and fundamentals? Try Stock Rover'} <span class="pj-tag">${esc(T[lang].promo)}</span></p>
 <p style="margin:0 0 10px;font-size:13px;color:var(--mut)">${lang==='zh'?'聯盟連結；你無需多付。佣金不影響好淡統計。':'Affiliate link; you pay nothing extra. Commission does not affect bull/bear stats.'}</p>
 <a href="https://www.stockrover.com/thecrowdtape?utm_source=thecrowdtape&amp;utm_medium=article&amp;utm_campaign=stockrover" rel="sponsored nofollow noopener" target="_blank" data-tool="stockrover" data-placement="article" data-ticker="${esc(t)}" style="font-weight:700">${lang==='zh'?'打開 Stock Rover':'Open Stock Rover'}</a>
 </aside>
@@ -991,7 +991,7 @@ if (require.main === module) {
       }
       body = boxed + relatedBlock(lang, pg.t, list, sectors);
       const meta = { title: T[lang].title(pg.t, pg.name, pg.c), desc: T[lang].desc(pg.t, n[pg.t], pg.c) };
-      const stats = { bull: pg.c.bull, bear: pg.c.bear, neu: pg.c.neu, none: pg.c.none, mentions: pg.mentions, from: pg.from, to: pg.to, modified: pg.modified };
+      const stats = { bull: pg.c.bull, bear: pg.c.bear, neu: pg.c.neu, none: pg.c.none, mentions: pg.mentions, from: pg.from, to: pg.to, modified: pg.modified, generated: (todayData && todayData.generated) || '' };
       const link = tvChartLink(pg.t, tvSymbols);
       if (link.fallback) {
         fallbackPages++;

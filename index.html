@@ -1562,7 +1562,7 @@ function ftHtml(){
  const C=FT_COPY;
  if(FT_STATE==='need'){
   FT_STATE='load';
-  fetch('/data/followthrough.json').then(r=>r.ok?r.json():null).then(d=>{FT_DATA=d;FT_STATE=d?'ok':'bad';if(typeof render==='function')render()}).catch(()=>{FT_STATE='bad';if(typeof render==='function')render()});
+  fetch('/data/followthrough.json').then(r=>r.ok?r.json():null).then(d=>{FT_DATA=d;FT_STATE=d?'ok':'bad';const n=document.getElementById('follow');if(n)n.outerHTML=ftHtml();else if(typeof render==='function')render()}).catch(()=>{FT_STATE='bad';const n=document.getElementById('follow');if(n)n.outerHTML=ftHtml();else if(typeof render==='function')render()});
  }
  const shell=inner=>`<section class="c12 vs-bar" id="follow" aria-label="${esc(C.title)}"><span class="vs-l">${esc(C.title)}</span><span class="vs-hint">${esc(C.hint)}</span><span class="vs-br"></span>${inner}</section>`;
  if(FT_STATE!=='ok'||!FT_DATA||!FT_DATA.bull) return shell(`<span class="vs-hint">${esc(FT_STATE==='bad'?C.fail:C.loading)}</span>`);
@@ -1688,8 +1688,8 @@ function viewDaily(){
  const rangeTxt=w.timed?`分析範圍：${fmtR(w.from)} – ${fmtR(w.to)} HKT（${rangeNote}），共 ${rawAll.length} 則貼文（X ${rawAll.length-nTS} 則${nTS?`、Truth Social ${nTS} 則`:''}）${nFold||nOff?`；有效貼文 ${vposts.length} 則（${[nFold?`${nFold} 則串文續篇已併入上一則`:'',nOff?`${nOff} 則非市場內容`:''].filter(Boolean).join('、')}不計）`:''}`
   :w.merged?`有效資料不足（當天僅 ${w.n} 則），分析合併 ${fmt(w.from)}–${fmt(w.to)} 兩天`:`分析範圍：${w.to} 單日`;
  const br=(D.briefings||[]).filter(b=>b.date===w.day).slice(-1)[0];if(!histDone&&w.day){const _d=(D.summaries&&D.summaries.daily)||[],_b=D.briefings||[];if((_d.length&&w.day<_d[0].date)||(_b.length&&w.day<_b[0].date))loadHist()}
- const top=coBull[0],topB=coBear[0],sp=split[0],rev=chg.find(y=>y.ch==='反轉')||chg[0];
- const auto=`<p>${top?`共識最強的是 ${tkBtn(top.t)}，${accCount(top.c.bull,' 個帳號明確看好','account clearly bullish','accounts clearly bullish')}${top.c.bear?`，${top.c.bear} 個看淡`:'，沒有帳號看淡'}。`:'今天沒有出現多個帳號共同看好的股票。'} ${topB?`${tkBtn(topB.t)} 則有 ${accCount(topB.c.bear,' 個帳號共同看淡','account jointly bearish','accounts jointly bearish')}。`:''}</p><p>${sp?`分歧最大的是 ${tkBtn(sp.t)}：看好 ${sp.c.bull}、看淡 ${sp.c.bear}（見深入分析）。`:'今天沒有明顯分歧的股票。'} ${rev?`值得留意的變化：@${esc(rev.x.acc)} 對 ${tkBtn(rev.x.t)} 的立場${rev.ch}為${SLABEL[rev.x.s]}。`:''}</p>`;
+ const top=coBull[0],topB=coBear[0],sp=split.slice().sort((a,b)=>Math.min(b.c.bull,b.c.bear)-Math.min(a.c.bull,a.c.bear)||(b.c.bull+b.c.bear)-(a.c.bull+a.c.bear))[0],rev=chg.find(y=>y.ch==='反轉')||chg[0];
+ const auto=`<p>${top?`共識最強的是 ${tkBtn(top.t)}，${accCount(top.c.bull,' 個帳號明確看好','account clearly bullish','accounts clearly bullish')}${top.c.bear?`，${top.c.bear} 個看淡`:'，沒有帳號看淡'}。`:'今天沒有出現多個帳號共同看好的股票。'} ${topB?`${tkBtn(topB.t)} 則有 ${accCount(topB.c.bear,topB.c.bull?' 個帳號看淡':' 個帳號共同看淡','account bearish','accounts bearish')}${topB.c.bull?`，另有 ${topB.c.bull} 個看好`:''}。`:''}</p><p>${sp?`分歧最大的是 ${tkBtn(sp.t)}：看好 ${sp.c.bull}、看淡 ${sp.c.bear}（見深入分析）。`:'今天沒有明顯分歧的股票。'} ${rev?`值得留意的變化：@${esc(rev.x.acc)} 對 ${tkBtn(rev.x.t)} 的立場${rev.ch}為${SLABEL[rev.x.s]}。`:''}</p>`;
  const sparse=w.merged?`<div id="sparse" role="note">本頁計算範圍：${vposts.length?`${vposts[0].time_hkt.slice(5,10).replace('-','/')} ${vposts[0].time_hkt.slice(11,16)} – ${vposts[vposts.length-1].time_hkt.slice(5,10).replace('-','/')} ${vposts[vposts.length-1].time_hkt.slice(11,16)} HKT`:''}；${fmt(TODAY)} 當天有效貼文僅 ${w.n} 則（少於 ${MIN_POSTS}），已合併前一天</div>`:'';
  const label=w.merged?'本期':'今日';
  const shownAccs=[...new Set(cur.map(x=>x.acc))].sort((a,b)=>a.localeCompare(b));
@@ -1745,7 +1745,7 @@ function viewDaily(){
  ()=>vsHtml(w),
  ()=>ftHtml(),
  ()=>bpTag(4,highlightsHtml(w.day,w)),
- ()=>`<section class="c12 panel" data-bp="4"><h2>市場關注度變化 <span class="sub">只列仍有帳號關注的股票${attGone.length?`，已篩走 ${attGone.length} 檔已沒有人再關注的股票`:''}；括號為${cmpLab}</span></h2><p class="note ctx">${ctx}</p>
+ ()=>`<section class="c12 panel" data-bp="4"><h2>市場關注度變化 <span class="sub">只列仍有帳號關注的股票${attGone.length?`，已篩走 ${attGone.length} 檔已沒有人再關注的股票`:''}；括號為${cmpLab}；條長與看好／看淡段均以觀點數計（每則貼文每檔股票一個觀點，同一帳號可多次），不是帳號數</span></h2><p class="note ctx">${ctx}</p>
   ${att.length?`<div class="scrollbox" style="display:grid;gap:8px;align-content:start">${att.map(x=>{const k={bull:0,neu:0,none:0,bear:0};cur.filter(y=>y.t===x.t).forEach(y=>k[y.s]=(k[y.s]||0)+1);const seg=(c,n,l)=>n?`<span class="${c}" style="width:${n/mx*100}%" title="${l} ${n}"></span>`:'';return `<div class="hbar">${tkBtn(x.t)}<div class="track stk">${seg('b',k.bull,'看好')}${seg('m',k.neu,'中性')}${seg('u',k.none,'未表態')}${seg('r',k.bear,'看淡')}</div><span class="n">${x.n} ${hasPrev?`(${signed(x.d)})`:''}</span></div>`}).join('')}</div><div style="margin-top:10px">${legend}</div>${hasPrev?'':priorLoading?'<p class="note">對比資料載入中…</p>':`<p class="note">${priorOpen}${w.timed?`${fmtR(pf)} – ${fmtR(pt)}`:`${fmt(pf)}${len>1?'–'+fmt(pt):''}`}）沒有資料，暫時無法比較。</p>`}`:empty('此範圍內沒有股票被提及。')}</section>`,
  ()=>`<section class="c12 panel" data-bp="5"><h2>各帳號立場 <span class="sub">${label} ${tkNow.length} 檔股票・${accCount(shownAccs.length,' 個有提股票的帳號（今日發文 '+accsNow+'）','account that mentioned a stock (posted today '+accsNow+')','accounts that mentioned a stock (posted today '+accsNow+')')}・按討論帳號數排列，點選一行查看每個帳號的理由</span></h2><p class="note ctx">${ctx}。${METHOD}</p>
   ${tkNow.length?stanceList(w,tkNow,shownAccs):empty('此範圍內沒有貼文提及股票代號。')}
@@ -1781,7 +1781,7 @@ function weeklyHtml(m){
  const {ctx,rows,tot,aligned,split,multi,chgs,cards}=m,{from,to,hasPrev,sm}=ctx;
  return `<div class="grid">
  ${moneyBar()}
- <section class="c12 analysis"><div class="range">彙整 ${from} 至 ${to}（7 天）</div>
+ <section class="c12 analysis"><div class="range">彙整 ${from} 至 ${to}（7 天）・資料生成 ${(D.meta&&D.meta.generated_hkt)||'—'} HKT・貼文截止 ${((D.meta&&D.meta.cutoff_hkt)||'').slice(0,16).replace('T',' ')||'—'} HKT</div>
   <h2>本週重點</h2>
   ${daysNote(from,to)}
   <p>${rows.length?`獲得最多帳號關注的是 ${rows.slice(0,3).map(r=>tkBtn(r.t)).join('、')}。`:'本週沒有股票被提及。'}高度一致的有 ${aligned.map(r=>tkBtn(r.t)).join('、')||'無'}；明顯分歧的有 ${split.map(r=>tkBtn(r.t)).join('、')||'無'}。本週立場變化 ${chgs.length} 次${chgs.length?'：'+chgs.slice(0,3).map(y=>`@${esc(y.x.acc)} ${tkBtn(y.x.t)} ${y.ch}`).join('；'):''}。</p>
@@ -2034,7 +2034,7 @@ function mountTV(root){if(navigator.webdriver)return;const card=root.querySelect
 // 個股頁「當前觀點」先顯示幾多個帳號，其餘藏起來
 const SV_SHOW=8;
 // 摘要開頭再寫一次「@帳號：」就刪走（卡上已經有帳號名）
-const noSelf=(a,w)=>String(w||'').replace(new RegExp('^\\s*@?'+a.replace(/[^A-Za-z0-9_]/g,'')+'\\s*[:\\uFF1A]\\s*','i'),'');
+const noSelf=(a,w)=>String(w||'').replace(new RegExp('^\\s*@?'+a.replace(/[^A-Za-z0-9_]/g,'')+'\\s*[:\\uFF1A]\\s*','i'),'').replace(/、[^、，。]*\d+e%[^、，。]*/g,'').replace(/[^、，。]*\d+e%[^、，。]*、/g,'');
 function openDive(t){
  const el=document.getElementById('dive');const pr=UNC(t)?null:D.prices[t];const c=closes(t);
  const all=POSTS.filter(x=>x.t===t).sort((a,b)=>a.ms-b.ms);
