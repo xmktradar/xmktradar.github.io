@@ -607,6 +607,13 @@ def scorecard_html(t, settled=None):
     parts.append('<section class="wk" id="this-week">')
     span = span_for(t, start, end)
     parts.append(f'<h2>{t["week_h"]} · {span}</h2>')
+    _meta = (dash().get('meta') or {})
+    _gen = _meta.get('generated_hkt') or '—'
+    _cut = str(_meta.get('cutoff_hkt') or '')[:16].replace('T', ' ') or '—'
+    if t['lang'] == 'zh':
+        parts.append(f'<p class="note">資料生成 {_gen} HKT・貼文截止 {_cut} HKT</p>')
+    else:
+        parts.append(f'<p class="note">Data generated {_gen} HKT · Posts through {_cut} HKT</p>')
     mentions, posts_by_day = pay_moments.load_mentions()
     focus = pay_moments.focus_rows(current, mentions, posts_by_day)
     shown = today

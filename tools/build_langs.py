@@ -715,6 +715,11 @@ def kept_slim(prev, master_data):
         return None
     if not (isinstance(prev_d, dict) and isinstance(prev_d.get('_ext'), dict)):
         return None
+    # Keep the slim prefix, but never let its meta lag the master: a stale
+    # generated_hkt/cutoff made zh look a rebuild behind en (2027-01-02).
+    if isinstance(master_data.get('meta'), dict):
+        prev_d['meta'] = master_data['meta']
+        return json.dumps(prev_d, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     return m.group(2)
 
 

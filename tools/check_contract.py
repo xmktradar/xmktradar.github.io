@@ -321,6 +321,19 @@ def main():
     for bad in ('星期一先寫', '估值同基本面'):
         if bad in sp:
             errs.append('tools/stock_pages.js: Cantonese residue %s (site zh is written Mandarin)' % bad)
+    wk = open(os.path.join(ROOT, 'tools/weekly.py'), encoding='utf-8').read() if os.path.exists(os.path.join(ROOT, 'tools/weekly.py')) else ''
+    for needle in ('資料生成', '貼文截止', 'Data generated', 'Posts through'):
+        if needle not in wk:
+            errs.append('tools/weekly.py: weekly generated/cutoff label missing %s' % needle)
+    bl = open(os.path.join(ROOT, 'tools/build_langs.py'), encoding='utf-8').read() if os.path.exists(os.path.join(ROOT, 'tools/build_langs.py')) else ''
+    if "prev_d['meta'] = master_data['meta']" not in bl:
+        errs.append('tools/build_langs.py: kept_slim must sync meta from master (zh lag guard)')
+    for lang in ('zh', 'en'):
+        lp = os.path.join(ROOT, lang, 'index.html')
+        if os.path.exists(lp):
+            lh = open(lp, encoding='utf-8').read()
+            if 'Math.min(b.c.bull,b.c.bear)-Math.min(a.c.bull,a.c.bear)' not in lh:
+                errs.append('%s/index.html: stale generated homepage, max-split guard missing' % lang)
     if 'stats.generated' not in sp:
         errs.append('tools/stock_pages.js: stock page generated time missing')
     errs += seo_errors()
