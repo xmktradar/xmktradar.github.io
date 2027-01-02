@@ -1633,33 +1633,6 @@
    "suggested_kst": "20:00"
   }
  ],
- "atomic_posts": [
-  {
-   "id": "zh-number-daily-posts",
-   "lang": "zh",
-   "slot_kst": "22:30",
-   "date_kst": "2026-12-31",
-   "format": "text_question",
-   "point_type": "number",
-   "hook": "今天帖文數 1487",
-   "text": "今天帖文數 1487\n\n你怎麼看這個數？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
-   "hashtags": "#美股",
-   "has_link": false,
-   "first_comment": ""
-  },
-  {
-   "id": "en-number-daily-posts",
-   "lang": "en",
-   "slot_kst": "22:30",
-   "date_kst": "2026-12-31",
-   "format": "text_question",
-   "point_type": "number",
-   "hook": "Posts today 1487",
-   "text": "Posts today 1487\n\nWhat do you make of this number?\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
-   "hashtags": "#StockMarket",
-   "has_link": false
-  }
- ],
  "ig_reel": {
   "date_kst": "2026-12-31",
   "slot": "daily",
@@ -1901,5 +1874,240 @@
  ],
  "threads_langs": [
   "zh"
+ ],
+ "weekend": {
+  "date": "2027-01-02",
+  "date_kst": "2027-01-02",
+  "source": "data/writeup-input.json weekly",
+  "posts": [
+   {
+    "id": "weekend-sat-bulls",
+    "format": "image_card",
+    "langs": {
+     "zh": {
+      "threads": "本週最看好\n\n$PLTR 19 個帳號看好\n$IONQ 10 個帳號看好\n$CRML 8 個帳號看好\n$OKTA 7 個帳號看好\n$ONDS 7 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #PLTR #IONQ",
+      "facebook": "本週最看好\n\n$PLTR 19 個帳號看好\n$IONQ 10 個帳號看好\n$CRML 8 個帳號看好\n$OKTA 7 個帳號看好\n$ONDS 7 個帳號看好\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #PLTR #IONQ",
+      "instagram": "本週最看好\n\n$PLTR 19 個帳號看好\n$IONQ 10 個帳號看好\n$CRML 8 個帳號看好\n$OKTA 7 個帳號看好\n$ONDS 7 個帳號看好\n\n今天這些股票裡，你最留意哪一檔？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股 #PLTR #IONQ",
+      "has_link": {
+       "threads": false,
+       "facebook": false,
+       "instagram": false
+      },
+      "first_comment": {
+       "threads": ""
+      }
+     },
+     "en": {
+      "threads": "",
+      "facebook": "Most bullish this week\n\n$PLTR 19 bullish accounts\n$IONQ 10 bullish accounts\n$CRML 8 bullish accounts\n$OKTA 7 bullish accounts\n$ONDS 7 bullish accounts\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket #PLTR #IONQ",
+      "instagram": "",
+      "has_link": {
+       "threads": false,
+       "facebook": false,
+       "instagram": false
+      },
+      "first_comment": {
+       "threads": ""
+      }
+     }
+    },
+    "ticker": "PLTR",
+    "bull": [
+     {
+      "t": "PLTR",
+      "n": 19
+     },
+     {
+      "t": "IONQ",
+      "n": 10
+     },
+     {
+      "t": "CRML",
+      "n": 8
+     },
+     {
+      "t": "OKTA",
+      "n": 7
+     },
+     {
+      "t": "ONDS",
+      "n": 7
+     }
+    ],
+    "range": {
+     "from": "2026-12-27",
+     "to": "2027-01-02"
+    },
+    "images": {
+     "zh": {
+      "portrait": "https://thecrowdtape.com/og/weekend-bulls-zh.png?v=2027-01-02",
+      "square": "https://thecrowdtape.com/og/weekend-bulls-zh-sq.png?v=2027-01-02"
+     },
+     "en": {
+      "portrait": "https://thecrowdtape.com/og/weekend-bulls-en.png?v=2027-01-02",
+      "square": "https://thecrowdtape.com/og/weekend-bulls-en-sq.png?v=2027-01-02"
+     }
+    }
+   },
+   {
+    "id": "weekend-sat-totals",
+    "format": "text_question",
+    "langs": {
+     "zh": {
+      "threads": "本週共識數字\n\n看好標的 75 · 看空標的 15\n\n你怎麼看這組數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+      "facebook": "本週共識數字\n\n看好標的 75 · 看空標的 15\n\n你怎麼看這組數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+      "instagram": "本週共識數字\n\n看好標的 75 · 看空標的 15\n\n你怎麼看這組數字？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+      "has_link": {
+       "threads": false,
+       "facebook": false,
+       "instagram": false
+      },
+      "first_comment": {
+       "threads": ""
+      }
+     },
+     "en": {
+      "threads": "",
+      "facebook": "This week's consensus counts\n\nBullish names 75 · Bearish names 15\n\nWhat do you make of these counts?\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket",
+      "instagram": "",
+      "has_link": {
+       "threads": false,
+       "facebook": false,
+       "instagram": false
+      },
+      "first_comment": {
+       "threads": ""
+      }
+     }
+    }
+   }
+  ]
+ },
+ "atomic_posts": [
+  {
+   "id": "zh-number-daily-posts",
+   "lang": "zh",
+   "slot_kst": "09:00",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "今天帖文數 798",
+   "text": "今天帖文數 798\n\n你怎麼看這個數？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hashtags": "#美股",
+   "has_link": false,
+   "first_comment": ""
+  },
+  {
+   "id": "zh-number-daily-accounts",
+   "lang": "zh",
+   "slot_kst": "11:30",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "今天帳號數 150",
+   "text": "今天帳號數 150\n\n你怎麼看這個數？\n\n更多細節都整理在 The Crowd Tape 網站上。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hashtags": "#美股",
+   "has_link": false
+  },
+  {
+   "id": "zh-number-daily-originals",
+   "lang": "zh",
+   "slot_kst": "14:00",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "今天原創帖 714",
+   "text": "今天原創帖 714\n\n你怎麼看這個數？\n\n想看完整數據，搜尋 The Crowd Tape 就可以。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hashtags": "#美股",
+   "has_link": false,
+   "first_comment": ""
+  },
+  {
+   "id": "zh-number-daily-reposts",
+   "lang": "zh",
+   "slot_kst": "17:00",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "今天轉帖 84",
+   "text": "今天轉帖 84\n\n你怎麼看這個數？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hashtags": "#美股",
+   "has_link": false
+  },
+  {
+   "id": "zh-number-daily-bull_views",
+   "lang": "zh",
+   "slot_kst": "20:00",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "今天看好觀點 130",
+   "text": "今天看好觀點 130\n\n你怎麼看這個數？\n\n詳細數據在我們網站，搜尋 The Crowd Tape 就能找到。\n（僅整理公開資料，不構成投資建議）\n\n#美股",
+   "hashtags": "#美股",
+   "has_link": false,
+   "first_comment": ""
+  },
+  {
+   "id": "en-number-daily-posts",
+   "lang": "en",
+   "slot_kst": "09:00",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "Posts today 798",
+   "text": "Posts today 798\n\nWhat do you make of this number?\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hashtags": "#StockMarket",
+   "has_link": false
+  },
+  {
+   "id": "en-number-daily-accounts",
+   "lang": "en",
+   "slot_kst": "11:30",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "Accounts today 150",
+   "text": "Accounts today 150\n\nWhat do you make of this number?\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hashtags": "#StockMarket",
+   "has_link": false,
+   "first_comment": ""
+  },
+  {
+   "id": "en-number-daily-originals",
+   "lang": "en",
+   "slot_kst": "14:00",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "Original posts today 714",
+   "text": "Original posts today 714\n\nWhat do you make of this number?\n\nWant the full breakdown? Search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hashtags": "#StockMarket",
+   "has_link": false
+  },
+  {
+   "id": "en-number-daily-reposts",
+   "lang": "en",
+   "slot_kst": "17:00",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "Reposts today 84",
+   "text": "Reposts today 84\n\nWhat do you make of this number?\n\nMore detail is on The Crowd Tape website.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hashtags": "#StockMarket",
+   "has_link": false,
+   "first_comment": ""
+  },
+  {
+   "id": "en-number-daily-bull_views",
+   "lang": "en",
+   "slot_kst": "20:00",
+   "date_kst": "2027-01-02",
+   "format": "text_question",
+   "point_type": "number",
+   "hook": "Bullish views today 130",
+   "text": "Bullish views today 130\n\nWhat do you make of this number?\n\nFull numbers are on our site. Just search The Crowd Tape.\n(Based on public info, not investment advice)\n\n#StockMarket",
+   "hashtags": "#StockMarket",
+   "has_link": false
+  }
  ]
 }
